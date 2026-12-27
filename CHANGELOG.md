@@ -4,6 +4,14 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.1.1] — 2026-12-27
+### Fixed
+- **Large Pack (50–200+ Stickers) Layout Collapse in Telegram Pack Grid:** Fixed flex-child shrinking inside `.modal-body` (`flex: 1 1 auto; min-height: 0;` + `.modal-body > * { flex-shrink: 0; }`) and rebuilt `.pack-grid-tray` / `.pack-grid-tile` with dedicated scrollable grid viewport (`max-height: 48dvh; align-content: start;`) and bulletproof `::before { padding-top: 100%; }` square cells + absolutely positioned canvases so rows never stack or overflow on mobile regardless of pack size.
+- **Lazy 120Hz Rendering for Large Packs:** Upgraded `PackGridUI` with an `IntersectionObserver` + chunked rAF queue so 56–200+ sticker packs open instantly and scroll at 120Hz.
+- **Clean Tile Labels & Header Overflow:** Replaced long Telegram hash labels (`AgAD...`) on grid tiles with compact `#01`, `#02` badges and fixed header subtitle truncation on narrow phones.
+
+---
+
 ## [4.1.0] — 2026-12-27
 ### Added
 - **Pack Grid Showcase (ویترین پک):** Visual 3-column pack preview grid in Batch mode with instant Day/Night Telegram background toggle, per-tile `OK` / `>64K` indicators, and tap-to-compare support.
