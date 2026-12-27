@@ -67,6 +67,16 @@ jobs:
           assert "storageManager.persisted" in js and "persisted: this.persisted" in js, "Persistent-storage grant status is not tracked"
           assert "حافظه پایدار تأیید شد" in js and "ذخیره در مرورگر فعال" in js, "Storage status copy is missing or ambiguous"
           assert "storage:write-failed" in js, "Asynchronous storage failures are not surfaced"
+          assert "this._pendingWrites = new Set()" in js, "IndexedDB pending writes are not tracked"
+          assert "await this.flushPendingWrites();" in js, "IndexedDB hydration can race a pending write"
+          assert "return wroteLocal;" in js, "Synchronous storage result overstates an unconfirmed IndexedDB write"
+          assert "if (!silent && !persisted)" not in js, "Storage still warns before the IndexedDB fallback completes"
+          assert "this.isProcessing = true;" in js and "this.isProcessing = false;" in js, "Batch processing lock is missing"
+          assert 'const errorCount = st.batchItems.filter((b) => b.status === "error").length;' in js, "Batch failures are not counted"
+          assert "✕ پردازش ناموفق" in js, "Failed batch items are not labeled"
+          assert "ZIP فقط فایل‌های موفق را شامل می‌شود" in js, "Batch completion message is ambiguous when files fail"
+          assert "while (usedNames.has(candidate))" in js, "ZIP output filename collision handling is incomplete"
+          assert "اول صبر کن پردازش گروهی تمام بشه تا ZIP یکدست ساخته بشه" in js, "ZIP can be downloaded while outputs are being replaced"
 
           for source in (js, sw):
               with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as handle:

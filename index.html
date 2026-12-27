@@ -1273,6 +1273,7 @@ this.localOk = this._probeLocalStorage();
 this.idbOk = false;
 this.persisted = false;
 this.persistRequestGranted = null;
+this._pendingWrites = new Set();
 this.isOpaqueOrigin =
 location.protocol === "content:" ||
 location.origin === "null" ||
@@ -1362,6 +1363,7 @@ const tx = db.transaction(this.storeName, "readwrite");
 tx.objectStore(this.storeName).put(val, key);
 tx.oncomplete = () => resolve(true);
 tx.onerror = () => resolve(false);
+tx.onabort = () => resolve(false);
 } catch (_) {
 resolve(false);
 }
@@ -1376,7 +1378,13 @@ return raw ? JSON.parse(raw) : null;
 return null;
 }
 }
+async flushPendingWrites() {
+while (this._pendingWrites.size) {
+await Promise.all(Array.from(this._pendingWrites));
+}
+}
 async getAsync(key) {
+await this.flushPendingWrites();
 const idbVal = await this._idbGet(key);
 if (idbVal != null) return idbVal;
 return this.getSync(key);
@@ -1391,14 +1399,18 @@ wroteLocal = true;
 console.warn("[Storage] localStorage write failed:", err);
 }
 }
-this._idbSet(key, value)
+const writePromise = this._idbSet(key, value)
 .then((saved) => {
 if (!saved && !wroteLocal) NS.Bus.emit("storage:write-failed", { key });
+return saved;
 })
 .catch((err) => {
 if (!wroteLocal) NS.Bus.emit("storage:write-failed", { key, error: err });
+return false;
 });
-return wroteLocal || this.idbOk;
+this._pendingWrites.add(writePromise);
+writePromise.finally(() => this._pendingWrites.delete(writePromise));
+return wroteLocal;
 }
 getStatus() {
 const canPersist = (this.localOk || this.idbOk) && !this.isOpaqueOrigin;
@@ -5054,13 +5066,8 @@ save(silent = false) {
 this._userHasModified = true;
 const persisted = NS.Storage.set(NS.Config.STORAGE_KEYS.CONCEPTS, this.concepts);
 NS.Bus.emit("concepts:changed", this.concepts);
-if (!silent && !persisted) {
-NS.UI?.toast(
-"هشدار: مرورگر روی فایل آفلاین حافظه را قفل کرده — برای موندگاری، دکمه «ذخیره فایل با تم‌های من» را بزن!",
-"warn",
-4800
-);
-}
+// The storage layer reports failure only after both available backends fail.
+// Avoid a premature warning while an IndexedDB fallback write is still pending.
 return persisted;
 }
 getAll() {
@@ -5726,10 +5733,15 @@ class BatchEngine {
 constructor() {
 this.workerBridge = new BatchWorkerBridge();
 this.usedWorkerLastRun = false;
+this.isProcessing = false;
 }
 async addFiles(fileList) {
 const files = Array.from(fileList || []);
 if (!files.length) return;
+if (this.isProcessing) {
+NS.UI.toast("تا پایان پردازش فعلی نمی‌تونی فایل جدید اضافه کنی", "warn", 2600);
+return;
+}
 const st = NS.Store.state;
 let added = 0;
 let failed = 0;
@@ -5777,6 +5789,10 @@ NS.UI.toast(`فایل‌های انتخاب‌شده فرمت .tgs یا Lottie J
 }
 }
 addDemoBatch() {
+if (this.isProcessing) {
+NS.UI.toast("تا پایان پردازش فعلی نمی‌تونی نمونه جدید اضافه کنی", "warn", 2600);
+return;
+}
 const st = NS.Store.state;
 const demos = [
 { name: "prism_core", lottie: NS.Demos.createPrismCore() },
@@ -5801,12 +5817,20 @@ NS.Bus.emit("batch:changed");
 NS.UI.toast("۳ استیکر نمونه به صف پردازش گروهی اضافه شد", "success");
 }
 clear() {
+if (this.isProcessing) {
+NS.UI.toast("هنگام پردازش نمی‌تونی صف رو پاک کنی", "warn", 2600);
+return;
+}
 NS.Store.state.batchItems = [];
 const progressFill = document.getElementById("batchProgressFill");
 if (progressFill) progressFill.style.width = "0%";
 NS.Bus.emit("batch:changed");
 }
 removeItem(id) {
+if (this.isProcessing) {
+NS.UI.toast("هنگام پردازش نمی‌تونی فایل‌ها رو حذف کنی", "warn", 2600);
+return;
+}
 NS.Store.state.batchItems = NS.Store.state.batchItems.filter((it) => it.id !== id);
 NS.Bus.emit("batch:changed");
 }
@@ -5841,15 +5865,32 @@ adjustments: concept.adjustments || NS.defaultAdjustments(),
 }
 async processAll(conceptSelectorValue, optimize = true) {
 const st = NS.Store.state;
+if (this.isProcessing) {
+NS.UI.toast("پردازش گروهی همین حالا در حال اجراست", "info", 2400);
+return;
+}
 if (!st.batchItems.length) {
 NS.UI.toast("ابتدا فایل‌های .tgs را به صف اضافه کن", "warn");
 return;
 }
-const pipelineOpts = this._buildPipelineOpts(conceptSelectorValue);
+this.isProcessing = true;
+const runBtn = document.getElementById("btnBatchRun");
+const previousRunLabel = runBtn ? runBtn.textContent : "";
 const progressFill = document.getElementById("batchProgressFill");
 const statusEl = document.getElementById("batchWorkerStatus");
+if (runBtn) {
+runBtn.disabled = true;
+runBtn.textContent = "در حال پردازش...";
+}
+const zipButton = document.getElementById("btnBatchDownloadZip");
+if (zipButton) zipButton.disabled = true;
+document.querySelectorAll("#batchGrid .js-batch-dl-one, #batchGrid .js-batch-cmp-btn").forEach((button) => {
+button.disabled = true;
+});
 if (progressFill) progressFill.style.width = "0%";
 let usedWorker = false;
+try {
+const pipelineOpts = this._buildPipelineOpts(conceptSelectorValue);
 for (let i = 0; i < st.batchItems.length; i++) {
 const item = st.batchItems[i];
 item.status = "processing";
@@ -5900,18 +5941,42 @@ statusEl.textContent = `در حال آماده‌سازی استیکر ${i + 1} 
 }
 }
 this.usedWorkerLastRun = usedWorker;
-const heavyCount = st.batchItems.filter((b) => b.status === "done" && b.outputBytes > 64 * 1024).length;
+const doneItems = st.batchItems.filter((b) => b.status === "done");
+const doneCount = doneItems.length;
+const errorCount = st.batchItems.filter((b) => b.status === "error").length;
+const heavyCount = doneItems.filter((b) => b.outputBytes > 64 * 1024).length;
 if (statusEl) {
-statusEl.textContent = "✓ همه استیکرها آماده و بهینه شدن!";
+statusEl.textContent = errorCount > 0
+? `پایان پردازش: ${doneCount} آماده، ${errorCount} ناموفق`
+: `✓ ${doneCount} استیکر آماده شد`;
 }
 NS.Bus.emit("batch:changed");
-if (heavyCount > 0) {
+if (errorCount > 0) {
+const heavyNote = heavyCount > 0 ? `؛ ${heavyCount} فایل هم بالای 64KB است` : "";
+NS.UI.toast(`پردازش تمام شد: ${doneCount} موفق، ${errorCount} ناموفق${heavyNote}. ZIP فقط فایل‌های موفق را شامل می‌شود.`, "warn", 4800);
+} else if (heavyCount > 0) {
 NS.UI.toast(`پردازش انجام شد — ${heavyCount} فایل بالای 64KB است (دکمه بهینه‌سازی سنگین‌ها آماده است)`, "warn", 3800);
 } else {
-NS.UI.toast(`همه ${st.batchItems.length} استیکر زیر 64KB و آماده تلگرام هستند ✓`, "success");
+NS.UI.toast(`همه ${doneCount} استیکر زیر 64KB و آماده تلگرام هستند ✓`, "success");
+}
+} catch (err) {
+console.error("[BatchEngine] Batch run failed:", err);
+if (statusEl) statusEl.textContent = "پردازش گروهی متوقف شد؛ جزئیات خطا را بررسی کن.";
+NS.Bus.emit("batch:changed");
+NS.UI.toast(`پردازش گروهی متوقف شد: ${err?.message || "خطای ناشناخته"}`, "error", 4800);
+} finally {
+this.isProcessing = false;
+if (runBtn) {
+runBtn.disabled = false;
+runBtn.textContent = previousRunLabel || "تغییر رنگ همه";
+}
 }
 }
 async optimizeHeavyOnly() {
+if (this.isProcessing) {
+NS.UI.toast("اول صبر کن پردازش فعلی تمام بشه", "warn", 2600);
+return;
+}
 const st = NS.Store.state;
 const heavyItems = st.batchItems.filter((b) => b.status === "done" && b.outputBytes > 64 * 1024 && b.outputLottie);
 if (!heavyItems.length) {
@@ -5969,6 +6034,10 @@ const base = (pattern || "{name}_{concept}")
 return NS.Utils.sanitizeTgsName(base);
 }
 downloadSingle(id, pattern, conceptLabel) {
+if (this.isProcessing) {
+NS.UI.toast("تا پایان پردازش، خروجی‌های قبلی را دانلود نکن تا فایل‌ها قاطی نشوند", "warn", 3000);
+return;
+}
 const idx = NS.Store.state.batchItems.findIndex((b) => b.id === id);
 const item = NS.Store.state.batchItems[idx];
 if (!item || !item.outputGzip) return;
@@ -5976,6 +6045,10 @@ const fname = NS.Utils.sanitizeTgsName(this.buildOutputFileName(item, pattern, c
 NS.Utils.downloadBlob(new Blob([item.outputGzip], { type: "application/octet-stream" }), fname);
 }
 downloadZip(pattern, conceptLabel) {
+if (this.isProcessing) {
+NS.UI.toast("اول صبر کن پردازش گروهی تمام بشه تا ZIP یکدست ساخته بشه", "warn", 3000);
+return;
+}
 const ready = NS.Store.state.batchItems.filter((b) => b.status === "done" && b.outputGzip);
 if (!ready.length) {
 NS.UI.toast("هیچ فایل پردازش‌شده‌ای برای دانلود ZIP آماده نیست", "warn");
@@ -5985,7 +6058,14 @@ const usedNames = new Set();
 const entries = ready.map((item, idx) => {
 let fname = this.buildOutputFileName(item, pattern, conceptLabel, idx);
 if (usedNames.has(fname)) {
-fname = fname.replace(/\.tgs$/i, `_${idx + 1}.tgs`);
+const base = fname.replace(/\.tgs$/i, "");
+let suffix = 2;
+let candidate = `${base}_${suffix}.tgs`;
+while (usedNames.has(candidate)) {
+suffix++;
+candidate = `${base}_${suffix}.tgs`;
+}
+fname = candidate;
 }
 usedNames.add(fname);
 return { name: fname, data: item.outputGzip };
@@ -8228,19 +8308,26 @@ const st = NS.Store.state;
 const grid = $("batchGrid");
 const doneItems = st.batchItems.filter((b) => b.status === "done");
 const doneCount = doneItems.length;
+const errorCount = st.batchItems.filter((b) => b.status === "error").length;
 const heavyItems = doneItems.filter((b) => b.outputBytes > 64 * 1024);
 $("btnBatchDownloadZip").disabled = doneCount === 0;
 const pgBtn = $("btnOpenPackGrid");
 if (pgBtn) pgBtn.style.display = st.batchItems.length > 0 ? "inline-flex" : "none";
 const hBar = $("batchHealthBar");
 if (hBar) {
-if (doneCount > 0) {
+if (doneCount > 0 || errorCount > 0) {
 hBar.classList.add("visible");
-hBar.classList.toggle("has-heavy", heavyItems.length > 0);
+hBar.classList.toggle("has-heavy", heavyItems.length > 0 || errorCount > 0);
 if (heavyItems.length > 0) {
 $("batchHealthTitle").textContent = `⚠ ${heavyItems.length} فایل از سقف 64KB تلگرام بیشتره!`;
-$("batchHealthSub").textContent = `${doneCount - heavyItems.length} فایل سالم و ${heavyItems.length} فایل سنگین — قبل از ZIP بهینه‌شون کن.`;
+$("batchHealthSub").textContent = `${doneCount - heavyItems.length} فایل زیر سقف، ${heavyItems.length} فایل سنگین${errorCount ? ` و ${errorCount} فایل ناموفق` : ""} — قبل از ZIP وضعیت را بررسی کن.`;
 $("btnBatchOptimizeHeavy").style.display = "inline-flex";
+} else if (errorCount > 0) {
+$("batchHealthTitle").textContent = `✓ ${doneCount} فایل آماده؛ ${errorCount} فایل ناموفق`;
+$("batchHealthSub").textContent = doneCount > 0
+? `ZIP فقط ${doneCount} فایل موفق را شامل می‌شود؛ فایل‌های خطادار را دوباره پردازش کن.`
+: "هیچ فایل موفقی برای ZIP آماده نیست. فایل‌ها را بررسی و دوباره تلاش کن.";
+$("btnBatchOptimizeHeavy").style.display = "none";
 } else {
 $("batchHealthTitle").textContent = `✓ همه ${doneCount} فایل زیر 64KB و آماده تلگرام هستن`;
 $("batchHealthSub").textContent = `پکیج کاملاً استاندارد و آماده دانلود ZIP و ارسال به @Stickers است.`;
@@ -8262,7 +8349,9 @@ const isDone = item.status === "done";
 const isHeavy = isDone && item.outputBytes > 64 * 1024;
 const sizeBadge = isDone
 ? `<span class="${isHeavy ? "size-pill-err" : "size-pill-ok"}">${isHeavy ? "⚠ " : "✓ "}${U.formatBytes(item.outputBytes)}</span>`
-: `<span style="font-size:11px; color:var(--ink-2)">${U.formatBytes(item.originalBytes)}</span>`;
+: item.status === "error"
+? `<span class="size-pill-err">✕ پردازش ناموفق</span>`
+: `<span style="font-size:11px; color:var(--ink-2)">${item.status === "processing" ? "در حال پردازش..." : U.formatBytes(item.originalBytes)}</span>`;
 return `
             <div class="lg-card compact batch-item-card" data-item-id="${item.id}">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
