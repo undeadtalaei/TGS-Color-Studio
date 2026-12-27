@@ -1,0 +1,28 @@
+name: TGS Studio QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify HTML, JSON vault, PWA files & no application/gzip blob
+        run: |
+          python3 - <<'PY'
+          import json, re
+          html = open("index.html", encoding="utf-8").read()
+          assert "TGS COLOR STUDIO v4.1.0" in html
+          m = re.search(r'<script id="tgsEmbeddedData" type="application/json">([\s\S]*?)</script>', html)
+          assert m and isinstance(json.loads(m.group(1)), dict)
+          scripts = list(re.finditer(r"<script(?:\s+[^>]*)?>([\s\S]*?)</script>", html))
+          assert len(scripts) == 2
+          assert scripts[1].group(1).count("application/gzip") == 0
+          manifest = json.load(open("manifest.webmanifest", encoding="utf-8"))
+          assert manifest.get("display") == "standalone"
+          print("QA OK")
+          PY

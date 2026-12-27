@@ -4,6 +4,19 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.1.0] — 2026-12-27
+### Added
+- **Pack Grid Showcase (ویترین پک):** Visual 3-column pack preview grid in Batch mode with instant Day/Night Telegram background toggle, per-tile `OK` / `>64K` indicators, and tap-to-compare support.
+- **Shareable Template Bundles (`.tgsbundle.json`):** Export the active category/profile or full library as a portable bundle with seamless import compatibility.
+- **Smart Template Ranking:** Automatically surfaces templates whose colors best match the currently loaded sticker.
+
+## [4.0.0] — 2026-12-27
+### Added
+- **Automatic Pack Detection:** Detects Utya Duck stickers automatically and surfaces a 1-tap shortcut bar to jump straight to the `🦆 اردک` templates.
+- **Protected Color Locks (🔓/🔒):** Lock any color on a sticker (such as beak or eyes) so templates and edits leave it untouched unless explicitly overridden.
+- **Telegram Compliance Checker Modal:** Visual checklist verifying 512×512 canvas size, 64KB limit, FPS, duration, and layer compatibility with 1-tap size optimization.
+- **GitHub Actions CI Workflow:** Automated repository verification (`.github/workflows/qa.yml`) on pushes and pull requests.
+
 ## [3.9.7] — 2026-12-27
 ### Improved — Effortless, Zero-Jargon UX
 - **Zero Technical Jargon Across the UI:** Replaced every technical term (`ΔE`, `Hue/Saturation/Lightness`, `Opacity`, `Web Worker`, `LocalStorage/IndexedDB`, `PWA`, `Native/Lottie-Web`, `Redo`, `JSON`, `content://`) in visible buttons, labels, modals, and toasts with warm, everyday Persian.
