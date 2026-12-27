@@ -171,7 +171,7 @@
 <span class="extras-label">حرکت انیمیشن</span>
 <span class="mono" style="font-size:11px; color:var(--ink-2)" id="telFrame">0 / 0</span>
 </div>
-<input type="range" class="aura-slider" id="timelineScrubber" min="0" max="60" step="1" value="0" />
+<input type="range" class="aura-slider" id="timelineScrubber" min="0" max="60" step="1" value="0"  aria-label="موقعیت فعلی انیمیشن"/>
 </div>
 <div class="extras-row">
 <button class="lg-btn ghost xs" id="btnChangeFile">استیکر جدید</button>
@@ -277,7 +277,7 @@
 <span class="soft-tag">ساده</span>
 </button>
 <div class="concept-toolbar">
-<input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در قالب‌های آماده (مثلاً اردک، قرمز، نئون)..." autocomplete="off" />
+<input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در قالب‌های آماده (مثلاً اردک، قرمز، نئون)..." autocomplete="off"  aria-label="جستجو در قالب‌های آماده"/>
 <div class="preview-shape-seg" id="previewShapeSeg" title="تغییر شکل پیش‌نمایش نمونه">
 <button class="preview-shape-btn active" data-shape="prism" title="پیش‌نمایش کریستال">💎</button>
 <button class="preview-shape-btn" data-shape="ghost" title="پیش‌نمایش کاراکتر">👻</button>
@@ -323,7 +323,7 @@
 </div>
 <button class="lg-btn ghost xs" id="btnBatchOpenDiff">+ کپی رنگ از ۲ استیکر</button>
 </div>
-<select class="lg-select" id="selectBatchConcept" style="width:100%"></select>
+<select class="lg-select" id="selectBatchConcept" style="width:100%" aria-label="انتخاب قالب برای پردازش گروهی"></select>
 <div style="display:flex; gap:8px">
 <button class="lg-btn dark" id="btnBatchRun" style="flex:1">تغییر رنگ همه</button>
 <button class="lg-btn lime" id="btnBatchDownloadZip" disabled style="flex:1">دانلود پک کامل (ZIP)</button>
@@ -335,7 +335,7 @@
 </div>
 <div class="batch-naming-drawer" id="batchNamingDrawer">
 <div style="display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center">
-<select class="lg-select" id="selectBatchNaming" style="height:34px; font-size:12px">
+<select class="lg-select" id="selectBatchNaming" style="height:34px; font-size:12px" aria-label="الگوی نام‌گذاری فایل‌های خروجی">
 <option value="{name}_{concept}">نام فایل + نام قالب (پیشنهادی)</option>
 <option value="{index}_{name}">شماره‌گذاری مرتب (01_name.tgs)</option>
 <option value="sticker_{index}">کوتاه و یکدست (sticker_01.tgs)</option>
@@ -380,7 +380,7 @@
 <span style="font-size:14px; font-weight:800">ذخیره استیکر فعلی</span>
 <button class="lg-btn ghost xs" id="btnOptimizeNow">سبک کن برای تلگرام</button>
 </div>
-<input type="text" class="lg-input mono" id="exportFileName" value="sticker_recolored" placeholder="اسم فایل برای ذخیره" />
+<input type="text" class="lg-input mono" id="exportFileName" value="sticker_recolored" placeholder="اسم فایل برای ذخیره"  aria-label="نام فایل خروجی"/>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
 <button class="lg-btn dark" id="btnPageExportTgs">دانلود استیکر تلگرام</button>
 <button class="lg-btn lime" id="btnPageExportPng">ذخیره به صورت عکس</button>
@@ -451,7 +451,7 @@
 <div style="font-weight:700">موتور پخش استیکر</div>
 <div style="font-size:11.5px; color:var(--ink-2)">حالت آنلاین دقیق‌ترین نمایش رو داره</div>
 </div>
-<select class="lg-select" id="selectEngine" style="height:34px; font-size:12px">
+<select class="lg-select" id="selectEngine" style="height:34px; font-size:12px" aria-label="انتخاب موتور پخش و نمایش انیمیشن">
 <option value="native">موتور آفلاین</option>
 <option value="lottie">موتور آنلاین (دقیق‌تر)</option>
 </select>
@@ -461,7 +461,7 @@
 <div style="font-weight:700">نحوه نشستن تم‌ها</div>
 <div style="font-size:11.5px; color:var(--ink-2)">چطور قالب‌ها روی استیکرها اعمال بشن</div>
 </div>
-<select class="lg-select" id="selectApplyMode" style="height:34px; font-size:12px">
+<select class="lg-select" id="selectApplyMode" style="height:34px; font-size:12px" aria-label="روش اعمال رنگ‌های قالب">
 <option value="auto">خودکار (پیشنهادی)</option>
 <option value="exact">فقط رنگ‌های مشخص‌شده</option>
 <option value="palette">عوض کردن کل رنگ‌ها</option>
@@ -480,7 +480,7 @@
 <span style="font-size:14px; color:var(--ink-3)">➔</span>
 <div class="swatch-orb" style="width:36px;height:36px" title="لمس برای انتخاب رنگ جدید">
 <div class="swatch-orb-fill" id="dockTargetSwatch"></div>
-<input type="color" class="swatch-orb-input" id="dockTargetPicker" value="#B8DC46" />
+<input type="color" class="swatch-orb-input" id="dockTargetPicker" value="#B8DC46"  aria-label="انتخاب رنگ جایگزین"/>
 </div>
 <span class="mono" style="font-size:12px; font-weight:700" id="dockPickedHex">#000000</span>
 </div>
@@ -492,9 +492,9 @@
 </div>
 <div class="dock-extra-row" id="dockExtraRow">
 <div style="display:flex; align-items:center; gap:8px">
-<input type="text" class="hex-mini-edit" id="dockTargetHexInput" value="#B8DC46" maxlength="7" />
+<input type="text" class="hex-mini-edit" id="dockTargetHexInput" value="#B8DC46" maxlength="7"  aria-label="کد HEX رنگ جایگزین"/>
 <span style="font-size:11px; color:var(--ink-2)">شامل رنگ‌های نزدیک: <strong class="mono" id="dockToleranceVal">10</strong></span>
-<input type="range" class="aura-slider" id="dockToleranceSlider" min="1" max="45" value="10" style="flex:1" />
+<input type="range" class="aura-slider" id="dockToleranceSlider" min="1" max="45" value="10" style="flex:1"  aria-label="میزان تحمل اختلاف رنگ"/>
 </div>
 <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap" id="dockCandidates"></div>
 </div>
@@ -557,7 +557,7 @@
 <div class="adv-pane active" id="adv-layers">
 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
 <span style="font-size:11.5px; color:var(--ink-2)">یکی کردن رنگ‌های خیلی شبیه: <strong class="mono" id="lblClusterTol">3.0</strong></span>
-<input type="range" class="aura-slider" id="sliderClusterTol" min="0" max="20" step="0.5" value="3" style="width:120px" />
+<input type="range" class="aura-slider" id="sliderClusterTol" min="0" max="20" step="0.5" value="3" style="width:120px"  aria-label="میزان گروه‌بندی رنگ‌های مشابه"/>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center">
 <span class="field-label">تک‌تک لایه‌های استیکر</span>
@@ -568,19 +568,19 @@
 <div class="adv-pane" id="adv-filters">
 <div class="slider-row">
 <div class="slider-head"><span>تغییر کلی رنگ‌ها</span><span class="mono" id="valHue">0°</span></div>
-<input type="range" class="aura-slider" id="adjHue" min="-180" max="180" step="1" value="0" />
+<input type="range" class="aura-slider" id="adjHue" min="-180" max="180" step="1" value="0"  aria-label="تنظیم فام رنگ"/>
 </div>
 <div class="slider-row">
 <div class="slider-head"><span>پررنگی</span><span class="mono" id="valSat">0%</span></div>
-<input type="range" class="aura-slider" id="adjSat" min="-100" max="100" step="1" value="0" />
+<input type="range" class="aura-slider" id="adjSat" min="-100" max="100" step="1" value="0"  aria-label="تنظیم اشباع رنگ"/>
 </div>
 <div class="slider-row">
 <div class="slider-head"><span>روشنایی</span><span class="mono" id="valLight">0%</span></div>
-<input type="range" class="aura-slider" id="adjLight" min="-80" max="80" step="1" value="0" />
+<input type="range" class="aura-slider" id="adjLight" min="-80" max="80" step="1" value="0"  aria-label="تنظیم روشنایی رنگ"/>
 </div>
 <div class="slider-row">
 <div class="slider-head"><span>تضاد رنگ (کنتراست)</span><span class="mono" id="valContrast">0%</span></div>
-<input type="range" class="aura-slider" id="adjContrast" min="-80" max="80" step="1" value="0" />
+<input type="range" class="aura-slider" id="adjContrast" min="-80" max="80" step="1" value="0"  aria-label="تنظیم کنتراست رنگ"/>
 </div>
 <div style="display:flex; gap:8px; margin-top:4px">
 <button class="lg-btn ghost sm" id="btnAdjGrayscale" style="flex:1">سیاه‌وسفید</button>
@@ -635,12 +635,12 @@
 <input type="hidden" id="cptEditId" value="" />
 <div class="field-group">
 <label class="field-label">نام قالب / تم *</label>
-<input type="text" class="lg-input" id="cptName" placeholder="مثلاً: قالب ۳ رنگ من" />
+<input type="text" class="lg-input" id="cptName" placeholder="مثلاً: قالب ۳ رنگ من"  aria-label="نام قالب رنگی"/>
 </div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
 <div class="field-group">
 <label class="field-label">نوع قالب</label>
-<select class="lg-select" id="cptMode">
+<select class="lg-select" id="cptMode" aria-label="نوع و روش اعمال قالب">
 <option value="exact">دقیق (فقط همین رنگ‌ها)</option>
 <option value="palette">تم کامل (تغییر کل رنگ‌ها)</option>
 <option value="hybrid">ترکیبی</option>
@@ -648,7 +648,7 @@
 </div>
 <div class="field-group" id="cptTolGroup">
 <label class="field-label">حساسیت تشخیص رنگ</label>
-<select class="lg-select" id="cptTolerance">
+<select class="lg-select" id="cptTolerance" aria-label="حساسیت تطبیق رنگ قالب">
 <option value="0">فقط عین همین رنگ</option>
 <option value="2" selected>دقیق و امن (پیشنهادی)</option>
 <option value="5">سایه‌های خیلی نزدیک</option>
@@ -658,7 +658,7 @@
 </div>
 <div class="field-group">
 <label class="field-label">دسته / پروفایل پک</label>
-<input type="text" class="lg-input" id="cptGroup" placeholder="مثلاً: قالب‌های من، برند، پک دارک..." style="height:36px; font-size:12.5px" />
+<input type="text" class="lg-input" id="cptGroup" placeholder="مثلاً: قالب‌های من، برند، پک دارک..." style="height:36px; font-size:12.5px"  aria-label="دسته یا پروفایل قالب"/>
 </div>
 <div class="collision-warn-box" id="conceptCollisionBox">
 <div class="collision-warn-head">
@@ -699,7 +699,7 @@
 <div class="grad-preview-lg bg-checker" id="gradModalPreview"></div>
 <div class="slider-row" id="gradModalShapeOpRow" style="display:none">
 <div class="slider-head"><span>شفافیت کل این طیف</span><span class="mono" id="valGradShapeOpacity">100%</span></div>
-<input type="range" class="aura-slider" id="gradModalShapeOpacity" min="0" max="100" step="1" value="100" />
+<input type="range" class="aura-slider" id="gradModalShapeOpacity" min="0" max="100" step="1" value="100"  aria-label="میزان شفافیت شکل گرادیانت"/>
 </div>
 <div id="gradModalStops" style="display:flex; flex-direction:column; gap:8px"></div>
 </div>
@@ -777,12 +777,12 @@
 <label class="field-label">یه اسم برای این قالب بذار</label>
 <button class="lg-btn ghost xs" id="btnDiffFineTuneToggle">تنظیمات ریز ▾</button>
 </div>
-<input type="text" class="lg-input" id="diffTemplateName" placeholder="مثلاً: قالب اردک من" style="height:38px; font-size:13px" />
+<input type="text" class="lg-input" id="diffTemplateName" placeholder="مثلاً: قالب اردک من" style="height:38px; font-size:13px"  aria-label="نام قالب استخراج‌شده از مقایسه"/>
 </div>
 <div class="pro-drawer" id="diffFineTuneDrawer">
 <div class="field-group">
 <label class="field-label">حساسیت تشخیص رنگ</label>
-<select class="lg-select" id="diffTemplateTolerance" style="height:36px; font-size:12px">
+<select class="lg-select" id="diffTemplateTolerance" style="height:36px; font-size:12px" aria-label="حساسیت تشخیص رنگ هنگام استخراج قالب">
 <option value="0">فقط عین همین رنگ</option>
 <option value="2" selected>دقیق و امن (پیشنهادی)</option>
 <option value="5">سایه‌های خیلی نزدیک</option>
@@ -854,7 +854,7 @@
 </div>
 <div class="slider-row">
 <div class="slider-head"><span>مقایسه قبل / بعد (اسلایدر رو بکش)</span><span>قبل ⇄ بعد</span></div>
-<input type="range" class="aura-slider" id="batchCmpSlider" min="4" max="96" step="1" value="50" />
+<input type="range" class="aura-slider" id="batchCmpSlider" min="4" max="96" step="1" value="50"  aria-label="موقعیت اسلایدر مقایسه قبل و بعد"/>
 </div>
 </div>
 <div class="modal-footer">
@@ -909,7 +909,7 @@
 <div id="bundlePaneExport" style="display:flex; flex-direction:column; gap:10px">
 <div class="field-group">
 <label class="field-label">کدوم دسته قالب‌ها رو می‌خوای بفرستی؟</label>
-<select class="lg-select" id="selectBundleGroup" style="width:100%"></select>
+<select class="lg-select" id="selectBundleGroup" style="width:100%" aria-label="انتخاب گروه قالب برای بسته"></select>
 </div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
 <button class="lg-btn dark sm" id="btnBundleDownloadFile">دانلود فایل بسته</button>
@@ -920,7 +920,7 @@
 <div id="bundlePaneImport" style="display:none; flex-direction:column; gap:10px">
 <div class="field-group">
 <label class="field-label">کد اشتراک (TGSBUNDLE) رو اینجا پیست کن</label>
-<textarea class="bundle-code-area" id="bundleImportCodeIn" placeholder="TGSBUNDLE:v1:..."></textarea>
+<textarea class="bundle-code-area" id="bundleImportCodeIn" placeholder="TGSBUNDLE:v1:..." aria-label="کد بسته قالب برای واردکردن"></textarea>
 </div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
 <button class="lg-btn lime sm" id="btnBundleImportCode">افزودن از کد</button>
@@ -7139,6 +7139,11 @@ return;
 }
 const first = focusable[0];
 const last = focusable[focusable.length - 1];
+if (!dialog.contains(document.activeElement)) {
+event.preventDefault();
+(event.shiftKey ? last : first).focus();
+return;
+}
 if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
 event.preventDefault();
 last.focus();
@@ -9042,7 +9047,7 @@ btn.addEventListener("click", () => this.closeModal(btn.getAttribute("data-close
 });
 document.querySelectorAll(".modal-backdrop").forEach((bd) => {
 bd.addEventListener("click", (e) => {
-if (e.target === bd) bd.classList.remove("open");
+if (e.target === bd) this.closeModal(bd.id);
 });
 });
 document.querySelectorAll(".js-load-demo").forEach((btn) => {
@@ -9172,7 +9177,7 @@ return;
 if (inInput) return;
 if (e.key === " ") { e.preventDefault(); this.togglePlay(); }
 else if (e.key === "Escape") {
-document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+document.querySelectorAll(".modal-backdrop.open").forEach((m) => this.closeModal(m.id));
 }
 });
 }
