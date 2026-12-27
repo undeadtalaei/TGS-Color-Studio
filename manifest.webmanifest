@@ -1,0 +1,27 @@
+{
+  "name": "TGS Color Studio",
+  "short_name": "TGS Studio",
+  "description": "120Hz Liquid Glass Telegram Animated Sticker (.tgs) Color Editor, Diff-to-Template Extractor & Web Worker Batch Engine",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf0ea",
+  "theme_color": "#edf0ea",
+  "lang": "fa",
+  "dir": "rtl",
+  "categories": [
+    "design",
+    "graphics",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
