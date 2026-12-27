@@ -80,6 +80,10 @@ jobs:
           assert "ZIP فقط فایل‌های موفق را شامل می‌شود" in js, "Batch completion message is ambiguous when files fail"
           assert "while (usedNames.has(candidate))" in js, "ZIP output filename collision handling is incomplete"
           assert "اول صبر کن پردازش گروهی تمام بشه تا ZIP یکدست ساخته بشه" in js, "ZIP can be downloaded while outputs are being replaced"
+          optimizer = js.split("async optimizeHeavyOnly() {", 1)[1].split("buildOutputFileName(", 1)[0]
+          assert "this.isProcessing = true;" in optimizer and "this.isProcessing = false;" in optimizer, "Heavy-file optimization does not use the batch processing lock"
+          assert "finally {" in optimizer and "if (optimizeBtn) optimizeBtn.disabled = false;" in optimizer, "Heavy-file optimization does not restore controls"
+          assert "let failed = 0;" in optimizer and "if (failed > 0)" in optimizer, "Heavy-file optimization failures are not reported"
           assert 'if (e.target === bd) this.closeModal(bd.id);' in js, "Backdrop close bypasses accessible modal cleanup"
           assert 'document.querySelectorAll(".modal-backdrop.open").forEach((m) => this.closeModal(m.id));' in js, "Escape close bypasses accessible modal cleanup"
           assert "if (!dialog.contains(document.activeElement))" in js, "Modal focus trap does not recover escaped focus"

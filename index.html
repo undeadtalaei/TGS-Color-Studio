@@ -5983,8 +5983,27 @@ if (!heavyItems.length) {
 NS.UI.toast("همه فایل‌ها از قبل زیر 64KB هستند ✓", "success");
 return;
 }
+this.isProcessing = true;
 const progressFill = document.getElementById("batchProgressFill");
+const statusEl = document.getElementById("batchWorkerStatus");
+const runBtn = document.getElementById("btnBatchRun");
+const optimizeBtn = document.getElementById("btnBatchOptimizeHeavy");
+const zipButton = document.getElementById("btnBatchDownloadZip");
+const previousRunLabel = runBtn ? runBtn.textContent : "";
 let fixed = 0;
+let failed = 0;
+if (runBtn) {
+runBtn.disabled = true;
+runBtn.textContent = "در حال سبک‌سازی...";
+}
+if (optimizeBtn) optimizeBtn.disabled = true;
+if (zipButton) zipButton.disabled = true;
+document.querySelectorAll("#batchGrid .js-batch-dl-one, #batchGrid .js-batch-cmp-btn").forEach((button) => {
+button.disabled = true;
+});
+if (progressFill) progressFill.style.width = "0%";
+if (statusEl) statusEl.textContent = `در حال سبک‌سازی ${heavyItems.length} فایل سنگین...`;
+try {
 for (let i = 0; i < heavyItems.length; i++) {
 const item = heavyItems[i];
 try {
@@ -6008,17 +6027,43 @@ item.optLevel = fit.level;
 }
 if (item.outputBytes <= 64 * 1024) fixed++;
 } catch (err) {
+failed++;
 console.warn("[BatchEngine] Heavy optimize failed:", item.name, err);
 }
 if (progressFill) {
 progressFill.style.width = `${Math.round(((i + 1) / heavyItems.length) * 100)}%`;
 }
+if (statusEl) {
+statusEl.textContent = `در حال سبک‌سازی فایل ${i + 1} از ${heavyItems.length}...`;
+}
 }
 NS.Bus.emit("batch:changed");
-if (fixed === heavyItems.length) {
+if (failed > 0) {
+NS.UI.toast(`${fixed} فایل زیر 64KB آمد؛ بهینه‌سازی ${failed} فایل با خطا روبه‌رو شد.`, "warn", 4200);
+} else if (fixed === heavyItems.length) {
 NS.UI.toast(`تمام ${fixed} فایل سنگین زیر 64KB و آماده ارسال به تلگرام شدند ✓`, "success", 3200);
 } else {
 NS.UI.toast(`${fixed} از ${heavyItems.length} فایل زیر 64KB آمد (بقیه ساختار بسیار سنگینی دارند)`, "warn", 3800);
+}
+if (statusEl) statusEl.textContent = failed > 0
+? `پایان سبک‌سازی: ${fixed} موفق، ${failed} ناموفق`
+: `پایان سبک‌سازی: ${fixed} فایل بررسی شد`;
+} catch (err) {
+console.error("[BatchEngine] Heavy optimization run failed:", err);
+if (statusEl) statusEl.textContent = "سبک‌سازی متوقف شد؛ جزئیات خطا را بررسی کن.";
+NS.UI.toast(`سبک‌سازی فایل‌های سنگین متوقف شد: ${err?.message || "خطای ناشناخته"}`, "error", 4200);
+} finally {
+this.isProcessing = false;
+if (runBtn) {
+runBtn.disabled = false;
+runBtn.textContent = previousRunLabel || "تغییر رنگ همه";
+}
+if (optimizeBtn) optimizeBtn.disabled = false;
+if (zipButton) zipButton.disabled = !st.batchItems.some((b) => b.status === "done" && b.outputGzip);
+document.querySelectorAll("#batchGrid .js-batch-dl-one, #batchGrid .js-batch-cmp-btn").forEach((button) => {
+const item = st.batchItems.find((entry) => entry.id === button.dataset.id);
+button.disabled = !item || item.status !== "done" || (button.classList.contains("js-batch-dl-one") && !item.outputGzip);
+});
 }
 }
 buildOutputFileName(item, pattern, conceptLabel, index = 0) {
