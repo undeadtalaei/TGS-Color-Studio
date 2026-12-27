@@ -4,6 +4,13 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.2.1] — 2026-12-27
+### Fixed
+- **Pack Grid Scroll Collapse Fix:** Separated the scroll viewport (`.pack-grid-viewport` as a pure block scroller) from the CSS Grid container (`.pack-grid-tray`), removed percentage `::before { padding-top: 100% }` sizing, and locked every row to an explicit computed square pixel height (`grid-auto-rows: ${cellPx}px`) with `contain: strict` — completely preventing Chromium/Android scroll-triggered row collapse on 50–200+ sticker packs.
+- **Single-Scroll Pinned Toolbar:** Made `#modalPackGrid .modal-body` non-scrolling so the background switcher (`☀️ روز / 🌙 شب / ⬛ مشکی / شفاف`) and Before/After toggle stay pinned above the sticker tray at all times while scrolling.
+
+---
+
 ## [4.2.0] — 2026-12-27
 ### Performance — Instant Boot & Zero-Lag 120Hz Engine Overhaul
 - **Zero Render-Blocking Fonts:** Converted Google Fonts stylesheet to non-blocking async load (`media="print" onload="this.media='all'"`) and trimmed font weights from 9 down to 4 essential weights so First Contentful Paint happens in <50ms even on slow networks or VPNs.
