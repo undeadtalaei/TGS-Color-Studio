@@ -76,7 +76,7 @@ TGS Color Studio runs **100% client-side** with zero backend and zero build pipe
 
 ```text
 TGS-Color-Studio/
-├── index.html                  # Self-contained 16-module engine + 120Hz Liquid Glass UI
+├── index.html                  # Self-contained 18-module engine + 120Hz Liquid Glass UI
 ├── manifest.webmanifest        # PWA installation manifest
 ├── sw.js                       # Offline-capable Service Worker
 ├── assets/
@@ -95,7 +95,7 @@ TGS-Color-Studio/
 * **M05:** Lottie AST Scanner, Non-Destructive Mutator, Diff-to-Template Extractor, Exact Match Report & Collision Resolver
 * **M06–M07:** Hybrid Lottie-Web + Native Canvas2D Renderer, Above-Finger Loupe, Pinch-Zoom & Split Compare
 * **M08–M10:** Concept Manager (100 built-in + custom templates), Web Worker Batch Engine & Demo Generators
-* **M11–M16:** 120Hz Damped-Spring Liquid Glass UI, Step-by-Step Guide, Diff Extractor UI, PWA Manager, Batch Compare & Match Report
+* **M11–M18:** 120Hz Damped-Spring Liquid Glass UI, Step-by-Step Guide, Diff Extractor UI, PWA Manager, Batch Compare, Match Report, Telegram Pack Grid & `.tgsbundle` Share Engine
 
 ---
 
@@ -116,7 +116,10 @@ TGS-Color-Studio/
 
 **TGS Color Studio** یک استودیوی کامل، سریع (۱۲۰ فریم با طراحی **Liquid Glass**) و کاملاً سمت کلاینت برای ویرایش رنگ استیکرهای متحرک تلگرام (`.tgs`) است که هم روی موبایل و هم دسکتاپ بدون نیاز به نصب هیچ ابزار جانبی اجرا می‌شود.
 
-### امکانات کلیدی نسخه ۳.۹:
+### امکانات کلیدی نسخه ۴.۱:
+* **تشخیص خودکار کاراکتر، قفل رنگ‌های محافظت‌شده (🔒) و ۳ پیشنهاد هوشمند:** شناسایی خودکار اردک زرد، قفل یک‌کلیکی چشم و نوک و پیشنهاد ۳ تم هماهنگ برای هر استیکر.
+* **ویترین پک تلگرام و تست خوانایی روز/شب:** دیدن کل پک کنار هم روی پس‌زمینه روز، شب (`#0E1621`) و مشکی تلگرام + بررسی استاندارد ۶۴ کیلوبایت.
+* **بسته‌های اشتراکی قالب (`.tgsbundle`) و کد اشتراک تلگرام:** ارسال و دریافت یک‌کلیکی دسته قالب‌ها با یک فایل یا کد متنی کوتاه.
 * **۱۰۰ قالب آماده با پیش‌نمایش نمونه زنده:** دسته‌بندی‌شده در ۱۰ سبک مختلف با قابلیت جستجو و تغییر شکل پیش‌نمایش (کریستال 💎، کاراکتر 👻، لوگو ⚡).
 * **خروجی استاندارد `.tgs` بدون پسوند اضافی `.gz`:** دانلود مستقیم با ساختار باینری سالم و آماده ارسال به ربات `@Stickers`.
 * **ساخت قالب دقیق از مقایسه ۲ استیکر:** مقایسه هوشمند استیکر اصلی و رنگ‌شده و استخراج دقیق رنگ‌های تغییریافته بدون دست زدن به سایر رنگ‌ها.

@@ -2053,113 +2053,250 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 
 /* ==========================================================================
-   v4.0–v4.1 — SMART PACK DETECTION, LOCKED COLORS, PACK GRID & BUNDLES
+   v4.0–v4.1 ADDITIONS — SMART DETECT, COLOR LOCKS, TOP-3 RECS,
+   TELEGRAM PACK GRID SHOWCASE & .TGSBUNDLE SHARE MODAL (120Hz SAFE)
    ========================================================================== */
-.smart-detect-bar {
+.smart-detect-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, rgba(255, 213, 39, 0.22) 0%, var(--glass-strong) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-btn);
+}
+[data-theme="dark"] .smart-detect-banner {
+  background: linear-gradient(150deg, rgba(255, 213, 39, 0.14) 0%, var(--glass-strong) 100%);
+}
+.smart-detect-banner.visible { display: flex; animation: fadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+.palette-smart-bar {
   display: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(184, 220, 70, 0.20), rgba(176, 214, 248, 0.16));
-  border: 1px solid var(--glass-border);
-  font-size: 12px;
-  font-weight: 800;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--glass-hair);
 }
-.smart-detect-bar.visible { display: flex; animation: fadeUp 160ms ease-out; }
+.palette-smart-bar.visible { display: flex; }
 
-.lock-color-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--glass-hair);
+.contrast-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.contrast-pill.ok { background: rgba(20, 150, 96, 0.14); color: var(--ok); }
+.contrast-pill.warn { background: rgba(217, 119, 6, 0.15); color: var(--warn); }
+
+.color-row.is-locked {
   background: var(--glass-soft);
-  color: var(--ink-2);
+  border: 1px dashed var(--glass-hair);
+}
+.lock-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 13px;
   display: grid;
   place-items: center;
   cursor: pointer;
-  font-size: 12px;
   transition: transform var(--spring-css), background 140ms ease, color 140ms ease;
 }
-.lock-color-btn:active { transform: scale(0.88); }
-.lock-color-btn.locked {
+.lock-btn:active { transform: scale(0.86); }
+.lock-btn.locked {
   background: var(--lime-soft);
   color: var(--lime-ink);
   border-color: var(--lime);
 }
-[data-theme="dark"] .lock-color-btn.locked { color: var(--lime); }
+[data-theme="dark"] .lock-btn.locked { color: var(--lime); }
 
-.color-row.is-locked {
-  border: 1px dashed rgba(20, 150, 96, 0.45);
-  background: rgba(20, 150, 96, 0.06);
-}
-
-.pack-grid-card {
-  display: flex;
+.smart-recs-box {
+  display: none;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 20px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
 }
-.pack-grid-canvas-wrap {
+.smart-recs-box.visible { display: flex; }
+.smart-recs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 7px;
 }
-.pack-tile {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 16px;
-  overflow: hidden;
+.smart-rec-card {
   border: 1px solid var(--glass-hair);
+  background: var(--glass-strong);
+  border-radius: 16px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
   cursor: pointer;
-  transition: transform var(--spring-css);
+  text-align: center;
+  color: var(--ink);
+  transition: transform var(--spring-css), border-color 140ms ease;
 }
-.pack-tile:active { transform: scale(0.96); }
-.pack-tile canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
+.smart-rec-card:active { transform: scale(0.93); }
+.smart-rec-card.active { border-color: var(--ink); background: var(--lime-soft); }
+.smart-rec-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
 }
-.pack-tile-lbl {
-  position: absolute;
-  bottom: 5px;
-  inset-inline-start: 5px;
-  padding: 2px 7px;
-  border-radius: var(--r-pill);
-  background: rgba(18, 22, 18, 0.78);
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 700;
-  max-width: calc(100% - 10px);
+.smart-rec-thumb svg { width: 100%; height: 100%; display: block; }
+.smart-rec-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  max-width: 100%;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.pack-tile-flag {
-  position: absolute;
-  top: 5px;
-  inset-inline-end: 5px;
-  padding: 2px 6px;
-  border-radius: var(--r-pill);
-  font-size: 9.5px;
-  font-weight: 800;
-}
-.pack-tile-flag.ok { background: rgba(20, 150, 96, 0.9); color: #fff; }
-.pack-tile-flag.bad { background: rgba(225, 61, 69, 0.92); color: #fff; }
 
-.tg-check-row {
+/* Telegram Pack Grid Showcase Modal (v4.1) */
+.modal-box.wide { width: min(680px, 100%); }
+
+.pack-grid-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
-  border-radius: 16px;
+  flex-wrap: wrap;
+}
+.pack-bg-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-pill);
   background: var(--glass-soft);
   border: 1px solid var(--glass-hair);
-  font-size: 12px;
 }
-.tg-check-row.warn { border-color: rgba(217, 119, 6, 0.4); background: rgba(217, 119, 6, 0.08); }
-.tg-check-row.err { border-color: rgba(225, 61, 69, 0.42); background: var(--danger-soft); }
+.pack-bg-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pack-bg-btn.active {
+  background: var(--ink);
+  color: var(--ink-inv);
+}
+
+.pack-grid-tray {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-hair);
+  min-height: 150px;
+  transition: background 180ms ease;
+}
+@media (min-width: 560px) {
+  .pack-grid-tray { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+}
+.pack-grid-tray.tg-light { background: #ffffff; }
+.pack-grid-tray.tg-dark { background: #0e1621; }
+.pack-grid-tray.tg-amoled { background: #000000; }
+
+.pack-grid-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  transition: transform var(--spring-css);
+}
+.pack-grid-tile:active { transform: scale(0.93); }
+.pack-grid-tile canvas { width: 92%; height: 92%; object-fit: contain; display: block; }
+.pack-tile-dot {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+}
+.pack-tile-dot.ok { background: var(--ok); }
+.pack-tile-dot.warn { background: var(--warn); }
+.pack-tile-dot.err { background: var(--danger); }
+.pack-tile-name {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: rgba(16, 20, 16, 0.68);
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pack-checklist-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
+  font-size: 11.5px;
+}
+.pack-check-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bundle-code-area {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-hair);
+  background: var(--glass-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+  direction: ltr;
+}
+.bundle-code-area:focus { border-color: var(--ink); background: var(--glass-strong); }
 
   </style>
 </head>
@@ -2338,6 +2475,21 @@ button:focus-visible, input:focus-visible, select:focus-visible {
           <!-- CARD 2: CRYSTAL-CLEAR 2-TAB COLOR PANEL (رنگ‌ها | تم آماده) -->
           <div class="studio-col" id="studioControlsCol">
 
+            <!-- v4.0 Smart Character / Pack Auto-Detection Banner -->
+            <div class="smart-detect-banner" id="smartDetectBanner">
+              <div style="display:flex; align-items:center; gap:9px; min-width:0">
+                <span style="font-size:22px; flex-shrink:0" id="smartDetectIcon">🦆</span>
+                <div style="min-width:0">
+                  <div style="font-size:13px; font-weight:800" id="smartDetectTitle">اردک زرد شناسایی شد!</div>
+                  <div style="font-size:11px; color:var(--ink-2)" id="smartDetectSub">قالب‌های اختصاصی آماده‌ان</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap">
+                <button class="lg-btn dark xs" id="btnSmartDetectOpen">رنگ‌های اردک</button>
+                <button class="lg-btn lime xs" id="btnSmartDetectLock">🔒 قفل چشم و نوک</button>
+              </div>
+            </div>
+
             <div class="two-tab-track" id="studioTabTrack">
               <div class="tab-sliding-lens" id="pillSlidingLens"></div>
               <button class="seg-tab active" data-studio-tab="palette">
@@ -2354,9 +2506,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
               <!-- PANE A: SUPER-SIMPLE COLOR LIST -->
               <div class="studio-subpane active" id="subpane-palette">
-                <div class="smart-detect-bar" id="smartDetectBar">
-                  <span id="smartDetectText">🦆 اردک تشخیص داده شد!</span>
-                  <button class="lg-btn lime xs" id="btnSmartDetectAction">دیدن رنگ‌ها</button>
+                <div class="palette-smart-bar" id="paletteSmartBar">
+                  <button class="lg-btn ghost xs" id="btnSmartLockToggle">🔒 قفل چشم و نوک</button>
+                  <span class="contrast-pill ok" id="studioContrastBadge">✓ خوانا در روز و شب تلگرام</span>
                 </div>
                 <div id="paletteListContainer" style="display:flex; flex-direction:column; gap:4px">
                   <div class="empty-sub" style="text-align:center; padding:20px 6px; margin:0 auto">
@@ -2370,10 +2522,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
                     <button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">چی عوض شد؟</button>
                     <button class="lg-btn ghost xs" id="btnResetAllColors" style="display:none">حالت اول</button>
                   </div>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap">
-                    <button class="lg-btn ghost xs" id="btnOpenTgChecker">چک تلگرام</button>
-                    <button class="lg-btn ghost xs" id="btnOpenAdvanced">تنظیمات بیشتر</button>
-                  </div>
+                  <button class="lg-btn ghost xs" id="btnOpenAdvanced">تنظیمات بیشتر</button>
                 </div>
               </div>
 
@@ -2414,6 +2563,15 @@ button:focus-visible, input:focus-visible, select:focus-visible {
                   </div>
                 </div>
 
+                <!-- v4.0 Smart Top-3 Recommendations for Active Sticker -->
+                <div class="smart-recs-box" id="smartRecsBox">
+                  <div style="display:flex; align-items:center; justify-content:space-between">
+                    <span style="font-size:12px; font-weight:800">✨ ۳ پیشنهاد ویژه برای این استیکر</span>
+                    <span class="soft-tag">یک‌کلیکی</span>
+                  </div>
+                  <div class="smart-recs-grid" id="smartRecsGrid"></div>
+                </div>
+
                 <button class="diff-launch-card" id="btnOpenDiffExtractor">
                   <div style="display:flex; align-items:center; gap:10px; min-width:0">
                     <div class="guide-goal-icon" style="width:36px;height:36px;font-size:15px">⇄</div>
@@ -2436,8 +2594,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
                 <div class="concepts-scroll-box" id="quickConceptsContainer"></div>
 
                 <div class="card-foot-bar">
-                  <button class="lg-btn dark sm" id="btnQuickNewConcept" style="flex:1">+ ساخت تم جدید از رنگ‌های الان</button>
+                  <button class="lg-btn dark sm" id="btnQuickNewConcept" style="flex:1">+ ساخت تم جدید</button>
                   <button class="lg-btn ghost sm" id="btnQuickRandomHarmony">شانسی</button>
+                  <button class="lg-btn ghost sm" id="btnOpenBundleShare" title="اشتراک‌گذاری یا دریافت بسته قالب">بسته قالب</button>
                 </div>
               </div>
 
@@ -2463,8 +2622,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             <div style="font-size:11.5px; color:var(--ink-2)">کل پک رو یکجا تغییر رنگ می‌ده و برای تلگرام آماده می‌کنه</div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
-            <button class="lg-btn ghost xs" id="btnBatchAddDemo">+ ۳ استیکر نمونه برای تست</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              <button class="lg-btn ghost xs" id="btnBatchAddDemo">+ ۳ استیکر نمونه</button>
+              <button class="lg-btn lime xs" id="btnOpenPackGrid" style="display:none">ویترین پک تلگرام</button>
+            </div>
             <button class="lg-btn danger xs" id="btnBatchClear">پاک کردن لیست</button>
           </div>
         </div>
@@ -2509,17 +2671,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             <span style="font-size:11px; color:var(--ink-2)" id="batchHealthSub"></span>
           </div>
           <button class="lg-btn lime xs" id="btnBatchOptimizeHeavy" style="display:none">سبک کردن فایل‌های سنگین</button>
-        </div>
-
-        <div class="lg-card pack-grid-card" id="batchPackGridCard" style="display:none">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
-            <span style="font-size:13.5px; font-weight:800">ویترین پک (پیش‌نمایش کنار هم)</span>
-            <div style="display:flex; gap:6px">
-              <button class="lg-btn ghost xs" id="btnPackBgLight">روز</button>
-              <button class="lg-btn ghost xs" id="btnPackBgDark">شب</button>
-            </div>
-          </div>
-          <div class="pack-grid-canvas-wrap" id="batchPackGrid"></div>
         </div>
 
         <div class="batch-grid-cards" id="batchGrid" style="display:flex; flex-direction:column; gap:10px"></div>
@@ -2581,9 +2732,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
           <div style="display:flex; gap:6px; flex-wrap:wrap">
             <button class="lg-btn lime xs" id="btnMoreOpenDiff">+ از ۲ استیکر</button>
-            <button class="lg-btn dark xs js-export-html-with-themes">ذخیره برنامه با تم‌های من</button>
-            <button class="lg-btn ghost xs" id="btnExportBundle">بسته قالب (.tgsbundle)</button>
-            <button class="lg-btn ghost xs" id="btnImportConcepts">وارد کردن بکاپ / بسته</button>
+            <button class="lg-btn dark xs" id="btnMoreOpenBundle">اشتراک بسته قالب</button>
+            <button class="lg-btn ghost xs js-export-html-with-themes">ذخیره برنامه با تم‌های من</button>
+            <button class="lg-btn ghost xs" id="btnImportConcepts">وارد کردن بکاپ</button>
             <button class="lg-btn ghost xs" id="btnExportAllConcepts">گرفتن بکاپ</button>
           </div>
 
@@ -3099,17 +3250,78 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   </div>
 
 
-  <!-- Telegram Compliance Checker Modal (v4.0) -->
-  <div class="modal-backdrop" id="modalTgChecker">
+  <!-- Telegram Pack Grid Showcase Modal (v4.1) -->
+  <div class="modal-backdrop" id="modalPackGrid">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">ویترین پک در تلگرام</div>
+          <div style="font-size:11.5px; color:var(--ink-2)">همه استیکرهات رو کنار هم در تم روز و شب تلگرام چک کن</div>
+        </div>
+        <button class="icon-ghost" data-close-modal="modalPackGrid" aria-label="بستن" title="بستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="pack-grid-toolbar">
+          <div class="pack-bg-pills">
+            <button class="pack-bg-btn js-pack-bg" data-pack-bg="tg-light">☀️ روز</button>
+            <button class="pack-bg-btn js-pack-bg active" data-pack-bg="tg-dark">🌙 شب تلگرام</button>
+            <button class="pack-bg-btn js-pack-bg" data-pack-bg="tg-amoled">⬛ مشکی</button>
+            <button class="pack-bg-btn js-pack-bg" data-pack-bg="bg-checker">شفاف</button>
+          </div>
+          <button class="lg-btn lime xs" id="btnPackGridBeforeAfter">نمایش: بعد ✓</button>
+        </div>
+
+        <div class="pack-checklist-box" id="packChecklistBox"></div>
+        <div class="pack-grid-tray tg-dark" id="packGridTray"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="lg-btn lime sm" id="btnPackGridFixHeavy" style="display:none">سبک کردن سنگین‌ها</button>
+        <button class="lg-btn dark sm" data-close-modal="modalPackGrid">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shareable Template Bundle Modal (.tgsbundle + Telegram Share Code) (v4.1) -->
+  <div class="modal-backdrop" id="modalBundleShare">
     <div class="modal-box">
       <div class="modal-header">
-        <span class="modal-title">چک‌لیست آمادگی برای تلگرام</span>
-        <button class="icon-ghost" data-close-modal="modalTgChecker" aria-label="بستن" title="بستن">✕</button>
+        <div>
+          <div class="modal-title">اشتراک‌گذاری و دریافت بسته قالب</div>
+          <div style="font-size:11.5px; color:var(--ink-2)">بسته قالب بساز، برای دوستت تو تلگرام بفرست یا بسته جدید اضافه کن</div>
+        </div>
+        <button class="icon-ghost" data-close-modal="modalBundleShare" aria-label="بستن" title="بستن">✕</button>
       </div>
-      <div class="modal-body" id="tgCheckerList"></div>
+      <div class="modal-body">
+        <div style="display:flex; gap:6px">
+          <button class="lg-btn sm dark js-bundle-tab" data-btab="export" style="flex:1">ارسال بسته قالب</button>
+          <button class="lg-btn sm ghost js-bundle-tab" data-btab="import" style="flex:1">دریافت از دوستت</button>
+        </div>
+
+        <div id="bundlePaneExport" style="display:flex; flex-direction:column; gap:10px">
+          <div class="field-group">
+            <label class="field-label">کدوم دسته قالب‌ها رو می‌خوای بفرستی؟</label>
+            <select class="lg-select" id="selectBundleGroup" style="width:100%"></select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+            <button class="lg-btn dark sm" id="btnBundleDownloadFile">دانلود فایل بسته</button>
+            <button class="lg-btn lime sm" id="btnBundleCopyCode">کپی کد برای تلگرام</button>
+          </div>
+          <textarea class="bundle-code-area" id="bundleExportCodeOut" readonly style="display:none" placeholder="کد اشتراک اینجا ظاهر می‌شه..."></textarea>
+        </div>
+
+        <div id="bundlePaneImport" style="display:none; flex-direction:column; gap:10px">
+          <div class="field-group">
+            <label class="field-label">کد اشتراک (TGSBUNDLE) رو اینجا پیست کن</label>
+            <textarea class="bundle-code-area" id="bundleImportCodeIn" placeholder="TGSBUNDLE:v1:..."></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+            <button class="lg-btn lime sm" id="btnBundleImportCode">افزودن از کد</button>
+            <button class="lg-btn ghost sm" id="btnBundlePickFile">انتخاب فایل .tgsbundle</button>
+          </div>
+        </div>
+      </div>
       <div class="modal-footer">
-        <button class="lg-btn lime sm" id="btnTgCheckerFixSize">سبک کن برای تلگرام</button>
-        <button class="lg-btn dark sm" data-close-modal="modalTgChecker">بستن</button>
+        <button class="lg-btn dark sm" data-close-modal="modalBundleShare">بستن</button>
       </div>
     </div>
   </div>
@@ -3117,7 +3329,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   <!-- Hidden File Inputs -->
   <input type="file" id="fileInputSingle" accept=".tgs,.json,application/gzip,application/json" style="display:none" />
   <input type="file" id="fileInputBatch" multiple style="display:none" />
-  <input type="file" id="fileInputConceptImport" accept=".json,.tgsconcept" style="display:none" />
+  <input type="file" id="fileInputConceptImport" accept=".tgsbundle,.json,.tgsconcept" style="display:none" />
 
   <div class="toast-container" id="toastContainer"></div>
 
@@ -3371,7 +3583,8 @@ window.TGSStudio = window.TGSStudio || {};
         rules: [],            // [{ id, source, target, tolerance, enabled, label }]
         layerOverrides: {},   // { [nodeKey]: "#RRGGBB" }
         opacityOverrides: {}, // { [opacityKey]: 0..100 }
-        lockedColors: new Set(), // Protected source hexes (e.g., beak/eyes)
+        lockedColors: [],     // ["#FFFFFF", "#000000", ...] protected from recoloring!
+        detectedPack: null,   // Smart detected character/pack info
         adjustments: defaultAdjustments(),
         activeConceptId: null,
         activePaletteRemap: null, // Optional array of target palette hexes when palette-mode concept applied
@@ -3443,7 +3656,7 @@ window.TGSStudio = window.TGSStudio || {};
         rules: this.state.rules,
         layerOverrides: this.state.layerOverrides,
         opacityOverrides: this.state.opacityOverrides,
-        lockedColors: Array.from(this.state.lockedColors || []),
+        lockedColors: this.state.lockedColors,
         adjustments: this.state.adjustments,
         activeConceptId: this.state.activeConceptId,
         activePaletteRemap: this.state.activePaletteRemap,
@@ -3483,7 +3696,7 @@ window.TGSStudio = window.TGSStudio || {};
       this.state.rules = Utils.deepClone(snap.rules || []);
       this.state.layerOverrides = Utils.deepClone(snap.layerOverrides || {});
       this.state.opacityOverrides = Utils.deepClone(snap.opacityOverrides || {});
-      this.state.lockedColors = new Set(snap.lockedColors || []);
+      this.state.lockedColors = Array.isArray(snap.lockedColors) ? [...snap.lockedColors] : [];
       this.state.adjustments = Utils.deepClone(snap.adjustments || defaultAdjustments());
       this.state.activeConceptId = snap.activeConceptId || null;
       this.state.activePaletteRemap = snap.activePaletteRemap ? [...snap.activePaletteRemap] : null;
@@ -3828,6 +4041,14 @@ window.TGSStudio = window.TGSStudio || {};
         return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
       };
       return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    },
+
+    contrastRatio(hex1, hex2) {
+      const l1 = this.luminance(hex1);
+      const l2 = this.luminance(hex2);
+      const hi = Math.max(l1, l2);
+      const lo = Math.min(l1, l2);
+      return (hi + 0.05) / (lo + 0.05);
     },
 
     // sRGB -> CIELAB (D65)
@@ -4615,14 +4836,19 @@ window.TGSStudio = window.TGSStudio || {};
     let curHex = origHex;
     let reason = null;
 
-    // Priority 0: Protected / Locked Colors (e.g. beak/eyes stay untouched unless explicit layer override)
-    const isLocked = pipeline.lockedColors && pipeline.lockedColors.has(origHex);
+    // Priority 0: Protected Locked Colors (100% shielded from rules, themes & global filters!)
+    if (Array.isArray(pipeline.lockedLabs) && pipeline.lockedLabs.length > 0) {
+      for (const lLab of pipeline.lockedLabs) {
+        if (CM.deltaE2000(node.lab, lLab) <= 2.2) {
+          return { hex: origHex, changed: false, reason: "Locked" };
+        }
+      }
+    }
+
+    // Priority 1: Exact Layer/Node Override
     if (pipeline.layerOverrides && pipeline.layerOverrides[node.nodeKey]) {
       curHex = CM.normalizeHex(pipeline.layerOverrides[node.nodeKey]);
       reason = "Layer Override";
-    } else if (isLocked) {
-      curHex = origHex;
-      reason = "Locked";
     } else {
       // Priority 2: Ordered Mapping Rules (CIEDE2000 best match within rule tolerance)
       let matchedRule = null;
@@ -4682,15 +4908,14 @@ window.TGSStudio = window.TGSStudio || {};
         : null;
 
     const opacityOverrides = options.opacityOverrides || {};
-    const lockedColors =
-      options.lockedColors instanceof Set
-        ? new Set(Array.from(options.lockedColors).map((h) => CM.normalizeHex(h)))
-        : new Set((options.lockedColors || []).map((h) => CM.normalizeHex(h)));
+    const lockedLabs = (options.lockedColors || [])
+      .filter((h) => CM.isValidHex(h))
+      .map((h) => CM.hexToLab(CM.normalizeHex(h)));
     const pipeline = {
       rules,
       layerOverrides: options.layerOverrides || {},
       opacityOverrides,
-      lockedColors,
+      lockedLabs,
       adjustments: options.adjustments || null,
       paletteLookup,
     };
@@ -5430,46 +5655,210 @@ window.TGSStudio = window.TGSStudio || {};
   }
 
 
-  function detectStickerPackType(colorNodes, layerTree) {
-    const hexes = new Set((colorNodes || []).map((n) => n.hex));
-    const names = (layerTree || []).map((l) => String(l.name || "").toLowerCase()).join(" ");
-    const hasDuckColors =
-      (hexes.has("#FFD527") || hexes.has("#FCEE21")) &&
-      (hexes.has("#FF5D1F") || hexes.has("#CF3502"));
-    const hasDuckNames = names.includes("beak") || names.includes("wing") || names.includes("utya");
-    if (hasDuckColors || hasDuckNames) {
+  /* --------------------------------------------------------------------------
+     SMART CHARACTER / PACK DETECTOR & PROTECTED COLOR SUGGESTIONS (v4.0)
+     Detects known sticker families (e.g. Yellow Utya Duck) & key protected hues
+     -------------------------------------------------------------------------- */
+  function detectStickerProfile(lottie, colorNodes = null, layerTree = null) {
+    if (!lottie) return null;
+    const scan = colorNodes ? { colorNodes, layerTree: layerTree || [] } : scanLottie(lottie);
+    const nodes = scan.colorNodes || [];
+    const uniqueHexes = Array.from(new Set(nodes.map((n) => n.hex)));
+    const hasColorNear = (targetHex, maxDe = 4.5) =>
+      uniqueHexes.find((h) => CM.deltaEHex(h, targetHex) <= maxDe) || null;
+
+    // Signature 1: Official Yellow Utya Duck (Body #FFD527 / #FA9016 / #FCEE21 + Beak #FF5D1F / #CF3502)
+    const utyaBodyHits = ["#FFD527", "#FA9016", "#FCEE21"].filter((h) => Boolean(hasColorNear(h, 4.5))).length;
+    const utyaBeakHits = ["#FF5D1F", "#CF3502", "#FFB484", "#7D0909"].filter((h) => Boolean(hasColorNear(h, 4.5))).length;
+    const nmStr = `${lottie.nm || ""} ${(scan.layerTree || []).map((l) => l.name || "").join(" ")}`.toLowerCase();
+    const hasDuckName = nmStr.includes("duck") || nmStr.includes("utya") || nmStr.includes("beak");
+
+    const whiteMatch = hasColorNear("#FFFFFF", 3.5);
+    const blackMatch = hasColorNear("#000000", 3.5);
+
+    if (utyaBodyHits >= 2 && (utyaBeakHits >= 1 || hasDuckName)) {
+      const protectedColors = [];
+      for (const h of ["#FFFFFF", "#000000", "#FF5D1F", "#CF3502", "#FFB484", "#7D0909"]) {
+        const m = hasColorNear(h, 4.0);
+        if (m && !protectedColors.includes(m)) protectedColors.push(m);
+      }
       return {
-        packKey: "utya_duck",
-        label: "🦆 اردک (Utya Duck) تشخیص داده شد!",
-        groupFilter: "🦆 اردک (Utya Duck)",
-        suggestedLocks: ["#FF5D1F", "#CF3502", "#7D0909"],
+        id: "utya_duck",
+        icon: "🦆",
+        title: "اردک زرد (Utya Duck) شناسایی شد!",
+        subtitle: "۴ رنگ اختصاصی اردک برات آماده‌ست — چشم‌ها و نوکش هم قابل قفل شدنه",
+        group: "🦆 اردک (Utya Duck)",
+        lockLabel: "🔒 قفل چشم و نوک",
+        protectedColors,
       };
     }
-    return null;
+
+    // General smart protected colors (pure eyes / white shines / black outlines)
+    const protectedColors = [];
+    if (whiteMatch) protectedColors.push(whiteMatch);
+    if (blackMatch) protectedColors.push(blackMatch);
+
+    return {
+      id: "general",
+      icon: "✨",
+      title: "",
+      subtitle: "",
+      group: null,
+      lockLabel: protectedColors.length ? "🔒 قفل سفید و مشکی" : "🔒 قفل رنگ اول",
+      protectedColors: protectedColors.length ? protectedColors : uniqueHexes.slice(0, 1),
+    };
   }
 
-  function rankConceptsForSticker(colorNodes, concepts) {
-    if (!Array.isArray(colorNodes) || !colorNodes.length || !Array.isArray(concepts)) return concepts || [];
-    const nodeLabs = colorNodes.slice(0, 40).map((n) => n.lab);
-    return [...concepts]
-      .map((c, idx) => {
-        let score = 0;
-        if (c.group === "🦆 اردک (Utya Duck)") score += 40;
-        const swatches = c.mappings?.length ? c.mappings.map((m) => m.source) : (c.palette || []);
-        for (const sw of swatches.slice(0, 5)) {
-          const lab = CM.hexToLab(sw);
-          let minDe = 999;
-          for (const nl of nodeLabs) {
-            const d = CM.deltaE2000(lab, nl);
-            if (d < minDe) minDe = d;
-          }
-          if (minDe < 12) score += 25;
-          else if (minDe < 25) score += 10;
-        }
-        return { c, score, idx };
-      })
-      .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
-      .map((x) => x.c);
+  /* --------------------------------------------------------------------------
+     SMART TOP-3 THEME RECOMMENDER (v4.0)
+     Picks 3 cohesive, high-contrast templates tailored to the active sticker
+     -------------------------------------------------------------------------- */
+  function recommendTopThemes(lottie, colorNodes, allConcepts, detectedProfile = null) {
+    if (!Array.isArray(allConcepts) || !allConcepts.length) return [];
+
+    // If Yellow Utya Duck is detected, spotlight 3 official Utya Duck templates immediately!
+    if (detectedProfile && detectedProfile.id === "utya_duck") {
+      const duckThemes = allConcepts.filter((c) => c.previewType === "utya_duck");
+      if (duckThemes.length >= 3) {
+        return [
+          duckThemes.find((c) => c.id === "cpt_builtin_utya_lime") || duckThemes[0],
+          duckThemes.find((c) => c.id === "cpt_builtin_utya_pink") || duckThemes[1],
+          duckThemes.find((c) => c.id === "cpt_builtin_utya_red") || duckThemes[2],
+        ].filter(Boolean).slice(0, 3);
+      }
+    }
+
+    const uniqueHexes = Array.from(new Set((colorNodes || []).map((n) => n.hex)));
+    const avgLum = uniqueHexes.length
+      ? uniqueHexes.reduce((s, h) => s + CM.luminance(h), 0) / uniqueHexes.length
+      : 0.5;
+    const avgSat = uniqueHexes.length
+      ? uniqueHexes.reduce((s, h) => {
+          const rgb = CM.hexToRgb(h);
+          return s + CM.rgbToHsl(rgb.r, rgb.g, rgb.b).s;
+        }, 0) / uniqueHexes.length
+      : 50;
+
+    // Score palette themes by contrast richness, luminance alignment & visual freshness
+    const candidates = allConcepts.filter((c) => c.mode === "palette" && Array.isArray(c.palette) && c.palette.length >= 4);
+    const scored = candidates.map((c) => {
+      const pLums = c.palette.map((h) => CM.luminance(h));
+      const pSpread = Math.max(...pLums) - Math.min(...pLums);
+      const pAvgLum = pLums.reduce((a, b) => a + b, 0) / pLums.length;
+      const pAvgSat =
+        c.palette.reduce((s, h) => {
+          const rgb = CM.hexToRgb(h);
+          return s + CM.rgbToHsl(rgb.r, rgb.g, rgb.b).s;
+        }, 0) / c.palette.length;
+
+      // Prefer readable contrast on both Telegram Light & Dark
+      const darkContrast = Math.max(...c.palette.map((h) => CM.contrastRatio(h, "#0E1621")));
+      const lightContrast = Math.max(...c.palette.map((h) => CM.contrastRatio(h, "#FFFFFF")));
+      const legibilityBonus = Math.min(darkContrast, lightContrast) >= 3.5 ? 22 : 8;
+
+      const lumMatch = 25 - Math.abs(pAvgLum - avgLum) * 32;
+      const satMatch = 20 - Math.abs(pAvgSat - avgSat) * 0.22;
+      const spreadScore = pSpread * 28;
+      // Deterministic tiny tie-breaker per sticker color count so different stickers get tailored picks
+      const hashNudge = ((uniqueHexes.length * 7 + c.name.length * 3) % 9) * 0.6;
+      return { concept: c, score: legibilityBonus + lumMatch + satMatch + spreadScore + hashNudge };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+
+    // Pick top 3 from 3 DISTINCT categories for genuine variety
+    const picked = [];
+    const usedGroups = new Set();
+    for (const item of scored) {
+      const grp = item.concept.group || "";
+      if (usedGroups.has(grp)) continue;
+      usedGroups.add(grp);
+      picked.push(item.concept);
+      if (picked.length === 3) break;
+    }
+    return picked;
+  }
+
+  /* --------------------------------------------------------------------------
+     TELEGRAM LIGHT/DARK LEGIBILITY & FULL COMPLIANCE CHECKER (v4.1)
+     Tests sticker readability on Telegram Light (#FFFFFF) & Dark (#0E1621)
+     -------------------------------------------------------------------------- */
+  function checkTelegramLegibility(lottie) {
+    if (!lottie) {
+      return { lightRatio: 1, darkRatio: 1, lightOk: true, darkOk: true, status: "ok", label: "آماده بررسی" };
+    }
+    const scan = scanLottie(lottie);
+    const nodes = scan.colorNodes || [];
+    if (!nodes.length) {
+      return { lightRatio: 1, darkRatio: 1, lightOk: true, darkOk: true, status: "ok", label: "بدون رنگ" };
+    }
+
+    // Weight strokes & dominant fills most heavily (they define sticker silhouette!)
+    const freq = new Map();
+    for (const n of nodes) {
+      const weight = n.kind === "stroke" ? 2.2 : 1.0;
+      freq.set(n.hex, (freq.get(n.hex) || 0) + weight);
+    }
+    const topColors = Array.from(freq.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map((x) => x[0]);
+
+    const lightRatio = Math.max(...topColors.map((h) => CM.contrastRatio(h, "#FFFFFF")));
+    const darkRatio = Math.max(...topColors.map((h) => CM.contrastRatio(h, "#0E1621")));
+    const lightOk = lightRatio >= 2.2;
+    const darkOk = darkRatio >= 2.2;
+
+    let status = "ok";
+    let label = "✓ خوانا در روز و شب تلگرام";
+    if (!lightOk && !darkOk) {
+      status = "warn_both";
+      label = "⚠ در روز و شب تلگرام یکم محوه";
+    } else if (!lightOk) {
+      status = "warn_light";
+      label = "⚠ در تم روشن تلگرام کم‌رنگه";
+    } else if (!darkOk) {
+      status = "warn_dark";
+      label = "⚠ در تم شب تلگرام خیلی تیره‌ست";
+    }
+
+    return {
+      lightRatio: Number(lightRatio.toFixed(1)),
+      darkRatio: Number(darkRatio.toFixed(1)),
+      lightOk,
+      darkOk,
+      status,
+      label,
+    };
+  }
+
+  function checkTelegramCompliance(lottie, bytes = 0) {
+    if (!lottie) return { passed: false, issues: ["فایل خالی است"], legibility: null };
+    const spec = NS.Config.TELEGRAM_SPEC;
+    const issues = [];
+    const fps = Number(lottie.fr) || 0;
+    const dur = fps > 0 ? ((Number(lottie.op) || 0) - (Number(lottie.ip) || 0)) / fps : 0;
+
+    if (lottie.w !== spec.WIDTH || lottie.h !== spec.HEIGHT) {
+      issues.push(`ابعاد ${lottie.w || 0}×${lottie.h || 0} (تلگرام ۵۱۲×۵۱۲ می‌خواد)`);
+    }
+    if (bytes > spec.MAX_BYTES) {
+      issues.push(`حجم ${NS.Utils.formatBytes(bytes)} از سقف ۶۴ کیلوبایت بیشتره`);
+    }
+    if (!spec.VALID_FPS.includes(fps)) {
+      issues.push(`سرعت ${fps} فریم (تلگرام ۳۰ یا ۶۰ فریم می‌خواد)`);
+    }
+    if (dur <= 0 || dur > spec.MAX_DURATION_SEC) {
+      issues.push(`مدت ${dur.toFixed(1)} ثانیه (سقف ۳ ثانیه)`);
+    }
+
+    const legibility = checkTelegramLegibility(lottie);
+    return {
+      passed: issues.length === 0,
+      hasWarnings: legibility.status !== "ok",
+      issues,
+      legibility,
+    };
   }
 
   NS.LottieAST = {
@@ -5484,8 +5873,10 @@ window.TGSStudio = window.TGSStudio || {};
     analyzeTemplateMatch,
     detectMappingCollisions,
     resolveMappingCollisions,
-    detectStickerPackType,
-    rankConceptsForSticker,
+    detectStickerProfile,
+    recommendTopThemes,
+    checkTelegramLegibility,
+    checkTelegramCompliance,
   };
 })(window.TGSStudio);
 
@@ -7869,24 +8260,88 @@ window.TGSStudio = window.TGSStudio || {};
       NS.Utils.downloadBlob(blob, `TGS_Color_Studio_Concepts_${Date.now()}.json`);
     }
 
-    exportBundle(groupName = null) {
-      const list = groupName
-        ? this.concepts.filter((c) => (c.group || "").trim() === groupName)
-        : this.concepts;
-      const safeGroup = (groupName || "all_packs").replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]+/g, "_");
+    _collectBundleItems(groupKey) {
+      if (groupKey === "__CUSTOM__") {
+        return this.concepts.filter((c) => !String(c.id || "").startsWith("cpt_builtin_"));
+      }
+      return this.concepts.filter((c) => (c.group || "").trim() === groupKey);
+    }
+
+    exportBundleFile(groupKey = "__CUSTOM__") {
+      const items = this._collectBundleItems(groupKey);
+      if (!items.length) return 0;
+      const bundleName = groupKey === "__CUSTOM__" ? "My_Templates" : groupKey;
       const payload = {
         format: "tgs-color-studio-bundle",
         version: NS.Config.VERSION,
-        group: groupName || "ALL",
+        bundleName,
         exportedAt: new Date().toISOString(),
-        concepts: list,
+        lockedColors: [...(NS.Store.state.lockedColors || [])],
+        concepts: items,
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      NS.Utils.downloadBlob(blob, `${safeGroup}.tgsbundle.json`);
+      const safeName = String(bundleName).replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]+/g, "_").replace(/^_|_$/g, "") || "pack";
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/octet-stream" });
+      NS.Utils.downloadBlob(blob, `${safeName}.tgsbundle`);
+      return items.length;
+    }
+
+    encodeBundleShareCode(groupKey = "__CUSTOM__") {
+      const items = this._collectBundleItems(groupKey);
+      if (!items.length) return null;
+      const compact = {
+        v: 1,
+        n: groupKey === "__CUSTOM__" ? "بسته اشتراکی" : groupKey,
+        l: NS.Store.state.lockedColors || [],
+        c: items.map((c) => ({
+          name: c.name,
+          group: c.group,
+          mode: c.mode,
+          defaultTolerance: c.defaultTolerance,
+          mappings: (c.mappings || []).map((m) => ({
+            source: m.source,
+            target: m.target,
+            tolerance: m.tolerance,
+            enabled: m.enabled !== false,
+          })),
+          palette: c.palette || [],
+          previewType: c.previewType || null,
+          previewColors: c.previewColors || null,
+        })),
+      };
+      const utf8Bytes = new TextEncoder().encode(JSON.stringify(compact));
+      let bin = "";
+      for (let i = 0; i < utf8Bytes.length; i++) bin += String.fromCharCode(utf8Bytes[i]);
+      const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return { code: `TGSBUNDLE:v1:${b64}`, count: items.length };
+    }
+
+    importBundleShareCode(rawStr) {
+      const cleaned = String(rawStr || "").trim();
+      const match = cleaned.match(/TGSBUNDLE:v1:([A-Za-z0-9\-_]+)/);
+      if (!match) {
+        throw new Error("فرمت کد باید با TGSBUNDLE:v1: شروع بشه");
+      }
+      let b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const parsed = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      const list = Array.isArray(parsed?.c) ? parsed.c : Array.isArray(parsed?.concepts) ? parsed.concepts : [];
+      if (!list.length) throw new Error("هیچ قالبی داخل کد پیدا نشد");
+      let count = 0;
+      for (const item of list) {
+        this.upsert({ ...item, id: NS.Utils.uid("cpt") });
+        count++;
+      }
+      return count;
     }
 
     async importFromFile(file) {
-      const text = await file.text();
+      const text = (await file.text()).trim();
+      if (text.startsWith("TGSBUNDLE:v1:")) {
+        return this.importBundleShareCode(text);
+      }
       const parsed = JSON.parse(text);
       const list = Array.isArray(parsed)
         ? parsed
@@ -7896,11 +8351,10 @@ window.TGSStudio = window.TGSStudio || {};
         ? [parsed]
         : [];
       if (!list.length) {
-        throw new Error("فایل کانسپت معتبر نیست.");
+        throw new Error("فایل قالب معتبر نیست.");
       }
       let count = 0;
       for (const item of list) {
-        // Assign fresh ID on import to avoid accidental overwrite unless identical
         const copy = { ...item, id: NS.Utils.uid("cpt") };
         this.upsert(copy);
         count++;
@@ -8118,10 +8572,14 @@ window.TGSStudio = window.TGSStudio || {};
         }
       }
 
+      const lockedLabs = (opts.lockedColors || []).filter((h) => CM.isValidHex(h)).map((h) => CM.hexToLab(h));
       let mutations = 0;
       const resolveHex = (origHex) => {
-        let cur = origHex;
         const lab = CM.hexToLab(origHex);
+        for (const lLab of lockedLabs) {
+          if (CM.deltaE2000(lab, lLab) <= 2.2) return origHex;
+        }
+        let cur = origHex;
         let bestRule = null, bestDe = Infinity;
         for (const r of rules) {
           const de = CM.deltaE2000(lab, r._lab);
@@ -8422,6 +8880,7 @@ window.TGSStudio = window.TGSStudio || {};
         return {
           rules: st.rules || [],
           paletteRemap: st.activePaletteRemap || null,
+          lockedColors: st.lockedColors || [],
           adjustments: st.adjustments || NS.defaultAdjustments(),
         };
       }
@@ -9494,6 +9953,8 @@ window.TGSStudio = window.TGSStudio || {};
       if (NS.DiffTemplate) NS.DiffTemplate.init();
       if (NS.PWA) NS.PWA.init();
       if (NS.BatchCompare) NS.BatchCompare.init();
+      if (NS.PackGrid) NS.PackGrid.init();
+      if (NS.BundleShare) NS.BundleShare.init();
 
       requestAnimationFrame(() => {
         this._syncNavLens(true);
@@ -9691,22 +10152,6 @@ window.TGSStudio = window.TGSStudio || {};
     }
 
     // Updates pure radial-gradient ambient backdrop ONLY when sticker colors change (0 idle GPU!)
-    _syncSmartPackBanner() {
-      const st = NS.Store.state;
-      const bar = $("smartDetectBar");
-      const txt = $("smartDetectText");
-      if (!bar || !txt) return;
-      const det = NS.LottieAST.detectStickerPackType(st.colorNodes, st.layerTree);
-      if (det && st.originalLottie) {
-        this._detectedPack = det;
-        txt.textContent = det.label;
-        bar.classList.add("visible");
-      } else {
-        this._detectedPack = null;
-        bar.classList.remove("visible");
-      }
-    }
-
     _syncAmbientCaustics() {
       const st = NS.Store.state;
       const root = document.documentElement;
@@ -9765,32 +10210,6 @@ window.TGSStudio = window.TGSStudio || {};
       }, duration);
     }
 
-    openTelegramChecker() {
-      const st = NS.Store.state;
-      const box = $("tgCheckerList");
-      if (!box) return;
-      if (!st.workingLottie) {
-        box.innerHTML = `<div class="tg-check-row warn"><span>اول یک استیکر باز کن.</span></div>`;
-        this.openModal("modalTgChecker");
-        return;
-      }
-      const checks = NS.LottieAST.validateTelegramSpec(st.workingLottie, st.estimatedTgsBytes);
-      box.innerHTML = checks
-        .map(
-          (c) => `
-          <div class="tg-check-row ${c.status}">
-            <div>
-              <div style="font-weight:800">${U.escapeHtml(c.label)}</div>
-              <div style="font-size:11px; color:var(--ink-2)">${U.escapeHtml(c.hint)}</div>
-            </div>
-            <span class="mono" style="font-weight:800">${U.escapeHtml(c.value)}</span>
-          </div>
-        `
-        )
-        .join("");
-      this.openModal("modalTgChecker");
-    }
-
     openModal(id) { const el = $(id); if (el) el.classList.add("open"); }
     closeModal(id) { const el = $(id); if (el) el.classList.remove("open"); }
 
@@ -9817,7 +10236,8 @@ window.TGSStudio = window.TGSStudio || {};
       st.rules = [];
       st.layerOverrides = {};
       st.opacityOverrides = {};
-      st.lockedColors = new Set();
+      st.lockedColors = [];
+      st.detectedPack = null;
       st.activeConceptId = null;
       st.lastMatchReport = null;
       st.activePaletteRemap = null;
@@ -9838,6 +10258,7 @@ window.TGSStudio = window.TGSStudio || {};
       st.layerTree = scan.layerTree;
       st.astStats = scan.stats;
       st.colorClusters = NS.LottieAST.clusterColors(st.colorNodes, st.clusterTolerance);
+      st.detectedPack = NS.LottieAST.detectStickerProfile(st.originalLottie, st.colorNodes, st.layerTree);
 
       $("emptyStageOverlay").classList.add("hidden");
       $("stageBar").classList.remove("hidden");
@@ -9901,7 +10322,7 @@ window.TGSStudio = window.TGSStudio || {};
 
       this._syncAmbientCaustics();
       this._syncAdjustmentInputs();
-      this._syncSmartPackBanner();
+      this.renderSmartDetections();
       this.renderPalettePanel();
       if ($("modalAdvanced")?.classList.contains("open")) {
         this.renderLayerTree();
@@ -9998,6 +10419,7 @@ window.TGSStudio = window.TGSStudio || {};
         rules: st.rules,
         layerOverrides: st.layerOverrides,
         opacityOverrides: st.opacityOverrides,
+        lockedColors: st.lockedColors,
         adjustments: st.adjustments,
         paletteRemap: st.activePaletteRemap,
         hiddenLayers: st.hiddenLayers,
@@ -10021,6 +10443,120 @@ window.TGSStudio = window.TGSStudio || {};
     /* ------------------------------------------------------------------------
        SUPER-SIMPLE COLOR LIST
        ------------------------------------------------------------------------ */
+    isColorLocked(hex) {
+      const list = NS.Store.state.lockedColors || [];
+      if (!list.length) return false;
+      const n = CM.normalizeHex(hex);
+      return list.some((lh) => CM.deltaEHex(lh, n) <= 2.2);
+    }
+
+    toggleColorLock(hex) {
+      const st = NS.Store.state;
+      const n = CM.normalizeHex(hex);
+      NS.Store.pushHistory(`Lock ${n}`);
+      if (this.isColorLocked(n)) {
+        st.lockedColors = st.lockedColors.filter((lh) => CM.deltaEHex(lh, n) > 2.2);
+        this.toast(`قفل رنگ ${n} باز شد`, "info", 1400);
+      } else {
+        st.lockedColors.push(n);
+        this.toast(`رنگ ${n} قفل شد — با هیچ قالبی عوض نمی‌شه 🔒`, "success", 1900);
+      }
+      this.recomputePipeline(false);
+    }
+
+    toggleSmartLock() {
+      const st = NS.Store.state;
+      if (!st.originalLottie) return;
+      const prof = st.detectedPack || NS.LottieAST.detectStickerProfile(st.originalLottie, st.colorNodes, st.layerTree);
+      const targets = prof?.protectedColors || [];
+      NS.Store.pushHistory("Smart Color Lock");
+      if (st.lockedColors.length > 0) {
+        st.lockedColors = [];
+        this.toast("قفل همه رنگ‌ها باز شد 🔓", "info", 1600);
+      } else if (targets.length > 0) {
+        st.lockedColors = [...targets];
+        const msg = prof.id === "utya_duck"
+          ? `چشم‌ها و نوک اردک (${targets.length} رنگ) قفل شدن — دیگه با هیچ تمی عوض نمی‌شن 🔒`
+          : `${targets.length} رنگ کلیدی قفل شدن 🔒`;
+        this.toast(msg, "success", 2400);
+      }
+      this.recomputePipeline(false);
+    }
+
+    renderSmartDetections() {
+      const st = NS.Store.state;
+      const banner = $("smartDetectBanner");
+      const smartBar = $("paletteSmartBar");
+      const recsBox = $("smartRecsBox");
+      const recsGrid = $("smartRecsGrid");
+
+      if (!st.originalLottie) {
+        if (banner) banner.classList.remove("visible");
+        if (smartBar) smartBar.classList.remove("visible");
+        if (recsBox) recsBox.classList.remove("visible");
+        return;
+      }
+
+      const prof = st.detectedPack;
+      if (banner) {
+        if (prof && prof.id === "utya_duck") {
+          $("smartDetectIcon").textContent = prof.icon;
+          $("smartDetectTitle").textContent = prof.title;
+          $("smartDetectSub").textContent = prof.subtitle;
+          $("btnSmartDetectLock").textContent = st.lockedColors.length ? "🔓 باز کردن قفل" : prof.lockLabel;
+          banner.classList.add("visible");
+        } else {
+          banner.classList.remove("visible");
+        }
+      }
+
+      if (smartBar) {
+        smartBar.classList.add("visible");
+        const lockBtn = $("btnSmartLockToggle");
+        if (lockBtn) {
+          const lockedCnt = (st.lockedColors || []).length;
+          lockBtn.textContent = lockedCnt > 0
+            ? `🔒 ${lockedCnt} رنگ قفل‌شده (باز کردن)`
+            : (prof?.lockLabel || "🔒 قفل سفید و مشکی");
+          lockBtn.classList.toggle("lime", lockedCnt > 0);
+          lockBtn.classList.toggle("ghost", lockedCnt === 0);
+        }
+        const cBadge = $("studioContrastBadge");
+        if (cBadge && st.workingLottie) {
+          const leg = NS.LottieAST.checkTelegramLegibility(st.workingLottie);
+          cBadge.textContent = leg.label;
+          cBadge.className = `contrast-pill ${leg.status === "ok" ? "ok" : "warn"}`;
+        }
+      }
+
+      // Render Top-3 Smart Recommendations in Templates tab
+      if (recsBox && recsGrid) {
+        const top3 = NS.LottieAST.recommendTopThemes(st.originalLottie, st.colorNodes, NS.Concepts.getAll(), prof);
+        if (top3.length > 0) {
+          const shape = st.conceptPreviewShape || "prism";
+          recsBox.classList.add("visible");
+          recsGrid.innerHTML = top3
+            .map((c) => {
+              const act = st.activeConceptId === c.id;
+              return `
+                <button class="smart-rec-card ${act ? "active" : ""}" data-rec-cpt="${c.id}">
+                  <div class="smart-rec-thumb">${this._renderThemeSampleSvg(c, shape)}</div>
+                  <span class="smart-rec-name">${U.escapeHtml(c.name.replace(/\s*\([^)]*\)/g, ""))}</span>
+                </button>
+              `;
+            })
+            .join("");
+          recsGrid.querySelectorAll(".smart-rec-card").forEach((b) => {
+            b.addEventListener("click", () => {
+              NS.Concepts.applyToStudio(b.dataset.recCpt, $("selectApplyMode")?.value || "auto");
+            });
+          });
+        } else {
+          recsBox.classList.remove("visible");
+        }
+      }
+    }
+
     renderPalettePanel() {
       const st = NS.Store.state;
       const container = $("paletteListContainer");
@@ -10036,15 +10572,15 @@ window.TGSStudio = window.TGSStudio || {};
         .map((cl, idx) => {
           const eff = this.getEffectiveClusterColor(cl);
           const modified = eff !== cl.hex;
-          const isLocked = st.lockedColors && st.lockedColors.has(cl.hex);
+          const locked = this.isColorLocked(cl.hex);
           const selected = st.selectedClusterHex === cl.hex;
           const safeSrc = cl.hex;
           return `
-            <div class="color-row ${selected ? "selected" : ""} ${isLocked ? "is-locked" : ""}" data-cluster-hex="${safeSrc}">
+            <div class="color-row ${selected ? "selected" : ""} ${locked ? "is-locked" : ""}" data-cluster-hex="${safeSrc}">
               <div class="color-row-left">
-                <div class="swatch-orb" title="برای تغییر رنگ لمس کن">
+                <div class="swatch-orb" title="${locked ? "این رنگ قفل شده است" : "برای تغییر رنگ لمس کن"}">
                   <div class="swatch-orb-fill js-target-dot-fill" style="background:${eff}"></div>
-                  <input type="color" class="swatch-orb-input js-cluster-picker" data-src="${safeSrc}" value="${eff}" />
+                  ${locked ? "" : `<input type="color" class="swatch-orb-input js-cluster-picker" data-src="${safeSrc}" value="${eff}" />`}
                 </div>
 
                 <div class="color-row-label">
@@ -10052,21 +10588,22 @@ window.TGSStudio = window.TGSStudio || {};
                     ${modified ? `<span class="swatch-orig-tiny" style="background:${safeSrc}" title="رنگ قبلی"></span><span style="font-size:11px; color:var(--ink-3)">➔</span>` : ""}
                     <span class="color-code-main js-color-code">${eff}</span>
                   </div>
-                  <span class="color-sub-hint">رنگ ${idx + 1} ${modified ? "• تغییر یافته" : ""}</span>
+                  <span class="color-sub-hint">رنگ ${idx + 1} ${locked ? "• 🔒 قفل‌شده (تغییر نمی‌کنه)" : modified ? "• تغییر یافته" : ""}</span>
                 </div>
               </div>
 
               <div class="color-row-actions">
-                <button class="lock-color-btn js-cluster-lock ${isLocked ? "locked" : ""}" data-src="${safeSrc}" title="${isLocked ? "قفل شده (دست نمی‌خوره)" : "قفل کردن این رنگ"}" aria-label="قفل رنگ">${isLocked ? "🔒" : "🔓"}</button>
+                <button class="lock-btn ${locked ? "locked" : ""} js-cluster-lock" data-src="${safeSrc}" title="${locked ? "باز کردن قفل رنگ" : "قفل کردن این رنگ (محافظت)"}" aria-label="قفل رنگ">${locked ? "🔒" : "🔓"}</button>
                 ${
-                  modified
+                  modified && !locked
                     ? `<button class="icon-ghost js-cluster-reset" data-src="${safeSrc}" title="برگرداندن به رنگ قبل" style="width:32px;height:32px">↺</button>`
                     : ""
                 }
-                <label class="change-chip">
-                  <span>تغییر</span>
-                  <input type="color" class="swatch-orb-input js-cluster-picker" data-src="${safeSrc}" value="${eff}" />
-                </label>
+                ${
+                  locked
+                    ? `<span class="soft-tag">محافظت</span>`
+                    : `<label class="change-chip"><span>تغییر</span><input type="color" class="swatch-orb-input js-cluster-picker" data-src="${safeSrc}" value="${eff}" /></label>`
+                }
               </div>
             </div>
           `;
@@ -10100,18 +10637,10 @@ window.TGSStudio = window.TGSStudio || {};
       container.querySelectorAll(".js-cluster-lock").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          const srcHex = btn.getAttribute("data-src");
-          NS.Store.pushHistory(`Lock ${srcHex}`);
-          if (st.lockedColors.has(srcHex)) {
-            st.lockedColors.delete(srcHex);
-            this.toast(`قفل رنگ ${srcHex} باز شد`, "info", 1400);
-          } else {
-            st.lockedColors.add(srcHex);
-            this.toast(`رنگ ${srcHex} قفل شد و عوض نمی‌شه 🔒`, "success", 1600);
-          }
-          this.recomputePipeline(false);
+          this.toggleColorLock(btn.getAttribute("data-src"));
         });
       });
+
       container.querySelectorAll(".js-cluster-reset").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -10152,6 +10681,9 @@ window.TGSStudio = window.TGSStudio || {};
       const activeId = NS.Store.state.activeConceptId;
       document.querySelectorAll(".duck-quick-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.duckCpt === activeId);
+      });
+      document.querySelectorAll(".smart-rec-card").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.recCpt === activeId);
       });
       const container = $("quickConceptsContainer");
       if (!container) return;
@@ -10293,10 +10825,7 @@ window.TGSStudio = window.TGSStudio || {};
       const st = NS.Store.state;
       const container = $("quickConceptsContainer");
       const filterBar = $("conceptGroupFilterBar");
-      const rawAll = NS.Concepts.getAll();
-      const all = st.originalLottie && st.colorNodes.length
-        ? NS.LottieAST.rankConceptsForSticker(st.colorNodes, rawAll)
-        : rawAll;
+      const all = NS.Concepts.getAll();
       const groups = NS.Concepts.getGroups();
 
       const cntBadge = $("pillConceptsCount");
@@ -10539,6 +11068,7 @@ window.TGSStudio = window.TGSStudio || {};
             rules: st.rules,
             layerOverrides: st.layerOverrides,
             opacityOverrides: st.opacityOverrides,
+        lockedColors: st.lockedColors,
             adjustments: st.adjustments,
             paletteRemap: st.activePaletteRemap,
             hiddenLayers: st.hiddenLayers,
@@ -10918,6 +11448,8 @@ window.TGSStudio = window.TGSStudio || {};
       const doneCount = doneItems.length;
       const heavyItems = doneItems.filter((b) => b.outputBytes > 64 * 1024);
       $("btnBatchDownloadZip").disabled = doneCount === 0;
+      const pgBtn = $("btnOpenPackGrid");
+      if (pgBtn) pgBtn.style.display = st.batchItems.length > 0 ? "inline-flex" : "none";
 
       const hBar = $("batchHealthBar");
       if (hBar) {
@@ -10941,47 +11473,9 @@ window.TGSStudio = window.TGSStudio || {};
       this._updateBadges();
       if (NS.Guide) NS.Guide.refresh();
 
-      const packCard = $("batchPackGridCard");
-      const packWrap = $("batchPackGrid");
       if (!st.batchItems.length) {
-        if (packCard) packCard.style.display = "none";
-        if (packWrap) packWrap.innerHTML = "";
         grid.innerHTML = "";
         return;
-      }
-
-      if (packCard && packWrap) {
-        packCard.style.display = "flex";
-        const bgStyle = this._packGridDark ? "background:#0e1621" : "";
-        packWrap.innerHTML = st.batchItems
-          .map((item) => {
-            const isHeavy = item.status === "done" && item.outputBytes > 64 * 1024;
-            const flag = item.status === "done"
-              ? `<span class="pack-tile-flag ${isHeavy ? "bad" : "ok"}">${isHeavy ? ">64K" : "OK"}</span>`
-              : "";
-            return `
-              <div class="pack-tile bg-checker js-pack-tile" data-id="${item.id}" style="${bgStyle}">
-                <canvas class="js-pack-cv" data-id="${item.id}" width="180" height="180"></canvas>
-                ${flag}
-                <span class="pack-tile-lbl mono">${U.escapeHtml(item.name)}</span>
-              </div>
-            `;
-          })
-          .join("");
-        packWrap.querySelectorAll(".js-pack-cv").forEach((cv) => {
-          const item = st.batchItems.find((b) => b.id === cv.dataset.id);
-          if (item) {
-            NS.Renderer.renderStaticThumbnail(cv, item.outputLottie || item.originalLottie, 0.25);
-          }
-        });
-        packWrap.querySelectorAll(".js-pack-tile").forEach((tile) => {
-          tile.addEventListener("click", () => {
-            const item = st.batchItems.find((b) => b.id === tile.dataset.id);
-            if (item && item.status === "done" && NS.BatchCompare) {
-              NS.BatchCompare.open(item.id);
-            }
-          });
-        });
       }
 
       grid.innerHTML = st.batchItems
@@ -11433,24 +11927,20 @@ window.TGSStudio = window.TGSStudio || {};
         });
       }
 
+      $("btnSmartLockToggle")?.addEventListener("click", () => this.toggleSmartLock());
+      $("btnSmartDetectLock")?.addEventListener("click", () => this.toggleSmartLock());
+      $("btnSmartDetectOpen")?.addEventListener("click", () => {
+        const grp = NS.Store.state.detectedPack?.group;
+        if (grp) NS.Store.state.conceptFilterGroup = grp;
+        this.selectStudioTab("concepts");
+        this.renderQuickConcepts();
+      });
+
       $("btnOpenAdvanced").addEventListener("click", () => {
         this.renderLayerTree();
         this.openModal("modalAdvanced");
       });
       $("btnOpenMatchReport").addEventListener("click", () => NS.MatchReport && NS.MatchReport.open());
-      $("btnSmartDetectAction")?.addEventListener("click", () => {
-        const det = this._detectedPack;
-        if (!det) return;
-        NS.Store.state.conceptFilterGroup = det.groupFilter || "ALL";
-        this.selectStudioTab("concepts");
-        this.renderQuickConcepts();
-        this.toast("قالب‌های اردک بالا اومدن 🦆", "success", 1800);
-      });
-      $("btnOpenTgChecker")?.addEventListener("click", () => this.openTelegramChecker());
-      $("btnTgCheckerFixSize")?.addEventListener("click", () => {
-        this.closeModal("modalTgChecker");
-        $("btnOptimizeNow")?.click();
-      });
       $("btnSaveConceptQuick").addEventListener("click", () => this.openConceptModal(null, true));
       $("btnQuickNewConcept").addEventListener("click", () => this.openConceptModal(null, true));
 
@@ -11461,6 +11951,7 @@ window.TGSStudio = window.TGSStudio || {};
         st.rules = [];
         st.layerOverrides = {};
         st.opacityOverrides = {};
+        st.lockedColors = [];
         st.activeConceptId = null;
         st.activePaletteRemap = null;
         st.lastMatchReport = null;
@@ -11527,6 +12018,7 @@ window.TGSStudio = window.TGSStudio || {};
                 rules: st.rules,
                 layerOverrides: st.layerOverrides,
         opacityOverrides: st.opacityOverrides,
+        lockedColors: st.lockedColors,
                 adjustments: st.adjustments,
                 paletteRemap: st.activePaletteRemap,
                 hiddenLayers: st.hiddenLayers,
@@ -11584,14 +12076,6 @@ window.TGSStudio = window.TGSStudio || {};
       $("btnBatchAddDemo").addEventListener("click", () => NS.Batch.addDemoBatch());
       $("btnBatchClear").addEventListener("click", () => NS.Batch.clear());
       $("btnBatchRun").addEventListener("click", () => NS.Batch.processAll($("selectBatchConcept").value, true));
-      $("btnPackBgLight")?.addEventListener("click", () => {
-        this._packGridDark = false;
-        this.renderBatchView();
-      });
-      $("btnPackBgDark")?.addEventListener("click", () => {
-        this._packGridDark = true;
-        this.renderBatchView();
-      });
       $("btnBatchDownloadZip").addEventListener("click", () => {
         const sel = $("selectBatchConcept");
         const label = sel.options[sel.selectedIndex]?.textContent || "recolored";
@@ -11641,11 +12125,6 @@ window.TGSStudio = window.TGSStudio || {};
         );
       });
 
-      $("btnExportBundle")?.addEventListener("click", () => {
-        const grp = NS.Store.state.conceptFilterGroup;
-        NS.Concepts.exportBundle(grp && grp !== "ALL" ? grp : null);
-        this.toast("بسته قالب (.tgsbundle) دانلود شد ✓", "success");
-      });
       $("btnExportAllConcepts").addEventListener("click", () => {
         NS.Concepts.exportLibrary();
         this.toast("بکاپ تم‌ها دانلود شد", "success");
@@ -12929,6 +13408,251 @@ window.TGSStudio = window.TGSStudio || {};
     }
   }
 
+
+  /* ==========================================================================
+     MODULE 17: TELEGRAM PACK GRID SHOWCASE & COMPLIANCE CHECKER (v4.1)
+     Shows the entire batch pack in a real Telegram tray with Light/Dark/AMOLED
+     switching, global Before/After toggle & instant readiness diagnostics!
+     ========================================================================== */
+  class PackGridUI {
+    constructor() {
+      this.bgMode = "tg-dark"; // "tg-light" | "tg-dark" | "tg-amoled" | "bg-checker"
+      this.showAfter = true;
+      this._renderGen = 0;
+    }
+
+    init() {
+      $("btnOpenPackGrid")?.addEventListener("click", () => this.open());
+
+      document.querySelectorAll(".js-pack-bg").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.bgMode = btn.dataset.packBg || "tg-dark";
+          document.querySelectorAll(".js-pack-bg").forEach((b) => b.classList.toggle("active", b === btn));
+          this._applyTrayBg();
+        });
+      });
+
+      $("btnPackGridBeforeAfter")?.addEventListener("click", () => {
+        this.showAfter = !this.showAfter;
+        $("btnPackGridBeforeAfter").textContent = this.showAfter ? "نمایش: بعد ✓" : "نمایش: قبل";
+        $("btnPackGridBeforeAfter").classList.toggle("lime", this.showAfter);
+        $("btnPackGridBeforeAfter").classList.toggle("ghost", !this.showAfter);
+        this.render();
+      });
+
+      $("btnPackGridFixHeavy")?.addEventListener("click", async () => {
+        await NS.Batch.optimizeHeavyOnly();
+        this.render();
+      });
+    }
+
+    open() {
+      const st = NS.Store.state;
+      if (!st.batchItems.length) {
+        NS.UI.toast("اول چند استیکر توی لیست گروهی اضافه کن", "warn");
+        return;
+      }
+      const hasDone = st.batchItems.some((b) => b.status === "done" && b.outputLottie);
+      this.showAfter = hasDone;
+      const baBtn = $("btnPackGridBeforeAfter");
+      if (baBtn) {
+        baBtn.disabled = !hasDone;
+        baBtn.textContent = this.showAfter ? "نمایش: بعد ✓" : "نمایش: قبل";
+        baBtn.classList.toggle("lime", this.showAfter);
+        baBtn.classList.toggle("ghost", !this.showAfter);
+      }
+      this._applyTrayBg();
+      this.render();
+      NS.UI.openModal("modalPackGrid");
+    }
+
+    _applyTrayBg() {
+      const tray = $("packGridTray");
+      if (!tray) return;
+      tray.classList.remove("tg-light", "tg-dark", "tg-amoled", "bg-checker");
+      tray.classList.add(this.bgMode);
+    }
+
+    render() {
+      const st = NS.Store.state;
+      const tray = $("packGridTray");
+      const checkBox = $("packChecklistBox");
+      const fixBtn = $("btnPackGridFixHeavy");
+      if (!tray || !checkBox) return;
+
+      let readyCount = 0;
+      let heavyCount = 0;
+      let contrastWarnCount = 0;
+      let specIssueCount = 0;
+
+      const evaluations = st.batchItems.map((item) => {
+        const useOut = this.showAfter && item.status === "done" && item.outputLottie;
+        const lottie = useOut ? item.outputLottie : item.originalLottie;
+        const bytes = useOut ? item.outputBytes : item.originalBytes;
+        const comp = NS.LottieAST.checkTelegramCompliance(lottie, bytes);
+        if (bytes > 64 * 1024 && useOut) heavyCount++;
+        if (!comp.passed) specIssueCount++;
+        else readyCount++;
+        if (comp.hasWarnings) contrastWarnCount++;
+        return { item, lottie, useOut, comp };
+      });
+
+      // Render Checklist Summary
+      const total = st.batchItems.length;
+      const allReady = specIssueCount === 0;
+      checkBox.innerHTML = `
+        <div class="pack-check-item">
+          <span style="font-weight:800">${allReady ? `✓ همه ${total} استیکر استاندارد و آماده تلگرام هستن` : `⚠ ${specIssueCount} استیکر نیاز به بررسی داره`}</span>
+          <span class="${allReady ? "size-pill-ok" : "size-pill-err"}">${readyCount}/${total} سالم</span>
+        </div>
+        <div class="pack-check-item" style="color:var(--ink-2)">
+          <span>خوانایی در تم روشن و شب تلگرام</span>
+          <span class="${contrastWarnCount === 0 ? "size-pill-ok" : "storage-pill-warn"}">${contrastWarnCount === 0 ? "عالی ✓" : `${contrastWarnCount} مورد کم‌کنتراست`}</span>
+        </div>
+        <div style="font-size:10.5px; color:var(--ink-3)">روی هر استیکر داخل ویترین بزنی، مقایسه بزرگ قبل و بعدش باز می‌شه.</div>
+      `;
+
+      if (fixBtn) fixBtn.style.display = heavyCount > 0 ? "inline-flex" : "none";
+
+      // Render Sticker Tray Tiles
+      tray.innerHTML = evaluations
+        .map(({ item, comp }) => {
+          const dotCls = !comp.passed ? "err" : comp.hasWarnings ? "warn" : "ok";
+          const tip = !comp.passed
+            ? comp.issues.join(" • ")
+            : comp.legibility?.label || "آماده تلگرام";
+          return `
+            <div class="pack-grid-tile js-pack-tile" data-id="${item.id}" title="${U.escapeHtml(tip)}">
+              <canvas class="js-pack-tile-cv" data-id="${item.id}" width="144" height="144"></canvas>
+              <span class="pack-tile-dot ${dotCls}"></span>
+              <span class="pack-tile-name">${U.escapeHtml(item.name)}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      tray.querySelectorAll(".js-pack-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const item = st.batchItems.find((b) => b.id === tile.dataset.id);
+          if (item && item.status === "done" && NS.BatchCompare) {
+            NS.BatchCompare.open(item.id);
+          } else {
+            NS.UI.toast("برای مقایسه قبل و بعد، اول روی «تغییر رنگ همه» بزن", "info", 2000);
+          }
+        });
+      });
+
+      // Chunked rAF rendering so even 30+ stickers keep 120Hz silky smooth!
+      const evalById = new Map(evaluations.map((ev) => [ev.item.id, ev.lottie]));
+      const jobs = Array.from(tray.querySelectorAll(".js-pack-tile-cv")).map((cv) => () => {
+        const lottie = evalById.get(cv.dataset.id);
+        if (lottie) NS.Renderer.renderStaticThumbnail(cv, lottie, 0.25);
+      });
+      const myGen = ++this._renderGen;
+      const runChunk = () => {
+        if (myGen !== this._renderGen) return;
+        const t0 = performance.now();
+        while (jobs.length && performance.now() - t0 < 8) {
+          jobs.shift()();
+        }
+        if (jobs.length) requestAnimationFrame(runChunk);
+      };
+      requestAnimationFrame(runChunk);
+    }
+  }
+
+  /* ==========================================================================
+     MODULE 18: SHAREABLE TEMPLATE BUNDLE (.tgsbundle + TELEGRAM SHARE CODE)
+     ========================================================================== */
+  class BundleShareUI {
+    init() {
+      $("btnOpenBundleShare")?.addEventListener("click", () => this.open("export"));
+      $("btnMoreOpenBundle")?.addEventListener("click", () => this.open("export"));
+
+      document.querySelectorAll(".js-bundle-tab").forEach((btn) => {
+        btn.addEventListener("click", () => this._switchTab(btn.dataset.btab));
+      });
+
+      $("btnBundleDownloadFile")?.addEventListener("click", () => {
+        const grp = $("selectBundleGroup")?.value || "__CUSTOM__";
+        const count = NS.Concepts.exportBundleFile(grp);
+        if (count > 0) NS.UI.toast(`بسته شامل ${count} قالب دانلود شد ✓`, "success");
+        else NS.UI.toast("قالبی توی این دسته نیست", "warn");
+      });
+
+      $("btnBundleCopyCode")?.addEventListener("click", () => {
+        const grp = $("selectBundleGroup")?.value || "__CUSTOM__";
+        const res = NS.Concepts.encodeBundleShareCode(grp);
+        if (!res || !res.count) {
+          NS.UI.toast("قالبی توی این دسته برای اشتراک نیست", "warn");
+          return;
+        }
+        $("bundleExportCodeOut").value = res.code;
+        $("bundleExportCodeOut").style.display = "block";
+        navigator.clipboard?.writeText(res.code).catch(() => {});
+        NS.UI.toast(`کد اشتراک ${res.count} قالب کپی شد — می‌تونی توی تلگرام بفرستی ✓`, "success", 3200);
+      });
+
+      $("btnBundleImportCode")?.addEventListener("click", () => {
+        const raw = ($("bundleImportCodeIn")?.value || "").trim();
+        if (!raw) {
+          NS.UI.toast("اول کد اشتراک رو اینجا پیست کن", "warn");
+          return;
+        }
+        try {
+          const count = NS.Concepts.importBundleShareCode(raw);
+          $("bundleImportCodeIn").value = "";
+          NS.UI.closeModal("modalBundleShare");
+          NS.UI.toast(`ایول! ${count} قالب جدید به لیستت اضافه شد ✓`, "success", 3000);
+        } catch (err) {
+          NS.UI.toast(`کد معتبر نیست: ${err.message}`, "error", 3200);
+        }
+      });
+
+      $("btnBundlePickFile")?.addEventListener("click", () => {
+        $("fileInputConceptImport")?.click();
+      });
+    }
+
+    open(tab = "export") {
+      this._populateGroups();
+      this._switchTab(tab);
+      const out = $("bundleExportCodeOut");
+      if (out) { out.value = ""; out.style.display = "none"; }
+      NS.UI.openModal("modalBundleShare");
+    }
+
+    _switchTab(tab) {
+      document.querySelectorAll(".js-bundle-tab").forEach((b) => {
+        const act = b.dataset.btab === tab;
+        b.classList.toggle("dark", act);
+        b.classList.toggle("ghost", !act);
+      });
+      $("bundlePaneExport").style.display = tab === "export" ? "flex" : "none";
+      $("bundlePaneImport").style.display = tab === "import" ? "flex" : "none";
+    }
+
+    _populateGroups() {
+      const sel = $("selectBundleGroup");
+      if (!sel) return;
+      const all = NS.Concepts.getAll();
+      const customCount = all.filter((c) => !String(c.id || "").startsWith("cpt_builtin_")).length;
+      const groups = NS.Concepts.getGroups();
+      sel.innerHTML = [
+        `<option value="__CUSTOM__">همه قالب‌های شخصی من (${customCount})</option>`,
+        ...groups.map((g) => {
+          const n = all.filter((c) => (c.group || "").trim() === g).length;
+          return `<option value="${U.escapeHtml(g)}">دسته: ${U.escapeHtml(g)} (${n})</option>`;
+        }),
+      ].join("");
+      if (customCount === 0 && groups.length > 0) {
+        sel.value = groups[0];
+      }
+    }
+  }
+
+  NS.PackGrid = new PackGridUI();
+  NS.BundleShare = new BundleShareUI();
   NS.PWA = new PWAManager();
   NS.BatchCompare = new BatchCompareUI();
   NS.MatchReport = new MatchReportUI();

@@ -17,6 +17,21 @@ All notable changes to **TGS Color Studio** are documented in this file.
 - **Telegram Compliance Checker Modal:** Visual checklist verifying 512×512 canvas size, 64KB limit, FPS, duration, and layer compatibility with 1-tap size optimization.
 - **GitHub Actions CI Workflow:** Automated repository verification (`.github/workflows/qa.yml`) on pushes and pull requests.
 
+## [4.1.0] — 2026-12-27
+### Added — Telegram Pack Grid, Readability Checker, `.tgsbundle` Sharing & CI
+- **Telegram Pack Grid Showcase (`ویترین پک تلگرام`):** Inspect all batch stickers together inside a realistic 3–4 column Telegram sticker tray with instant background switching (**☀️ Light**, **🌙 Telegram Dark `#0E1621`**, **⬛ AMOLED**, **Transparent**), global **Before ⇄ After** toggle, and click-to-compare modal.
+- **Automatic Telegram Light/Dark Contrast & Compliance Check:** Real-time WCAG luminance contrast analysis on both `#FFFFFF` and `#0E1621` plus full Telegram spec checks (512×512, ≤64KB, 30/60 FPS, ≤3s) surfaced cleanly in Studio and Pack Grid.
+- **Shareable Template Bundles (`.tgsbundle`) & Telegram Share Codes:** Package any category or all personal templates (along with protected locked colors) into a downloadable `.tgsbundle` file or compact `TGSBUNDLE:v1:...` share code that can be pasted directly in Telegram and imported in one tap.
+- **Automated GitHub Actions CI (`.github/workflows/qa.yml`):** Validates JS/Worker/CSS balance, DOM ID integrity, `manifest.webmanifest`, and clean `.tgs` export MIME on every push and pull request.
+
+## [4.0.0] — 2026-12-27
+### Added — Smart Character Detection, Protected Color Locks & Top-3 Recommendations
+- **Smart Character / Pack Auto-Detector:** Automatically recognizes known sticker families (including official Yellow Utya Duck) on load and surfaces a 1-tap smart banner for matching colorways and one-tap protection.
+- **Protected Color Lock Engine (`🔒`):** Lock individual colors (or auto-lock eyes & beak with 1 tap) at Priority 0 in both the main AST pipeline and background Web Worker — shielded from full-palette themes, exact rules, random harmony, and global adjustments (with full Undo/Redo support).
+- **Top-3 Smart Theme Recommendations:** Perceptually scores all 104 templates against the active sticker's luminance, saturation, and Telegram legibility to recommend 3 diverse top picks right inside the Templates tab.
+
+---
+
 ## [3.9.7] — 2026-12-27
 ### Improved — Effortless, Zero-Jargon UX
 - **Zero Technical Jargon Across the UI:** Replaced every technical term (`ΔE`, `Hue/Saturation/Lightness`, `Opacity`, `Web Worker`, `LocalStorage/IndexedDB`, `PWA`, `Native/Lottie-Web`, `Redo`, `JSON`, `content://`) in visible buttons, labels, modals, and toasts with warm, everyday Persian.
