@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v3.9.5 — 120Hz Liquid Glass</title>
+  <title>TGS Color Studio v3.9.6 — 120Hz Liquid Glass</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -2184,7 +2184,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
                   <span class="soft-tag">جدید</span>
                 </button>
                 <div class="concept-toolbar">
-                  <input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در ۱۰۰ قالب آماده..." autocomplete="off" />
+                  <input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در قالب‌های آماده (مثلاً اردک، قرمز، نئون)..." autocomplete="off" />
                   <div class="preview-shape-seg" id="previewShapeSeg" title="تغییر شکل پیش‌نمایش نمونه">
                     <button class="preview-shape-btn active" data-shape="prism" title="پیش‌نمایش کریستال">💎</button>
                     <button class="preview-shape-btn" data-shape="ghost" title="پیش‌نمایش کاراکتر">👻</button>
@@ -2842,7 +2842,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
   <script>
 /* ============================================================================
-   TGS COLOR STUDIO v3.9.5 — MODULAR ENGINE
+   TGS COLOR STUDIO v3.9.6 — MODULAR ENGINE
    ============================================================================
    TABLE OF CONTENTS:
      MODULE 01 : Config, Constants & i18n Dictionary (FA/EN)
@@ -2867,8 +2867,8 @@ window.TGSStudio = window.TGSStudio || {};
   "use strict";
 
   const CONFIG = {
-    VERSION: "3.9.5",
-    CATALOG_VERSION: "3.9.0",
+    VERSION: "3.9.6",
+    CATALOG_VERSION: "3.9.6",
     STORAGE_KEYS: {
       CONCEPTS: "tgs_color_studio_concepts_v1",
       PREFS: "tgs_color_studio_prefs_v3",
@@ -7095,7 +7095,123 @@ window.TGSStudio = window.TGSStudio || {};
 
   const BUILTIN_THEME_SPECS = [["swiss_mono", "Swiss Monochrome", "مینیمال و سوئیسی", ["#0A0B0E", "#262932", "#6C7382", "#C7CCD6", "#FAFAFC"]], ["bauhaus_signal", "Bauhaus Signal", "مینیمال و سوئیسی", ["#111111", "#2F323A", "#E63946", "#F4A261", "#F7F6F2"]], ["paper_ink", "Paper & Ink", "مینیمال و سوئیسی", ["#141413", "#3B3A37", "#7A7770", "#CFCBC2", "#F5F2EA"]], ["nordic_ash", "Nordic Ash", "مینیمال و سوئیسی", ["#1C2026", "#3E4652", "#7C8796", "#C4CCD4", "#F2F5F8"]], ["concrete_mist", "Concrete Mist", "مینیمال و سوئیسی", ["#212322", "#474B49", "#818784", "#C2C8C5", "#EFF2F0"]], ["graphite_studio", "Graphite Studio", "مینیمال و سوئیسی", ["#0E0F11", "#25282E", "#525866", "#9DA4B2", "#E6E9EF"]], ["ivory_gallery", "Ivory Gallery", "مینیمال و سوئیسی", ["#231F1B", "#524940", "#9E8F7E", "#DDD3C5", "#FAF7F2"]], ["crimson_editorial", "Crimson Editorial", "مینیمال و سوئیسی", ["#111111", "#3D3A39", "#DC2626", "#F87171", "#F5F2EB"]], ["slate_precision", "Slate Precision", "مینیمال و سوئیسی", ["#0F172A", "#334155", "#64748B", "#CBD5E1", "#F8FAFC"]], ["chalk_charcoal", "Chalk & Charcoal", "مینیمال و سوئیسی", ["#161618", "#35363B", "#6B6E78", "#B9BDC7", "#FFFFFF"]], ["cyber_mint", "Cyber Mint & Void", "نئون و سایبر", ["#090D1A", "#172542", "#0EA5E9", "#00F5D4", "#E6FFFA"]], ["tokyo_drift", "Tokyo Drift", "نئون و سایبر", ["#0E081F", "#2B1055", "#FF007F", "#00E5FF", "#FFE5F4"]], ["acid_lime_tech", "Acid Lime Tech", "نئون و سایبر", ["#0A0D08", "#1E2916", "#65A30D", "#BEF264", "#F7FEE7"]], ["electric_indigo", "Electric Indigo", "نئون و سایبر", ["#0B0724", "#24176B", "#6366F1", "#38BDF8", "#EEF2FF"]], ["hyper_magenta", "Hyper Magenta", "نئون و سایبر", ["#19051D", "#4A0E5C", "#D946EF", "#F472B6", "#FDF4FF"]], ["laser_cyan", "Laser Cyan", "نئون و سایبر", ["#04121C", "#0C354D", "#06B6D4", "#22D3EE", "#ECFEFF"]], ["tron_grid", "Tron Grid", "نئون و سایبر", ["#050A14", "#10233F", "#0284C7", "#38BDF8", "#F97316"]], ["plasma_violet", "Plasma Violet", "نئون و سایبر", ["#110724", "#3B1578", "#8B5CF6", "#C084FC", "#F5F3FF"]], ["glitch_arcade", "Glitch Arcade", "نئون و سایبر", ["#0D0D14", "#232338", "#FF2A6D", "#05D9E8", "#D1F7FF"]], ["synthwave_2099", "Synthwave 2099", "نئون و سایبر", ["#140A28", "#431259", "#F72585", "#FF9E00", "#FFF3B0"]], ["midnight_gold", "Midnight Gold", "تاریک و لوکس", ["#0D0B08", "#2B2318", "#9A7428", "#EAB308", "#FEF3C7"]], ["obsidian_emerald", "Obsidian Emerald", "تاریک و لوکس", ["#07120E", "#123528", "#059669", "#34D399", "#D1FAE5"]], ["velvet_burgundy", "Velvet Burgundy", "تاریک و لوکس", ["#16070B", "#4A1120", "#9F1239", "#FB7185", "#FFE4E6"]], ["royal_sapphire", "Royal Sapphire", "تاریک و لوکس", ["#070D1F", "#172554", "#2563EB", "#60A5FA", "#DBEAFE"]], ["champagne_noir", "Champagne Noir", "تاریک و لوکس", ["#12100E", "#2D2823", "#8E7A62", "#D6C2A5", "#FAF5EE"]], ["dark_espresso", "Dark Espresso", "تاریک و لوکس", ["#140D0A", "#382219", "#7C4D3A", "#C89B7B", "#F6ECE4"]], ["titanium_smoke", "Titanium Smoke", "تاریک و لوکس", ["#0B0C0E", "#24272D", "#565D6A", "#9FA7B5", "#E4E7EC"]], ["rose_quartz_dark", "Rose Quartz Dark", "تاریک و لوکس", ["#180D12", "#432230", "#9D536F", "#E6A5BE", "#FCEBF1"]], ["imperial_bronze", "Imperial Bronze", "تاریک و لوکس", ["#140E0A", "#3D2818", "#925E32", "#D49B63", "#FBF0E4"]], ["onyx_pearl", "Onyx & Pearl", "تاریک و لوکس", ["#090A0C", "#1F2229", "#4B5263", "#D8DCE6", "#F9FAFB"]], ["pastel_cloud", "Pastel Cloud", "پاستلی و رویایی", ["#475569", "#818CF8", "#F472B6", "#93C5FD", "#FFF1F2"]], ["matcha_cream", "Matcha Cream", "پاستلی و رویایی", ["#2E3D2F", "#5F7A61", "#98B88C", "#D5E6C8", "#F9FBF5"]], ["peach_sorbet", "Peach Sorbet", "پاستلی و رویایی", ["#54332C", "#B86B5A", "#F4978E", "#FBC4AB", "#FFF5F0"]], ["lavender_milk", "Lavender Milk", "پاستلی و رویایی", ["#3B3355", "#7668A6", "#B19CD9", "#DCD3F2", "#F8F6FF"]], ["cotton_candy", "Cotton Candy", "پاستلی و رویایی", ["#4A3B5C", "#9A6FB0", "#F7A8C4", "#A8D8F7", "#FFF7FB"]], ["mint_gelato", "Mint Gelato", "پاستلی و رویایی", ["#23423C", "#4E897E", "#88D4C2", "#C7F0E6", "#F2FCF9"]], ["buttercup_sky", "Buttercup Sky", "پاستلی و رویایی", ["#3B4659", "#6B8BB8", "#9CC5F2", "#FDE68A", "#FEFCE8"]], ["sakura_blossom", "Sakura Blossom", "پاستلی و رویایی", ["#4D2D3A", "#A85C7A", "#F29CB8", "#FAD2E1", "#FFF6F9"]], ["lilac_haze", "Lilac Haze", "پاستلی و رویایی", ["#3C2E4F", "#7E649E", "#C3A6E8", "#E6D9F7", "#FAF7FF"]], ["baby_blue_dream", "Baby Blue Dream", "پاستلی و رویایی", ["#2C3E55", "#5B82B0", "#8BB8E8", "#C8E1FA", "#F4F9FF"]], ["forest_moss", "Forest Moss", "طبیعت و ارگانیک", ["#112117", "#264631", "#4B7F52", "#95C68C", "#E9F5E3"]], ["desert_terracotta", "Desert Terracotta", "طبیعت و ارگانیک", ["#2C1914", "#7C3A28", "#C96A4B", "#E6AD87", "#FAF0E6"]], ["ocean_deep", "Ocean Deep", "طبیعت و ارگانیک", ["#061A29", "#0D3B5C", "#16709E", "#52B6D9", "#E0F7FF"]], ["alpine_glacier", "Alpine Glacier", "طبیعت و ارگانیک", ["#132433", "#2D5270", "#6295B8", "#B8D8EB", "#F2F9FC"]], ["autumn_maple", "Autumn Maple", "طبیعت و ارگانیک", ["#29110A", "#7A2816", "#C84B24", "#F29F3D", "#FEF3DC"]], ["sage_sand", "Sage & Sand", "طبیعت و ارگانیک", ["#262E28", "#55685A", "#8DA392", "#D9D2C0", "#F7F4EC"]], ["coral_reef", "Coral Reef", "طبیعت و ارگانیک", ["#0B2A36", "#166270", "#2BB3B1", "#FF7F6B", "#FFF1EC"]], ["olive_grove", "Olive Grove", "طبیعت و ارگانیک", ["#1E2414", "#4A582C", "#7F914B", "#C5CE8A", "#F6F8E8"]], ["canyon_clay", "Canyon Clay", "طبیعت و ارگانیک", ["#2A1713", "#6E3529", "#B55B45", "#DF9D81", "#F8EAE2"]], ["bamboo_rain", "Bamboo Rain", "طبیعت و ارگانیک", ["#10201C", "#234C40", "#49876E", "#99C9B1", "#EAF6EF"]], ["liminal_poolroom", "Liminal Poolroom", "سینما و لیمینال", ["#0E2A33", "#1F5D6B", "#46A8B8", "#A7E3EB", "#F0FBFB"]], ["backrooms_amber", "Backrooms Amber", "سینما و لیمینال", ["#2B2412", "#665626", "#A68E42", "#DCD08F", "#F7F4D7"]], ["blade_runner_rain", "Blade Runner Rain", "سینما و لیمینال", ["#0A121C", "#18364A", "#00A6A6", "#F26419", "#F6AE2D"]], ["wes_pastel_hotel", "Grand Pastel Hotel", "سینما و لیمینال", ["#3A1F2B", "#8F3D59", "#E58DA8", "#F4C28E", "#FDF0D5"]], ["noir_detective", "Noir Detective", "سینما و لیمینال", ["#090A0C", "#20242B", "#4A5260", "#9EA6B2", "#E8EAED"]], ["analog_kodak", "Analog Kodak 400", "سینما و لیمینال", ["#1F1A17", "#59483B", "#B5835A", "#E6C28B", "#FBF4E4"]], ["twilight_fog", "Twilight Fog", "سینما و لیمینال", ["#121824", "#2E3B52", "#617494", "#A9B8CF", "#E7EDF5"]], ["vhs_midnight", "VHS Midnight", "سینما و لیمینال", ["#0E0C1D", "#29235C", "#6E44FF", "#FF5D8F", "#DCE7FF"]], ["teal_orange_cine", "Teal & Orange Cine", "سینما و لیمینال", ["#0B2027", "#184E59", "#2E8A99", "#F28F3B", "#FFE5C2"]], ["silent_hill_ash", "Silent Hill Ash", "سینما و لیمینال", ["#1C1D1B", "#464943", "#7F837A", "#BDC0B7", "#EBEDE8"]], ["gameboy_pocket", "GameBoy Pocket", "گیمینگ و رترو", ["#0F380F", "#306230", "#658F46", "#8BAC0F", "#9BBC0F"]], ["famicom_classic", "Famicom Classic", "گیمینگ و رترو", ["#261216", "#7A1C24", "#C82333", "#D9B45A", "#F4EFE2"]], ["sunset_vapor", "Vapor Sunset", "گیمینگ و رترو", ["#1A0B2E", "#5B21B6", "#EC4899", "#FB923C", "#FDE68A"]], ["arcade_crt", "Arcade CRT", "گیمینگ و رترو", ["#0B0B1A", "#241E57", "#E11D48", "#22D3EE", "#FACC15"]], ["pixel_dungeon", "Pixel Dungeon", "گیمینگ و رترو", ["#181425", "#3E2731", "#A22633", "#FEAE34", "#F7F3E3"]], ["portal_aperture", "Portal Aperture", "گیمینگ و رترو", ["#14181F", "#3B4252", "#00A2FF", "#FF7B00", "#F3F5F8"]], ["cyberpunk_yellow", "Night City Yellow", "گیمینگ و رترو", ["#0D0D12", "#262136", "#E11D48", "#00F0FF", "#FCEE0A"]], ["mana_health", "Mana & Health", "گیمینگ و رترو", ["#131124", "#322B59", "#EF4444", "#3B82F6", "#F8FAFC"]], ["golden_cartridge", "Golden Cartridge", "گیمینگ و رترو", ["#1B1508", "#523D12", "#A87E1E", "#E8C04F", "#FFF5CC"]], ["hollow_abyss", "Hollow Abyss", "گیمینگ و رترو", ["#090B10", "#1E2538", "#4E5E82", "#A6B5D4", "#F4F7FC"]], ["apple_liquid_ice", "Apple Liquid Ice", "برندینگ و مدرن", ["#111827", "#3B82F6", "#60A5FA", "#DBEAFE", "#FFFFFF"]], ["linear_purple", "Linear Deep Purple", "برندینگ و مدرن", ["#0B0C14", "#232542", "#5E6AD2", "#9FA8F6", "#EEF0FF"]], ["stripe_blurple", "Stripe Blurple", "برندینگ و مدرن", ["#0A2540", "#1D4068", "#635BFF", "#00D4FF", "#F6F9FC"]], ["spotify_neon", "Spotify Neon Dark", "برندینگ و مدرن", ["#0D0D0D", "#1E1E1E", "#15803D", "#1DB954", "#ECFDF5"]], ["telegram_ocean", "Telegram Ocean", "برندینگ و مدرن", ["#0E1621", "#182533", "#229ED9", "#64C5F2", "#EAF7FE"]], ["notion_warm", "Notion Warm Mono", "برندینگ و مدرن", ["#191919", "#37352F", "#787774", "#E3E2E0", "#FFFFFF"]], ["figma_creative", "Figma Creative", "برندینگ و مدرن", ["#1E1E1E", "#A259FF", "#F24E1E", "#1ABCFE", "#0ACF83"]], ["discord_midnight", "Discord Midnight", "برندینگ و مدرن", ["#1E1F22", "#313338", "#5865F2", "#99AAB5", "#FFFFFF"]], ["vercel_contrast", "Vercel Pure Contrast", "برندینگ و مدرن", ["#000000", "#171717", "#525252", "#D4D4D4", "#FFFFFF"]], ["framer_cobalt", "Framer Cobalt", "برندینگ و مدرن", ["#050816", "#0D2468", "#0055FF", "#66A3FF", "#F0F6FF"]], ["solar_flare", "Solar Flare", "انرژی و فصلی", ["#240905", "#8A1C0B", "#EA580C", "#FACC15", "#FEF9C3"]], ["arctic_aurora", "Arctic Aurora", "انرژی و فصلی", ["#071422", "#143D59", "#00C896", "#64DFDF", "#E0FBF7"]], ["cherry_pop", "Cherry Pop", "انرژی و فصلی", ["#240710", "#7A0F2E", "#E11D48", "#FB7185", "#FFF0F3"]], ["mango_tango", "Mango Tango", "انرژی و فصلی", ["#2E1505", "#8F3B0B", "#F97316", "#FDBA74", "#FFF7ED"]], ["berry_punch", "Berry Punch", "انرژی و فصلی", ["#210924", "#6B1B6E", "#C026D3", "#F472B6", "#FDF2F8"]], ["electric_lemonade", "Electric Lemonade", "انرژی و فصلی", ["#171C08", "#3F5410", "#84CC16", "#FDE047", "#FEFCE8"]], ["sunset_flamingo", "Sunset Flamingo", "انرژی و فصلی", ["#2B1124", "#872B5E", "#F43F5E", "#FB923C", "#FFEDD5"]], ["tropical_lagoon", "Tropical Lagoon", "انرژی و فصلی", ["#062129", "#0E5A6D", "#14B8A6", "#5EEAD4", "#F0FDFA"]], ["winter_frost", "Winter Frost", "انرژی و فصلی", ["#0F1C2E", "#2A4D73", "#60A5FA", "#BAE6FD", "#F0F9FF"]], ["spring_meadow", "Spring Meadow", "انرژی و فصلی", ["#132919", "#2E693D", "#4ADE80", "#BEF264", "#F7FEE7"]], ["persian_turquoise", "فیروزه نیشابور", "هنری و ایرانی", ["#0A2229", "#134E5E", "#1CA3B5", "#6EE0E8", "#EBFBFB"]], ["saffron_lapis", "لاجورد و زعفران", "هنری و ایرانی", ["#0D1838", "#1E3A8A", "#2563EB", "#F59E0B", "#FEF3C7"]], ["pomegranate_ink", "انار و مرکب", "هنری و ایرانی", ["#1C090C", "#66141F", "#B91C1C", "#EF4444", "#FAF2EA"]], ["isfahan_tile", "کاشی اصفهان", "هنری و ایرانی", ["#0F1E36", "#1D4E89", "#00B2CA", "#F79256", "#FBD1A2"]], ["shiraz_rose", "گل سرخ شیراز", "هنری و ایرانی", ["#240E17", "#6B2440", "#C44569", "#F78FB3", "#FFF2F6"]], ["risograph_blue", "Risograph Blue", "هنری و ایرانی", ["#0F173B", "#2238B8", "#3D63FF", "#FF5C8A", "#FFF8F0"]], ["ukiyoe_indigo", "Ukiyo-e Indigo", "هنری و ایرانی", ["#111D30", "#26466D", "#5B84B1", "#D95D39", "#F5EFE0"]], ["pop_art_comic", "Pop Art Comic", "هنری و ایرانی", ["#111111", "#2563EB", "#EF4444", "#FACC15", "#FFFFFF"]], ["copper_patina", "Copper Patina", "هنری و ایرانی", ["#172421", "#2F5C53", "#4AA38F", "#C87D55", "#F5E9DF"]], ["ceramic_cobalt", "Ceramic Cobalt", "هنری و ایرانی", ["#0D1A40", "#1E40AF", "#60A5FA", "#DBEAFE", "#FAFBFD"]]];
 
-  const DEFAULT_CONCEPTS = BUILTIN_THEME_SPECS.map(([slug, name, group, palette], idx) => ({
+  // Dedicated Exact Templates extracted from Official Utya Duck (.tgs) Colorways
+  // Source base: Yellow Utya Duck (Body #FFD527 / #FA9016 / #FCEE21, Beak #FF5D1F / #CF3502 / #FFB484 / #7D0909)
+  const UTYA_DUCK_CONCEPTS = [
+    {
+      id: "cpt_builtin_utya_lime",
+      name: "Lime Utya Duck (اردک لایم)",
+      group: "🦆 اردک (Utya Duck)",
+      description: "تبدیل اردک زرد اصلی به اردک سبز لیمویی — رنگ نوک و چشم‌ها دست‌نخورده می‌ماند",
+      mode: "exact",
+      defaultTolerance: 3,
+      previewType: "utya_duck",
+      previewColors: {
+        body: "#C2E755",
+        stroke: "#5A8D3D",
+        highlight: "#D2FB20",
+        beak: "#FF5D1F",
+        beakStroke: "#CF3502",
+        beakHighlight: "#FFB484",
+        mouth: "#7D0909",
+      },
+      mappings: [
+        { id: "utya_lime_1", source: "#FFD527", target: "#C2E755", tolerance: 3, enabled: true, label: "بدن زرد ← لایم" },
+        { id: "utya_lime_2", source: "#FA9016", target: "#5A8D3D", tolerance: 3, enabled: true, label: "دورخط بدن ← سبز تیره" },
+        { id: "utya_lime_3", source: "#FCEE21", target: "#D2FB20", tolerance: 3, enabled: true, label: "هایلایت بدن ← لیمویی روشن" },
+      ],
+      palette: [],
+      adjustments: NS.defaultAdjustments(),
+      createdAt: 1766100000000,
+    },
+    {
+      id: "cpt_builtin_utya_orange",
+      name: "Orange Utya Duck (اردک نارنجی)",
+      group: "🦆 اردک (Utya Duck)",
+      description: "تبدیل اردک زرد اصلی به اردک نارنجی — رنگ نوک و چشم‌ها دست‌نخورده می‌ماند",
+      mode: "exact",
+      defaultTolerance: 3,
+      previewType: "utya_duck",
+      previewColors: {
+        body: "#FF8000",
+        stroke: "#B25900",
+        highlight: "#FABF83",
+        beak: "#FF5D1F",
+        beakStroke: "#CF3502",
+        beakHighlight: "#FFB484",
+        mouth: "#7D0909",
+      },
+      mappings: [
+        { id: "utya_orange_1", source: "#FFD527", target: "#FF8000", tolerance: 3, enabled: true, label: "بدن زرد ← نارنجی" },
+        { id: "utya_orange_2", source: "#FA9016", target: "#B25900", tolerance: 3, enabled: true, label: "دورخط بدن ← قهوه‌ای نارنجی" },
+        { id: "utya_orange_3", source: "#FCEE21", target: "#FABF83", tolerance: 3, enabled: true, label: "هایلایت بدن ← هلویی روشن" },
+      ],
+      palette: [],
+      adjustments: NS.defaultAdjustments(),
+      createdAt: 1766100001000,
+    },
+    {
+      id: "cpt_builtin_utya_pink",
+      name: "Pink Utya Duck (اردک صورتی)",
+      group: "🦆 اردک (Utya Duck)",
+      description: "تبدیل اردک زرد اصلی به اردک صورتی — رنگ اصلی نوک و چشم‌ها حفظ می‌شود",
+      mode: "exact",
+      defaultTolerance: 3,
+      previewType: "utya_duck",
+      previewColors: {
+        body: "#FF94DE",
+        stroke: "#DB49C0",
+        highlight: "#FFBBEA",
+        beak: "#FF5D1F",
+        beakStroke: "#CF3502",
+        beakHighlight: "#FE9268",
+        mouth: "#7D0909",
+      },
+      mappings: [
+        { id: "utya_pink_1", source: "#FFD527", target: "#FF94DE", tolerance: 3, enabled: true, label: "بدن زرد ← صورتی" },
+        { id: "utya_pink_2", source: "#FA9016", target: "#DB49C0", tolerance: 3, enabled: true, label: "دورخط بدن ← سرخابی" },
+        { id: "utya_pink_3", source: "#FCEE21", target: "#FFBBEA", tolerance: 3, enabled: true, label: "هایلایت بدن ← صورتی روشن" },
+        { id: "utya_pink_4", source: "#FFB484", target: "#FE9268", tolerance: 3, enabled: true, label: "هایلایت نوک ← نارنجی روشن" },
+      ],
+      palette: [],
+      adjustments: NS.defaultAdjustments(),
+      createdAt: 1766100002000,
+    },
+    {
+      id: "cpt_builtin_utya_red",
+      name: "Red Utya Duck (اردک قرمز • نوک آبی)",
+      group: "🦆 اردک (Utya Duck)",
+      description: "تبدیل اردک زرد اصلی به اردک قرمز با نوک فیروزه‌ای/آبی دقیقاً مطابق نسخه اصلی",
+      mode: "exact",
+      defaultTolerance: 3,
+      previewType: "utya_duck",
+      previewColors: {
+        body: "#DD0412",
+        stroke: "#B20B14",
+        highlight: "#F5414D",
+        beak: "#1DD6D6",
+        beakStroke: "#00726F",
+        beakHighlight: "#DDFFDD",
+        mouth: "#015351",
+      },
+      mappings: [
+        { id: "utya_red_1", source: "#FFD527", target: "#DD0412", tolerance: 3, enabled: true, label: "بدن زرد ← قرمز" },
+        { id: "utya_red_2", source: "#FA9016", target: "#B20B14", tolerance: 3, enabled: true, label: "دورخط بدن ← زرشکی" },
+        { id: "utya_red_3", source: "#FCEE21", target: "#F5414D", tolerance: 3, enabled: true, label: "هایلایت بدن ← قرمز روشن" },
+        { id: "utya_red_4", source: "#FF5D1F", target: "#1DD6D6", tolerance: 3, enabled: true, label: "نوک ← فیروزه‌ای/آبی" },
+        { id: "utya_red_5", source: "#CF3502", target: "#00726F", tolerance: 3, enabled: true, label: "دورخط نوک ← فیروزه‌ای تیره" },
+        { id: "utya_red_6", source: "#FFB484", target: "#DDFFDD", tolerance: 3, enabled: true, label: "هایلایت نوک ← نعنایی روشن" },
+        { id: "utya_red_7", source: "#7D0909", target: "#015351", tolerance: 3, enabled: true, label: "خط دهان ← سبز آبی تیره" },
+      ],
+      palette: [],
+      adjustments: NS.defaultAdjustments(),
+      createdAt: 1766100003000,
+    },
+  ];
+
+  const DEFAULT_CONCEPTS = [
+    ...UTYA_DUCK_CONCEPTS,
+    ...BUILTIN_THEME_SPECS.map(([slug, name, group, palette], idx) => ({
     id: `cpt_builtin_${slug}`,
     name,
     group,
@@ -7106,7 +7222,8 @@ window.TGSStudio = window.TGSStudio || {};
     palette,
     adjustments: NS.defaultAdjustments(),
     createdAt: 1766000000000 + idx * 1000,
-  }));
+  })),
+  ];
 
   class ConceptManager {
     constructor() {
@@ -7192,7 +7309,8 @@ window.TGSStudio = window.TGSStudio || {};
       // Keep ALL user-created templates at the very top, then merge all 100 built-in themes cleanly!
       const userItems = (list || []).filter((c) => c && !String(c.id || "").startsWith("cpt_builtin_"));
       const existingBuiltins = (list || []).filter((c) => c && String(c.id || "").startsWith("cpt_builtin_"));
-      const mergedBuiltins = this._mergeConceptLists(existingBuiltins, NS.Utils.deepClone(DEFAULT_CONCEPTS));
+      // Keep canonical DEFAULT_CONCEPTS ordering (so new categories like Utya Duck appear at the top) while honoring any user edits to built-ins
+      const mergedBuiltins = this._mergeConceptLists(NS.Utils.deepClone(DEFAULT_CONCEPTS), existingBuiltins);
       NS.Storage.set(NS.Config.STORAGE_KEYS.CATALOG_VER, NS.Config.CATALOG_VERSION);
       return { list: [...userItems, ...mergedBuiltins], changed: true };
     }
@@ -7284,6 +7402,8 @@ window.TGSStudio = window.TGSStudio || {};
         defaultTolerance: Number(conceptData.defaultTolerance ?? 2),
         mappings: cleanMappings,
         palette: (conceptData.mode || (cleanMappings.length > 0 ? "exact" : "palette")) === "exact" ? [] : cleanPalette,
+        previewType: conceptData.previewType || null,
+        previewColors: conceptData.previewColors ? NS.Utils.deepClone(conceptData.previewColors) : null,
         adjustments: NS.Utils.deepClone(conceptData.adjustments || NS.defaultAdjustments()),
         createdAt: conceptData.createdAt || now,
         updatedAt: now,
@@ -9665,6 +9785,28 @@ window.TGSStudio = window.TGSStudio || {};
 
     // Ultra-fast 120Hz Live Vector Sticker Sample Preview for EVERY template!
     _renderThemeSampleSvg(c, shape = "prism") {
+      if (c && c.previewType === "utya_duck" && c.previewColors) {
+        const p = c.previewColors;
+        return `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#171B22"/>
+          <!-- Duck Body & Head -->
+          <path d="M18 48 C15 41 18 35 23 33 C19 29 19 20 25 15 C27 11 31 10 33 13 C36 10 40 12 39 16 C45 19 46 28 42 33 C47 36 49 43 45 49 C40 54 23 54 18 48 Z" fill="${p.body}" stroke="${p.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Body Highlight -->
+          <path d="M24 21 C26 17 31 16 35 17" fill="none" stroke="${p.highlight}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 42 C23 46 27 48 31 48" fill="none" stroke="${p.highlight}" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+          <!-- Eyes -->
+          <ellipse cx="26.5" cy="27" rx="4.2" ry="4.8" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+          <ellipse cx="38.5" cy="27" rx="4.2" ry="4.8" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+          <circle cx="27.2" cy="27.2" r="2.1" fill="#000000"/>
+          <circle cx="37.8" cy="27.2" r="2.1" fill="#000000"/>
+          <circle cx="26.4" cy="26.1" r="0.85" fill="#FFFFFF"/>
+          <circle cx="37.0" cy="26.1" r="0.85" fill="#FFFFFF"/>
+          <!-- Beak (Exact per-duck color: Orange or Cyan!) -->
+          <path d="M25.5 34.5 C25.5 31.2 39.5 31.2 39.5 34.5 C39.5 38.6 35.8 40.8 32.5 40.8 C29.2 40.8 25.5 38.6 25.5 34.5 Z" fill="${p.beak}" stroke="${p.beakStroke}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M28.5 33.8 C30.5 32.8 34.5 32.8 36.5 33.8" fill="none" stroke="${p.beakHighlight}" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M29 37.2 Q32.5 39 36 37.2" fill="none" stroke="${p.mouth}" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`;
+      }
       const [c0, c1, c2, c3, c4] = this._getConceptPreviewPalette(c);
       const gid = `g_${String(c.id || "t").replace(/[^a-zA-Z0-9_]/g, "")}`;
 

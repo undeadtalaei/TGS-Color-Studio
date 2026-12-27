@@ -1,4 +1,4 @@
-const CACHE_NAME = "tgs-color-studio-v3.9.5";
+const CACHE_NAME = "tgs-color-studio-v3.9.6";
 const CORE_ASSETS = [
   "./",
   "./index.html",

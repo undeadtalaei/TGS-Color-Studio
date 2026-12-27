@@ -4,6 +4,18 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [3.9.6] — 2026-12-27
+### Added
+- **Dedicated `🦆 اردک (Utya Duck)` Category (4 Official Exact Templates):** Extracted pixel-accurate CIEDE2000 exact-mode rules directly from the official Utya Duck `.tgs` files (source base: Yellow Utya `#FFD527` / `#FA9016` / `#FCEE21`):
+  - **Lime Utya Duck (اردک لایم):** Body `#C2E755` / `#5A8D3D` / `#D2FB20` (original orange beak preserved).
+  - **Orange Utya Duck (اردک نارنجی):** Body `#FF8000` / `#B25900` / `#FABF83` (original orange beak preserved).
+  - **Pink Utya Duck (اردک صورتی):** Body `#FF94DE` / `#DB49C0` / `#FFBBEA` + subtle beak highlight `#FE9268` (main beak fill/stroke/mouth preserved).
+  - **Red Utya Duck (اردک قرمز • نوک آبی):** Body `#DD0412` / `#B20B14` / `#F5414D` + exact turquoise/cyan beak `#1DD6D6` / `#00726F` / `#DDFFDD` / `#015351`.
+- **Custom Utya Duck Live Vector Previews:** Every template in the Utya Duck category renders an authentic Utya Duck SVG preview showing its exact body and beak colorway.
+- **Canonical Built-in Catalog Ordering:** Automatic catalog migration places `🦆 اردک (Utya Duck)` right at the top of built-in categories while preserving all user-created custom templates.
+
+---
+
 ## [3.9.5] — 2026-12-27
 ### Fixed
 - **Bottom Navigation Bar Tap Fix:** Resolved pointer-capture retargeting bug in `_bindDraggableLiquidDock()` so single taps switch tabs instantaneously on mobile & desktop while preserving elastic finger-drag gliding and keyboard navigation.
