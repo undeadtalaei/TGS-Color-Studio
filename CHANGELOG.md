@@ -4,6 +4,17 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [3.9.7] — 2026-12-27
+### Improved — Effortless, Zero-Jargon UX
+- **Zero Technical Jargon Across the UI:** Replaced every technical term (`ΔE`, `Hue/Saturation/Lightness`, `Opacity`, `Web Worker`, `LocalStorage/IndexedDB`, `PWA`, `Native/Lottie-Web`, `Redo`, `JSON`, `content://`) in visible buttons, labels, modals, and toasts with warm, everyday Persian.
+- **1-Tap Featured `🦆 اردک` Quick Strip:** Added a prominent 4-button quick-apply bar (*لایم، نارنجی، صورتی، قرمز*) right at the top of the Templates tab so users with a yellow Utya Duck can recolor in a single tap without scrolling.
+- **Always-Handy Quick Reset & 1-Tap Lighten Banner in Studio:** Added an instant `اولیه ↺` button in the main stage bar when modified, plus a friendly 1-tap `سبکش کن برای تلگرام` banner directly under the preview whenever a sticker exceeds 64KB.
+- **Automatic 64KB Fitting in Batch Engine:** Batch processing now auto-optimizes any sticker exceeding Telegram's 64KB limit in the background automatically — zero extra clicks required.
+- **Collapsible Pro Drawers:** Tucked technical controls (`تنظیمات تخصصی ▾`, `خروجی‌های تخصصی ▾`, `تنظیمات ریز ▾` in Diff-to-Template) into clean expandable drawers so casual users never feel overwhelmed while power users retain 1-tap access.
+- **Plain-Language Match Report:** Simplified the match report modal (`چه رنگ‌هایی عوض شد؟`) to show plain counts and a 1-tap `بزن روی نزدیک‌ترین رنگش` helper.
+
+---
+
 ## [3.9.6] — 2026-12-27
 ### Added
 - **Dedicated `🦆 اردک (Utya Duck)` Category (4 Official Exact Templates):** Extracted pixel-accurate CIEDE2000 exact-mode rules directly from the official Utya Duck `.tgs` files (source base: Yellow Utya `#FFD527` / `#FA9016` / `#FCEE21`):

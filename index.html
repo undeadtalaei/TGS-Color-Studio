@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v3.9.6 — 120Hz Liquid Glass</title>
+  <title>TGS Color Studio v3.9.7 — 120Hz Liquid Glass</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -1961,6 +1961,96 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   }
 }
 
+
+/* ==========================================================================
+   v3.9.7 ZERO-JARGON UX — FEATURED DUCK STRIP, 1-TAP LIGHTEN & PRO DRAWERS
+   ========================================================================== */
+.stage-heavy-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 18px;
+  background: rgba(217, 119, 6, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.34);
+  font-size: 12px;
+  font-weight: 700;
+}
+.stage-heavy-banner.visible { display: flex; animation: fadeUp 180ms ease-out; }
+
+.featured-duck-box {
+  background: linear-gradient(155deg, rgba(255, 213, 39, 0.16) 0%, var(--glass-soft) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+[data-theme="dark"] .featured-duck-box {
+  background: linear-gradient(155deg, rgba(255, 213, 39, 0.10) 0%, var(--glass-soft) 100%);
+}
+.featured-duck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.featured-duck-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.duck-quick-btn {
+  border: 1px solid var(--glass-hair);
+  background: var(--glass-strong);
+  border-radius: 17px;
+  padding: 7px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform var(--spring-css), border-color 140ms ease, background 140ms ease;
+}
+.duck-quick-btn:active { transform: scale(0.92); }
+.duck-quick-btn.active {
+  border-color: var(--ink);
+  background: var(--lime-soft);
+}
+.duck-quick-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  position: relative;
+}
+.duck-quick-beak {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.pro-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-hair);
+}
+.pro-drawer.open { display: flex; animation: fadeUp 160ms ease-out; }
+
   </style>
 </head>
 <body>
@@ -1985,7 +2075,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
           <span class="brand-name" id="headerTitle">TGS Studio</span>
           <span class="brand-meta">
             <span class="size-dot" id="heroSizeDot"></span>
-            <span id="headerSubtitle">استیکر انتخاب کن، رنگش رو عوض کن</span>
+            <span id="headerSubtitle">استیکرت رو بیار، رنگش رو عوض کن</span>
           </span>
         </div>
       </div>
@@ -1996,7 +2086,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
           <span>راهنما</span>
         </button>
         <button class="lg-btn dark sm" id="btnHeaderPrimary">
-          <span id="headerPrimaryLabel">باز کردن فایل</span>
+          <span id="headerPrimaryLabel">انتخاب استیکر</span>
         </button>
       </div>
     </header>
@@ -2042,7 +2132,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             <div class="lg-card">
 
               <div class="stage-whisper hidden" id="stageWhisper">
-                روی هر رنگی از استیکر انگشت بذار تا مستقیم عوضش کنی
+                انگشتت رو روی هر رنگی از استیکر بذار تا همون لحظه عوضش کنی ✨
               </div>
 
               <div class="viewport-area mode-eyedropper" id="viewportArea">
@@ -2063,28 +2153,35 @@ button:focus-visible, input:focus-visible, select:focus-visible {
                     <div class="empty-drop-orb">
                       <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 2.7C8.2 7.2 6 10.5 6 13.8a6 6 0 0 0 12 0c0-3.3-2.2-6.6-6-11.1z"/></svg>
                     </div>
-                    <div class="empty-title">فایل استیکر (.tgs) رو انتخاب کن</div>
-                    <div class="empty-sub">فایل رو باز کن تا همه رنگ‌هاش بیاد و با یک لمس عوضشون کنی.</div>
-                    <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:230px; margin-top:4px">
-                      <button class="lg-btn dark" id="btnEmptyOpen">انتخاب فایل از دستگاه</button>
-                      <button class="lg-btn ghost sm" id="btnEmptyLoadPrism">تست با استیکر نمونه</button>
+                    <div class="empty-title">استیکرت رو بیار، رنگش رو عوض کن</div>
+                    <div class="empty-sub">با یک لمس استیکر رو باز کن و هر رنگی دوست داری روش بزن.</div>
+                    <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:236px; margin-top:4px">
+                      <button class="lg-btn dark" id="btnEmptyOpen">انتخاب استیکر از گوشی</button>
+                      <button class="lg-btn ghost sm" id="btnEmptyLoadPrism">تست سریع با استیکر نمونه</button>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Ultra-Simple 3-Item Control Bar -->
+              <!-- 1-Tap Telegram Size Helper (Shows ONLY if sticker > 64KB!) -->
+              <div class="stage-heavy-banner" id="stageHeavyBanner">
+                <span>حجمش برای تلگرام یکم زیاده</span>
+                <button class="lg-btn lime xs" id="btnStageLightenNow">سبکش کن برای تلگرام</button>
+              </div>
+
+              <!-- Ultra-Simple Control Bar -->
               <div class="stage-bar hidden" id="stageBar">
                 <button class="play-glass-btn" id="btnPlayPause" title="پخش / توقف">
                   <svg class="ic ic-lg" id="iconPlayPause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" class="ic-fill"/><rect x="14" y="4" width="4" height="16" rx="1" class="ic-fill"/></svg>
                 </button>
 
-                <div style="display:flex; align-items:center; gap:6px">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center">
                   <button class="lg-btn ghost sm" id="btnToggleSplit">قبل / بعد</button>
                   <button class="lg-btn ghost sm" id="btnUndo" disabled>برگشت</button>
+                  <button class="lg-btn ghost sm" id="btnStageQuickReset" style="display:none" title="برگشت به رنگ‌های اولیه">اولیه ↺</button>
                 </div>
 
-                <button class="icon-ghost" id="btnStageExtrasToggle" title="ابزارهای نمایش و فایل">
+                <button class="icon-ghost" id="btnStageExtrasToggle" title="گزینه‌های نمایش و فایل">
                   <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" class="ic-fill"/><circle cx="12" cy="12" r="1.5" class="ic-fill"/><circle cx="12" cy="19" r="1.5" class="ic-fill"/></svg>
                 </button>
               </div>
@@ -2112,16 +2209,16 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
                 <div style="display:flex; flex-direction:column; gap:5px">
                   <div class="extras-row">
-                    <span class="extras-label">فریم انیمیشن</span>
+                    <span class="extras-label">حرکت انیمیشن</span>
                     <span class="mono" style="font-size:11px; color:var(--ink-2)" id="telFrame">0 / 0</span>
                   </div>
                   <input type="range" class="aura-slider" id="timelineScrubber" min="0" max="60" step="1" value="0" />
                 </div>
 
                 <div class="extras-row">
-                  <button class="lg-btn ghost xs" id="btnChangeFile">باز کردن فایل دیگر</button>
-                  <button class="lg-btn ghost xs" id="btnDemoMenu">استیکرهای نمونه</button>
-                  <button class="lg-btn ghost xs" id="btnRedo" disabled>جلو (Redo)</button>
+                  <button class="lg-btn ghost xs" id="btnChangeFile">استیکر جدید</button>
+                  <button class="lg-btn ghost xs" id="btnDemoMenu">نمونه‌های آماده</button>
+                  <button class="lg-btn ghost xs" id="btnRedo" disabled>جلو رفتن</button>
                 </div>
               </div>
 
@@ -2155,33 +2252,60 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
                 <div class="card-foot-bar" id="paletteFootBar" style="display:none">
                   <div style="display:flex; gap:6px; flex-wrap:wrap">
-                    <button class="lg-btn lime xs" id="btnSaveConceptQuick" style="display:none">ذخیره به عنوان تم</button>
-                    <button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">گزارش تطابق</button>
-                    <button class="lg-btn ghost xs" id="btnResetAllColors" style="display:none">برگرداندن همه</button>
+                    <button class="lg-btn lime xs" id="btnSaveConceptQuick" style="display:none">ذخیره این رنگ‌ها</button>
+                    <button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">چی عوض شد؟</button>
+                    <button class="lg-btn ghost xs" id="btnResetAllColors" style="display:none">حالت اول</button>
                   </div>
-                  <button class="lg-btn ghost xs" id="btnOpenAdvanced">پیشرفته (لایه‌ها و فیلتر)</button>
+                  <button class="lg-btn ghost xs" id="btnOpenAdvanced">تنظیمات بیشتر</button>
                 </div>
               </div>
 
               <!-- PANE B: 1-TAP READY THEMES -->
               <div class="studio-subpane" id="subpane-concepts">
                 <div class="storage-notice-card" id="storageWarnBanner">
-                  <div class="storage-notice-title">⚠ حافظه مرورگر روی فایل آفلاین قفل است</div>
-                  <div class="storage-notice-sub" id="storageWarnText">مرورگر وقتی فایل HTML رو مستقیم از پوشه گوشی باز می‌کنی، اجازه ذخیره دائمی نمی‌ده و با بستن فایل تم‌ها پاک می‌شن. برای موندگار شدن، یا روی لینک وب (GitHub Pages) بازش کن یا نسخه جدید فایل رو با تم‌هات دانلود کن:</div>
+                  <div class="storage-notice-title">⚠ برای موندگار شدن تم‌هات اینو بدون</div>
+                  <div class="storage-notice-sub" id="storageWarnText">الان فایل رو آفلاین باز کردی و ممکنه با بستن صفحه تم‌هات نَـمونه. بهتره از لینک سایت بازش کنی یا نسخه جدید برنامه رو همراه تم‌هات ذخیره کنی:</div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap">
-                    <button class="lg-btn lime xs js-export-html-with-themes">ذخیره فایل با تم‌های من (.html)</button>
-                    <button class="lg-btn ghost xs js-export-json-backup">بکاپ JSON</button>
+                    <button class="lg-btn lime xs js-export-html-with-themes">ذخیره برنامه با تم‌های من</button>
+                    <button class="lg-btn ghost xs js-export-json-backup">فایل بکاپ</button>
                   </div>
                 </div>
+
+                <!-- 1-Tap Featured Utya Duck Pack -->
+                <div class="featured-duck-box" id="featuredDuckBox">
+                  <div class="featured-duck-head">
+                    <span>🦆 رنگ‌های آماده اردک (یک‌کلیکی)</span>
+                    <span class="soft-tag">مخصوص اردک زرد</span>
+                  </div>
+                  <div class="featured-duck-grid">
+                    <button class="duck-quick-btn" data-duck-cpt="cpt_builtin_utya_lime">
+                      <span class="duck-quick-dot" style="background:#C2E755; border-color:#5A8D3D"><span class="duck-quick-beak" style="background:#FF5D1F"></span></span>
+                      <span>لایم</span>
+                    </button>
+                    <button class="duck-quick-btn" data-duck-cpt="cpt_builtin_utya_orange">
+                      <span class="duck-quick-dot" style="background:#FF8000; border-color:#B25900"><span class="duck-quick-beak" style="background:#FF5D1F"></span></span>
+                      <span>نارنجی</span>
+                    </button>
+                    <button class="duck-quick-btn" data-duck-cpt="cpt_builtin_utya_pink">
+                      <span class="duck-quick-dot" style="background:#FF94DE; border-color:#DB49C0"><span class="duck-quick-beak" style="background:#FF5D1F"></span></span>
+                      <span>صورتی</span>
+                    </button>
+                    <button class="duck-quick-btn" data-duck-cpt="cpt_builtin_utya_red">
+                      <span class="duck-quick-dot" style="background:#DD0412; border-color:#B20B14"><span class="duck-quick-beak" style="background:#1DD6D6"></span></span>
+                      <span>قرمز</span>
+                    </button>
+                  </div>
+                </div>
+
                 <button class="diff-launch-card" id="btnOpenDiffExtractor">
                   <div style="display:flex; align-items:center; gap:10px; min-width:0">
                     <div class="guide-goal-icon" style="width:36px;height:36px;font-size:15px">⇄</div>
                     <div style="min-width:0">
-                      <div style="font-size:13px; font-weight:800">ساخت قالب از مقایسه ۲ استیکر</div>
-                      <div style="font-size:11px; color:var(--ink-2)">اولی و دومی رو بده تا تغییر رنگ‌ها قالب بشه</div>
+                      <div style="font-size:13px; font-weight:800">کپی رنگ از روی یه استیکر دیگه</div>
+                      <div style="font-size:11px; color:var(--ink-2)">اصلی و رنگ‌شده‌ش رو بده تا برات قالبش رو بسازم</div>
                     </div>
                   </div>
-                  <span class="soft-tag">جدید</span>
+                  <span class="soft-tag">ساده</span>
                 </button>
                 <div class="concept-toolbar">
                   <input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در قالب‌های آماده (مثلاً اردک، قرمز، نئون)..." autocomplete="off" />
@@ -2213,13 +2337,13 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         <div class="lg-card">
           <div class="step-heading">
             <span class="step-num-orb">1</span>
-            <span>فایل‌های استیکر (.tgs) رو انتخاب کن</span>
+            <span>همه استیکرهات رو یکجا انتخاب کن</span>
           </div>
 
           <div class="batch-dropzone" id="batchDropzone">
             <svg class="ic ic-lg" viewBox="0 0 24 24" style="color:var(--ink-2)"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <div style="font-weight:800; font-size:13.5px">چند فایل .tgs رو یکجا انتخاب کن یا اینجا رها کن</div>
-            <div style="font-size:11.5px; color:var(--ink-2)">کل پک استیکر همزمان تغییر رنگ می‌ده</div>
+            <div style="font-weight:800; font-size:13.5px">لمس کن و چند استیکر رو با هم بیار</div>
+            <div style="font-size:11.5px; color:var(--ink-2)">کل پک رو یکجا تغییر رنگ می‌ده و برای تلگرام آماده می‌کنه</div>
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
@@ -2232,19 +2356,19 @@ button:focus-visible, input:focus-visible, select:focus-visible {
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
             <div class="step-heading">
               <span class="step-num-orb">2</span>
-              <span>تم رنگی رو انتخاب کن و اجرا بزن</span>
+              <span>رنگ دلخواهت رو بزن و خروجی بگیر</span>
             </div>
-            <button class="lg-btn ghost xs" id="btnBatchOpenDiff">+ ساخت قالب از ۲ استیکر</button>
+            <button class="lg-btn ghost xs" id="btnBatchOpenDiff">+ کپی رنگ از ۲ استیکر</button>
           </div>
           <select class="lg-select" id="selectBatchConcept" style="width:100%"></select>
           <div style="display:flex; gap:8px">
             <button class="lg-btn dark" id="btnBatchRun" style="flex:1">تغییر رنگ همه</button>
-            <button class="lg-btn lime" id="btnBatchDownloadZip" disabled style="flex:1">دانلود ZIP</button>
+            <button class="lg-btn lime" id="btnBatchDownloadZip" disabled style="flex:1">دانلود پک کامل (ZIP)</button>
           </div>
           <div class="progress-track"><div class="progress-fill" id="batchProgressFill"></div></div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
-            <span style="font-size:11px; color:var(--ink-2)" id="batchWorkerStatus">⚡ پردازش پس‌زمینه (Web Worker) آماده است</span>
-            <button class="lg-btn ghost xs" id="btnBatchNamingToggle">نام‌گذاری و @Stickers ▾</button>
+            <span style="font-size:11px; color:var(--ink-2)" id="batchWorkerStatus">⚡ آماده و فوق‌سریع (حجم تلگرام خودکار تنظیم می‌شه)</span>
+            <button class="lg-btn ghost xs" id="btnBatchNamingToggle">اسم فایل‌ها و راهنمای تلگرام ▾</button>
           </div>
 
           <div class="batch-naming-drawer" id="batchNamingDrawer">
@@ -2264,10 +2388,10 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
         <div class="batch-health-bar" id="batchHealthBar">
           <div style="display:flex; flex-direction:column; gap:2px">
-            <span style="font-size:13px; font-weight:800" id="batchHealthTitle">وضعیت استاندارد 64KB تلگرام</span>
+            <span style="font-size:13px; font-weight:800" id="batchHealthTitle">وضعیت آمادگی برای تلگرام</span>
             <span style="font-size:11px; color:var(--ink-2)" id="batchHealthSub"></span>
           </div>
-          <button class="lg-btn lime xs" id="btnBatchOptimizeHeavy" style="display:none">بهینه‌سازی خودکار فایل‌های سنگین</button>
+          <button class="lg-btn lime xs" id="btnBatchOptimizeHeavy" style="display:none">سبک کردن فایل‌های سنگین</button>
         </div>
 
         <div class="batch-grid-cards" id="batchGrid" style="display:flex; flex-direction:column; gap:10px"></div>
@@ -2279,16 +2403,16 @@ button:focus-visible, input:focus-visible, select:focus-visible {
       <section class="page-wrap" id="view-more">
         <div class="stats-grid-4">
           <div class="mini-stat">
-            <span class="mini-stat-label">حجم تلگرام (سقف 64KB)</span>
+            <span class="mini-stat-label">حجم برای تلگرام</span>
             <span class="mini-stat-val" id="specCardSize">-- KB</span>
           </div>
           <div class="mini-stat">
-            <span class="mini-stat-label">ابعاد استاندارد</span>
+            <span class="mini-stat-label">اندازه تصویر</span>
             <span class="mini-stat-val" id="specCardDim">512×512</span>
           </div>
           <div class="mini-stat">
-            <span class="mini-stat-label">سرعت فریم</span>
-            <span class="mini-stat-val" id="specCardFps">-- FPS</span>
+            <span class="mini-stat-label">روانی حرکت</span>
+            <span class="mini-stat-val" id="specCardFps">--</span>
           </div>
           <div class="mini-stat">
             <span class="mini-stat-label">مدت انیمیشن</span>
@@ -2297,95 +2421,107 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         </div>
 
         <div class="lg-card">
-          <div style="display:flex; align-items:center; justify-content:space-between">
-            <span style="font-size:14px; font-weight:800">خروجی‌های فایل فعلی</span>
-            <button class="lg-btn ghost xs" id="btnOptimizeNow">کم کردن حجم</button>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
+            <span style="font-size:14px; font-weight:800">ذخیره استیکر فعلی</span>
+            <button class="lg-btn ghost xs" id="btnOptimizeNow">سبک کن برای تلگرام</button>
           </div>
-          <input type="text" class="lg-input mono" id="exportFileName" value="sticker_recolored" placeholder="نام فایل خروجی" />
+          <input type="text" class="lg-input mono" id="exportFileName" value="sticker_recolored" placeholder="اسم فایل برای ذخیره" />
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
-            <button class="lg-btn dark" id="btnPageExportTgs">دانلود .TGS</button>
-            <button class="lg-btn lime" id="btnPageExportPng">ذخیره عکس .PNG</button>
-            <button class="lg-btn ghost" id="btnPageExportJson">دانلود .JSON</button>
-            <button class="lg-btn ghost" id="btnCopyJson">کپی کد JSON</button>
+            <button class="lg-btn dark" id="btnPageExportTgs">دانلود استیکر تلگرام</button>
+            <button class="lg-btn lime" id="btnPageExportPng">ذخیره به صورت عکس</button>
+          </div>
+          <div style="display:flex; justify-content:flex-end">
+            <button class="lg-btn ghost xs" id="btnMoreExportProToggle">خروجی‌های تخصصی ▾</button>
+          </div>
+          <div class="pro-drawer" id="moreExportProDrawer">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+              <button class="lg-btn ghost sm" id="btnPageExportJson">دانلود فایل خام</button>
+              <button class="lg-btn ghost sm" id="btnCopyJson">کپی کد انیمیشن</button>
+            </div>
           </div>
         </div>
 
         <div class="lg-card">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
-            <span style="font-size:14px; font-weight:800">مدیریت تم‌ها و ذخیره‌سازی</span>
+            <span style="font-size:14px; font-weight:800">قالب‌های شخصی و بکاپ</span>
             <span class="storage-pill-ok" id="storageStatusBadge">در حال بررسی...</span>
           </div>
 
           <div style="font-size:11.5px; color:var(--ink-2); line-height:1.55" id="storageStatusDetail">
-            تم‌ها همزمان در حافظه مرورگر (LocalStorage + IndexedDB) ذخیره می‌شن.
+            قالب‌ها و تم‌های تو خودکار ذخیره می‌شن و با بستن صفحه پاک نمی‌شن.
           </div>
 
           <div style="display:flex; gap:6px; flex-wrap:wrap">
-            <button class="lg-btn lime xs" id="btnMoreOpenDiff">از ۲ استیکر</button>
-            <button class="lg-btn dark xs js-export-html-with-themes">ذخیره فایل با تم‌های من (.html)</button>
-            <button class="lg-btn ghost xs" id="btnImportConcepts">ایمپورت JSON</button>
-            <button class="lg-btn ghost xs" id="btnExportAllConcepts">بکاپ JSON</button>
+            <button class="lg-btn lime xs" id="btnMoreOpenDiff">+ از ۲ استیکر</button>
+            <button class="lg-btn dark xs js-export-html-with-themes">ذخیره برنامه با تم‌های من</button>
+            <button class="lg-btn ghost xs" id="btnImportConcepts">وارد کردن بکاپ</button>
+            <button class="lg-btn ghost xs" id="btnExportAllConcepts">گرفتن بکاپ</button>
           </div>
 
           <div id="conceptManageList" style="display:flex; flex-direction:column; gap:8px"></div>
         </div>
 
         <div class="lg-card">
-          <span style="font-size:14px; font-weight:800">تنظیمات و روانی ۱۲۰ فریم</span>
-
-          <div class="setting-row">
-            <div>
-              <div style="font-weight:700">ظاهر شیشه مایع</div>
-              <div style="font-size:11.5px; color:var(--ink-2)">حالت روز (کریستال روشن) یا شب (شیشه تیره)</div>
-            </div>
-            <button class="lg-btn ghost sm" id="btnToggleTheme">کریستال روشن</button>
+          <div style="display:flex; align-items:center; justify-content:space-between">
+            <span style="font-size:14px; font-weight:800">تنظیمات ساده</span>
+            <button class="lg-btn ghost xs" id="btnProSettingsToggle">تنظیمات تخصصی ▾</button>
           </div>
 
           <div class="setting-row">
             <div>
-              <div style="font-weight:700">حالت گرافیک شیشه</div>
-              <div style="font-size:11.5px; color:var(--ink-2)">توربو برای گوشی‌های ضعیف‌تر بلور کارت‌ها را حذف می‌کند</div>
+              <div style="font-weight:700">رنگ صفحه (روز / شب)</div>
+              <div style="font-size:11.5px; color:var(--ink-2)">ظاهر روشن یا تاریک برنامه</div>
             </div>
-            <button class="lg-btn ghost sm" id="btnToggleGlassMode">لیکوئید ۱۲۰Hz</button>
+            <button class="lg-btn ghost sm" id="btnToggleTheme">روشن</button>
           </div>
 
           <div class="setting-row">
             <div>
-              <div style="font-weight:700">نصب روی گوشی مثل اپ (PWA)</div>
-              <div style="font-size:11.5px; color:var(--ink-2)" id="pwaStatusSub">اجرای تمام‌صفحه با حافظه دائمی بدون نوار مرورگر</div>
+              <div style="font-weight:700">نصب روی گوشی مثل اپ</div>
+              <div style="font-size:11.5px; color:var(--ink-2)" id="pwaStatusSub">تمام‌صفحه و همیشه دم‌دست روی صفحه اصلی گوشی</div>
             </div>
             <button class="lg-btn ghost sm" id="btnInstallPwa">بررسی نصب</button>
           </div>
 
           <div class="setting-row">
             <div>
-              <div style="font-weight:700">نمایشگر زنده فریم (FPS)</div>
-              <div style="font-size:11.5px; color:var(--ink-2)">نمایش نرخ فریم واقعی صفحه در بالای برنامه</div>
+              <div style="font-weight:700">سرعت بیشتر برای گوشی‌های ضعیف‌تر</div>
+              <div style="font-size:11.5px; color:var(--ink-2)">اگه گوشی‌ات یکم کنده، این رو روی حالت سریع بذار</div>
             </div>
-            <button class="lg-btn ghost sm" id="btnToggleFps">خاموش</button>
+            <button class="lg-btn ghost sm" id="btnToggleGlassMode">عادی (شیشه‌ای)</button>
           </div>
 
-          <div class="setting-row">
-            <div>
-              <div style="font-weight:700">موتور نمایش انیمیشن</div>
-              <div style="font-size:11.5px; color:var(--ink-2)">Lottie-Web دقیق‌ترین حالت است</div>
+          <div class="pro-drawer" id="proSettingsDrawer">
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:700">نمایشگر سرعت صفحه</div>
+                <div style="font-size:11.5px; color:var(--ink-2)">نمایش عدد زنده فریم در بالای صفحه</div>
+              </div>
+              <button class="lg-btn ghost sm" id="btnToggleFps">خاموش</button>
             </div>
-            <select class="lg-select" id="selectEngine" style="height:34px; font-size:12px">
-              <option value="native">آفلاین (Native)</option>
-              <option value="lottie">Lottie-Web</option>
-            </select>
-          </div>
 
-          <div class="setting-row">
-            <div>
-              <div style="font-weight:700">حالت اعمال تم‌های آماده</div>
-              <div style="font-size:11.5px; color:var(--ink-2)">چطور تم روی فایل‌های جدید بنشیند</div>
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:700">موتور پخش استیکر</div>
+                <div style="font-size:11.5px; color:var(--ink-2)">حالت آنلاین دقیق‌ترین نمایش رو داره</div>
+              </div>
+              <select class="lg-select" id="selectEngine" style="height:34px; font-size:12px">
+                <option value="native">موتور آفلاین</option>
+                <option value="lottie">موتور آنلاین (دقیق‌تر)</option>
+              </select>
             </div>
-            <select class="lg-select" id="selectApplyMode" style="height:34px; font-size:12px">
-              <option value="auto">طبق نوع خود قالب (پیشنهادی)</option>
-              <option value="exact">همیشه دقیق (فقط رنگ‌های تعریف‌شده)</option>
-              <option value="palette">همیشه تم کامل (تغییر کل رنگ‌ها)</option>
-            </select>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:700">نحوه نشستن تم‌ها</div>
+                <div style="font-size:11.5px; color:var(--ink-2)">چطور قالب‌ها روی استیکرها اعمال بشن</div>
+              </div>
+              <select class="lg-select" id="selectApplyMode" style="height:34px; font-size:12px">
+                <option value="auto">خودکار (پیشنهادی)</option>
+                <option value="exact">فقط رنگ‌های مشخص‌شده</option>
+                <option value="palette">عوض کردن کل رنگ‌ها</option>
+              </select>
+            </div>
           </div>
         </div>
       </section>
@@ -2410,7 +2546,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         </div>
 
         <div style="display:flex; align-items:center; gap:5px">
-          <button class="lg-btn ghost xs" id="btnDockMore">دقت</button>
+          <button class="lg-btn ghost xs" id="btnDockMore">بیشتر</button>
           <button class="lg-btn dark xs" id="btnDockApply">اعمال</button>
           <button class="icon-ghost" id="btnDockClose" style="width:28px;height:28px" aria-label="بستن" title="بستن">✕</button>
         </div>
@@ -2419,7 +2555,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
       <div class="dock-extra-row" id="dockExtraRow">
         <div style="display:flex; align-items:center; gap:8px">
           <input type="text" class="hex-mini-edit" id="dockTargetHexInput" value="#B8DC46" maxlength="7" />
-          <span style="font-size:11px; color:var(--ink-2)">بازه رنگ مشابه (ΔE): <strong class="mono" id="dockToleranceVal">10</strong></span>
+          <span style="font-size:11px; color:var(--ink-2)">شامل رنگ‌های نزدیک: <strong class="mono" id="dockToleranceVal">10</strong></span>
           <input type="range" class="aura-slider" id="dockToleranceSlider" min="1" max="45" value="10" style="flex:1" />
         </div>
         <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap" id="dockCandidates"></div>
@@ -2464,7 +2600,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         <span class="loupe-dot" id="loupeColorDot"></span>
         <span id="loupeHexText">#FFFFFF</span>
       </div>
-      <div class="loupe-match-hint" id="loupeMatchHint">TGS: --</div>
+      <div class="loupe-match-hint" id="loupeMatchHint">رنگ استیکر: --</div>
     </div>
   </div>
 
@@ -2485,7 +2621,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   <div class="modal-backdrop" id="modalAdvanced">
     <div class="modal-box">
       <div class="modal-header">
-        <span class="modal-title">ابزارهای پیشرفته رنگ</span>
+        <span class="modal-title">تنظیمات بیشتر رنگ</span>
         <button class="icon-ghost" data-close-modal="modalAdvanced" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
@@ -2496,7 +2632,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
         <div class="adv-pane active" id="adv-layers">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
-            <span style="font-size:11.5px; color:var(--ink-2)">ادغام رنگ‌های نزدیک (ΔE): <strong class="mono" id="lblClusterTol">3.0</strong></span>
+            <span style="font-size:11.5px; color:var(--ink-2)">یکی کردن رنگ‌های خیلی شبیه: <strong class="mono" id="lblClusterTol">3.0</strong></span>
             <input type="range" class="aura-slider" id="sliderClusterTol" min="0" max="20" step="0.5" value="3" style="width:120px" />
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center">
@@ -2508,19 +2644,19 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
         <div class="adv-pane" id="adv-filters">
           <div class="slider-row">
-            <div class="slider-head"><span>چرخش طیف (Hue)</span><span class="mono" id="valHue">0°</span></div>
+            <div class="slider-head"><span>تغییر کلی رنگ‌ها</span><span class="mono" id="valHue">0°</span></div>
             <input type="range" class="aura-slider" id="adjHue" min="-180" max="180" step="1" value="0" />
           </div>
           <div class="slider-row">
-            <div class="slider-head"><span>اشباع رنگ (Saturation)</span><span class="mono" id="valSat">0%</span></div>
+            <div class="slider-head"><span>پررنگی</span><span class="mono" id="valSat">0%</span></div>
             <input type="range" class="aura-slider" id="adjSat" min="-100" max="100" step="1" value="0" />
           </div>
           <div class="slider-row">
-            <div class="slider-head"><span>روشنایی (Lightness)</span><span class="mono" id="valLight">0%</span></div>
+            <div class="slider-head"><span>روشنایی</span><span class="mono" id="valLight">0%</span></div>
             <input type="range" class="aura-slider" id="adjLight" min="-80" max="80" step="1" value="0" />
           </div>
           <div class="slider-row">
-            <div class="slider-head"><span>کنتراست (Contrast)</span><span class="mono" id="valContrast">0%</span></div>
+            <div class="slider-head"><span>تضاد رنگ (کنتراست)</span><span class="mono" id="valContrast">0%</span></div>
             <input type="range" class="aura-slider" id="adjContrast" min="-80" max="80" step="1" value="0" />
           </div>
           <div style="display:flex; gap:8px; margin-top:4px">
@@ -2590,12 +2726,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             </select>
           </div>
           <div class="field-group" id="cptTolGroup">
-            <label class="field-label">دقت تطابق رنگ (ΔE)</label>
+            <label class="field-label">حساسیت تشخیص رنگ</label>
             <select class="lg-select" id="cptTolerance">
-              <option value="0">فقط همون کد دقیق (0)</option>
-              <option value="2" selected>دقیق + ضدخطای گردکردن (2)</option>
-              <option value="5">سایه‌های خیلی نزدیک (5)</option>
-              <option value="10">رنگ‌های هم‌خانواده (10)</option>
+              <option value="0">فقط عین همین رنگ</option>
+              <option value="2" selected>دقیق و امن (پیشنهادی)</option>
+              <option value="5">سایه‌های خیلی نزدیک</option>
+              <option value="10">رنگ‌های هم‌خانواده</option>
             </select>
           </div>
         </div>
@@ -2645,7 +2781,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         <div class="kf-pills-row" id="gradModalKeyframes" style="display:none"></div>
         <div class="grad-preview-lg bg-checker" id="gradModalPreview"></div>
         <div class="slider-row" id="gradModalShapeOpRow" style="display:none">
-          <div class="slider-head"><span>شفافیت کل این گرادیانت (Opacity)</span><span class="mono" id="valGradShapeOpacity">100%</span></div>
+          <div class="slider-head"><span>شفافیت کل این طیف</span><span class="mono" id="valGradShapeOpacity">100%</span></div>
           <input type="range" class="aura-slider" id="gradModalShapeOpacity" min="0" max="100" step="1" value="100" />
         </div>
         <div id="gradModalStops" style="display:flex; flex-direction:column; gap:8px"></div>
@@ -2663,8 +2799,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     <div class="modal-box">
       <div class="modal-header">
         <div>
-          <div class="modal-title">ساخت قالب از مقایسه ۲ استیکر</div>
-          <div style="font-size:11.5px; color:var(--ink-2)">اولی (اصلی) و دومی (رنگ‌شده) رو بده تا تغییر رنگ‌ها رو استخراج کنم</div>
+          <div class="modal-title">کپی رنگ از روی ۲ استیکر</div>
+          <div style="font-size:11.5px; color:var(--ink-2)">استیکر اصلی و نسخه رنگ‌شده‌ش رو بده تا برات قالبش رو بسازم</div>
         </div>
         <button class="icon-ghost" data-close-modal="modalDiffTemplate" aria-label="بستن" title="بستن">✕</button>
       </div>
@@ -2732,24 +2868,27 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             <div id="diffMappingsList" style="display:flex; flex-direction:column; gap:6px; max-height:175px; overflow-y:auto"></div>
           </div>
 
-          <!-- Template Name & Strict Exact Precision -->
-          <div id="diffSaveFields" style="display:flex; flex-direction:column; gap:9px; padding-top:4px; border-top:1px solid var(--glass-hair)">
-            <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:8px">
-              <div class="field-group">
-                <label class="field-label">نام قالب</label>
-                <input type="text" class="lg-input" id="diffTemplateName" placeholder="مثلاً: قالب ۳ رنگ من" style="height:36px; font-size:12.5px" />
+          <!-- Kid-Simple Template Name (Fine-tuning tucked away!) -->
+          <div id="diffSaveFields" style="display:flex; flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid var(--glass-hair)">
+            <div class="field-group">
+              <div style="display:flex; align-items:center; justify-content:space-between">
+                <label class="field-label">یه اسم برای این قالب بذار</label>
+                <button class="lg-btn ghost xs" id="btnDiffFineTuneToggle">تنظیمات ریز ▾</button>
               </div>
+              <input type="text" class="lg-input" id="diffTemplateName" placeholder="مثلاً: قالب اردک من" style="height:38px; font-size:13px" />
+            </div>
+            <div class="pro-drawer" id="diffFineTuneDrawer">
               <div class="field-group">
-                <label class="field-label">دقت تطابق (بقیه دست‌نخورده)</label>
-                <select class="lg-select" id="diffTemplateTolerance" style="height:36px; font-size:11.5px">
-                  <option value="0">فقط همون کد دقیق (0)</option>
-                  <option value="2" selected>دقیق و امن (ΔE ≤ 2)</option>
-                  <option value="5">سایه‌های خیلی نزدیک (5)</option>
+                <label class="field-label">حساسیت تشخیص رنگ</label>
+                <select class="lg-select" id="diffTemplateTolerance" style="height:36px; font-size:12px">
+                  <option value="0">فقط عین همین رنگ</option>
+                  <option value="2" selected>دقیق و امن (پیشنهادی)</option>
+                  <option value="5">سایه‌های خیلی نزدیک</option>
                 </select>
               </div>
             </div>
             <div style="font-size:11px; color:var(--ok); font-weight:700">
-              ✓ فقط و فقط رنگ‌های تیک‌خوردهٔ بالا عوض می‌شن و تمام رنگ‌های دیگهٔ استیکر دست‌نخورده می‌مونن.
+              ✓ فقط رنگ‌های تیک‌خورده عوض می‌شن و بقیه رنگ‌های استیکر دست‌نخورده می‌مونن.
             </div>
           </div>
         </div>
@@ -2770,22 +2909,22 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   <div class="modal-backdrop" id="modalMatchReport">
     <div class="modal-box">
       <div class="modal-header">
-        <span class="modal-title" id="matchReportTitle">گزارش تطابق قالب</span>
+        <span class="modal-title" id="matchReportTitle">چه رنگ‌هایی عوض شد؟</span>
         <button class="icon-ghost" data-close-modal="modalMatchReport" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <div class="report-summary-grid">
           <div class="report-stat-box">
             <div class="report-stat-num" id="repMatchedRules">0/0</div>
-            <div class="report-stat-lbl">قوانین منطبق</div>
+            <div class="report-stat-lbl">رنگ‌های پیداشده</div>
           </div>
           <div class="report-stat-box">
             <div class="report-stat-num" id="repMatchedLayers">0</div>
-            <div class="report-stat-lbl">لایه‌های تغییریافته</div>
+            <div class="report-stat-lbl">بخش‌های تغییریافته</div>
           </div>
           <div class="report-stat-box">
             <div class="report-stat-num" id="repMatchedShapes">0</div>
-            <div class="report-stat-lbl">شکل‌های تغییریافته</div>
+            <div class="report-stat-lbl">کل تغییرات</div>
           </div>
         </div>
         <div id="matchReportList" style="display:flex; flex-direction:column; gap:7px"></div>
@@ -2842,7 +2981,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
   <script>
 /* ============================================================================
-   TGS COLOR STUDIO v3.9.6 — MODULAR ENGINE
+   TGS COLOR STUDIO v3.9.7 — MODULAR ENGINE
    ============================================================================
    TABLE OF CONTENTS:
      MODULE 01 : Config, Constants & i18n Dictionary (FA/EN)
@@ -2867,7 +3006,7 @@ window.TGSStudio = window.TGSStudio || {};
   "use strict";
 
   const CONFIG = {
-    VERSION: "3.9.6",
+    VERSION: "3.9.7",
     CATALOG_VERSION: "3.9.6",
     STORAGE_KEYS: {
       CONCEPTS: "tgs_color_studio_concepts_v1",
@@ -7017,7 +7156,7 @@ window.TGSStudio = window.TGSStudio || {};
         hexTxt.textContent = pixel.hex;
         const top = this.findBestLottieMatches(pixel.hex, 1)[0];
         if (top) {
-          matchTxt.textContent = `TGS: ${top.hex} (${top.similarity}%)`;
+          matchTxt.textContent = `رنگ استیکر: ${top.hex}`;
         } else {
           matchTxt.textContent = "TGS: --";
         }
@@ -8112,7 +8251,7 @@ window.TGSStudio = window.TGSStudio || {};
               lottie: item.originalLottie,
               pipelineOpts,
               optimize,
-              autoFit64KB: false,
+              autoFit64KB: Boolean(optimize),
             });
             usedWorker = true;
             item.outputLottie = res.outputLottie;
@@ -8127,10 +8266,18 @@ window.TGSStudio = window.TGSStudio || {};
             const result = NS.LottieAST.applyRecolorPipeline(item.originalLottie, pipelineOpts);
             item.outputLottie = result.workingLottie;
             item.mutations = result.diffs.length;
-            const gzipBytes = await NS.TgsCodec.encodeToTgsBytes(item.outputLottie, { optimize });
-            item.outputGzip = gzipBytes;
-            item.outputBytes = gzipBytes.byteLength;
-            item.optLevel = "دقت 3";
+            if (optimize) {
+              const fit = await NS.LottieAST.autoFitTelegram64KB(item.outputLottie);
+              item.outputLottie = fit.lottie;
+              item.outputGzip = fit.gzipBytes;
+              item.outputBytes = fit.bytes;
+              item.optLevel = fit.level;
+            } else {
+              const gzipBytes = await NS.TgsCodec.encodeToTgsBytes(item.outputLottie, { optimize: false });
+              item.outputGzip = gzipBytes;
+              item.outputBytes = gzipBytes.byteLength;
+              item.optLevel = "عادی";
+            }
             item.status = "done";
           }
         } catch (err) {
@@ -8142,16 +8289,14 @@ window.TGSStudio = window.TGSStudio || {};
           progressFill.style.width = `${Math.round(((i + 1) / st.batchItems.length) * 100)}%`;
         }
         if (statusEl) {
-          statusEl.textContent = usedWorker
-            ? `⚡ پردازش پس‌زمینه (Worker): ${i + 1}/${st.batchItems.length}`
-            : `پردازش ایمن: ${i + 1}/${st.batchItems.length}`;
+          statusEl.textContent = `در حال آماده‌سازی استیکر ${i + 1} از ${st.batchItems.length}...`;
         }
       }
 
       this.usedWorkerLastRun = usedWorker;
       const heavyCount = st.batchItems.filter((b) => b.status === "done" && b.outputBytes > 64 * 1024).length;
       if (statusEl) {
-        statusEl.textContent = usedWorker ? "⚡ انجام شد با Web Worker (۱۲۰Hz)" : "✓ پردازش کامل شد";
+        statusEl.textContent = "✓ همه استیکرها آماده و بهینه شدن!";
       }
 
       NS.Bus.emit("batch:changed");
@@ -9363,9 +9508,9 @@ window.TGSStudio = window.TGSStudio || {};
       const metaTheme = $("metaThemeColor");
       if (metaTheme) metaTheme.setAttribute("content", st.theme === "dark" ? "#080a09" : "#edf0ea");
       const themeBtn = $("btnToggleTheme");
-      if (themeBtn) themeBtn.textContent = st.theme === "dark" ? "شیشه تاریک" : "کریستال روشن";
+      if (themeBtn) themeBtn.textContent = st.theme === "dark" ? "شب (تاریک)" : "روز (روشن)";
       const glassBtn = $("btnToggleGlassMode");
-      if (glassBtn) glassBtn.textContent = this.glassMode === "turbo" ? "فوق‌سریع (توربو)" : "لیکوئید ۱۲۰Hz";
+      if (glassBtn) glassBtn.textContent = this.glassMode === "turbo" ? "حالت سریع ✓" : "عادی (شیشه‌ای)";
       this._syncAmbientCaustics();
     }
 
@@ -9440,7 +9585,7 @@ window.TGSStudio = window.TGSStudio || {};
       $("eyedropperDock").classList.remove("visible");
 
       $("headerTitle").textContent = U.stripExt(fileName);
-      $("headerPrimaryLabel").textContent = "دانلود TGS";
+      $("headerPrimaryLabel").textContent = "دانلود استیکر";
       $("btnHeaderPrimary").classList.remove("dark");
       $("btnHeaderPrimary").classList.add("lime");
 
@@ -9486,6 +9631,8 @@ window.TGSStudio = window.TGSStudio || {};
       const hasChanges = diffs.length > 0 || Object.keys(st.opacityOverrides || {}).length > 0;
       $("btnSaveConceptQuick").style.display = hasChanges ? "inline-flex" : "none";
       $("btnResetAllColors").style.display = hasChanges ? "inline-flex" : "none";
+      const quickRst = $("btnStageQuickReset");
+      if (quickRst) quickRst.style.display = hasChanges ? "inline-flex" : "none";
       const repBtn = $("btnOpenMatchReport");
       if (repBtn) repBtn.style.display = st.activeConceptId ? "inline-flex" : "none";
       if (hasChanges) $("stageWhisper").classList.add("hidden");
@@ -9511,7 +9658,11 @@ window.TGSStudio = window.TGSStudio || {};
       const dot = $("heroSizeDot");
       dot.classList.remove("ok", "warn", "err");
       dot.classList.add(statusClass);
-      $("headerSubtitle").textContent = `${st.colorClusters.length} رنگ • حجم ${U.formatBytes(bytes)}`;
+      const okTag = bytes <= 64 * 1024 ? "آماده تلگرام" : "یکم سنگین";
+      $("headerSubtitle").textContent = `${st.colorClusters.length} رنگ • ${U.formatBytes(bytes)} (${okTag})`;
+
+      const heavyBanner = $("stageHeavyBanner");
+      if (heavyBanner) heavyBanner.classList.toggle("visible", bytes > 64 * 1024);
 
       this.renderInspectorSpecs();
     }
@@ -9718,9 +9869,12 @@ window.TGSStudio = window.TGSStudio || {};
     }
 
     _syncActiveConceptCard() {
+      const activeId = NS.Store.state.activeConceptId;
+      document.querySelectorAll(".duck-quick-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.duckCpt === activeId);
+      });
       const container = $("quickConceptsContainer");
       if (!container) return;
-      const activeId = NS.Store.state.activeConceptId;
       container.querySelectorAll(".theme-card-v39").forEach((card) => {
         const isAct = card.getAttribute("data-cpt-id") === activeId;
         const wasAct = card.classList.contains("active");
@@ -10657,18 +10811,18 @@ window.TGSStudio = window.TGSStudio || {};
         }
         if (detail) {
           detail.textContent = st.isFileProtocol
-            ? "ذخیره‌سازی فعال است. توجه: اگر نام فایل HTML را عوض کنی یا جابجایش کنی، دکمه «ذخیره فایل با تم‌های من» همه تم‌ها را داخل خود فایل نگه می‌دارد."
-            : "تمام قالب‌ها و تم‌ها به‌صورت خودکار در حافظه دائمی مرورگر (LocalStorage + IndexedDB) ذخیره می‌شن و با بستن برنامه پاک نمی‌شن.";
+            ? "ذخیره‌سازی فعاله. اگه فایل رو جابجا می‌کنی، دکمه «ذخیره برنامه با تم‌های من» همه تم‌هات رو داخلش نگه می‌داره."
+            : "همه قالب‌ها و تم‌های تو خودکار ذخیره می‌شن و با بستن صفحه پاک نمی‌شن ✓";
         }
         if (banner) banner.classList.remove("visible");
       } else {
         if (badge) {
           badge.className = "storage-pill-warn";
-          badge.textContent = "حالت فایل موقت ⚠";
+          badge.textContent = "ذخیره موقت ⚠";
         }
         const msg = st.isOpaqueOrigin
-          ? "فایل مستقیماً از فایل‌منیجر/تلگرام (content://) باز شده و اندروید اجازه ذخیره دائمی روی این حالت نمی‌ده. یا لینک وب (GitHub Pages) رو باز کن، یا دکمه «ذخیره فایل با تم‌های من (.html)» رو بزن تا تم‌ها داخل خود فایل حک بشن."
-          : "مرورگر در این حالت اجازه ذخیره دائمی نداده. برای حفظ تم‌ها پس از بستن فایل، دکمه «ذخیره فایل با تم‌های من (.html)» رو بزن یا از لینک وب استفاده کن.";
+          ? "چون فایل رو مستقیم از پوشه گوشی باز کردی، ممکنه با بستن صفحه تم‌هات نَـمونه. بهتره از لینک سایت بازش کنی یا دکمه «ذخیره برنامه با تم‌های من» رو بزنی."
+          : "در این حالت مرورگر اجازه ذخیره دائمی نداده؛ برای حفظ تم‌ها دکمه «ذخیره برنامه با تم‌های من» رو بزن یا از لینک سایت استفاده کن.";
         if (detail) detail.textContent = msg;
         if (warnText) warnText.textContent = msg;
         if (banner) banner.classList.add("visible");
@@ -10779,6 +10933,14 @@ window.TGSStudio = window.TGSStudio || {};
       });
       $("btnRedo").addEventListener("click", () => {
         if (NS.Store.redo()) this.toast("جلو رفتن انجام شد", "info", 1300);
+      });
+
+      $("btnStageQuickReset").addEventListener("click", () => {
+        $("btnResetAllColors")?.click();
+      });
+
+      $("btnStageLightenNow").addEventListener("click", () => {
+        $("btnOptimizeNow")?.click();
       });
 
       $("btnStageExtrasToggle").addEventListener("click", () => {
@@ -10916,6 +11078,19 @@ window.TGSStudio = window.TGSStudio || {};
           });
         });
       }
+
+      document.querySelectorAll(".duck-quick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cptId = btn.dataset.duckCpt;
+          if (!cptId) return;
+          if (!NS.Store.state.originalLottie) {
+            this.toast("اول فایل اردک زردت رو انتخاب کن تا این رنگ روش بشینه 🦆", "info", 2800);
+            $("fileInputSingle").click();
+            return;
+          }
+          NS.Concepts.applyToStudio(cptId, "auto");
+        });
+      });
 
       const qcBox = $("quickConceptsContainer");
       if (qcBox) {
@@ -11169,6 +11344,12 @@ window.TGSStudio = window.TGSStudio || {};
         this._applyThemeAndGlass();
       });
 
+      $("btnMoreExportProToggle")?.addEventListener("click", () => {
+        $("moreExportProDrawer")?.classList.toggle("open");
+      });
+      $("btnProSettingsToggle")?.addEventListener("click", () => {
+        $("proSettingsDrawer")?.classList.toggle("open");
+      });
       $("btnToggleFps").addEventListener("click", () => this.fpsMeter.toggle());
 
       $("selectEngine").addEventListener("change", (e) => {
@@ -11723,6 +11904,9 @@ window.TGSStudio = window.TGSStudio || {};
         this.runComparison();
       });
 
+      $("btnDiffFineTuneToggle")?.addEventListener("click", () => {
+        $("diffFineTuneDrawer")?.classList.toggle("open");
+      });
       $("diffTemplateTolerance").addEventListener("change", () => this._checkDiffCollisions());
       $("btnDiffFixCollisions").addEventListener("click", () => {
         const tol = Number($("diffTemplateTolerance").value ?? 2);
@@ -11843,8 +12027,8 @@ window.TGSStudio = window.TGSStudio || {};
           $("diffVerdictTitle").textContent = "✓ دو استیکر یکی هستند — اما رنگ‌هاشون یکسانه!";
           $("diffVerdictSub").textContent = "هیچ تفاوت رنگی بین فایل اول و دوم پیدا نشد.";
         } else {
-          $("diffVerdictTitle").textContent = "✓ این دو استیکر یکی هستند و فقط رنگاشون فرق می‌کنه!";
-          $("diffVerdictSub").textContent = `${res.mappings.length} تغییر رنگ دقیق پیدا شد — آماده ساخت قالب برای اعمال روی هر فایلی.`;
+          $("diffVerdictTitle").textContent = "✓ ایول! این دوتا یکی‌ان — فقط رنگاشون فرق می‌کنه";
+          $("diffVerdictSub").textContent = `این ${res.mappings.length} رنگ عوض شده؛ اسم بذار و ذخیره‌ش کن تا روی بقیه هم بزنی.`;
         }
       } else if (res.status === "partial") {
         $("diffVerdictTitle").textContent = "⚠ ساختار خیلی شبیهه (تفاوت جزئی در لایه‌ها)";
@@ -12327,7 +12511,7 @@ window.TGSStudio = window.TGSStudio || {};
     }
 
     render(report) {
-      $("matchReportTitle").textContent = `گزارش تطابق: ${report.conceptName}`;
+      $("matchReportTitle").textContent = `چه رنگ‌هایی عوض شد؟ (${report.conceptName})`;
       $("repMatchedRules").textContent =
         report.mode === "palette" ? "کل پالت" : `${report.matchedRuleCount}/${report.totalRuleCount}`;
       $("repMatchedLayers").textContent =
@@ -12362,8 +12546,8 @@ window.TGSStudio = window.TGSStudio || {};
             `;
           }
           const nearInfo = r.closestHex
-            ? `نزدیک‌ترین: ${r.closestHex} (ΔE=${r.closestDeltaE})`
-            : "رنگی در فایل نیست";
+            ? `نزدیک‌ترین رنگ توی این استیکر: ${r.closestHex}`
+            : "رنگی توی این فایل نیست";
           return `
             <div class="report-row missed" style="flex-direction:column; align-items:stretch; gap:6px">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
@@ -12373,13 +12557,13 @@ window.TGSStudio = window.TGSStudio || {};
                   <span style="color:var(--ink-3)">➔</span>
                   <span class="diff-swatch-sm" style="background:${r.target}"></span>
                 </div>
-                <span class="storage-pill-warn">✕ در فایل نبود</span>
+                <span class="storage-pill-warn">توی این استیکر نبود</span>
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11px; color:var(--ink-2)">
-                <span class="mono">${U.escapeHtml(nearInfo)}</span>
+                <span>${U.escapeHtml(nearInfo)}</span>
                 ${
                   r.closestHex
-                    ? `<button class="lg-btn ghost xs js-rep-apply-nearest" data-src="${r.closestHex}" data-dst="${r.target}">اعمال روی نزدیک‌ترین</button>`
+                    ? `<button class="lg-btn ghost xs js-rep-apply-nearest" data-src="${r.closestHex}" data-dst="${r.target}">بزن روی نزدیک‌ترین رنگش</button>`
                     : ""
                 }
               </div>
