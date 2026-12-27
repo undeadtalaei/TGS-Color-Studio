@@ -4,6 +4,22 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [3.9.5] — 2026-12-27
+### Fixed
+- **Bottom Navigation Bar Tap Fix:** Resolved pointer-capture retargeting bug in `_bindDraggableLiquidDock()` so single taps switch tabs instantaneously on mobile & desktop while preserving elastic finger-drag gliding and keyboard navigation.
+- **New File Load State Reset:** Loading a new `.tgs` file now cleanly resets Before/After split view state and button styling.
+- **Eyedropper Close Cleanup:** Closing the floating Eyedropper dock now clears row selection highlight cleanly.
+- **View Switch Scroll Reset:** Switching tabs now smoothly resets vertical scroll to the top so the stage is immediately visible.
+
+### Performance & Polish (120Hz)
+- **Eliminated Redundant DOM Rebuilds:** `recomputePipeline()` now updates active template cards in O(1) (`_syncActiveConceptCard`) instead of rebuilding all 100 SVGs on every color edit, and renders the Layer Tree lazily only when the Advanced modal is open.
+- **Event Delegation on 100-Template Gallery:** Replaced 100 individual click closures with a single delegated listener.
+- **0% Idle GPU in Batch Compare:** Added dirty-frame tracking to `BatchCompareUI` when paused, plus direct finger/mouse drag right on the comparison preview canvas.
+- **1-Tap Live Template Try-On:** Tapping any of the 100 templates when no sticker is loaded now auto-loads the matching demo sticker and applies the theme immediately.
+- **UI & Accessibility Polish:** Added floating zoom-reset chip (`100% ↺`), click-to-copy hex codes, toast stack cap (max 2), desktop-only hover elevation (`@media (hover: hover)`), `aria-label` on close buttons, and `prefers-reduced-motion` support.
+
+---
+
 ## [3.9.0] — 2026-12-27
 ### Added
 - **100 Curated Ready-Made Templates:** Expanded the built-in template catalog to **100 themes** across 10 curated categories with automatic catalog migration that preserves all user-created templates.

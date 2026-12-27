@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v3.9 — 120Hz Liquid Glass</title>
+  <title>TGS Color Studio v3.9.5 — 120Hz Liquid Glass</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -1024,7 +1024,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   align-items: center;
   gap: 4px;
   box-shadow: var(--shadow-dock);
-  touch-action: pan-y;
+  touch-action: none;
   contain: layout style;
 }
 
@@ -1856,6 +1856,111 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 }
 .theme-strip-sm span { flex: 1; }
 
+
+/* ==========================================================================
+   v3.9.5 POLISH — CRISP HOVER ELEVATION, ZOOM CHIP, ACCESSIBILITY & MOTION
+   ========================================================================== */
+.nav-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.stage-zoom-chip {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 16;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(18, 22, 18, 0.78);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform var(--spring-css), opacity 140ms ease;
+}
+.stage-zoom-chip.visible { display: inline-flex; animation: fadeUp 160ms ease-out; }
+.stage-zoom-chip:active { transform: scale(0.92); }
+
+.color-code-main {
+  cursor: copy;
+  border-radius: 6px;
+  padding: 1px 4px;
+  margin-inline-start: -4px;
+  transition: background 120ms ease;
+}
+.color-code-main:active { background: var(--lime-soft); }
+
+.batch-cmp-stage { cursor: ew-resize; }
+.batch-cmp-stage:active .batch-cmp-knob { transform: translate(-50%, -50%) scale(1.1); }
+
+/* Subtle bottom fade mask on 100-template scroll container */
+.concepts-scroll-box {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+  padding-bottom: 14px;
+}
+
+/* Refined focus ring for keyboard accessibility */
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* Desktop-only crisp optical hover feedback (zero sticky hover on mobile touch!) */
+@media (hover: hover) {
+  .lg-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+  }
+  .icon-ghost:hover:not(:disabled) {
+    background: var(--glass-soft);
+    color: var(--ink);
+  }
+  .color-row:hover:not(.selected) {
+    background: var(--glass-soft);
+  }
+  .theme-card-v39:hover:not(.active) {
+    background: var(--glass-hover);
+    border-color: var(--glass-border);
+    transform: translateY(-1px);
+  }
+  .theme-card:hover:not(.active) {
+    background: var(--glass-hover);
+    border-color: var(--glass-border);
+  }
+  .guide-goal-card:hover,
+  .diff-launch-card:hover {
+    transform: translateY(-1px);
+    background: var(--glass-hover);
+  }
+  .profile-pill:hover:not(.active) {
+    background: var(--glass-strong);
+    color: var(--ink);
+  }
+  .nav-pill-btn:hover:not(.active) {
+    color: var(--ink);
+  }
+  .color-code-main:hover {
+    background: var(--glass-soft);
+  }
+}
+
+/* Respect OS reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1941,6 +2046,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
               </div>
 
               <div class="viewport-area mode-eyedropper" id="viewportArea">
+                <button class="stage-zoom-chip" id="btnStageZoomReset" title="برگرداندن بزرگنمایی به ۱۰۰٪" aria-label="ریست بزرگنمایی">100% ↺</button>
                 <div class="canvas-frame-wrapper bg-checker" id="canvasFrameWrapper">
                   <canvas id="mainStageCanvas" class="stage-canvas" width="512" height="512"></canvas>
 
@@ -2306,7 +2412,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
         <div style="display:flex; align-items:center; gap:5px">
           <button class="lg-btn ghost xs" id="btnDockMore">دقت</button>
           <button class="lg-btn dark xs" id="btnDockApply">اعمال</button>
-          <button class="icon-ghost" id="btnDockClose" style="width:28px;height:28px">✕</button>
+          <button class="icon-ghost" id="btnDockClose" style="width:28px;height:28px" aria-label="بستن" title="بستن">✕</button>
         </div>
       </div>
 
@@ -2370,7 +2476,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <div class="modal-title">الان می‌خوای چیکار کنی؟</div>
           <div style="font-size:11.5px; color:var(--ink-2)">یکی رو انتخاب کن تا قدم‌به‌قدم و دقیق نشونت بدم</div>
         </div>
-        <button class="icon-ghost" data-close-modal="modalGuide">✕</button>
+        <button class="icon-ghost" data-close-modal="modalGuide" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body" id="guideGoalsContainer"></div>
     </div>
@@ -2380,7 +2486,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title">ابزارهای پیشرفته رنگ</span>
-        <button class="icon-ghost" data-close-modal="modalAdvanced">✕</button>
+        <button class="icon-ghost" data-close-modal="modalAdvanced" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <div style="display:flex; gap:6px">
@@ -2434,7 +2540,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title">استیکرهای نمونه برای تست</span>
-        <button class="icon-ghost" data-close-modal="modalDemo">✕</button>
+        <button class="icon-ghost" data-close-modal="modalDemo" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <button class="guide-goal-card js-load-demo" data-demo="prism">
@@ -2466,7 +2572,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title" id="modalConceptTitle">ذخیره به عنوان تم آماده</span>
-        <button class="icon-ghost" data-close-modal="modalConcept">✕</button>
+        <button class="icon-ghost" data-close-modal="modalConcept" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <input type="hidden" id="cptEditId" value="" />
@@ -2533,7 +2639,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title">ویرایش رنگ‌های گرادیانت</span>
-        <button class="icon-ghost" data-close-modal="modalGradient">✕</button>
+        <button class="icon-ghost" data-close-modal="modalGradient" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <div class="kf-pills-row" id="gradModalKeyframes" style="display:none"></div>
@@ -2560,7 +2666,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <div class="modal-title">ساخت قالب از مقایسه ۲ استیکر</div>
           <div style="font-size:11.5px; color:var(--ink-2)">اولی (اصلی) و دومی (رنگ‌شده) رو بده تا تغییر رنگ‌ها رو استخراج کنم</div>
         </div>
-        <button class="icon-ghost" data-close-modal="modalDiffTemplate">✕</button>
+        <button class="icon-ghost" data-close-modal="modalDiffTemplate" aria-label="بستن" title="بستن">✕</button>
       </div>
 
       <div class="modal-body">
@@ -2665,7 +2771,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title" id="matchReportTitle">گزارش تطابق قالب</span>
-        <button class="icon-ghost" data-close-modal="modalMatchReport">✕</button>
+        <button class="icon-ghost" data-close-modal="modalMatchReport" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <div class="report-summary-grid">
@@ -2698,7 +2804,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <span class="modal-title mono" id="batchCmpTitle" style="font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">sticker.tgs</span>
           <span class="size-pill-ok" id="batchCmpSizeBadge">-- KB</span>
         </div>
-        <button class="icon-ghost" data-close-modal="modalBatchCompare">✕</button>
+        <button class="icon-ghost" data-close-modal="modalBatchCompare" aria-label="بستن" title="بستن">✕</button>
       </div>
       <div class="modal-body">
         <div class="batch-cmp-stage bg-checker">
@@ -2736,7 +2842,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 
   <script>
 /* ============================================================================
-   TGS COLOR STUDIO v3.9.0 — MODULAR ENGINE
+   TGS COLOR STUDIO v3.9.5 — MODULAR ENGINE
    ============================================================================
    TABLE OF CONTENTS:
      MODULE 01 : Config, Constants & i18n Dictionary (FA/EN)
@@ -2761,7 +2867,7 @@ window.TGSStudio = window.TGSStudio || {};
   "use strict";
 
   const CONFIG = {
-    VERSION: "3.9.0",
+    VERSION: "3.9.5",
     CATALOG_VERSION: "3.9.0",
     STORAGE_KEYS: {
       CONCEPTS: "tgs_color_studio_concepts_v1",
@@ -6541,7 +6647,7 @@ window.TGSStudio = window.TGSStudio || {};
         const st = NS.Store.state;
         if (!st.workingLottie) return;
         // Ignore interactions on floating UI controls inside viewport
-        if (e.target.closest(".eyedropper-dock, .empty-overlay, .split-handle, .stage-mini-tools, .stage-bg-dots, .zoom-chip")) return;
+        if (e.target.closest(".eyedropper-dock, .empty-overlay, .split-handle, .stage-zoom-chip, .stage-mini-tools, .stage-bg-dots, .zoom-chip")) return;
 
         this._pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
 
@@ -6762,6 +6868,12 @@ window.TGSStudio = window.TGSStudio || {};
       const st = NS.Store.state;
       if (!this.frameWrapper) return;
       this.frameWrapper.style.transform = `translate3d(${st.panX}px, ${st.panY}px, 0) scale(${st.zoom})`;
+      const chip = document.getElementById("btnStageZoomReset");
+      if (chip) {
+        const moved = Math.abs(st.zoom - 1) > 0.03 || Math.abs(st.panX) > 4 || Math.abs(st.panY) > 4;
+        chip.classList.toggle("visible", moved && Boolean(st.workingLottie));
+        if (moved) chip.textContent = `${Math.round(st.zoom * 100)}% ↺`;
+      }
     }
 
     setTool(tool) {
@@ -8930,8 +9042,12 @@ window.TGSStudio = window.TGSStudio || {};
       if (!nav) return;
 
       let dragging = false;
+      let captured = false;
+      let activePointerId = null;
       let startX = 0;
+      let startY = 0;
       let moved = false;
+      let pressedView = null;
       let activeDragView = null;
       let navRect = null;
       let btnMetrics = [];
@@ -8946,33 +9062,60 @@ window.TGSStudio = window.TGSStudio || {};
             left: r.left - navRect.left - 5,
             width: r.width,
             center: r.left + r.width * 0.5,
+            rawLeft: r.left,
+            rawRight: r.right,
           };
         });
+      };
+
+      const findViewAtX = (clientX) => {
+        if (!btnMetrics.length) return null;
+        for (const m of btnMetrics) {
+          if (clientX >= m.rawLeft && clientX <= m.rawRight) return m.view;
+        }
+        let closest = btnMetrics[0];
+        let minDist = Infinity;
+        for (const m of btnMetrics) {
+          const d = Math.abs(clientX - m.center);
+          if (d < minDist) { minDist = d; closest = m; }
+        }
+        return closest.view;
       };
 
       nav.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         measureButtons();
         dragging = true;
+        captured = false;
+        activePointerId = e.pointerId;
         moved = false;
         startX = e.clientX;
+        startY = e.clientY;
+        const hitBtn = e.target.closest(".nav-pill-btn");
+        pressedView = hitBtn?.dataset.view || findViewAtX(e.clientX);
         activeDragView = NS.Store.state.activeView;
-        try { nav.setPointerCapture(e.pointerId); } catch (_) {}
 
         // Subtle tactile liquid lift immediately on touch
         const cur = btnMetrics.find((m) => m.view === activeDragView);
         if (cur && this.navLens) {
           this.navLens.setWidth(cur.width);
-          this.navLens.moveTo(cur.left, 1.055);
+          this.navLens.moveTo(cur.left, 1.045);
         }
       });
 
       nav.addEventListener("pointermove", (e) => {
-        if (!dragging || !btnMetrics.length || !this.navLens) return;
-        if (Math.abs(e.clientX - startX) > 7) moved = true;
+        if (!dragging || e.pointerId !== activePointerId || !btnMetrics.length || !this.navLens) return;
+        const dx = Math.abs(e.clientX - startX);
+        const dy = Math.abs(e.clientY - startY);
+        if (!moved && dx > 10 && dx > dy) {
+          moved = true;
+          try {
+            nav.setPointerCapture(e.pointerId);
+            captured = true;
+          } catch (_) {}
+        }
         if (!moved) return;
 
-        // Find closest tab under fingertip & let liquid lens glide under finger!
         let closest = btnMetrics[0];
         let minDist = Infinity;
         for (const m of btnMetrics) {
@@ -8996,26 +9139,48 @@ window.TGSStudio = window.TGSStudio || {};
         }
       });
 
-      const endDrag = (e) => {
-        if (!dragging) return;
+      const endDrag = (e, isCancel = false) => {
+        if (!dragging || e.pointerId !== activePointerId) return;
         dragging = false;
-        try { nav.releasePointerCapture(e.pointerId); } catch (_) {}
+        activePointerId = null;
+        if (captured) {
+          captured = false;
+          try { nav.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        if (isCancel) {
+          this.switchView(NS.Store.state.activeView);
+          return;
+        }
 
         if (moved && activeDragView) {
           this.switchView(activeDragView);
         } else {
-          // Regular tap on button
-          const hit = e.target.closest(".nav-pill-btn");
-          if (hit && hit.dataset.view) {
-            this.switchView(hit.dataset.view);
+          // Instant 1-tap switching! Works 100% reliably on mobile & desktop!
+          const targetView = pressedView || findViewAtX(e.clientX);
+          if (targetView) {
+            if (targetView !== NS.Store.state.activeView && typeof navigator.vibrate === "function") {
+              try { navigator.vibrate(5); } catch (_) {}
+            }
+            this.switchView(targetView);
           } else {
             this._syncNavLens(false);
           }
         }
       };
 
-      nav.addEventListener("pointerup", endDrag);
-      nav.addEventListener("pointercancel", endDrag);
+      nav.addEventListener("pointerup", (e) => endDrag(e, false));
+      nav.addEventListener("pointercancel", (e) => endDrag(e, true));
+
+      nav.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const btn = e.target.closest(".nav-pill-btn");
+          if (btn?.dataset.view) {
+            e.preventDefault();
+            this.switchView(btn.dataset.view);
+          }
+        }
+      });
     }
 
     _syncNavLens(instant = false) {
@@ -9086,6 +9251,9 @@ window.TGSStudio = window.TGSStudio || {};
 
     toast(message, type = "info", duration = 2400) {
       const container = $("toastContainer");
+      while (container.children.length >= 2) {
+        container.firstElementChild?.remove();
+      }
       const el = document.createElement("div");
       el.className = `toast-item ${type}`;
       el.innerHTML = `<span class="toast-dot"></span><span>${U.escapeHtml(message)}</span>`;
@@ -9161,6 +9329,9 @@ window.TGSStudio = window.TGSStudio || {};
       $("timelineScrubber").value = 0;
       $("iconPlayPause").innerHTML = ICON_PAUSE;
 
+      NS.Viewport.setSplit(false);
+      $("btnToggleSplit").classList.remove("dark");
+      $("btnToggleSplit").classList.add("ghost");
       NS.Viewport.resetView();
       this.recomputePipeline(true);
       if (NS.Guide) NS.Guide.refresh();
@@ -9202,8 +9373,10 @@ window.TGSStudio = window.TGSStudio || {};
       this._syncAmbientCaustics();
       this._syncAdjustmentInputs();
       this.renderPalettePanel();
-      this.renderLayerTree();
-      this.renderQuickConcepts();
+      if ($("modalAdvanced")?.classList.contains("open")) {
+        this.renderLayerTree();
+      }
+      this._syncActiveConceptCard();
       this._debouncedSizeEstimate();
       if (NS.Guide) NS.Guide.refresh();
     }
@@ -9401,6 +9574,44 @@ window.TGSStudio = window.TGSStudio || {};
           this.recomputePipeline(false);
         });
       });
+
+      container.querySelectorAll(".js-color-code").forEach((el) => {
+        el.title = "لمس برای کپی کد رنگ";
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const code = el.textContent.trim();
+          navigator.clipboard?.writeText(code).catch(() => {});
+          this.toast(`کد رنگ کپی شد: ${code}`, "info", 1400);
+        });
+      });
+
+      container.querySelectorAll(".color-row").forEach((row) => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest("input, label, button, .js-color-code")) return;
+          const hex = row.getAttribute("data-cluster-hex");
+          st.selectedClusterHex = hex;
+          container.querySelectorAll(".color-row").forEach((r) => r.classList.toggle("selected", r === row));
+          const picker = row.querySelector(".js-cluster-picker");
+          if (picker) picker.click();
+        });
+      });
+    }
+
+    _syncActiveConceptCard() {
+      const container = $("quickConceptsContainer");
+      if (!container) return;
+      const activeId = NS.Store.state.activeConceptId;
+      container.querySelectorAll(".theme-card-v39").forEach((card) => {
+        const isAct = card.getAttribute("data-cpt-id") === activeId;
+        const wasAct = card.classList.contains("active");
+        if (isAct !== wasAct) {
+          card.classList.toggle("active", isAct);
+          const tag = card.querySelector(".soft-tag");
+          if (tag) {
+            tag.textContent = isAct ? "فعال ✓" : (card.dataset.defaultTag || "تم کامل");
+          }
+        }
+      });
     }
 
     _renderConceptVisual(c, compact = false) {
@@ -9563,7 +9774,7 @@ window.TGSStudio = window.TGSStudio || {};
             : `<div class="theme-strip-sm">${(c.palette || []).map((h) => `<span style="background:${h}"></span>`).join("")}</div>`;
 
           return `
-            <div class="theme-card-v39 ${active ? "active" : ""}" data-cpt-id="${c.id}">
+            <div class="theme-card-v39 ${active ? "active" : ""}" data-cpt-id="${c.id}" data-default-tag="${U.escapeHtml(typeLabel)}">
               <div class="theme-sample-thumb">${this._renderThemeSampleSvg(c, shape)}</div>
               <div class="theme-card-body">
                 <div class="theme-card-meta">
@@ -9579,16 +9790,6 @@ window.TGSStudio = window.TGSStudio || {};
           `;
         })
         .join("");
-
-      container.querySelectorAll(".theme-card-v39").forEach((card) => {
-        card.addEventListener("click", () => {
-          if (!NS.Store.state.originalLottie) {
-            this.toast("اول یک استیکر باز کن تا تم روش اعمال بشه", "warn");
-            return;
-          }
-          NS.Concepts.applyToStudio(card.getAttribute("data-cpt-id"), $("selectApplyMode").value);
-        });
-      });
     }
 
     renderConceptManageList() {
@@ -10275,6 +10476,8 @@ window.TGSStudio = window.TGSStudio || {};
         p.classList.toggle("active", p.id === `view-${viewName}`);
       });
       $("eyedropperDock").classList.remove("visible");
+      const scroller = $("mainScroll");
+      if (scroller) scroller.scrollTop = 0;
       this._syncNavLens(false);
       if (viewName === "studio") {
         NS.Renderer.markDirty();
@@ -10458,6 +10661,7 @@ window.TGSStudio = window.TGSStudio || {};
         $("toolEyedropper").classList.remove("dark");
       });
       $("lblZoomPct").addEventListener("click", () => NS.Viewport.resetView());
+      $("btnStageZoomReset").addEventListener("click", (e) => { e.stopPropagation(); NS.Viewport.resetView(); });
 
       document.querySelectorAll(".bg-dot").forEach((dot) => {
         dot.addEventListener("click", () => {
@@ -10540,7 +10744,9 @@ window.TGSStudio = window.TGSStudio || {};
 
       $("btnDockClose").addEventListener("click", () => {
         NS.Store.state.pickedPixel = null;
+        NS.Store.state.selectedClusterHex = null;
         $("eyedropperDock").classList.remove("visible");
+        document.querySelectorAll("#paletteListContainer .color-row.selected").forEach((r) => r.classList.remove("selected"));
       });
     }
 
@@ -10569,7 +10775,30 @@ window.TGSStudio = window.TGSStudio || {};
         });
       }
 
-      $("btnOpenAdvanced").addEventListener("click", () => this.openModal("modalAdvanced"));
+      const qcBox = $("quickConceptsContainer");
+      if (qcBox) {
+        qcBox.addEventListener("click", (e) => {
+          const card = e.target.closest(".theme-card-v39");
+          if (!card) return;
+          const cptId = card.getAttribute("data-cpt-id");
+          if (!cptId) return;
+          if (!NS.Store.state.originalLottie) {
+            const shapeKey = NS.Store.state.conceptPreviewShape === "ghost"
+              ? "mascot"
+              : NS.Store.state.conceptPreviewShape === "emblem"
+              ? "emblem"
+              : "prism";
+            const demo = NS.Demos.loadByKey(shapeKey);
+            if (demo) this.loadLottieDocument(demo.name, demo.lottie);
+          }
+          NS.Concepts.applyToStudio(cptId, $("selectApplyMode").value);
+        });
+      }
+
+      $("btnOpenAdvanced").addEventListener("click", () => {
+        this.renderLayerTree();
+        this.openModal("modalAdvanced");
+      });
       $("btnOpenMatchReport").addEventListener("click", () => NS.MatchReport && NS.MatchReport.open());
       $("btnSaveConceptQuick").addEventListener("click", () => this.openConceptModal(null, true));
       $("btnQuickNewConcept").addEventListener("click", () => this.openConceptModal(null, true));
@@ -11657,6 +11886,9 @@ window.TGSStudio = window.TGSStudio || {};
 
     _injectManifestAndIcons() {
       if (location.protocol !== "https:" && location.protocol !== "http:") return;
+      const hasManifest = Boolean(document.querySelector('link[rel="manifest"]'));
+      const hasAppleIcon = Boolean(document.querySelector('link[rel="apple-touch-icon"]'));
+      if (hasManifest && hasAppleIcon) return;
       try {
         const iconUrl = this._generateIconDataUrl();
         if (iconUrl && !document.querySelector('link[rel="apple-touch-icon"]')) {
@@ -11760,6 +11992,8 @@ window.TGSStudio = window.TGSStudio || {};
       this._outCv.width = 512;
       this._outCv.height = 512;
       this._outCtx = this._outCv.getContext("2d");
+      this._lastFrameKey = -1;
+      this._dirty = true;
     }
 
     init() {
@@ -11767,8 +12001,38 @@ window.TGSStudio = window.TGSStudio || {};
       if (slider) {
         slider.addEventListener("input", (e) => {
           this.splitPos = Number(e.target.value) / 100;
-          this._renderOnce();
+          this._dirty = true;
+          this._renderOnce(true);
         });
+      }
+      const stage = document.querySelector(".batch-cmp-stage");
+      if (stage) {
+        let draggingCmp = false;
+        const updateFromClientX = (clientX) => {
+          const rect = stage.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const ratio = U.clamp((clientX - rect.left) / rect.width, 0.04, 0.96);
+          this.splitPos = ratio;
+          if (slider) slider.value = Math.round(ratio * 100);
+          this._dirty = true;
+          this._renderOnce(true);
+        };
+        stage.addEventListener("pointerdown", (e) => {
+          draggingCmp = true;
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+          updateFromClientX(e.clientX);
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (!draggingCmp) return;
+          updateFromClientX(e.clientX);
+        });
+        const stopCmpDrag = (e) => {
+          if (!draggingCmp) return;
+          draggingCmp = false;
+          try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        stage.addEventListener("pointerup", stopCmpDrag);
+        stage.addEventListener("pointercancel", stopCmpDrag);
       }
       const playBtn = $("btnBatchCmpPlay");
       if (playBtn) {
@@ -11834,17 +12098,24 @@ window.TGSStudio = window.TGSStudio || {};
       this.itemId = null;
     }
 
-    _renderOnce() {
+    _renderOnce(forceComposite = false) {
       const item = NS.Store.state.batchItems.find((b) => b.id === this.itemId);
       const cv = $("batchCmpCanvas");
       if (!item || !item.outputLottie || !cv) return;
+      const frameKey = Math.round(this.frame * 2);
+      const needFrame = frameKey !== this._lastFrameKey;
+      if (!needFrame && !forceComposite && !this._dirty) return;
+
+      if (needFrame) {
+        this._lastFrameKey = frameKey;
+        const ip = Number(item.originalLottie.ip) || 0;
+        const f = ip + this.frame;
+        NS.Renderer.native.renderFrame(this._origCtx, item.originalLottie, f, 512, 512);
+        NS.Renderer.native.renderFrame(this._outCtx, item.outputLottie, f, 512, 512);
+      }
+
+      this._dirty = false;
       const ctx = cv.getContext("2d");
-      const ip = Number(item.originalLottie.ip) || 0;
-      const f = ip + this.frame;
-
-      NS.Renderer.native.renderFrame(this._origCtx, item.originalLottie, f, 512, 512);
-      NS.Renderer.native.renderFrame(this._outCtx, item.outputLottie, f, 512, 512);
-
       const splitX = Math.round(512 * U.clamp(this.splitPos, 0.02, 0.98));
       ctx.clearRect(0, 0, 512, 512);
 
@@ -11868,6 +12139,8 @@ window.TGSStudio = window.TGSStudio || {};
 
     _startLoop() {
       if (this._rafId !== null) cancelAnimationFrame(this._rafId);
+      this._lastFrameKey = -1;
+      this._dirty = true;
       this._lastTick = performance.now();
       const tick = (now) => {
         if (!this.itemId || !$("modalBatchCompare").classList.contains("open")) {
@@ -11878,8 +12151,10 @@ window.TGSStudio = window.TGSStudio || {};
         this._lastTick = now;
         if (this.playing && this.totalFrames > 1) {
           this.frame = (this.frame + dt * this.fps) % this.totalFrames;
+          this._renderOnce(false);
+        } else if (this._dirty) {
+          this._renderOnce(true);
         }
-        this._renderOnce();
         this._rafId = requestAnimationFrame(tick);
       };
       this._rafId = requestAnimationFrame(tick);
