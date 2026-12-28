@@ -1,7 +1,7 @@
 {
   "name": "TGS Color Studio",
   "short_name": "TGS Studio",
-  "description": "120Hz Liquid Glass Telegram Animated Sticker (.tgs) Studio v4.6.0 — Smart Pack Detection, Protected Color Locks, Pack Grid & Web Worker Batch",
+  "description": "120Hz Liquid Glass Telegram Animated Sticker (.tgs) Studio v4.6.1 — Smart Pack Detection, Protected Color Locks, Pack Grid & Web Worker Batch",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

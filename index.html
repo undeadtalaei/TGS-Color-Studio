@@ -1019,6 +1019,55 @@
   color: var(--lime-hi);
 }
 
+
+
+.tma-publish-bar {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.tma-publish-bar.visible {
+  display: flex;
+  animation: bannerSlideIn 280ms var(--ease-spring) both;
+}
+.tma-publish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.tma-publish-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.18);
+  overflow: hidden;
+}
+.tma-publish-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--lime);
+  transform-origin: right center;
+  transform: scaleX(var(--p, 0));
+  transition: transform 220ms var(--ease-fast);
+}
+.tma-publish-link {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lime-ink);
+  text-decoration: none;
+}
+[data-theme="dark"] .tma-publish-link {
+  color: var(--lime-hi);
+}
+
 </style>
 </head>
 <body>
@@ -1350,6 +1399,20 @@
 <span style="font-size:11px; color:var(--ink-2)" id="batchHealthSub"></span>
 </div>
 <button class="lg-btn lime xs" id="btnBatchOptimizeHeavy" style="display:none">سبک کردن فایل‌های سنگین</button>
+</div>
+<div class="tma-publish-bar" id="tmaPublishBar" aria-live="polite">
+  <div class="tma-publish-head">
+    <span id="tmaPublishStatus">آماده انتشار در تلگرام</span>
+    <span class="mono" id="tmaPublishPct">0%</span>
+  </div>
+  <div class="tma-publish-track"><div class="tma-publish-fill" id="tmaPublishFill" style="--p:0"></div></div>
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
+    <span style="font-size:11px; color:var(--ink-2)" id="tmaPublishHint">با اتصال سرور ربات، کل پک مستقیم توی تلگرام ساخته می‌شه.</span>
+    <div id="tmaPublishResult" style="display:none; align-items:center; gap:6px">
+      <a class="tma-publish-link" id="tmaPublishUrl" href="#" target="_blank" rel="noopener">➕ افزودن پک به تلگرام</a>
+      <button type="button" class="lg-btn ghost xs" id="btnCopyPublishedPackUrl">کپی لینک</button>
+    </div>
+  </div>
 </div>
 <div class="batch-grid-cards" id="batchGrid" style="display:flex; flex-direction:column; gap:10px"></div>
 </section>
@@ -12785,6 +12848,28 @@ class TelegramMiniAppBridge {
       });
     }
   }
+  _setPublishProgress(pct, statusText, resultUrl = "") {
+    const bar = $("tmaPublishBar");
+    const fill = $("tmaPublishFill");
+    const stEl = $("tmaPublishStatus");
+    const pctEl = $("tmaPublishPct");
+    const resBox = $("tmaPublishResult");
+    const linkEl = $("tmaPublishUrl");
+    if (!bar) return;
+    bar.classList.add("visible");
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    if (fill) fill.style.setProperty("--p", String(clamped / 100));
+    if (stEl) stEl.textContent = statusText;
+    if (pctEl) pctEl.textContent = `${clamped}%`;
+    if (resBox && linkEl) {
+      if (resultUrl) {
+        linkEl.href = resultUrl;
+        resBox.style.display = "inline-flex";
+      } else {
+        resBox.style.display = "none";
+      }
+    }
+  }
   async publishPackToBot() {
     if (!this.apiBase || !this.tg || !this.tg.initData) {
       NS.UI.toast("برای انتشار خودکار پک، از داخل ربات تلگرام باز کن", "warn", 3200);
@@ -12798,18 +12883,24 @@ class TelegramMiniAppBridge {
       return;
     }
     const title = (this.activePackSession?.title || "TGS Studio Pack") + " (Recolored)";
-    const stickerType = this.activePackSession?.stickerType || "regular";
+    const stickerType = this.activePackSession?.stickerType === "custom_emoji" ? "custom_emoji" : "regular";
     const emojis = this.activePackSession?.emojis || [];
     try {
       this.tg.MainButton?.showProgress?.(true);
+      this._setPublishProgress(4, `در حال آماده‌سازی ${ready.length} استیکر...`);
       let createdName = null;
+      let finalUrl = "";
       const CHUNK = 4;
+      const totalChunks = Math.ceil(ready.length / CHUNK);
       for (let i = 0; i < ready.length; i += CHUNK) {
+        const chunkIdx = Math.floor(i / CHUNK) + 1;
+        const isLast = chunkIdx === totalChunks;
         const slice = ready.slice(i, i + CHUNK);
         const fd = new FormData();
         fd.append("title", title);
         fd.append("sticker_type", stickerType);
         if (createdName) fd.append("set_name", createdName);
+        if (isLast) fd.append("notify", "1");
         slice.forEach((item, idx) => {
           const blob = new Blob([item.outputGzip], { type: "application/x-tgsticker" });
           fd.append("files", blob, item.name || `sticker_${i + idx + 1}.tgs`);
@@ -12820,19 +12911,34 @@ class TelegramMiniAppBridge {
           headers: { Authorization: `tma ${this.tg.initData}` },
           body: fd,
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => null);
+          throw new Error(errJson?.error || `HTTP ${res.status}`);
+        }
         const data = await res.json();
         if (data.set_name) createdName = data.set_name;
+        if (data.url) finalUrl = data.url;
+        const doneSoFar = Math.min(ready.length, i + slice.length);
+        this._setPublishProgress((doneSoFar / ready.length) * 100, `ارسال ${doneSoFar} از ${ready.length} استیکر...`);
       }
       this.tg.MainButton?.hideProgress?.();
       NS.Haptics.notify("success");
       if (createdName) {
-        const url = `https://t.me/addstickers/${createdName}`;
+        const url = finalUrl || (stickerType === "custom_emoji" ? `https://t.me/addemoji/${createdName}` : `https://t.me/addstickers/${createdName}`);
+        this._setPublishProgress(100, "پک جدیدت در تلگرام ساخته شد ✓", url);
+        const copyBtn = $("btnCopyPublishedPackUrl");
+        if (copyBtn) {
+          copyBtn.onclick = async () => {
+            try { await navigator.clipboard.writeText(url); } catch (_) {}
+            NS.UI.toast("لینک پک کپی شد ✓", "success");
+          };
+        }
         NS.UI.toast("پک جدیدت توی تلگرام ساخته شد! 🎉", "success", 3600);
         if (typeof this.tg.openTelegramLink === "function") this.tg.openTelegramLink(url);
       }
     } catch (err) {
       this.tg.MainButton?.hideProgress?.();
+      this._setPublishProgress(0, `خطا در انتشار: ${err.message}`);
       NS.Haptics.notify("error");
       NS.UI.toast(`خطا در انتشار پک: ${err.message}`, "error", 4200);
     }
