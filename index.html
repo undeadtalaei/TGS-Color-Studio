@@ -534,7 +534,7 @@
 .swatch-orig-tiny {
   animation: chipPopIn 260ms var(--ease-elastic) both;
 }
-#stageViewport.stage-pulse {
+#viewportArea.stage-pulse {
   animation: stageApplyPulse 340ms var(--ease-spring);
 }
 @keyframes stageApplyPulse {
@@ -600,6 +600,336 @@
   }
 }
 
+
+
+/* ============================================================================
+   v4.5.0 — IN-PLACE GLASS COLOR PICKER + LIVE TELEGRAM CHAT MOCKUP (DAY/NIGHT)
+   100% GPU transform & opacity, zero native Android popups, zero scroll lag
+   ============================================================================ */
+
+/* 1. Telegram Chat Mockup Preview (Pure CSS + Inline SVG Pattern) */
+.canvas-frame-wrapper.bg-tg-day {
+  background-color: #c9ddb2;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 224, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 82% 78%, rgba(154, 198, 134, 0.55) 0%, transparent 58%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%235a7d4c' stroke-opacity='0.14' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='18' r='5'/%3E%3Cpath d='M52 14l4 8-8 2z'/%3E%3Cpath d='M78 24c3-4 8-4 8 1 0 4-6 8-8 10-2-2-8-6-8-10 0-5 5-5 8-1z'/%3E%3Cpath d='M16 62l6-4 6 4-2 7h-8z'/%3E%3Ccircle cx='60' cy='62' r='6'/%3E%3Cpath d='M58 62l2 2 4-4'/%3E%3Cpath d='M82 78l4-8 4 8h-8z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 96px 96px;
+}
+.canvas-frame-wrapper.bg-tg-night {
+  background-color: #0e1621;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(34, 158, 217, 0.14) 0%, transparent 54%),
+    radial-gradient(circle at 82% 82%, rgba(92, 118, 178, 0.14) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%2388b4dc' stroke-opacity='0.11' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='18' r='5'/%3E%3Cpath d='M52 14l4 8-8 2z'/%3E%3Cpath d='M78 24c3-4 8-4 8 1 0 4-6 8-8 10-2-2-8-6-8-10 0-5 5-5 8-1z'/%3E%3Cpath d='M16 62l6-4 6 4-2 7h-8z'/%3E%3Ccircle cx='60' cy='62' r='6'/%3E%3Cpath d='M58 62l2 2 4-4'/%3E%3Cpath d='M82 78l4-8 4 8h-8z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 96px 96px;
+}
+.canvas-frame-wrapper.bg-tg-day .stage-canvas,
+.canvas-frame-wrapper.bg-tg-night .stage-canvas {
+  transform: scale(0.74) translate3d(-4%, 6%, 0);
+  transition: transform 340ms var(--ease-spring);
+}
+.stage-canvas {
+  transition: transform 320ms var(--ease-spring);
+}
+
+.tg-chat-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 12px 10px;
+}
+.canvas-frame-wrapper.bg-tg-day .tg-chat-overlay,
+.canvas-frame-wrapper.bg-tg-night .tg-chat-overlay {
+  display: flex;
+  animation: tgOverlayIn 340ms var(--ease-spring) both;
+}
+.canvas-frame-wrapper.is-empty .tg-chat-overlay {
+  display: none !important;
+}
+.canvas-frame-wrapper.split-active .tg-chat-overlay {
+  opacity: 0.28;
+  transition: opacity 200ms ease;
+}
+@keyframes tgOverlayIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.tg-incoming-bubble {
+  align-self: flex-end;
+  max-width: 78%;
+  padding: 7px 11px 6px;
+  border-radius: 15px 15px 15px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.canvas-frame-wrapper.bg-tg-day .tg-incoming-bubble {
+  background: rgba(255, 255, 255, 0.96);
+  color: #161c18;
+}
+.canvas-frame-wrapper.bg-tg-night .tg-incoming-bubble {
+  background: rgba(24, 37, 51, 0.95);
+  color: #eef5fc;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.tg-bubble-time {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  opacity: 0.56;
+  white-space: nowrap;
+}
+
+.tg-sticker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  direction: ltr;
+}
+.tg-reaction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+.canvas-frame-wrapper.bg-tg-day .tg-reaction-pill {
+  background: rgba(255, 255, 255, 0.88);
+  color: #1d281f;
+}
+.canvas-frame-wrapper.bg-tg-night .tg-reaction-pill {
+  background: rgba(24, 37, 51, 0.86);
+  color: #eaf3fb;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.tg-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.canvas-frame-wrapper.bg-tg-day .tg-time-pill {
+  background: rgba(45, 76, 48, 0.58);
+}
+.canvas-frame-wrapper.bg-tg-night .tg-time-pill {
+  background: rgba(10, 16, 24, 0.68);
+}
+.tg-ticks {
+  color: #7ee38f;
+  font-size: 10.5px;
+  letter-spacing: -2px;
+}
+
+.bg-dot-tg-day {
+  background: linear-gradient(135deg, #d7e8c4 0%, #86b97c 100%);
+}
+.bg-dot-tg-night {
+  background: linear-gradient(135deg, #17283b 0%, #0b121b 100%);
+}
+#btnToggleTgPreview.tg-active {
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-color: transparent;
+}
+
+/* 2. In-Place Liquid Glass Color Picker (Replaces clunky OS color popup!) */
+.color-row-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.inline-cp-panel {
+  margin-top: 6px;
+  margin-bottom: 4px;
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: inlineCpOpen 320ms var(--ease-spring) both;
+  transform-origin: top center;
+  contain: layout style;
+}
+.inline-cp-panel.no-anim { animation: none !important; }
+.inline-cp-panel.in-dock {
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: none;
+  background: var(--glass-soft);
+}
+@keyframes inlineCpOpen {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.inline-cp-sv-pad {
+  position: relative;
+  width: 100%;
+  height: 126px;
+  border-radius: 15px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  background-image:
+    linear-gradient(to top, #000000 0%, transparent 100%),
+    linear-gradient(to right, #ffffff 0%, transparent 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.inline-cp-panel.in-dock .inline-cp-sv-pad {
+  height: 104px;
+}
+.inline-cp-sv-thumb {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: left, top;
+}
+
+.inline-cp-hue-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+}
+.inline-cp-preview-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.16);
+}
+.inline-cp-hue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  background: linear-gradient(90deg, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.inline-cp-hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid rgba(17, 20, 17, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+.inline-cp-hue-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid rgba(17, 20, 17, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+.inline-cp-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.inline-cp-sw {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 200ms var(--ease-elastic);
+}
+.inline-cp-sw:active {
+  transform: scale(0.84);
+}
+.inline-cp-sw.active {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+  transform: scale(1.08);
+}
+
+.inline-cp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inline-cp-hex {
+  height: 32px;
+  width: 98px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-hair);
+  background: var(--glass-soft);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  direction: ltr;
+  outline: none;
+}
+.inline-cp-hex:focus {
+  border-color: var(--ink);
+  background: var(--glass-strong);
+}
+
+/* Keep native #dockTargetPicker accessible in DOM without opening OS dialog on tap */
+.dock-target-orb {
+  cursor: pointer;
+}
+#dockTargetPicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inline-cp-panel,
+  .canvas-frame-wrapper.bg-tg-day .tg-chat-overlay,
+  .canvas-frame-wrapper.bg-tg-night .tg-chat-overlay {
+    animation-duration: 0.01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -660,8 +990,18 @@
 </div>
 <div class="viewport-area mode-eyedropper" id="viewportArea">
 <button class="stage-zoom-chip" id="btnStageZoomReset" title="برگرداندن بزرگنمایی به ۱۰۰٪" aria-label="ریست بزرگنمایی">100% ↺</button>
-<div class="canvas-frame-wrapper bg-checker" id="canvasFrameWrapper">
+<div class="canvas-frame-wrapper bg-checker is-empty" id="canvasFrameWrapper">
 <canvas id="mainStageCanvas" class="stage-canvas" width="512" height="512"></canvas>
+<div class="tg-chat-overlay" id="tgChatOverlay" aria-hidden="true">
+  <div class="tg-incoming-bubble">
+    <span>وای این استیکر چقدر خفن شده! 😍</span>
+    <span class="tg-bubble-time">21:39</span>
+  </div>
+  <div class="tg-sticker-footer">
+    <span class="tg-reaction-pill">🔥 2</span>
+    <span class="tg-time-pill"><span>21:40</span><span class="tg-ticks">✓✓</span></span>
+  </div>
+</div>
 <div class="split-labels" id="splitLabels">
 <span class="split-badge">قبل</span>
 <span class="split-badge">بعد</span>
@@ -692,6 +1032,7 @@
 </button>
 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center">
 <button class="lg-btn ghost sm" id="btnToggleSplit">قبل / بعد</button>
+<button class="lg-btn ghost sm" id="btnToggleTgPreview" title="پیش‌نمایش در چت تلگرام (روز و شب)">💬 چت تلگرام</button>
 <button class="lg-btn ghost sm" id="btnUndo" disabled>برگشت</button>
 <button class="lg-btn ghost sm" id="btnStageQuickReset" style="display:none" title="برگشت به رنگ‌های اولیه">اولیه ↺</button>
 </div>
@@ -705,7 +1046,8 @@
 <div class="bg-dots-row">
 <button class="bg-dot bg-checker active" data-bg="checker" title="شفاف"></button>
 <button class="bg-dot" data-bg="#ffffff" style="background:#ffffff" title="سفید"></button>
-<button class="bg-dot" data-bg="#0e1621" style="background:#0e1621" title="تلگرام"></button>
+<button class="bg-dot bg-dot-tg-day" data-bg="tg-day" title="چت تلگرام (روز)"></button>
+<button class="bg-dot bg-dot-tg-night" data-bg="tg-night" title="چت تلگرام (شب)"></button>
 <button class="bg-dot" data-bg="#111311" style="background:#111311" title="مشکی"></button>
 </div>
 </div>
@@ -1029,9 +1371,9 @@
 <div class="swatch-orb-fill" id="dockPickedSwatch"></div>
 </div>
 <span style="font-size:14px; color:var(--ink-3)">➔</span>
-<div class="swatch-orb" style="width:36px;height:36px" title="لمس برای انتخاب رنگ جدید">
+<div class="swatch-orb dock-target-orb" id="dockTargetOrb" role="button" tabindex="0" style="width:36px;height:36px" title="لمس برای باز کردن انتخابگر رنگ درجا">
 <div class="swatch-orb-fill" id="dockTargetSwatch"></div>
-<input type="color" class="swatch-orb-input" id="dockTargetPicker" value="#B8DC46"  aria-label="انتخاب رنگ جایگزین"/>
+<input type="color" class="swatch-orb-input" id="dockTargetPicker" value="#B8DC46" aria-label="انتخاب رنگ جایگزین"/>
 </div>
 <span class="mono" style="font-size:12px; font-weight:700" id="dockPickedHex">#000000</span>
 </div>
@@ -1041,6 +1383,7 @@
 <button class="icon-ghost" id="btnDockClose" style="width:28px;height:28px" aria-label="بستن" title="بستن">✕</button>
 </div>
 </div>
+<div id="dockInlinePickerSlot"></div>
 <div class="dock-extra-row" id="dockExtraRow">
 <div style="display:flex; align-items:center; gap:8px">
 <input type="text" class="hex-mini-edit" id="dockTargetHexInput" value="#B8DC46" maxlength="7"  aria-label="کد HEX رنگ جایگزین"/>
@@ -3062,6 +3405,95 @@ mutateLayers(asset.layers, `assets[${ai}]`);
 }
 return { workingLottie: working, diffs };
 }
+
+function collectColorSlots(lottie) {
+const slots = [];
+if (!lottie) return slots;
+function visitColorProp(prop) {
+if (!prop || prop.k == null) return;
+if (Array.isArray(prop.k) && prop.k.length > 0 && typeof prop.k[0] === "object" && prop.k[0] !== null) {
+for (let ki = 0; ki < prop.k.length; ki++) {
+const kf = prop.k[ki];
+if (!kf || typeof kf !== "object") continue;
+if (isColorArray(kf.s)) {
+const c = CM.lottieToRgb(kf.s);
+slots.push({ kind: "arr", arr: kf.s, idx: 0, r: c.r, g: c.g, b: c.b, was255: c.was255 });
+}
+if (isColorArray(kf.e)) {
+const c = CM.lottieToRgb(kf.e);
+slots.push({ kind: "arr", arr: kf.e, idx: 0, r: c.r, g: c.g, b: c.b, was255: c.was255 });
+}
+}
+} else if (isColorArray(prop.k)) {
+const c = CM.lottieToRgb(prop.k);
+slots.push({ kind: "arr", arr: prop.k, idx: 0, r: c.r, g: c.g, b: c.b, was255: c.was255 });
+}
+}
+function visitGradArr(arr, stopCount) {
+if (!Array.isArray(arr) || stopCount <= 0) return;
+const safeCount = Math.min(stopCount, Math.floor(arr.length / 4));
+for (let s = 0; s < safeCount; s++) {
+const idx = s * 4 + 1;
+const c = CM.lottieToRgb([arr[idx], arr[idx + 1], arr[idx + 2]]);
+slots.push({ kind: "arr", arr, idx, r: c.r, g: c.g, b: c.b, was255: c.was255 });
+}
+}
+function visitGradProp(gObj) {
+if (!gObj || !gObj.k) return;
+const stopCount = Number(gObj.p) || 0;
+const prop = gObj.k;
+if (Array.isArray(prop.k) && prop.k.length > 0 && typeof prop.k[0] === "object" && prop.k[0] !== null) {
+for (let ki = 0; ki < prop.k.length; ki++) {
+const kf = prop.k[ki];
+if (!kf || typeof kf !== "object") continue;
+if (Array.isArray(kf.s)) visitGradArr(kf.s, stopCount);
+if (Array.isArray(kf.e)) visitGradArr(kf.e, stopCount);
+}
+} else if (Array.isArray(prop.k)) {
+visitGradArr(prop.k, stopCount);
+}
+}
+function visitShapes(items) {
+if (!Array.isArray(items)) return;
+for (let i = 0; i < items.length; i++) {
+const it = items[i];
+if (!it || typeof it !== "object") continue;
+if (it.ty === "gr" && Array.isArray(it.it)) visitShapes(it.it);
+else if ((it.ty === "fl" || it.ty === "st") && it.c) visitColorProp(it.c);
+else if ((it.ty === "gf" || it.ty === "gs") && it.g) visitGradProp(it.g);
+}
+}
+function visitLayers(layers) {
+if (!Array.isArray(layers)) return;
+for (let li = 0; li < layers.length; li++) {
+const l = layers[li];
+if (!l || typeof l !== "object") continue;
+if (l.ty === 1 && typeof l.sc === "string" && CM.isValidHex(l.sc)) {
+const c = CM.hexToRgb(l.sc);
+slots.push({ kind: "solid", obj: l, r: c.r, g: c.g, b: c.b, was255: false });
+}
+if (Array.isArray(l.shapes)) visitShapes(l.shapes);
+if (Array.isArray(l.ef)) {
+for (let ei = 0; ei < l.ef.length; ei++) {
+const eff = l.ef[ei];
+if (!eff || !Array.isArray(eff.ef)) continue;
+for (let pi = 0; pi < eff.ef.length; pi++) {
+const p = eff.ef[pi];
+if (p && p.ty === 2 && p.v) visitColorProp(p.v);
+}
+}
+}
+}
+}
+visitLayers(lottie.layers);
+if (Array.isArray(lottie.assets)) {
+for (let ai = 0; ai < lottie.assets.length; ai++) {
+if (lottie.assets[ai] && Array.isArray(lottie.assets[ai].layers)) visitLayers(lottie.assets[ai].layers);
+}
+}
+return slots;
+}
+
 function validateTelegramSpec(lottie, estimatedBytes = 0) {
 if (!lottie) return [];
 const spec = NS.Config.TELEGRAM_SPEC;
@@ -3689,6 +4121,7 @@ scanLottie,
 clusterColors,
 buildSmartPaletteLookup,
 applyRecolorPipeline,
+collectColorSlots,
 validateTelegramSpec,
 optimizeForTelegram,
 autoFitTelegram64KB,
@@ -7456,6 +7889,12 @@ this._lastLockPopHex = null;
 this._lastSwatchPopHex = null;
 this._themeSvgCache = new Map();
 this._showAllConcepts = false;
+this._openRowPickerHex = null;
+this._openRowPickerAnimated = false;
+this._dockPickerOpen = false;
+this._morphRaf = null;
+this._morphPairs = null;
+this._stageBgMode = "checker";
 }
 init() {
 this._loadGlassPref();
@@ -7940,6 +8379,7 @@ st.astStats = scan.stats;
 st.colorClusters = NS.LottieAST.clusterColors(st.colorNodes, st.clusterTolerance);
 st.detectedPack = NS.LottieAST.detectStickerProfile(st.originalLottie, st.colorNodes, st.layerTree);
 $("emptyStageOverlay").classList.add("hidden");
+$("canvasFrameWrapper")?.classList.remove("is-empty");
 $("stageBar").classList.remove("hidden");
 $("stageWhisper").classList.remove("hidden");
 $("paletteFootBar").style.display = "flex";
@@ -7961,9 +8401,107 @@ this.recomputePipeline(true);
 NS.Renderer.wakeLoop();
 if (NS.Guide) NS.Guide.refresh();
 }
-recomputePipeline(rebuildOrig = false) {
+_cancelColorMorph(snapFinal = false) {
+if (this._morphRaf !== null) {
+cancelAnimationFrame(this._morphRaf);
+this._morphRaf = null;
+}
+if (snapFinal && this._morphPairs) {
+for (let i = 0; i < this._morphPairs.length; i++) {
+const p = this._morphPairs[i];
+if (p.kind === "solid") {
+p.obj.sc = CM.rgbToHex(p.tr, p.tg, p.tb);
+} else {
+const div = p.was255 ? 1 : 255;
+p.arr[p.idx] = p.tr / div;
+p.arr[p.idx + 1] = p.tg / div;
+p.arr[p.idx + 2] = p.tb / div;
+}
+}
+}
+this._morphPairs = null;
+}
+_startColorMorph(prevLottie, nextLottie, rebuildOrig = false) {
+const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduced || !prevLottie || !nextLottie || prevLottie === nextLottie) return false;
+const oldSlots = NS.LottieAST.collectColorSlots(prevLottie);
+const newSlots = NS.LottieAST.collectColorSlots(nextLottie);
+if (!oldSlots.length || oldSlots.length !== newSlots.length) return false;
+const pairs = [];
+for (let i = 0; i < newSlots.length; i++) {
+const a = oldSlots[i];
+const b = newSlots[i];
+if (a.kind !== b.kind) continue;
+if (Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 2) continue;
+pairs.push({
+kind: b.kind,
+arr: b.arr,
+idx: b.idx,
+obj: b.obj,
+was255: b.was255,
+fr2: a.r * a.r,
+fg2: a.g * a.g,
+fb2: a.b * a.b,
+tr2: b.r * b.r,
+tg2: b.g * b.g,
+tb2: b.b * b.b,
+tr: b.r,
+tg: b.g,
+tb: b.b,
+});
+}
+if (!pairs.length) return false;
+this._morphPairs = pairs;
+const st = NS.Store.state;
+const duration = 340;
+const t0 = performance.now();
+NS.Renderer.setFastDragMode(true);
+const applyLerp = (u) => {
+const inv = 1 - u;
+for (let i = 0; i < pairs.length; i++) {
+const p = pairs[i];
+const r = Math.sqrt(p.fr2 * inv + p.tr2 * u);
+const g = Math.sqrt(p.fg2 * inv + p.tg2 * u);
+const b = Math.sqrt(p.fb2 * inv + p.tb2 * u);
+if (p.kind === "solid") {
+p.obj.sc = CM.rgbToHex(Math.round(r), Math.round(g), Math.round(b));
+} else {
+const div = p.was255 ? 1 : 255;
+p.arr[p.idx] = r / div;
+p.arr[p.idx + 1] = g / div;
+p.arr[p.idx + 2] = b / div;
+}
+}
+NS.Renderer.markDirty();
+NS.Renderer.renderCurrentFrame(true);
+};
+applyLerp(0);
+const step = (now) => {
+const raw = Math.min(1, (now - t0) / duration);
+const eased = 1 - Math.pow(1 - raw, 3);
+if (raw >= 1) {
+this._morphRaf = null;
+this._cancelColorMorph(true);
+NS.Renderer.setFastDragMode(false);
+if (st.engine === "lottie") {
+NS.Renderer.rebuildLottieWebInstances(rebuildOrig);
+} else {
+NS.Renderer.markDirty();
+}
+NS.Renderer.renderCurrentFrame(true);
+return;
+}
+applyLerp(eased);
+this._morphRaf = requestAnimationFrame(step);
+};
+this._morphRaf = requestAnimationFrame(step);
+return true;
+}
+recomputePipeline(rebuildOrig = false, opts = {}) {
 const st = NS.Store.state;
 if (!st.originalLottie) return;
+const prevWorking = !rebuildOrig && opts && opts.morph ? st.workingLottie : null;
+this._cancelColorMorph(false);
 NS.Renderer.setFastDragMode(false);
 const { workingLottie, diffs } = NS.LottieAST.applyRecolorPipeline(st.originalLottie, {
 preScanned: { colorNodes: st.colorNodes },
@@ -7977,12 +8515,15 @@ hiddenLayers: st.hiddenLayers,
 });
 st.workingLottie = workingLottie;
 st.mutationDiffs = diffs;
+const didMorph = prevWorking ? this._startColorMorph(prevWorking, workingLottie, rebuildOrig) : false;
+if (!didMorph) {
 if (st.engine === "lottie") {
 NS.Renderer.rebuildLottieWebInstances(rebuildOrig);
 } else {
 NS.Renderer.markDirty();
 }
 NS.Renderer.renderCurrentFrame(true);
+}
 const hasChanges = diffs.length > 0 || Object.keys(st.opacityOverrides || {}).length > 0;
 $("btnSaveConceptQuick").style.display = hasChanges ? "inline-flex" : "none";
 $("btnResetAllColors").style.display = hasChanges ? "inline-flex" : "none";
@@ -8018,7 +8559,7 @@ if (heavyBanner) heavyBanner.classList.toggle("visible", bytes > 64 * 1024);
 this.renderInspectorSpecs();
 }
 pulseStage() {
-const vp = $("stageViewport");
+const vp = $("viewportArea");
 if (!vp) return;
 vp.classList.remove("stage-pulse");
 void vp.offsetWidth;
@@ -8055,6 +8596,7 @@ const diff = st.mutationDiffs.find((d) => d.path === firstNode.path);
 return diff ? diff.after : cluster.hex;
 }
 _scheduleLiveColorDrag(src, target, tolerance) {
+this._cancelColorMorph(false);
 this._pendingLiveDrag = { src, target, tolerance };
 if (this._liveDragRaf !== null) return;
 this._liveDragRaf = requestAnimationFrame(() => {
@@ -8211,6 +8753,196 @@ recsBox.classList.remove("visible");
 }
 }
 }
+
+_hexToHsv(hex) {
+const rgb = CM.hexToRgb(hex);
+const r = rgb.r / 255, g = rgb.g / 255, b = rgb.b / 255;
+const max = Math.max(r, g, b), min = Math.min(r, g, b);
+const d = max - min;
+let h = 0;
+if (d !== 0) {
+if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+else if (max === g) h = ((b - r) / d + 2) * 60;
+else h = ((r - g) / d + 4) * 60;
+}
+const s = max === 0 ? 0 : d / max;
+return { h: Math.round(h) % 360, s, v: max };
+}
+_hsvToHex(h, s, v) {
+const hh = ((h % 360) + 360) % 360;
+const c = v * s;
+const x = c * (1 - Math.abs(((hh / 60) % 2) - 1));
+const m = v - c;
+let r = 0, g = 0, b = 0;
+if (hh < 60) { r = c; g = x; }
+else if (hh < 120) { r = x; g = c; }
+else if (hh < 180) { g = c; b = x; }
+else if (hh < 240) { g = x; b = c; }
+else if (hh < 300) { r = x; b = c; }
+else { r = c; b = x; }
+return CM.rgbToHex(Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255));
+}
+_mountInlineColorPicker(hostEl, opts) {
+if (!hostEl) return;
+const SWATCHES = [
+"#FF3B30", "#FF5D1F", "#FF9500", "#FFD527",
+"#B8DC46", "#34C759", "#00C7BE", "#1DD6D6",
+"#007AFF", "#5856D6", "#AF52DE", "#FF2D55",
+"#FF94DE", "#FFFFFF", "#8E8E93", "#111318"
+];
+let curHex = CM.normalizeHex(opts.initialHex || "#B8DC46");
+let hsv = this._hexToHsv(curHex);
+const panel = document.createElement("div");
+panel.className = `inline-cp-panel ${opts.inDock ? "in-dock" : ""} ${opts.noAnim ? "no-anim" : ""}`;
+panel.innerHTML = `
+  <div class="inline-cp-sv-pad">
+    <div class="inline-cp-sv-thumb"></div>
+  </div>
+  <div class="inline-cp-hue-wrap">
+    <div class="inline-cp-preview-dot"></div>
+    <input type="range" class="inline-cp-hue-slider" min="0" max="359" step="1" value="${hsv.h}" aria-label="انتخاب طیف رنگ" />
+  </div>
+  <div class="inline-cp-swatches">
+    ${SWATCHES.map((sw) => `<button type="button" class="inline-cp-sw ${sw === curHex ? "active" : ""}" data-sw="${sw}" style="background:${sw}" aria-label="${sw}"></button>`).join("")}
+  </div>
+  <div class="inline-cp-foot">
+    <input type="text" class="inline-cp-hex" value="${curHex}" maxlength="7" aria-label="کد رنگ هگز" />
+    <div style="display:flex; align-items:center; gap:6px">
+      ${opts.onReset ? '<button type="button" class="lg-btn ghost xs js-icp-reset">اولیه ↺</button>' : ""}
+      <button type="button" class="lg-btn dark xs js-icp-done">تایید ✓</button>
+    </div>
+  </div>
+`;
+hostEl.innerHTML = "";
+hostEl.appendChild(panel);
+const svPad = panel.querySelector(".inline-cp-sv-pad");
+const svThumb = panel.querySelector(".inline-cp-sv-thumb");
+const hueSlider = panel.querySelector(".inline-cp-hue-slider");
+const prevDot = panel.querySelector(".inline-cp-preview-dot");
+const hexIn = panel.querySelector(".inline-cp-hex");
+const syncVisuals = (hex) => {
+curHex = CM.normalizeHex(hex);
+svPad.style.backgroundColor = `hsl(${hsv.h}, 100%, 50%)`;
+svThumb.style.left = `${(hsv.s * 100).toFixed(1)}%`;
+svThumb.style.top = `${((1 - hsv.v) * 100).toFixed(1)}%`;
+svThumb.style.backgroundColor = curHex;
+prevDot.style.background = curHex;
+hueSlider.value = String(hsv.h);
+if (document.activeElement !== hexIn) hexIn.value = curHex;
+panel.querySelectorAll(".inline-cp-sw").forEach((b) => {
+b.classList.toggle("active", b.dataset.sw === curHex);
+});
+};
+syncVisuals(curHex);
+let dragActive = false;
+let dragPid = null;
+const updateFromPad = (clientX, clientY, commit) => {
+const rect = svPad.getBoundingClientRect();
+const s = U.clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+const v = U.clamp(1 - (clientY - rect.top) / Math.max(1, rect.height), 0, 1);
+hsv.s = s;
+hsv.v = v;
+const nextHex = this._hsvToHex(hsv.h, hsv.s, hsv.v);
+syncVisuals(nextHex);
+if (opts.onLive) opts.onLive(nextHex);
+if (commit && opts.onCommit) opts.onCommit(nextHex);
+};
+svPad.addEventListener("pointerdown", (e) => {
+e.stopPropagation();
+dragActive = true;
+dragPid = e.pointerId;
+try { svPad.setPointerCapture(dragPid); } catch (_) {}
+updateFromPad(e.clientX, e.clientY, false);
+});
+svPad.addEventListener("pointermove", (e) => {
+if (!dragActive || e.pointerId !== dragPid) return;
+e.stopPropagation();
+updateFromPad(e.clientX, e.clientY, false);
+});
+const endPad = (e) => {
+if (!dragActive || e.pointerId !== dragPid) return;
+dragActive = false;
+try { svPad.releasePointerCapture(dragPid); } catch (_) {}
+dragPid = null;
+if (opts.onCommit) opts.onCommit(curHex);
+};
+svPad.addEventListener("pointerup", endPad);
+svPad.addEventListener("pointercancel", endPad);
+hueSlider.addEventListener("input", (e) => {
+e.stopPropagation();
+hsv.h = Number(e.target.value) || 0;
+if (hsv.s < 0.08 && hsv.v > 0.15) hsv.s = 0.72;
+const nextHex = this._hsvToHex(hsv.h, hsv.s, hsv.v);
+syncVisuals(nextHex);
+if (opts.onLive) opts.onLive(nextHex);
+});
+hueSlider.addEventListener("change", () => {
+if (opts.onCommit) opts.onCommit(curHex);
+});
+panel.querySelectorAll(".inline-cp-sw").forEach((swBtn) => {
+swBtn.addEventListener("click", (e) => {
+e.stopPropagation();
+const nextHex = swBtn.dataset.sw;
+hsv = this._hexToHsv(nextHex);
+syncVisuals(nextHex);
+if (opts.onLive) opts.onLive(nextHex);
+if (opts.onCommit) opts.onCommit(nextHex);
+});
+});
+hexIn.addEventListener("input", (e) => {
+e.stopPropagation();
+const raw = e.target.value.trim();
+if (CM.isValidHex(raw)) {
+const nextHex = CM.normalizeHex(raw);
+hsv = this._hexToHsv(nextHex);
+syncVisuals(nextHex);
+if (opts.onLive) opts.onLive(nextHex);
+}
+});
+hexIn.addEventListener("change", () => {
+if (opts.onCommit) opts.onCommit(curHex);
+});
+const rstBtn = panel.querySelector(".js-icp-reset");
+if (rstBtn && opts.onReset) {
+rstBtn.addEventListener("click", (e) => {
+e.stopPropagation();
+opts.onReset();
+});
+}
+panel.querySelector(".js-icp-done").addEventListener("click", (e) => {
+e.stopPropagation();
+if (opts.onDone) opts.onDone(curHex);
+});
+panel.addEventListener("click", (e) => e.stopPropagation());
+}
+setStageBackground(bg) {
+this._stageBgMode = bg || "checker";
+const wrap = $("canvasFrameWrapper");
+if (!wrap) return;
+wrap.classList.remove("bg-checker", "bg-tg-day", "bg-tg-night");
+if (bg === "checker") {
+wrap.classList.add("bg-checker");
+wrap.style.background = "";
+} else if (bg === "tg-day") {
+wrap.classList.add("bg-tg-day");
+wrap.style.background = "";
+} else if (bg === "tg-night") {
+wrap.classList.add("bg-tg-night");
+wrap.style.background = "";
+} else {
+wrap.style.background = bg;
+}
+document.querySelectorAll(".bg-dot").forEach((d) => {
+d.classList.toggle("active", d.dataset.bg === bg);
+});
+const tgBtn = $("btnToggleTgPreview");
+if (tgBtn) {
+const isTg = bg === "tg-day" || bg === "tg-night";
+tgBtn.classList.toggle("tg-active", isTg);
+tgBtn.textContent = bg === "tg-day" ? "☀️ تلگرام روز" : bg === "tg-night" ? "🌙 تلگرام شب" : "💬 چت تلگرام";
+}
+}
+
 renderPalettePanel() {
 const st = NS.Store.state;
 const container = $("paletteListContainer");
@@ -8225,67 +8957,112 @@ container.innerHTML = st.colorClusters
 const eff = this.getEffectiveClusterColor(cl);
 const modified = eff !== cl.hex;
 const locked = this.isColorLocked(cl.hex);
-const selected = st.selectedClusterHex === cl.hex;
+const selected = st.selectedClusterHex === cl.hex || this._openRowPickerHex === cl.hex;
+const isOpen = !locked && this._openRowPickerHex === cl.hex;
 const safeSrc = cl.hex;
 return `
-            <div class="color-row ${selected ? "selected" : ""} ${locked ? "is-locked" : ""}" data-cluster-hex="${safeSrc}">
-              <div class="color-row-left">
-                <div class="swatch-orb ${this._lastSwatchPopHex === safeSrc ? "swatch-pop" : ""}" title="${locked ? "این رنگ قفل شده است" : "برای تغییر رنگ لمس کن"}">
-                  <div class="swatch-orb-fill js-target-dot-fill" style="background:${eff}"></div>
-                  ${locked ? "" : `<input type="color" class="swatch-orb-input js-cluster-picker" data-src="${safeSrc}" value="${eff}" />`}
-                </div>
-
-                <div class="color-row-label">
-                  <div style="display:flex; align-items:center; gap:6px">
-                    ${modified ? `<span class="swatch-orig-tiny" style="background:${safeSrc}" title="رنگ قبلی"></span><span style="font-size:11px; color:var(--ink-3)">➔</span>` : ""}
-                    <span class="color-code-main js-color-code">${eff}</span>
+            <div class="color-row-wrap" data-wrap-hex="${safeSrc}">
+              <div class="color-row ${selected ? "selected" : ""} ${locked ? "is-locked" : ""}" data-cluster-hex="${safeSrc}">
+                <div class="color-row-left">
+                  <div class="swatch-orb ${this._lastSwatchPopHex === safeSrc ? "swatch-pop" : ""} js-open-inline-picker" data-src="${safeSrc}" title="${locked ? "این رنگ قفل شده است" : "لمس برای باز کردن انتخابگر رنگ درجا"}">
+                    <div class="swatch-orb-fill js-target-dot-fill" style="background:${eff}"></div>
                   </div>
-                  <span class="color-sub-hint">رنگ ${idx + 1} ${locked ? "• 🔒 قفل‌شده (تغییر نمی‌کنه)" : modified ? "• تغییر یافته" : ""}</span>
-                </div>
-              </div>
 
-              <div class="color-row-actions">
-                <button class="lock-btn ${locked ? "locked" : ""} ${this._lastLockPopHex === safeSrc ? "lock-pop" : ""} js-cluster-lock" data-src="${safeSrc}" title="${locked ? "باز کردن قفل رنگ" : "قفل کردن این رنگ (محافظت)"}" aria-label="قفل رنگ">${locked ? "🔒" : "🔓"}</button>
-                ${
+                  <div class="color-row-label">
+                    <div style="display:flex; align-items:center; gap:6px">
+                      ${modified ? `<span class="swatch-orig-tiny" style="background:${safeSrc}" title="رنگ قبلی"></span><span style="font-size:11px; color:var(--ink-3)">➔</span>` : ""}
+                      <span class="color-code-main js-color-code">${eff}</span>
+                    </div>
+                    <span class="color-sub-hint">رنگ ${idx + 1} ${locked ? "• 🔒 قفل‌شده (تغییر نمی‌کنه)" : modified ? "• تغییر یافته" : "• لمس برای تغییر درجا"}</span>
+                  </div>
+                </div>
+
+                <div class="color-row-actions">
+                  <button class="lock-btn ${locked ? "locked" : ""} ${this._lastLockPopHex === safeSrc ? "lock-pop" : ""} js-cluster-lock" data-src="${safeSrc}" title="${locked ? "باز کردن قفل رنگ" : "قفل کردن این رنگ (محافظت)"}" aria-label="قفل رنگ">${locked ? "🔒" : "🔓"}</button>
+                  ${
 modified && !locked
 ? `<button class="icon-ghost js-cluster-reset" data-src="${safeSrc}" title="برگرداندن به رنگ قبل" style="width:32px;height:32px">↺</button>`
 : ""
 }
-                ${
+                  ${
 locked
 ? `<span class="soft-tag">محافظت</span>`
-: `<label class="change-chip"><span>تغییر</span><input type="color" class="swatch-orb-input js-cluster-picker" data-src="${safeSrc}" value="${eff}" /></label>`
+: `<button type="button" class="change-chip js-open-inline-picker" data-src="${safeSrc}">${isOpen ? "بستن" : "تغییر"}</button>`
 }
+                </div>
               </div>
+              <div class="js-inline-picker-slot" data-slot-hex="${safeSrc}"></div>
             </div>
           `;
 })
 .join("");
 this._lastLockPopHex = null;
 this._lastSwatchPopHex = null;
-container.querySelectorAll(".js-cluster-picker").forEach((inp) => {
-let dragSnapTaken = false;
-inp.addEventListener("input", (e) => {
-const src = e.target.getAttribute("data-src");
+const toggleInlineRow = (src) => {
+if (!src || this.isColorLocked(src)) return;
+const nextOpen = this._openRowPickerHex === src ? null : src;
+this._openRowPickerHex = nextOpen;
+this._openRowPickerAnimated = Boolean(nextOpen);
+this.renderPalettePanel();
+};
+container.querySelectorAll(".js-open-inline-picker").forEach((el) => {
+el.addEventListener("click", (e) => {
+e.stopPropagation();
+toggleInlineRow(el.getAttribute("data-src"));
+});
+});
+container.querySelectorAll(".color-row").forEach((row) => {
+row.addEventListener("click", () => {
+const src = row.getAttribute("data-cluster-hex");
+if (src && !this.isColorLocked(src)) toggleInlineRow(src);
+});
+});
+if (this._openRowPickerHex && !this.isColorLocked(this._openRowPickerHex)) {
+const openHex = this._openRowPickerHex;
+const cl = st.colorClusters.find((c) => c.hex === openHex);
+const slot = container.querySelector(`.js-inline-picker-slot[data-slot-hex="${openHex}"]`);
+if (cl && slot) {
+const eff = this.getEffectiveClusterColor(cl);
+const modified = eff !== cl.hex;
 const tol = Math.max(1.5, st.clusterTolerance + 0.5);
+let dragSnapTaken = false;
+const animateOnce = Boolean(this._openRowPickerAnimated);
+this._openRowPickerAnimated = false;
+this._mountInlineColorPicker(slot, {
+initialHex: eff,
+noAnim: !animateOnce,
+onLive: (nextHex) => {
 if (!dragSnapTaken) {
-NS.Store.pushHistory(`Recolor ${src}`);
+NS.Store.pushHistory(`Recolor ${openHex}`);
 dragSnapTaken = true;
 }
-this._scheduleLiveColorDrag(src, e.target.value, tol);
-});
-inp.addEventListener("change", (e) => {
-const src = e.target.getAttribute("data-src");
-const tol = Math.max(1.5, st.clusterTolerance + 0.5);
-if (!dragSnapTaken) {
-this.upsertRuleForColor(src, e.target.value, tol);
-} else {
+this._scheduleLiveColorDrag(openHex, nextHex, tol);
+},
+onCommit: (nextHex) => {
+if (dragSnapTaken) {
 dragSnapTaken = false;
-this._applyLiveColorDragFrame(src, e.target.value, tol);
-this.recomputePipeline(false);
+this._applyLiveColorDragFrame(openHex, nextHex, tol);
+this.recomputePipeline(false, { morph: false });
+} else {
+this.upsertRuleForColor(openHex, nextHex, tol);
 }
+},
+onReset: modified
+? () => {
+NS.Store.pushHistory(`Reset ${openHex}`);
+st.rules = st.rules.filter((r) => CM.deltaEHex(r.source, openHex) > Math.max(4, st.clusterTolerance + 1));
+for (const n of cl.nodes) delete st.layerOverrides[n.nodeKey];
+this._openRowPickerHex = null;
+this.recomputePipeline(false, { morph: true });
+}
+: null,
+onDone: () => {
+this._openRowPickerHex = null;
+this.renderPalettePanel();
+},
 });
-});
+}
+}
 container.querySelectorAll(".js-cluster-lock").forEach((btn) => {
 btn.addEventListener("click", (e) => {
 e.stopPropagation();
@@ -8848,6 +9625,7 @@ this._renderGradientModalContent();
 });
 }
 hideEyedropperDock() {
+if (this._closeDockInlinePicker) this._closeDockInlinePicker();
 const dock = $("eyedropperDock");
 if (!dock) return;
 const wasVisible = dock.classList.contains("visible");
@@ -9433,19 +10211,14 @@ $("toolEyedropper").classList.remove("dark");
 $("lblZoomPct").addEventListener("click", () => NS.Viewport.resetView());
 $("btnStageZoomReset").addEventListener("click", (e) => { e.stopPropagation(); NS.Viewport.resetView(); });
 document.querySelectorAll(".bg-dot").forEach((dot) => {
-dot.addEventListener("click", () => {
-document.querySelectorAll(".bg-dot").forEach((d) => d.classList.remove("active"));
-dot.classList.add("active");
-const bg = dot.dataset.bg;
-const wrap = $("canvasFrameWrapper");
-if (bg === "checker") {
-wrap.classList.add("bg-checker");
-wrap.style.background = "";
-} else {
-wrap.classList.remove("bg-checker");
-wrap.style.background = bg;
-}
+dot.addEventListener("click", () => this.setStageBackground(dot.dataset.bg));
 });
+$("btnToggleTgPreview")?.addEventListener("click", () => {
+const next = this._stageBgMode === "tg-day" ? "tg-night" : this._stageBgMode === "tg-night" ? "checker" : "tg-day";
+this.setStageBackground(next);
+if (typeof navigator.vibrate === "function") {
+try { navigator.vibrate(5); } catch (_) {}
+}
 });
 $("timelineScrubber").addEventListener("input", (e) => {
 NS.Store.state.playing = false;
@@ -9459,6 +10232,64 @@ $("btnDockMore").addEventListener("click", () => {
 $("dockExtraRow").classList.toggle("open");
 });
 let dockDragSnapTaken = false;
+const renderDockInlinePicker = () => {
+const slot = $("dockInlinePickerSlot");
+if (!slot) return;
+if (!this._dockPickerOpen || !NS.Store.state.pickedPixel) {
+slot.innerHTML = "";
+return;
+}
+const picked = NS.Store.state.pickedPixel;
+this._mountInlineColorPicker(slot, {
+inDock: true,
+initialHex: picked.targetHex || picked.selectedMatchHex,
+onLive: (hex) => {
+$("dockTargetSwatch").style.background = hex;
+$("dockTargetHexInput").value = hex;
+$("dockTargetPicker").value = hex;
+if (!NS.Store.state.pickedPixel) return;
+if (!dockDragSnapTaken) {
+NS.Store.pushHistory(`Eyedropper ${NS.Store.state.pickedPixel.selectedMatchHex}`);
+dockDragSnapTaken = true;
+}
+NS.Store.state.pickedPixel.targetHex = hex;
+this._scheduleLiveColorDrag(
+NS.Store.state.pickedPixel.selectedMatchHex,
+hex,
+NS.Store.state.pickedPixel.tolerance
+);
+},
+onCommit: (hex) => {
+if (dockDragSnapTaken) {
+dockDragSnapTaken = false;
+this.recomputePipeline(false, { morph: false });
+} else if (NS.Store.state.pickedPixel) {
+this.upsertRuleForColor(NS.Store.state.pickedPixel.selectedMatchHex, hex, NS.Store.state.pickedPixel.tolerance);
+}
+},
+onDone: () => {
+this._dockPickerOpen = false;
+renderDockInlinePicker();
+},
+});
+};
+const toggleDockInlinePicker = (e) => {
+if (e) e.stopPropagation();
+this._dockPickerOpen = !this._dockPickerOpen;
+renderDockInlinePicker();
+};
+$("dockTargetOrb")?.addEventListener("click", toggleDockInlinePicker);
+$("dockTargetOrb")?.addEventListener("keydown", (e) => {
+if (e.key === "Enter" || e.key === " ") {
+e.preventDefault();
+toggleDockInlinePicker(e);
+}
+});
+this._closeDockInlinePicker = () => {
+this._dockPickerOpen = false;
+const slot = $("dockInlinePickerSlot");
+if (slot) slot.innerHTML = "";
+};
 $("dockTargetPicker").addEventListener("input", (e) => {
 const hex = CM.normalizeHex(e.target.value);
 $("dockTargetSwatch").style.background = hex;
@@ -9507,7 +10338,7 @@ this.toast("رنگ عوض شد", "success", 1600);
 $("btnDockClose").addEventListener("click", () => {
 NS.Store.state.pickedPixel = null;
 NS.Store.state.selectedClusterHex = null;
-$("eyedropperDock").classList.remove("visible");
+this.hideEyedropperDock();
 document.querySelectorAll("#paletteListContainer .color-row.selected").forEach((r) => r.classList.remove("selected"));
 });
 }
@@ -9591,7 +10422,8 @@ st.activeConceptId = null;
 st.activePaletteRemap = null;
 st.lastMatchReport = null;
 NS.Store.resetAdjustments();
-this.recomputePipeline(false);
+this._openRowPickerHex = null;
+this.recomputePipeline(false, { morph: true });
 this.toast("همه رنگ‌ها به حالت اول برگشتند", "info");
 });
 $("btnQuickRandomHarmony").addEventListener("click", () => {
@@ -9604,7 +10436,8 @@ NS.Store.pushHistory("Random Harmony");
 st.rules = [];
 st.layerOverrides = {};
 st.activePaletteRemap = CM.generateHarmonyPalette(Math.max(4, Math.min(7, st.colorClusters.length || 5)));
-this.recomputePipeline(false);
+this.recomputePipeline(false, { morph: true });
+this.pulseStage();
 this.toast("ترکیب رنگی جدید ساخته شد", "success");
 });
 document.querySelectorAll(".js-adv-tab").forEach((btn) => {
@@ -9973,7 +10806,7 @@ document.querySelectorAll(".modal-backdrop.open").forEach((m) => this.closeModal
 });
 }
 _bindBusEvents() {
-NS.Bus.on("pipeline:recompute", () => this.recomputePipeline(false));
+NS.Bus.on("pipeline:recompute", (opts) => this.recomputePipeline(false, opts || { morph: true }));
 NS.Bus.on("history:changed", (info) => {
 $("btnUndo").disabled = !info.canUndo;
 $("btnRedo").disabled = !info.canRedo;
