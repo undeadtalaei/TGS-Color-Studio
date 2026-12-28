@@ -4,6 +4,16 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.9.0] — 2026-12-28
+### Added
+- **Direct In-App Telegram Pack Import:** Added pack link/shortname import fields (`t.me/addstickers/...`, `t.me/addemoji/...`, or shortname) directly inside the Studio empty state and Batch view so users can load packs back-to-back without leaving the Mini App.
+- **Per-Sticker Emoji Editor & Open-on-Stage:** Preserved original Telegram sticker emojis per batch item, added an inline emoji editor on every batch card before publishing, and added a **«بوم»** button to inspect/edit any queued sticker directly on the Studio stage.
+- **Resumable Large-Pack Publishing (Auto `429 retry_after` + Resume):** Added automatic Telegram FloodWait backoff, partial-chunk tracking (`added_before_error`), and a **«ادامه انتشار ↻»** button so 50–120 sticker packs resume cleanly on the same `set_name`.
+- **Smart Color Harmony Generator (`🎲 تنوع رنگی`):** Cycles through 6 perceptual harmony modes (*Complementary, Cyber Neon, Soft Pastel, Luxury Monochrome, Warm Cinema, Vibrant Triadic*) derived from the active sticker's real palette while preserving all locked colors.
+- **Unified Brand Icon & Rich Social Previews:** Redesigned `assets/icon.svg` and header brand emblem with the translucent liquid-glass lime droplet + curved peel-corner motif, and added complete Open Graph & Twitter metadata in `<head>`.
+
+---
+
 ## [4.8.0] — 2026-12-28
 ### Fixed
 - **Locked Bottom Navigation Bar in Telegram Mini App:** Stopped toggling Telegram's native `MainButton` between Studio/Batch and Settings (`بیشتر`), preventing the 56px WebView viewport jump that dropped `.floating-nav-wrap` downward when opening Settings.

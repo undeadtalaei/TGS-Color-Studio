@@ -133,7 +133,7 @@ TGS-Color-Studio/
 Released under the [MIT License](./LICENSE) © 2026 **Taha Talaei ([@undeadtalaei](https://github.com/undeadtalaei))**.
 
 
-## 🤖 Telegram Mini App & Automated Pack Publishing (`v4.7.0`)
+## 🤖 Telegram Mini App & Automated Pack Publishing (`v4.9.0`)
 
 TGS Color Studio runs seamlessly both as an **offline 120Hz PWA** and as a native **Telegram Mini App** paired with [`TGS-Color-Studio-Bot`](https://github.com/undeadtalaei/TGS-Color-Studio-Bot):
 

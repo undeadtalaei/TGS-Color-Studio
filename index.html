@@ -7,7 +7,14 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.8.0 — 120Hz Instant Engine & TMA</title>
+  <title>TGS Color Studio v4.9.0 — Telegram Animated Sticker Studio</title>
+  <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
+  <meta property="og:description" content="تغییر رنگ استیکرهای متحرک (.tgs)، مولد هارمونی هوشمند، پیش‌نمایش روز و شب چت تلگرام و ساخت خودکار پک جدید با یک کلیک." />
+  <meta property="og:url" content="https://undeadtalaei.github.io/TGS-Color-Studio/" />
+  <meta property="og:image" content="https://undeadtalaei.github.io/TGS-Color-Studio/assets/icon.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -1174,6 +1181,51 @@ select option {
   }
 }
 
+
+
+/* ============================================================================
+   v4.9.0 — Direct Pack Import, Per-Sticker Emoji Input, Smart Harmony & Resume
+   ============================================================================ */
+.tma-pack-import-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.tma-pack-import-row .lg-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+}
+.empty-pack-import {
+  width: 100%;
+  max-width: 268px;
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.batch-emoji-input {
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--glass-hair);
+  background: var(--glass-soft);
+  text-align: center;
+  font-size: 14px;
+  line-height: 24px;
+  flex-shrink: 0;
+  outline: none;
+}
+.batch-emoji-input:focus {
+  border-color: var(--lime);
+  background: var(--glass-strong);
+}
+
 </style>
 </head>
 <body>
@@ -1184,7 +1236,7 @@ select option {
 <div class="app-shell">
 <header class="app-header">
 <div class="brand-wrap">
-<div class="brand-dot">TGS</div>
+<div class="brand-dot" aria-hidden="true"><svg viewBox="0 0 36 36" width="24" height="24" style="display:block"><defs><linearGradient id="hdDropG" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#e5f89f"/><stop offset="55%" stop-color="#b8dc46"/><stop offset="100%" stop-color="#699924"/></linearGradient></defs><circle cx="18" cy="20" r="11" fill="none" stroke="rgba(208,236,116,0.55)" stroke-width="1.6"/><path d="M18 4.5C18 4.5 27.5 15.2 27.5 21.8C27.5 27.05 23.25 31.3 18 31.3C12.75 31.3 8.5 27.05 8.5 21.8C8.5 15.2 18 4.5 18 4.5Z" fill="url(#hdDropG)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/><path d="M16.2 12.2C14.1 15.4 11.9 18.8 12.2 22.4" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.7" stroke-linecap="round"/></svg></div>
 <div class="brand-info">
 <span class="brand-name" id="headerTitle">TGS Studio</span>
 <span class="brand-meta">
@@ -1273,8 +1325,14 @@ select option {
 </div>
 <div class="empty-title">استیکرت رو بیار، رنگش رو عوض کن</div>
 <div class="empty-sub">با یک لمس استیکر رو باز کن و هر رنگی دوست داری روش بزن.</div>
-<div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:236px; margin-top:4px">
+<div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:268px; margin-top:4px">
 <button class="lg-btn dark" id="btnEmptyOpen">انتخاب استیکر از گوشی</button>
+<div class="empty-pack-import" id="emptyPackImportWrap">
+<div class="tma-pack-import-row">
+<input type="text" class="lg-input" id="tmaStudioPackInput" placeholder="t.me/addstickers/UtyaDuck" aria-label="لینک یا نام پک استیکر تلگرام" />
+<button type="button" class="lg-btn lime xs" id="btnTmaStudioLoadPack">دریافت پک</button>
+</div>
+</div>
 <button class="lg-btn ghost sm" id="btnEmptyLoadPrism">تست سریع با استیکر نمونه</button>
 </div>
 </div>
@@ -1360,7 +1418,10 @@ select option {
 <div class="lg-card">
 <div class="studio-subpane active" id="subpane-palette">
 <div class="palette-smart-bar" id="paletteSmartBar">
+<div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap">
 <button class="lg-btn ghost xs" id="btnSmartLockToggle">🔒 قفل چشم و نوک</button>
+<button type="button" class="lg-btn lime xs" id="btnSmartHarmony" title="تولید خودکار ترکیب رنگی هارمونیک با حفظ رنگ‌های قفل‌شده">🎲 تنوع رنگی</button>
+</div>
 <span class="contrast-pill ok" id="studioContrastBadge">✓ خوانا در روز و شب تلگرام</span>
 </div>
 <div id="paletteListContainer" style="display:flex; flex-direction:column; gap:4px">
@@ -1460,6 +1521,10 @@ select option {
 <div style="font-weight:800; font-size:13.5px">لمس کن و چند استیکر رو با هم بیار</div>
 <div style="font-size:11.5px; color:var(--ink-2)">کل پک رو یکجا تغییر رنگ می‌ده و برای تلگرام آماده می‌کنه</div>
 </div>
+<div class="tma-pack-import-row" id="batchPackImportRow">
+<input type="text" class="lg-input" id="tmaBatchPackInput" placeholder="لینک پک تلگرام: t.me/addstickers/..." aria-label="ورود مستقیم پک تلگرام به صف گروهی" />
+<button type="button" class="lg-btn dark xs" id="btnTmaBatchLoadPack">دریافت از تلگرام 📦</button>
+</div>
 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
 <div style="display:flex; gap:6px; flex-wrap:wrap">
 <button class="lg-btn ghost xs" id="btnBatchAddDemo">+ ۳ استیکر نمونه</button>
@@ -1529,6 +1594,7 @@ select option {
   <div class="tma-publish-track"><div class="tma-publish-fill" id="tmaPublishFill" style="--p:0"></div></div>
   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
     <span style="font-size:11px; color:var(--ink-2)" id="tmaPublishHint">با اتصال سرور ربات، کل پک مستقیم توی تلگرام ساخته می‌شه.</span>
+    <button type="button" class="lg-btn lime xs" id="btnResumeTmaPublish" style="display:none">ادامه انتشار ↻</button>
     <div id="tmaPublishResult" style="display:none; align-items:center; gap:6px">
       <a class="tma-publish-link" id="tmaPublishUrl" href="#" target="_blank" rel="noopener">➕ افزودن پک به تلگرام</a>
       <button type="button" class="lg-btn ghost xs" id="btnCopyPublishedPackUrl">کپی لینک</button>
@@ -7043,7 +7109,7 @@ this.workerBridge = new BatchWorkerBridge();
 this.usedWorkerLastRun = false;
 this.isProcessing = false;
 }
-async addFiles(fileList) {
+async addFiles(fileList, emojisList = []) {
 const files = Array.from(fileList || []);
 if (!files.length) return;
 if (this.isProcessing) {
@@ -7057,10 +7123,11 @@ const CHUNK = 6;
 for (let i = 0; i < files.length; i += CHUNK) {
 const slice = files.slice(i, i + CHUNK);
 const results = await Promise.all(
-slice.map(async (file) => {
+slice.map(async (file, idx) => {
 try {
 const decoded = await NS.TgsCodec.decodeFile(file);
-return { ok: true, decoded };
+const emoji = (Array.isArray(emojisList) && emojisList[i + idx]) || "✨";
+return { ok: true, decoded, emoji };
 } catch (err) {
 console.warn(`[BatchEngine] Failed to decode ${file.name}:`, err);
 return { ok: false };
@@ -7072,6 +7139,7 @@ if (r.ok) {
 st.batchItems.push({
 id: NS.Utils.uid("batch"),
 name: NS.Utils.stripExt(r.decoded.name),
+emoji: r.emoji || "✨",
 originalLottie: r.decoded.lottie,
 originalBytes: r.decoded.originalBytes,
 outputLottie: null,
@@ -8899,6 +8967,59 @@ const heavyBanner = $("stageHeavyBanner");
 if (heavyBanner) heavyBanner.classList.toggle("visible", bytes > 64 * 1024);
 this.renderInspectorSpecs();
 }
+applySmartHarmony() {
+const st = NS.Store.state;
+if (!st.originalLottie || !st.colorClusters?.length) {
+this.toast("اول یک استیکر باز کن تا هارمونی رنگی بسازم 🎲", "info");
+return;
+}
+const MODES = [
+{ name: "مکمل زنده", fn: (h, s, l, idx) => [(h + 180 + (idx % 2) * 18) % 360, U.clamp(s + 10, 42, 96), U.clamp(l, 22, 78)] },
+{ name: "نئون سایبری", fn: (h, s, l, idx) => [(278 + idx * 46) % 360, U.clamp(Math.max(s, 84), 80, 100), U.clamp(l < 42 ? l + 12 : l, 38, 72)] },
+{ name: "پاستلی نرم", fn: (h, s, l, idx) => [(h + 52 + idx * 34) % 360, U.clamp(s * 0.68, 34, 62), U.clamp(l + 14, 62, 84)] },
+{ name: "مونوکروم لوکس", fn: (h, s, l, idx, seed) => [seed, U.clamp(38 + (idx % 3) * 16, 28, 78), U.clamp(l, 18, 82)] },
+{ name: "سینمایی گرم", fn: (h, s, l, idx) => [(idx % 2 === 0 ? 24 + (h % 26) : 192 + (h % 24)) % 360, U.clamp(s + 6, 48, 88), U.clamp(l, 20, 76)] },
+{ name: "سه‌گانه شاد", fn: (h, s, l, idx) => [(h + (idx % 3) * 120 + 25) % 360, U.clamp(s + 12, 54, 96), U.clamp(l, 26, 78)] },
+];
+this._harmonyIdx = ((this._harmonyIdx ?? -1) + 1) % MODES.length;
+const mode = MODES[this._harmonyIdx];
+const seedHue = Math.floor(Math.random() * 360);
+const nextRules = [];
+let changedCount = 0;
+st.colorClusters.forEach((cl, idx) => {
+if (this.isColorLocked(cl.hex)) return;
+const rgb = CM.hexToRgb(cl.hex);
+const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
+if (hsl.s < 8 && (hsl.l < 12 || hsl.l > 92)) return;
+const [nh, ns, nl] = mode.fn(hsl.h, hsl.s, hsl.l, idx, seedHue);
+const outRgb = CM.hslToRgb(nh, ns, nl);
+const outHex = CM.rgbToHex(outRgb.r, outRgb.g, outRgb.b);
+nextRules.push({
+id: U.uid("rule"),
+source: cl.hex,
+target: outHex,
+tolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
+enabled: true,
+label: mode.name,
+});
+changedCount++;
+});
+if (!changedCount) {
+this.toast("همه رنگ‌های این استیکر قفل شده‌اند یا تک‌رنگ خنثی هستند", "warn");
+return;
+}
+NS.Store.pushHistory(`Smart Harmony: ${mode.name}`);
+st.activeConceptId = null;
+st.activePaletteRemap = null;
+st.layerOverrides = {};
+st.rules = nextRules;
+this._openRowPickerHex = null;
+this.recomputePipeline(false, { morph: true });
+this.pulseStage();
+if (NS.Haptics) NS.Haptics.notify("success");
+this.toast(`هارمونی «${mode.name}» روی ${changedCount} رنگ اعمال شد 🎲`, "success", 2400);
+}
+
 pulseStage() {
 const vp = $("viewportArea");
 if (!vp) return;
@@ -10267,7 +10388,10 @@ const sizeBadge = isDone
 return `
             <div class="lg-card compact batch-item-card" data-item-id="${item.id}">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
-                <span class="mono" style="font-weight:700; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${U.escapeHtml(item.name)}.tgs</span>
+                <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1">
+                  <input type="text" class="batch-emoji-input js-batch-emoji" data-id="${item.id}" value="${U.escapeHtml(item.emoji || "✨")}" maxlength="8" title="ایموجی این استیکر در تلگرام" aria-label="ایموجی استیکر" />
+                  <span class="mono" style="font-weight:700; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${U.escapeHtml(item.name)}.tgs</span>
+                </div>
                 <button class="icon-ghost js-batch-rm" data-id="${item.id}" style="width:26px;height:26px" aria-label="حذف">✕</button>
               </div>
               <div class="batch-thumb-pair js-batch-cmp-open" data-id="${item.id}" style="cursor:${isDone ? "pointer" : "default"}" title="${isDone ? "برای مقایسه زنده قبل/بعد لمس کن" : ""}">
@@ -10282,7 +10406,8 @@ return `
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
                 ${sizeBadge}
-                <div style="display:flex; gap:5px">
+                <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end">
+                  <button type="button" class="lg-btn ghost xs js-batch-open-studio" data-id="${item.id}" title="باز کردن این استیکر روی بوم استودیو">بوم</button>
                   <button class="lg-btn ghost xs js-batch-cmp-btn" data-id="${item.id}" ${isDone ? "" : "disabled"}>مقایسه</button>
                   <button class="lg-btn lime xs js-batch-dl-one" data-id="${item.id}" ${isDone ? "" : "disabled"}>دانلود</button>
                 </div>
@@ -10759,6 +10884,7 @@ if (demo) this.loadLottieDocument(demo.name, demo.lottie);
 NS.Concepts.applyToStudio(cptId, $("selectApplyMode").value);
 });
 }
+$("btnSmartHarmony")?.addEventListener("click", () => this.applySmartHarmony());
 $("btnSmartLockToggle")?.addEventListener("click", () => this.toggleSmartLock());
 $("btnSmartDetectLock")?.addEventListener("click", () => this.toggleSmartLock());
 $("btnSmartDetectOpen")?.addEventListener("click", () => {
@@ -10910,11 +11036,27 @@ const pattern = $("selectBatchNaming")?.value || "{name}_{concept}";
 NS.Batch.downloadSingle(dl.dataset.id, pattern, label);
 return;
 }
+const openSt = e.target.closest(".js-batch-open-studio");
+if (openSt) {
+const item = NS.Store.state.batchItems.find((b) => b.id === openSt.dataset.id);
+if (item && item.originalLottie) {
+this.loadLottieDocument(`${item.name}.tgs`, U.deepClone(item.originalLottie));
+this.switchView("studio");
+this.toast(`استیکر «${item.name}» روی بوم باز شد 🔍`, "info", 2000);
+}
+return;
+}
 const cmp = e.target.closest(".js-batch-cmp-btn, .js-batch-cmp-open");
 if (cmp) {
 const item = NS.Store.state.batchItems.find((b) => b.id === cmp.dataset.id);
 if (item && item.status === "done" && NS.BatchCompare) NS.BatchCompare.open(item.id);
 }
+});
+$("batchGrid")?.addEventListener("input", (e) => {
+const emIn = e.target.closest(".js-batch-emoji");
+if (!emIn) return;
+const item = NS.Store.state.batchItems.find((b) => b.id === emIn.dataset.id);
+if (item) item.emoji = (emIn.value || "").trim().slice(0, 8) || "✨";
 });
 $("btnBatchAddDemo").addEventListener("click", () => NS.Batch.addDemoBatch());
 $("btnBatchClear").addEventListener("click", () => NS.Batch.clear());
@@ -12569,6 +12711,29 @@ class TelegramMiniAppBridge {
       });
     }
 
+    const bindPackLoader = (inputId, btnId) => {
+      const inp = $(inputId);
+      const btn = $(btnId);
+      const trigger = () => {
+        const raw = (inp?.value || "").trim();
+        if (!raw) {
+          NS.UI.toast("لینک یا نام پک استیکر رو وارد کن (مثلاً UtyaDuck)", "warn", 2600);
+          inp?.focus();
+          return;
+        }
+        this.loadPackFromInput(raw);
+      };
+      if (btn) btn.addEventListener("click", trigger);
+      if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); trigger(); } });
+    };
+    bindPackLoader("tmaStudioPackInput", "btnTmaStudioLoadPack");
+    bindPackLoader("tmaBatchPackInput", "btnTmaBatchLoadPack");
+
+    const resumeBtn = $("btnResumeTmaPublish");
+    if (resumeBtn) {
+      resumeBtn.addEventListener("click", () => this.publishPackToBot(true));
+    }
+
     const pubBtn = $("btnTmaPublishPack");
     if (pubBtn) {
       pubBtn.addEventListener("click", () => this.publishPackToBot());
@@ -13052,6 +13217,22 @@ class TelegramMiniAppBridge {
       });
     }
   }
+  extractPackShortName(raw) {
+    const txt = String(raw || "").trim();
+    if (!txt) return "";
+    const urlMatch = txt.match(/(?:t\.me|telegram\.me)\/(?:addstickers|addemoji)\/([A-Za-z][A-Za-z0-9_]{2,63})/i);
+    if (urlMatch) return urlMatch[1];
+    const clean = txt.replace(/^@/, "").replace(/[^A-Za-z0-9_]/g, "");
+    return /^[A-Za-z][A-Za-z0-9_]{2,63}$/.test(clean) ? clean : "";
+  }
+  loadPackFromInput(raw) {
+    const shortName = this.extractPackShortName(raw);
+    if (!shortName) {
+      NS.UI.toast("فرمت لینک یا نام پک معتبر نیست (مثلاً t.me/addstickers/UtyaDuck)", "warn", 3200);
+      return;
+    }
+    this._handleIncomingPack(shortName);
+  }
   async _handleIncomingPack(packName) {
     const clean = String(packName || "").trim().replace(/[^A-Za-z0-9_]/g, "");
     if (!clean) return;
@@ -13126,7 +13307,7 @@ class TelegramMiniAppBridge {
         });
       }
       if (files.length > 0) {
-        await NS.Batch.addFiles(files);
+        await NS.Batch.addFiles(files, this.activePackSession?.emojis || []);
         NS.Haptics.notify("success");
         const kindLabel = this.activePackSession.stickerType === "custom_emoji" ? "ایموجی کاستوم" : "استیکر";
         this.showIncomingBanner({
@@ -13216,7 +13397,7 @@ class TelegramMiniAppBridge {
       }
     }
   }
-  async publishPackToBot() {
+  async publishPackToBot(resume = false) {
     if (this._isPublishing) return;
     const initData = await this._waitForAuthIfNeeded();
     if (!this.apiBase || !initData) {
@@ -13225,11 +13406,17 @@ class TelegramMiniAppBridge {
     }
     this._isPublishing = true;
     this._syncInPageControls();
+    const resumeBtn = $("btnResumeTmaPublish");
+    if (resumeBtn) resumeBtn.style.display = "none";
     const st = NS.Store.state;
+    let createdName = null;
+    let startIdx = 0;
+    let title = "";
+    let stickerType = "regular";
+    let ready = [];
     try {
-      let ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
+      ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
 
-      // Auto-run Batch processing if files are queued in batch but not recolored yet!
       if (!ready.length && (st.batchItems || []).length > 0) {
         NS.UI.switchView("batch");
         this._setPublishProgress(2, `ابتدا در حال رنگ‌آمیزی ${st.batchItems.length} استیکر...`);
@@ -13238,13 +13425,13 @@ class TelegramMiniAppBridge {
         ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
       }
 
-      // Fallback: allow publishing the single active sticker in Studio as a 1-sticker pack!
       if (!ready.length && st.workingLottie) {
         this._setPublishProgress(5, "در حال آماده‌سازی استیکر فعلی برای انتشار...");
         const fit = await NS.LottieAST.autoFitTelegram64KB(st.workingLottie);
         const gzipBytes = fit?.gzipBytes || (await NS.TgsCodec.encode(st.workingLottie));
         ready = [{
           name: (st.fileName || "sticker.tgs").replace(/\.tgs$/i, "") + ".tgs",
+          emoji: "✨",
           outputGzip: gzipBytes,
           outputBytes: gzipBytes.byteLength,
           status: "done",
@@ -13256,7 +13443,6 @@ class TelegramMiniAppBridge {
         return;
       }
 
-      // Auto-optimize any heavy items > 64KB before sending to Telegram
       const heavy = ready.filter((b) => (b.outputGzip?.byteLength || 0) > 64 * 1024);
       if (heavy.length > 0 && st.batchItems?.length) {
         this._setPublishProgress(6, `در حال سبک‌سازی ${heavy.length} فایل بالای 64KB...`);
@@ -13272,48 +13458,76 @@ class TelegramMiniAppBridge {
       }
 
       const customTitle = ($("tmaPackTitleInput")?.value || "").trim();
-      const title = (customTitle || ((this.activePackSession?.title || "TGS Studio Pack") + " (Recolored)")).slice(0, 64);
+      title = (customTitle || ((this.activePackSession?.title || "TGS Studio Pack") + " (Recolored)")).slice(0, 64);
       const selectedType = $("tmaPackTypeSelect")?.value;
-      const stickerType = (selectedType === "custom_emoji" || this.activePackSession?.stickerType === "custom_emoji") ? "custom_emoji" : "regular";
-      const emojis = this.activePackSession?.emojis || [];
+      stickerType = (selectedType === "custom_emoji" || this.activePackSession?.stickerType === "custom_emoji") ? "custom_emoji" : "regular";
+      const sessionEmojis = this.activePackSession?.emojis || [];
+
+      if (resume && this._resumePublishState && this._resumePublishState.createdName && this._resumePublishState.nextIndex < ready.length) {
+        createdName = this._resumePublishState.createdName;
+        startIdx = this._resumePublishState.nextIndex;
+        title = this._resumePublishState.title || title;
+        stickerType = this._resumePublishState.stickerType || stickerType;
+      } else {
+        this._resumePublishState = null;
+      }
 
       NS.UI.switchView("batch");
-      this.tg?.MainButton?.showProgress?.(true);
-      this._setPublishProgress(8, `در حال ارسال ${ready.length} استیکر به تلگرام...`);
-      let createdName = null;
+      this._setPublishProgress(Math.max(8, (startIdx / ready.length) * 100), startIdx > 0 ? `ادامه انتشار از استیکر ${startIdx + 1} از ${ready.length}...` : `در حال ارسال ${ready.length} استیکر به تلگرام...`);
       let finalUrl = "";
       const CHUNK = 4;
-      const totalChunks = Math.ceil(ready.length / CHUNK);
-      for (let i = 0; i < ready.length; i += CHUNK) {
-        const chunkIdx = Math.floor(i / CHUNK) + 1;
-        const isLast = chunkIdx === totalChunks;
-        const slice = ready.slice(i, i + CHUNK);
-        const fd = new FormData();
-        fd.append("title", title);
-        fd.append("sticker_type", stickerType);
-        if (createdName) fd.append("set_name", createdName);
-        if (isLast) fd.append("notify", "1");
-        slice.forEach((item, idx) => {
-          const blob = new Blob([item.outputGzip], { type: "application/x-tgsticker" });
-          fd.append("files", blob, item.name || `sticker_${i + idx + 1}.tgs`);
-          fd.append("emojis", emojis[i + idx] || "✨");
-        });
-        const res = await fetch(`${this.apiBase}/api/publish`, {
-          method: "POST",
-          headers: { Authorization: `tma ${initData}` },
-          body: fd,
-        });
-        if (!res.ok) {
+      let cursor = startIdx;
+      while (cursor < ready.length) {
+        const slice = ready.slice(cursor, cursor + CHUNK);
+        const isLast = cursor + slice.length >= ready.length;
+        let attempt = 0;
+        let chunkOk = false;
+        while (!chunkOk && attempt < 3) {
+          attempt++;
+          const fd = new FormData();
+          fd.append("title", title);
+          fd.append("sticker_type", stickerType);
+          if (createdName) fd.append("set_name", createdName);
+          if (isLast) fd.append("notify", "1");
+          slice.forEach((item, idx) => {
+            const blob = new Blob([item.outputGzip], { type: "application/x-tgsticker" });
+            fd.append("files", blob, item.name || `sticker_${cursor + idx + 1}.tgs`);
+            fd.append("emojis", (item.emoji || sessionEmojis[cursor + idx] || "✨").trim() || "✨");
+          });
+          const res = await fetch(`${this.apiBase}/api/publish`, {
+            method: "POST",
+            headers: { Authorization: `tma ${initData}` },
+            body: fd,
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.set_name) createdName = data.set_name;
+            if (data.url) finalUrl = data.url;
+            cursor += slice.length;
+            this._resumePublishState = createdName ? { createdName, nextIndex: cursor, title, stickerType } : null;
+            this._setPublishProgress((cursor / ready.length) * 100, `ارسال ${cursor} از ${ready.length} استیکر...`);
+            chunkOk = true;
+            continue;
+          }
           const errJson = await res.json().catch(() => null);
+          if (errJson?.set_name) createdName = errJson.set_name;
+          const addedPartial = Number(errJson?.added_before_error || 0);
+          if (addedPartial > 0) {
+            cursor += addedPartial;
+          }
+          this._resumePublishState = createdName ? { createdName, nextIndex: cursor, title, stickerType } : null;
+          const retryAfterSec = Number(errJson?.retry_after || res.headers.get("Retry-After") || 0);
+          if ((res.status === 429 || retryAfterSec > 0) && retryAfterSec <= 18 && attempt < 3) {
+            const waitSec = Math.max(2, Math.ceil(retryAfterSec));
+            this._setPublishProgress((cursor / ready.length) * 100, `محدودیت موقت تلگرام — تلاش خودکار پس از ${waitSec} ثانیه...`);
+            await new Promise((r) => setTimeout(r, waitSec * 1000));
+            if (addedPartial > 0) break;
+            continue;
+          }
           throw new Error(errJson?.error || `HTTP ${res.status}`);
         }
-        const data = await res.json();
-        if (data.set_name) createdName = data.set_name;
-        if (data.url) finalUrl = data.url;
-        const doneSoFar = Math.min(ready.length, i + slice.length);
-        this._setPublishProgress((doneSoFar / ready.length) * 100, `ارسال ${doneSoFar} از ${ready.length} استیکر...`);
       }
-      this.tg?.MainButton?.hideProgress?.();
+      this._resumePublishState = null;
       NS.Haptics.notify("success");
       if (createdName) {
         const url = finalUrl || (stickerType === "custom_emoji" ? `https://t.me/addemoji/${createdName}` : `https://t.me/addstickers/${createdName}`);
@@ -13329,8 +13543,10 @@ class TelegramMiniAppBridge {
         if (this.tg && typeof this.tg.openTelegramLink === "function") this.tg.openTelegramLink(url);
       }
     } catch (err) {
-      this.tg?.MainButton?.hideProgress?.();
-      this._setPublishProgress(0, `خطا در انتشار: ${err.message}`);
+      const canResume = Boolean(this._resumePublishState?.createdName && this._resumePublishState.nextIndex < ready.length);
+      if (resumeBtn) resumeBtn.style.display = canResume ? "inline-flex" : "none";
+      const pct = canResume ? (this._resumePublishState.nextIndex / Math.max(1, ready.length)) * 100 : 0;
+      this._setPublishProgress(pct, canResume ? `توقف موقت روی استیکر ${this._resumePublishState.nextIndex} از ${ready.length} — دکمه «ادامه انتشار ↻» رو بزن` : `خطا در انتشار: ${err.message}`);
       NS.Haptics.notify("error");
       NS.UI.toast(`خطا در انتشار پک: ${err.message}`, "error", 4200);
     } finally {
