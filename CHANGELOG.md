@@ -4,6 +4,14 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.8.0] — 2026-12-28
+### Fixed
+- **Locked Bottom Navigation Bar in Telegram Mini App:** Stopped toggling Telegram's native `MainButton` between Studio/Batch and Settings (`بیشتر`), preventing the 56px WebView viewport jump that dropped `.floating-nav-wrap` downward when opening Settings.
+- **Eliminated Mobile 30fps Scroll/UI Lag:** Disabled live `backdrop-filter: blur(...)` on `.floating-nav` and `.eyedropper-dock` on mobile/coarse-pointer GPUs (replacing with crisp opaque frosted surfaces), removed 24/7 infinite CSS animations (`.brand-dot`, `.empty-drop-orb`), removed excessive `will-change: transform` layer bloat on buttons, and tightened mobile shadow blur radii.
+- **Instant Zero-Delay Tab & View Switching:** Removed slow `cardCascadeIn` / `rowRevealIn` stagger delays (previously holding elements invisible for up to 530ms), moved lens measurements before DOM mutations to eliminate Forced Synchronous Layout, pre-warmed the Templates catalog in idle time, cached the Settings concept list, and briefly paused Lottie canvas rendering during transitions.
+
+---
+
 ## [4.7.1] — 2026-12-28
 ### Fixed
 - **Eyedropper Loupe Stuck at Top-Left `(0, 0)`:** Moved `loupePopIn` scale animation from `.eyedropper-loupe` to `.loupe-ring` / `.loupe-readout` so CSS `animation` fill-mode no longer overrides inline `translate3d(x, y, 0)` positioning.
