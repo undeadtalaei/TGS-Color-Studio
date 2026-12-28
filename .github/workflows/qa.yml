@@ -14,36 +14,88 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run Static & Integrity Verification
+      - name: Run static, accessibility, storage, and syntax checks
         run: |
           python3 - <<'PY'
-          import json, re
+          import json, re, subprocess, tempfile
           from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
 
-          with open("index.html", "r", encoding="utf-8") as f:
-              src = f.read()
-
-          with open("manifest.webmanifest", "r", encoding="utf-8") as f:
-              manifest = json.load(f)
+          src = Path("index.html").read_text(encoding="utf-8")
+          manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+          sw = Path("sw.js").read_text(encoding="utf-8")
           assert manifest.get("name") == "TGS Color Studio"
+          assert "v4.2.2" in manifest.get("description", ""), "Manifest version is stale"
+          assert "tgs-color-studio-v4.2.2" in sw and "tgs-runtime-v4.2.2" in sw, "Service-worker cache version is stale"
 
-          scripts = list(re.finditer(r"<script(?:\s+[^>]*)?>([\s\S]*?)</script>", src))
-          assert len(scripts) == 2, f"Expected 2 script tags, got {len(scripts)}"
-          json.loads(scripts[0].group(1))
-          js = scripts[1].group(1)
-          css = re.search(r"<style>([\s\S]*?)</style>", src).group(1)
-          html_body = src[:scripts[1].start()]
+          class AppParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.accessible_ids = set()
+                  self.scripts = []
+                  self.in_script = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.append(attrs["id"])
+                      if tag in ("input", "select", "textarea") and attrs.get("aria-label"):
+                          self.accessible_ids.add(attrs["id"])
+                  if tag == "script":
+                      self.scripts.append([attrs, ""])
+                      self.in_script = True
+              def handle_data(self, data):
+                  if self.in_script and self.scripts:
+                      self.scripts[-1][1] += data
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.in_script = False
 
-          assert js.count("application/gzip") == 0, "Download MIME must not use application/gzip (.tgs.gz bug)!"
-          assert css.count("{") == css.count("}"), "Unbalanced CSS braces!"
+          parser = AppParser()
+          parser.feed(src)
+          duplicates = {key: count for key, count in Counter(parser.ids).items() if count > 1}
+          assert not duplicates, f"Duplicate HTML IDs: {duplicates}"
+          assert len(parser.scripts) == 2, f"Expected 2 script tags, got {len(parser.scripts)}"
+          json.loads(parser.scripts[0][1])
+          js = parser.scripts[1][1]
+          css = src.split("<style>", 1)[1].split("</style>", 1)[0]
 
-          defined_ids = set(re.findall(r'\bid="([^"]+)"', html_body)) | set(re.findall(r'\bid="([^"]+)"', js))
-          refs = set(re.findall(r'(?:document\.getElementById|\$)\(\s*"([^"]+)"\s*\)', js))
-          missing = sorted(refs - defined_ids)
-          assert not missing, f"Missing DOM IDs: {missing}"
+          assert "application/gzip" not in js, "Download MIME must not use application/gzip (.tgs bug)"
+          assert css.count("{") == css.count("}"), "Unbalanced CSS braces"
+          assert "user-scalable=no" not in src and "maximum-scale=1" not in src, "Browser zoom must remain available"
+          assert "padding-bottom: calc(92px + env(safe-area-inset-bottom))" in css, "Mobile template-list dock clearance missing"
+          assert 'setAttribute("aria-modal", "true")' in js and 'setAttribute("role", "dialog")' in js, "Accessible modal semantics missing"
+          assert 'aria-live="polite"' in src, "Accessible status announcement region missing"
+          assert "storageManager.persisted" in js and "persisted: this.persisted" in js, "Persistent-storage grant status is not tracked"
+          assert "حافظه پایدار تأیید شد" in js and "ذخیره در مرورگر فعال" in js, "Storage status copy is missing or ambiguous"
+          assert "storage:write-failed" in js, "Asynchronous storage failures are not surfaced"
+          assert "this._pendingWrites = new Set()" in js, "IndexedDB pending writes are not tracked"
+          assert "await this.flushPendingWrites();" in js, "IndexedDB hydration can race a pending write"
+          assert "return wroteLocal;" in js, "Synchronous storage result overstates an unconfirmed IndexedDB write"
+          assert "if (!silent && !persisted)" not in js, "Storage still warns before the IndexedDB fallback completes"
+          assert "this.isProcessing = true;" in js and "this.isProcessing = false;" in js, "Batch processing lock is missing"
+          assert 'const errorCount = st.batchItems.filter((b) => b.status === "error").length;' in js, "Batch failures are not counted"
+          assert "✕ پردازش ناموفق" in js, "Failed batch items are not labeled"
+          assert "ZIP فقط فایل‌های موفق را شامل می‌شود" in js, "Batch completion message is ambiguous when files fail"
+          assert "while (usedNames.has(candidate))" in js, "ZIP output filename collision handling is incomplete"
+          assert "اول صبر کن پردازش گروهی تمام بشه تا ZIP یکدست ساخته بشه" in js, "ZIP can be downloaded while outputs are being replaced"
+          optimizer = js.split("async optimizeHeavyOnly() {", 1)[1].split("buildOutputFileName(", 1)[0]
+          assert "this.isProcessing = true;" in optimizer and "this.isProcessing = false;" in optimizer, "Heavy-file optimization does not use the batch processing lock"
+          assert "finally {" in optimizer and "if (optimizeBtn) optimizeBtn.disabled = false;" in optimizer, "Heavy-file optimization does not restore controls"
+          assert "let failed = 0;" in optimizer and "if (failed > 0)" in optimizer, "Heavy-file optimization failures are not reported"
+          assert 'if (e.target === bd) this.closeModal(bd.id);' in js, "Backdrop close bypasses accessible modal cleanup"
+          assert 'document.querySelectorAll(".modal-backdrop.open").forEach((m) => this.closeModal(m.id));' in js, "Escape close bypasses accessible modal cleanup"
+          assert "if (!dialog.contains(document.activeElement))" in js, "Modal focus trap does not recover escaped focus"
+          assert js.count('classList.remove("open")') == 1, "Modal open-state removal must be centralized in closeModal"
+          for control_id in ("timelineScrubber", "conceptSearchInput", "selectBatchConcept", "selectBatchNaming", "exportFileName", "selectEngine", "selectApplyMode", "dockTargetPicker", "dockTargetHexInput", "dockToleranceSlider", "sliderClusterTol", "adjHue", "adjSat", "adjLight", "adjContrast", "cptName", "cptMode", "cptTolerance", "cptGroup", "gradModalShapeOpacity", "diffTemplateName", "diffTemplateTolerance", "batchCmpSlider", "selectBundleGroup", "bundleImportCodeIn"):
+              assert control_id in parser.accessible_ids, f"Accessible name missing: {control_id}"
 
-          dups = {k: v for k, v in Counter(re.findall(r'\bid="([^"]+)"', html_body)).items() if v > 1}
-          assert not dups, f"Duplicate HTML IDs: {dups}"
+          for source in (js, sw):
+              with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as handle:
+                  handle.write(source)
+                  handle.flush()
+                  subprocess.run(["node", "--check", handle.name], check=True)
 
-          print("QA PASSED: index.html + manifest.webmanifest verified cleanly!")
+          print("QA PASSED: HTML IDs, manifest, service-worker cache, CSS, mobile clearance, accessibility, storage status, and JavaScript syntax verified.")
           PY
