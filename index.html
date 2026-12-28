@@ -51,16 +51,18 @@
 
 
 /* ============================================================================
-   v4.4.0 — ALL-SURFACE 120Hz KINETIC MOTION (100% GPU transform & opacity)
+   v4.4.1 — SILKY ELASTIC 120Hz MOTION TUNING (100% GPU transform & opacity)
+   ~30% smoother/more legible timing + expressive elastic spring bounce
    ============================================================================ */
 :root {
-  --ease-fast: cubic-bezier(0.2, 0.9, 0.25, 1);
-  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
-  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
-  --dur-fast: 130ms;
-  --dur-spring: 260ms;
-  --dur-gentle: 200ms;
+  --ease-fast: cubic-bezier(0.24, 1.28, 0.42, 1);
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.56, 1);
+  --ease-elastic: cubic-bezier(0.28, 1.62, 0.52, 1);
+  --ease-gentle: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.85, 0.25);
+  --dur-fast: 190ms;
+  --dur-spring: 380ms;
+  --dur-gentle: 300ms;
   /* Zero blur on scrolling content cards -> locked 120Hz on mobile GPUs */
   --blur-card: none;
   --glass: rgba(255, 255, 255, 0.84);
@@ -105,46 +107,46 @@
 
 /* 1. App Boot Choreography: Header, Brand Dot, Floating Dock */
 .app-header {
-  animation: headerDropIn 320ms var(--ease-gentle) both;
+  animation: headerDropIn 440ms var(--ease-spring) both;
 }
 @keyframes headerDropIn {
-  from { opacity: 0; transform: translate3d(0, -10px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; transform: translate3d(0, -16px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .brand-dot {
-  animation: brandDotBreathe 3.2s ease-in-out infinite;
+  animation: brandDotBreathe 2.8s ease-in-out infinite;
 }
 @keyframes brandDotBreathe {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.18); opacity: 0.78; }
+  50% { transform: scale(1.28); opacity: 0.72; }
 }
 .floating-nav {
-  animation: navRiseIn 360ms var(--ease-spring) 40ms both;
+  animation: navRiseIn 480ms var(--ease-spring) 60ms both;
 }
 @keyframes navRiseIn {
-  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.95); }
+  from { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.91); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .nav-pill-btn {
-  transition: transform var(--dur-fast) var(--ease-spring), color 160ms ease, opacity 160ms ease;
+  transition: transform 220ms var(--ease-elastic), color 200ms ease, opacity 200ms ease;
 }
 .nav-pill-btn svg {
-  transition: transform 240ms var(--ease-spring);
+  transition: transform 340ms var(--ease-elastic);
 }
 .nav-pill-btn.active svg {
-  transform: scale(1.1) translate3d(0, -1px, 0);
+  transform: scale(1.16) translate3d(0, -2px, 0);
 }
 .nav-pill-btn:active {
-  transform: scale(0.93);
+  transform: scale(0.90);
 }
 .seg-tab {
-  transition: transform var(--dur-fast) var(--ease-spring), color 160ms ease, opacity 160ms ease;
+  transition: transform 210ms var(--ease-elastic), color 200ms ease, opacity 200ms ease;
 }
 .seg-tab:active {
-  transform: scale(0.95);
+  transform: scale(0.92);
 }
 
-/* 2. Universal Tactile Spring Physics on EVERY Button, Pill, Tile, Row & Card */
+/* 2. Universal Elastic Tactile Physics on EVERY Button, Pill, Tile, Row & Card */
 .lg-btn,
 .btn-primary,
 .btn-soft,
@@ -177,7 +179,7 @@
 .batch-cmp-knob,
 .lg-input,
 .lg-select {
-  transition: transform var(--dur-fast) var(--ease-spring), opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  transition: transform 220ms var(--ease-elastic), opacity 190ms ease, border-color 190ms ease, background-color 190ms ease;
 }
 .lg-btn:active:not(:disabled),
 .btn-primary:active:not(:disabled),
@@ -192,52 +194,52 @@
 .lock-btn:active,
 .icon-ghost:active,
 .change-chip:active {
-  transform: scale(0.92);
+  transform: scale(0.89);
 }
 .play-glass-btn:active,
 .swatch-orb:active,
 .bg-dot:active {
-  transform: scale(0.88);
+  transform: scale(0.84);
 }
 .duck-quick-btn:active,
 .smart-rec-card:active,
 .pack-grid-tile:active,
 .diff-slot-box:active,
 .batch-thumb-box:active {
-  transform: scale(0.94);
+  transform: scale(0.91);
 }
 .theme-card-v39:active,
 .guide-goal-card:active,
 .diff-launch-card:active,
 .batch-dropzone:active,
 .color-row:active {
-  transform: scale(0.975);
+  transform: scale(0.96);
 }
 .split-knob:active,
 .batch-cmp-knob:active {
-  transform: translate(-50%, -50%) scale(1.16);
+  transform: translate(-50%, -50%) scale(1.22);
 }
 .bg-dot.active {
-  transform: scale(1.16);
+  transform: scale(1.22);
 }
 .profile-pill.active,
 .preview-shape-btn.active,
 .pack-bg-btn.active,
 .candidate-chip.active {
-  animation: pillActivePop 220ms var(--ease-spring);
+  animation: pillActivePop 340ms var(--ease-elastic);
 }
 @keyframes pillActivePop {
-  0% { transform: scale(0.93); }
-  55% { transform: scale(1.05); }
+  0% { transform: scale(0.88); }
+  55% { transform: scale(1.08); }
   100% { transform: scale(1); }
 }
 .duck-quick-btn.active,
 .smart-rec-card.active {
-  animation: tileActivePop 250ms var(--ease-spring);
+  animation: tileActivePop 360ms var(--ease-elastic);
 }
 @keyframes tileActivePop {
-  0% { transform: scale(0.94); }
-  55% { transform: scale(1.045); }
+  0% { transform: scale(0.89); }
+  55% { transform: scale(1.07); }
   100% { transform: scale(1); }
 }
 
@@ -253,102 +255,102 @@
   .pack-grid-tile:hover,
   .guide-goal-card:hover,
   .diff-launch-card:hover {
-    transform: translate3d(0, -1.5px, 0);
+    transform: translate3d(0, -2px, 0) scale(1.015);
   }
   .swatch-orb:hover {
-    transform: scale(1.08);
+    transform: scale(1.12);
   }
   .play-glass-btn:hover {
-    transform: scale(1.06);
+    transform: scale(1.09);
   }
 }
 
-/* 3. RTL-Aware Directional Page Transitions + Staggered Card Cascade */
+/* 3. RTL-Aware Directional Page Transitions + Legible Elastic Card Cascade */
 .page-wrap.active {
   display: flex;
   animation: viewSlideIn var(--dur-gentle) var(--ease-gentle) both;
 }
 @keyframes viewSlideIn {
-  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 6px, 0); }
+  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 10px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .page-wrap.active .lg-card,
 .page-wrap.active .mini-stat {
-  animation: cardCascadeIn 260ms var(--ease-gentle) both;
+  animation: cardCascadeIn 380ms var(--ease-spring) both;
 }
 .page-wrap.active .lg-card:nth-child(2),
-.page-wrap.active .mini-stat:nth-child(2) { animation-delay: 35ms; }
+.page-wrap.active .mini-stat:nth-child(2) { animation-delay: 50ms; }
 .page-wrap.active .lg-card:nth-child(3),
-.page-wrap.active .mini-stat:nth-child(3) { animation-delay: 70ms; }
+.page-wrap.active .mini-stat:nth-child(3) { animation-delay: 100ms; }
 .page-wrap.active .lg-card:nth-child(4),
-.page-wrap.active .mini-stat:nth-child(4) { animation-delay: 105ms; }
+.page-wrap.active .mini-stat:nth-child(4) { animation-delay: 150ms; }
 @keyframes cardCascadeIn {
-  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-/* Studio Sub-Panes (Colors <-> Templates) + Light Item Stagger (capped at 8 for 120Hz!) */
+/* Studio Sub-Panes (Colors <-> Templates) + Expressive Item Stagger (capped at 8 for 120Hz!) */
 .studio-subpane.active {
   display: flex;
-  animation: paneSlideIn 190ms var(--ease-gentle) both;
+  animation: paneSlideIn 270ms var(--ease-gentle) both;
 }
 @keyframes paneSlideIn {
-  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 4px, 0); }
+  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 6px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .studio-subpane.active .color-row,
 .studio-subpane.active .theme-card-v39,
 .batch-item-card,
 .pack-grid-tile {
-  animation: rowRevealIn 210ms var(--ease-gentle) both;
+  animation: rowRevealIn 320ms var(--ease-spring) both;
 }
 .studio-subpane.active .color-row:nth-child(2),
 .studio-subpane.active .theme-card-v39:nth-child(2),
 .batch-item-card:nth-child(2),
-.pack-grid-tile:nth-child(2) { animation-delay: 18ms; }
+.pack-grid-tile:nth-child(2) { animation-delay: 32ms; }
 .studio-subpane.active .color-row:nth-child(3),
 .studio-subpane.active .theme-card-v39:nth-child(3),
 .batch-item-card:nth-child(3),
-.pack-grid-tile:nth-child(3) { animation-delay: 36ms; }
+.pack-grid-tile:nth-child(3) { animation-delay: 64ms; }
 .studio-subpane.active .color-row:nth-child(4),
 .studio-subpane.active .theme-card-v39:nth-child(4),
 .batch-item-card:nth-child(4),
-.pack-grid-tile:nth-child(4) { animation-delay: 54ms; }
+.pack-grid-tile:nth-child(4) { animation-delay: 96ms; }
 .studio-subpane.active .color-row:nth-child(5),
 .studio-subpane.active .theme-card-v39:nth-child(5),
 .batch-item-card:nth-child(5),
-.pack-grid-tile:nth-child(5) { animation-delay: 72ms; }
+.pack-grid-tile:nth-child(5) { animation-delay: 128ms; }
 .studio-subpane.active .color-row:nth-child(6),
 .studio-subpane.active .theme-card-v39:nth-child(6),
 .batch-item-card:nth-child(6),
-.pack-grid-tile:nth-child(6) { animation-delay: 90ms; }
+.pack-grid-tile:nth-child(6) { animation-delay: 160ms; }
 .studio-subpane.active .color-row:nth-child(7),
 .studio-subpane.active .theme-card-v39:nth-child(7),
 .batch-item-card:nth-child(7),
-.pack-grid-tile:nth-child(7) { animation-delay: 108ms; }
+.pack-grid-tile:nth-child(7) { animation-delay: 192ms; }
 .studio-subpane.active .color-row:nth-child(8),
 .studio-subpane.active .theme-card-v39:nth-child(8),
 .batch-item-card:nth-child(8),
-.pack-grid-tile:nth-child(8) { animation-delay: 126ms; }
+.pack-grid-tile:nth-child(8) { animation-delay: 224ms; }
 @keyframes rowRevealIn {
-  from { opacity: 0; transform: translate3d(0, 7px, 0) scale(0.985); }
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 /* 4. Stage, Empty State Levitation, Drawers, Banners & Dropzone */
 .empty-drop-orb {
-  animation: orbFloat 3.4s ease-in-out infinite;
+  animation: orbFloat 3.0s ease-in-out infinite;
 }
 @keyframes orbFloat {
-  0%, 100% { transform: translate3d(0, 0px, 0); }
-  50% { transform: translate3d(0, -5px, 0); }
+  0%, 100% { transform: translate3d(0, 0px, 0) scale(1); }
+  50% { transform: translate3d(0, -8px, 0) scale(1.04); }
 }
 .stage-extras.open,
 .batch-naming-drawer.open {
-  animation: extrasReveal 220ms var(--ease-spring) both;
+  animation: extrasReveal 340ms var(--ease-spring) both;
 }
 @keyframes extrasReveal {
-  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
+  from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.95); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .stage-heavy-banner.visible,
@@ -356,44 +358,44 @@
 .smart-recs-box.visible,
 .batch-health-bar.visible,
 .storage-notice-card.visible {
-  animation: bannerSlideIn 260ms var(--ease-spring) both;
+  animation: bannerSlideIn 360ms var(--ease-spring) both;
 }
 @keyframes bannerSlideIn {
-  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.975); }
+  from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.95); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .stage-zoom-chip.visible {
-  animation: chipPopIn 210ms var(--ease-spring) both;
+  animation: chipPopIn 300ms var(--ease-elastic) both;
 }
 @keyframes chipPopIn {
-  from { opacity: 0; transform: scale(0.84) translate3d(0, -4px, 0); }
+  from { opacity: 0; transform: scale(0.76) translate3d(0, -6px, 0); }
   to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
 }
 .batch-dropzone.drag-over {
-  transform: scale(1.018);
+  transform: scale(1.03);
 }
 .split-badge {
-  animation: chipPopIn 190ms var(--ease-gentle) both;
+  animation: chipPopIn 280ms var(--ease-spring) both;
 }
 
-/* 5. Ultra-Smooth 120Hz Modal & Bottom Sheet Open/Close + Mobile Swipe-to-Dismiss */
+/* 5. Expressive Elastic 120Hz Modal & Bottom Sheet Open/Close + Swipe-to-Dismiss */
 .modal-backdrop.open {
   display: flex;
-  animation: backdropIn 180ms var(--ease-gentle) both;
+  animation: backdropIn 240ms var(--ease-gentle) both;
 }
 .modal-backdrop.closing {
   display: flex;
   pointer-events: none;
-  animation: backdropOut 165ms var(--ease-exit) forwards;
+  animation: backdropOut 230ms var(--ease-exit) forwards;
 }
 .modal-backdrop.open .modal-box {
-  animation: sheetSpringUp var(--dur-spring) var(--ease-spring) both;
+  animation: sheetSpringUp 400ms var(--ease-spring) both;
 }
 .modal-backdrop.closing .modal-box {
-  animation: sheetSlideDown 165ms var(--ease-exit) forwards;
+  animation: sheetSlideDown 240ms var(--ease-exit) forwards;
 }
 .modal-backdrop.open .modal-body {
-  animation: modalInnerFade 240ms var(--ease-gentle) 45ms both;
+  animation: modalInnerFade 320ms var(--ease-gentle) 70ms both;
 }
 .modal-backdrop.dragging .modal-box {
   animation: none !important;
@@ -401,7 +403,7 @@
 }
 .modal-backdrop.spring-back .modal-box {
   animation: none !important;
-  transition: transform 240ms var(--ease-spring);
+  transition: transform 380ms var(--ease-spring);
 }
 @keyframes backdropIn {
   from { opacity: 0; }
@@ -412,15 +414,15 @@
   to { opacity: 0; }
 }
 @keyframes sheetSpringUp {
-  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.975); }
+  from { opacity: 0; transform: translate3d(0, 44px, 0) scale(0.94); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes sheetSlideDown {
   from { opacity: 1; transform: translate3d(0, var(--drag-y, 0px), 0) scale(1); }
-  to { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.97); }
+  to { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.95); }
 }
 @keyframes modalInnerFade {
-  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (max-width: 639px) {
@@ -440,104 +442,104 @@
     height: 4px;
     border-radius: 999px;
     background: var(--ink-3);
-    opacity: 0.42;
+    opacity: 0.45;
     pointer-events: none;
   }
 }
 
-/* 6. Eyedropper Dock & Loupe Smooth Open + Close */
+/* 6. Eyedropper Dock & Loupe Elastic Open + Smooth Close */
 .eyedropper-dock.visible {
   display: flex;
-  animation: dockSpringUp 240ms var(--ease-spring) both;
+  animation: dockSpringUp 360ms var(--ease-spring) both;
 }
 .eyedropper-dock.closing {
   display: flex;
   pointer-events: none;
-  animation: dockSlideDown 160ms var(--ease-exit) forwards;
+  animation: dockSlideDown 220ms var(--ease-exit) forwards;
 }
 @keyframes dockSpringUp {
-  from { opacity: 0; transform: translate3d(-50%, 16px, 0) scale(0.96); }
+  from { opacity: 0; transform: translate3d(-50%, 24px, 0) scale(0.92); }
   to { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
 }
 @keyframes dockSlideDown {
   from { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
-  to { opacity: 0; transform: translate3d(-50%, 16px, 0) scale(0.96); }
+  to { opacity: 0; transform: translate3d(-50%, 24px, 0) scale(0.93); }
 }
 .eyedropper-loupe {
-  animation: loupePopIn 140ms var(--ease-spring) both;
+  animation: loupePopIn 220ms var(--ease-elastic) both;
 }
 @keyframes loupePopIn {
-  from { opacity: 0; transform: scale(0.86); }
+  from { opacity: 0; transform: scale(0.76); }
   to { opacity: 1; transform: scale(1); }
 }
 
-/* 7. Coach Guide & Toasts */
+/* 7. Coach Guide & Elastic Toasts */
 .coach-bar {
-  animation: coachSpringIn 260ms var(--ease-spring) both;
+  animation: coachSpringIn 360ms var(--ease-spring) both;
 }
 @keyframes coachSpringIn {
-  from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.96); }
+  from { opacity: 0; transform: translate3d(0, -16px, 0) scale(0.93); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .coach-dot {
-  transition: transform 220ms var(--ease-spring), opacity 180ms ease;
+  transition: transform 300ms var(--ease-elastic), opacity 220ms ease;
 }
 .coach-dot.active {
-  transform: scale(1.25);
+  transform: scale(1.35);
 }
 .toast-item {
-  animation: toastSpringIn 230ms var(--ease-spring) both;
+  animation: toastSpringIn 360ms var(--ease-spring) both;
   touch-action: pan-x;
   cursor: pointer;
 }
 .toast-item.leaving {
-  animation: toastSlideOut 160ms var(--ease-exit) forwards;
+  animation: toastSlideOut 220ms var(--ease-exit) forwards;
   pointer-events: none;
 }
 @keyframes toastSpringIn {
-  from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.94); }
+  from { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.88); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes toastSlideOut {
   from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  to { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.95); }
+  to { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.92); }
 }
 
-/* 8. Expressive Micro-Interactions: Play/Pause Pop, Lock Wiggle, Swatch Pop, Stage Pulse */
+/* 8. Expressive Elastic Micro-Interactions: Play/Pause, Lock Wiggle, Swatch Pop, Stage Pulse */
 .play-glass-btn.play-pop {
-  animation: playBounce 240ms var(--ease-spring);
+  animation: playBounce 360ms var(--ease-elastic);
 }
 @keyframes playBounce {
-  0% { transform: scale(0.86); }
-  55% { transform: scale(1.1); }
+  0% { transform: scale(0.80); }
+  52% { transform: scale(1.16); }
   100% { transform: scale(1); }
 }
 .lock-btn.lock-pop {
-  animation: lockWiggle 280ms var(--ease-spring);
+  animation: lockWiggle 400ms var(--ease-elastic);
 }
 @keyframes lockWiggle {
-  0% { transform: scale(0.84) rotate(-9deg); }
-  48% { transform: scale(1.13) rotate(7deg); }
-  78% { transform: scale(0.97) rotate(-2deg); }
+  0% { transform: scale(0.78) rotate(-14deg); }
+  45% { transform: scale(1.18) rotate(11deg); }
+  75% { transform: scale(0.96) rotate(-4deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
 .swatch-orb.swatch-pop {
-  animation: swatchPop 240ms var(--ease-spring);
+  animation: swatchPop 340ms var(--ease-elastic);
 }
 @keyframes swatchPop {
-  0% { transform: scale(0.86); }
-  55% { transform: scale(1.1); }
+  0% { transform: scale(0.80); }
+  52% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
 .swatch-orig-tiny {
-  animation: chipPopIn 180ms var(--ease-spring) both;
+  animation: chipPopIn 260ms var(--ease-elastic) both;
 }
 #stageViewport.stage-pulse {
-  animation: stageApplyPulse 240ms var(--ease-gentle);
+  animation: stageApplyPulse 340ms var(--ease-spring);
 }
 @keyframes stageApplyPulse {
-  0% { transform: scale(0.988); }
-  50% { transform: scale(1.012); }
+  0% { transform: scale(0.975); }
+  50% { transform: scale(1.018); }
   100% { transform: scale(1); }
 }
 
@@ -549,16 +551,16 @@
   background: var(--lime);
   transform-origin: right center;
   transform: scaleX(var(--p, 0));
-  transition: transform 180ms var(--ease-fast);
+  transition: transform 260ms var(--ease-fast);
   overflow: hidden;
 }
 .progress-fill.is-running::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.44) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.48) 50%, transparent 100%);
   transform: translate3d(100%, 0, 0);
-  animation: progressShimmer 1.05s linear infinite;
+  animation: progressShimmer 1.15s linear infinite;
 }
 @keyframes progressShimmer {
   from { transform: translate3d(100%, 0, 0); }
@@ -7460,8 +7462,8 @@ this._loadGlassPref();
 this._applyThemeAndGlass();
 NS.Renderer.attach($("mainStageCanvas"));
 NS.Viewport.init();
-this.navLens = new LiquidSpringLens($("navLiquidLens"), { stiffness: 500, damping: 32, stretchFactor: 0.00020 });
-this.tabLens = new LiquidSpringLens($("pillSlidingLens"), { stiffness: 540, damping: 34, stretchFactor: 0.00016 });
+this.navLens = new LiquidSpringLens($("navLiquidLens"), { stiffness: 320, damping: 22, stretchFactor: 0.00036 });
+this.tabLens = new LiquidSpringLens($("pillSlidingLens"), { stiffness: 360, damping: 24, stretchFactor: 0.00030 });
 this._bindHeaderAndNav();
 this._bindDraggableLiquidDock();
 this._bindScrollSmoothness();
@@ -7713,7 +7715,7 @@ if (dismissed) return;
 dismissed = true;
 clearTimeout(timer);
 el.classList.add("leaving");
-setTimeout(() => el.remove(), 160);
+setTimeout(() => el.remove(), 230);
 };
 let startY = 0;
 el.addEventListener("pointerdown", (e) => { startY = e.clientY; }, { passive: true });
@@ -7815,7 +7817,7 @@ dialog.style.removeProperty("transform");
 dialog.style.removeProperty("--drag-y");
 }
 el._tgsCloseTimer = null;
-}, 165);
+}, 250);
 } else {
 el.classList.remove("closing", "dragging", "spring-back");
 el.style.removeProperty("opacity");
@@ -7881,7 +7883,7 @@ dragging = false;
 try { header.releasePointerCapture(pointerId); } catch (_) {}
 pointerId = null;
 bd.classList.remove("dragging");
-if (!cancelled && (currentDy > 92 || (currentDy > 34 && vy > 0.55))) {
+if (!cancelled && (currentDy > 78 || (currentDy > 28 && vy > 0.48))) {
 this.closeModal(bd.id);
 return;
 }
@@ -7892,7 +7894,7 @@ setTimeout(() => {
 bd.classList.remove("spring-back");
 dialog.style.removeProperty("transform");
 dialog.style.removeProperty("--drag-y");
-}, 230);
+}, 390);
 };
 header.addEventListener("pointerup", (e) => finishDrag(e, false));
 header.addEventListener("pointercancel", (e) => finishDrag(e, true));
@@ -8857,7 +8859,7 @@ clearTimeout(dock._tgsDockTimer);
 dock._tgsDockTimer = setTimeout(() => {
 dock.classList.remove("closing");
 dock._tgsDockTimer = null;
-}, 170);
+}, 230);
 } else {
 dock.classList.remove("closing");
 }
@@ -9235,7 +9237,7 @@ switchView(viewName) {
 const order = { studio: 0, batch: 1, more: 2 };
 const prevIdx = order[this._lastView] ?? 0;
 const nextIdx = order[viewName] ?? 0;
-const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -12 : 12;
+const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -18 : 18;
 this._lastView = viewName;
 NS.Store.state.activeView = viewName;
 document.querySelectorAll(".nav-pill-btn").forEach((b) => {
@@ -9265,7 +9267,7 @@ selectStudioTab(tabName) {
 const tabOrder = { palette: 0, concepts: 1 };
 const prevIdx = tabOrder[this._lastStudioTab] ?? 0;
 const nextIdx = tabOrder[tabName] ?? 0;
-const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -10 : 10;
+const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -14 : 14;
 this._lastStudioTab = tabName;
 document.querySelectorAll("[data-studio-tab]").forEach((p) => {
 p.classList.toggle("active", p.dataset.studioTab === tabName);

@@ -26,8 +26,8 @@ jobs:
           manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           sw = Path("sw.js").read_text(encoding="utf-8")
           assert manifest.get("name") == "TGS Color Studio"
-          assert "v4.4.0" in manifest.get("description", ""), "Manifest version is stale"
-          assert "tgs-color-studio-v4.4.0" in sw and "tgs-runtime-v4.4.0" in sw, "Service-worker cache version is stale"
+          assert "v4.4.1" in manifest.get("description", ""), "Manifest version is stale"
+          assert "tgs-color-studio-v4.4.1" in sw and "tgs-runtime-v4.4.1" in sw, "Service-worker cache version is stale"
 
           class AppParser(HTMLParser):
               def __init__(self):
@@ -91,12 +91,12 @@ jobs:
           for control_id in ("timelineScrubber", "conceptSearchInput", "selectBatchConcept", "selectBatchNaming", "exportFileName", "selectEngine", "selectApplyMode", "dockTargetPicker", "dockTargetHexInput", "dockToleranceSlider", "sliderClusterTol", "adjHue", "adjSat", "adjLight", "adjContrast", "cptName", "cptMode", "cptTolerance", "cptGroup", "gradModalShapeOpacity", "diffTemplateName", "diffTemplateTolerance", "batchCmpSlider", "selectBundleGroup", "bundleImportCodeIn"):
               assert control_id in parser.accessible_ids, f"Accessible name missing: {control_id}"
 
-          assert "--ease-spring:" in css and "scaleX(var(--p, 0))" in css, "v4.4.0 GPU spring motion tokens missing"
+          assert "--ease-spring:" in css and "scaleX(var(--p, 0))" in css, "v4.4.1 GPU spring motion tokens missing"
           assert "transition:width" not in css and "transition: width" not in css, "Layout-thrashing width transition found in CSS"
           assert "_bindModalSwipeDismiss(" in js and "setModalPaused(" in js, "Modal swipe-to-dismiss or canvas pause missing"
           assert 'this.stageCtx = canvasEl.getContext("2d");' in js and 'this.workCtx = this.workCanvas.getContext("2d");' in js, "Stage/work canvases must remain GPU-accelerated"
           assert "mask-image" not in css, "Scroll-jank mask-image must not be present in CSS"
-          assert "cardCascadeIn" in css and "orbFloat" in css and "hideEyedropperDock(" in js, "v4.4.0 full-site kinetic animations missing"
+          assert "cardCascadeIn" in css and "orbFloat" in css and "--ease-elastic:" in css and "hideEyedropperDock(" in js, "v4.4.1 elastic kinetic animations missing"
           assert 'el.classList.add("closing")' in js, "Smooth modal exit transition missing"
 
           for source in (js, sw):
