@@ -131,3 +131,13 @@ TGS-Color-Studio/
 ## 📄 License
 
 Released under the [MIT License](./LICENSE) © 2026 **Taha Talaei ([@undeadtalaei](https://github.com/undeadtalaei))**.
+
+
+## 🤖 Telegram Mini App & Automated Pack Publishing (`v4.7.0`)
+
+TGS Color Studio runs seamlessly both as an **offline 120Hz PWA** and as a native **Telegram Mini App** paired with [`TGS-Color-Studio-Bot`](https://github.com/undeadtalaei/TGS-Color-Studio-Bot):
+
+* **One-Tap Pack Loading:** Send any animated `.tgs` sticker, custom emoji, `.tgs` document, or `t.me/addstickers/...` link to `@TGSColorStudioBot` to open the entire pack inside the studio.
+* **In-Place Glass Picker & Live Color Morph:** Edit colors inline with 2D SV/Hue controls, smooth 340ms color transitions on stage, and Telegram Day/Night chat bubble preview.
+* **Automated Telegram Pack Publishing:** Batch-recolor all stickers on-device with automatic `<64KB` optimization and publish straight to Telegram (`createNewStickerSet` / `addStickerToSet`), or send individual `.tgs` stickers directly to your Telegram chat.
+* **Zero-Server Recipe Links:** Share custom color templates via `#r=...` URLs with instant apply & save.

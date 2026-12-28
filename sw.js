@@ -1,5 +1,5 @@
-const CACHE_NAME = "tgs-color-studio-v4.6.1";
-const RUNTIME_CACHE = "tgs-runtime-v4.6.1";
+const CACHE_NAME = "tgs-color-studio-v4.7.0";
+const RUNTIME_CACHE = "tgs-runtime-v4.7.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  // Cache-First for immutable external Fonts & Lottie-Web CDN (0ms load on repeat visits!)
+  // Cache-First for immutable external Fonts & Lottie-Web CDN
   const isRuntimeCdn =
     url.hostname.includes("fonts.googleapis.com") ||
     url.hostname.includes("fonts.gstatic.com") ||
@@ -56,7 +56,29 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Stale-While-Revalidate for HTML & App Shell -> 0ms Instant Open + Silent Background Update!
+  // Network-First for HTML & App Shell -> Always delivers latest release on reload, with offline cache fallback
+  const isHtmlNav =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html");
+
+  if (isHtmlNav) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        fetch(event.request)
+          .then((resp) => {
+            if (resp && resp.status === 200) {
+              cache.put("./index.html", resp.clone());
+            }
+            return resp;
+          })
+          .catch(() => cache.match("./index.html") || cache.match(event.request, { ignoreSearch: true }))
+      )
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for local static assets (manifest, icons)
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(event.request, { ignoreSearch: true }).then((cached) => {
@@ -68,12 +90,11 @@ self.addEventListener("fetch", (event) => {
             return resp;
           })
           .catch(() => null);
-
         if (cached) {
           event.waitUntil(networkPromise);
           return cached;
         }
-        return networkPromise.then((net) => net || cache.match("./index.html"));
+        return networkPromise;
       })
     )
   );

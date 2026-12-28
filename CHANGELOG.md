@@ -4,6 +4,34 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.7.0] — 2026-12-28
+### Fixed
+- **Telegram Mini App Auth Race Condition (Critical 401 Fix):** Captured `#tgWebAppData` immediately on boot (persisted to `sessionStorage`) and added `_waitForAuthIfNeeded()` so incoming `?set=` and `?file=` requests never fire before Telegram `initData` is ready.
+- **Split Mode Overlay Fade:** Wired `.split-active` toggle inside `Viewport.setSplit()` so the Telegram chat preview bubble cleanly dims when comparing Before/After.
+- **Instant Mobile & TMA Updates:** Switched `sw.js` HTML navigation strategy to Network-First with offline cache fallback so users receive new versions immediately on reload.
+- **Native Telegram Pack Links:** Clicking the published pack link inside TMA now calls `Telegram.WebApp.openTelegramLink()` to open Telegram's native Add Stickers sheet directly.
+
+### Added
+- **In-UI Telegram Pack Publisher:** Added pack title input, sticker/custom-emoji selector, and a visible **«انتشار در تلگرام ✨»** button inside the Batch view (works for both bot-loaded packs and manually uploaded `.tgs` files).
+- **One-Tap Auto-Batch & Single-Sticker Delivery:** Clicking publish automatically processes queued batch files (and auto-fits files >64KB) before uploading; added **«ارسال به چت ✈️»** (`POST /api/send-sticker`) and incoming single-file support (`?file=`).
+- **Default Bot API Fallback:** Connected cleanly to the deployed `TGS-Color-Studio-Bot` gateway by default while keeping manual override/disable in Settings.
+
+---
+
+## [4.5.0 – 4.6.1] — 2026-12-28
+### Added
+- **Telegram Mini App (TMA) Bridge:** Lazy `telegram-web-app.js` loading, early theme sync, `HapticFeedback`, dynamic `MainButton` & `BackButton`, zero-server `#r=` recipe share links, and live chunked publish progress bar.
+- **In-Place Liquid Glass Color Picker:** Replaced native OS color dialogs with an inline 2D SV pad, Hue slider, 16 quick swatches, and HEX editor directly under color rows and inside the eyedropper dock.
+- **Live Perceptual Color Morph & Telegram Chat Preview:** 340ms gamma-blended color morphing on stage plus one-tap Telegram Day/Night chat wallpaper & bubble mockup.
+
+---
+
+## [4.3.0 – 4.4.1] — 2026-12-28
+### Added
+- **120Hz All-Surface GPU Kinetic Motion:** Eliminated mobile backdrop-filter scroll jank, added pure-GPU `transform`/`opacity` elastic spring animations, `LiquidSpringLens` dock physics, staggered cascades, and mobile modal swipe-to-dismiss.
+
+---
+
 ## [4.2.1] — 2026-12-27
 ### Fixed
 - **Pack Grid Scroll Collapse Fix:** Separated the scroll viewport (`.pack-grid-viewport` as a pure block scroller) from the CSS Grid container (`.pack-grid-tray`), removed percentage `::before { padding-top: 100% }` sizing, and locked every row to an explicit computed square pixel height (`grid-auto-rows: ${cellPx}px`) with `contain: strict` — completely preventing Chromium/Android scroll-triggered row collapse on 50–200+ sticker packs.

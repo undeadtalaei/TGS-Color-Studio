@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.6.0 — Telegram Mini App & 120Hz Studio</title>
+  <title>TGS Color Studio v4.7.0 — Telegram Mini App & 120Hz Studio</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -1068,6 +1068,35 @@
   color: var(--lime-hi);
 }
 
+
+
+/* v4.7.0 — In-UI Telegram Publish Box & Single-Sticker DM Action */
+.tma-batch-publish-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 18px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
+}
+.tma-batch-publish-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tma-batch-publish-row .lg-input {
+  flex: 1;
+  min-width: 140px;
+  height: 36px;
+  font-size: 12px;
+}
+.tma-batch-publish-row .lg-select {
+  height: 36px;
+  font-size: 11.5px;
+}
+
 </style>
 </head>
 <body>
@@ -1266,6 +1295,7 @@
 <div style="display:flex; gap:6px; flex-wrap:wrap">
 <button class="lg-btn lime xs" id="btnSaveConceptQuick" style="display:none">ذخیره این رنگ‌ها</button>
 <button class="lg-btn ghost xs" id="btnShareRecipeLink" style="display:none" title="کپی لینک مستقیم اشتراک این قالب">لینک اشتراک 🔗</button>
+<button class="lg-btn dark xs" id="btnSendStickerToTg" style="display:none" title="ارسال مستقیم این فایل .tgs به چت ربات تلگرام">ارسال به چت ✈️</button>
 <button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">چی عوض شد؟</button>
 <button class="lg-btn ghost xs" id="btnResetAllColors" style="display:none">حالت اول</button>
 </div>
@@ -1399,6 +1429,20 @@
 <span style="font-size:11px; color:var(--ink-2)" id="batchHealthSub"></span>
 </div>
 <button class="lg-btn lime xs" id="btnBatchOptimizeHeavy" style="display:none">سبک کردن فایل‌های سنگین</button>
+</div>
+<div class="tma-batch-publish-box" id="tmaBatchPublishBox">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
+    <span style="font-size:12px; font-weight:800; color:var(--ink)">🚀 انتشار مستقیم پک در تلگرام</span>
+    <span class="soft-tag" id="tmaBatchPubBadge">مینی‌اپ</span>
+  </div>
+  <div class="tma-batch-publish-row">
+    <input type="text" class="lg-input" id="tmaPackTitleInput" maxlength="64" placeholder="نام پک جدید در تلگرام (مثلاً Neon Duck)" aria-label="نام پک جدید در تلگرام" />
+    <select class="lg-select" id="tmaPackTypeSelect" aria-label="نوع پک تلگرام">
+      <option value="regular">استیکر</option>
+      <option value="custom_emoji">ایموجی کاستوم</option>
+    </select>
+    <button type="button" class="lg-btn lime sm" id="btnTmaPublishPack">انتشار در تلگرام ✨</button>
+  </div>
 </div>
 <div class="tma-publish-bar" id="tmaPublishBar" aria-live="polite">
   <div class="tma-publish-head">
@@ -5833,10 +5877,12 @@ document.getElementById("toolPan").classList.toggle("is-active", tool === "pan")
 if (tool !== "eyedropper") this.hideLoupe();
 }
 setSplit(enabled) {
-NS.Store.state.splitEnabled = Boolean(enabled);
-document.getElementById("btnToggleSplit").classList.toggle("is-active", enabled);
-this.splitHandle.classList.toggle("visible", enabled);
-document.getElementById("splitLabels").classList.toggle("visible", enabled);
+const isOn = Boolean(enabled);
+NS.Store.state.splitEnabled = isOn;
+document.getElementById("btnToggleSplit").classList.toggle("is-active", isOn);
+this.splitHandle.classList.toggle("visible", isOn);
+document.getElementById("splitLabels").classList.toggle("visible", isOn);
+if (this.frameWrapper) this.frameWrapper.classList.toggle("split-active", isOn);
 NS.Renderer.renderCurrentFrame();
 }
 _clientToCanvasCoords(clientX, clientY) {
@@ -12279,21 +12325,29 @@ class HapticsController {
 
 class TelegramMiniAppBridge {
   constructor() {
+    this.defaultApiBase = "https://tgs-color-studio-bot.vercel.app";
     this.isActive = false;
     this.tg = null;
+    this._rawInitData = "";
     this.apiBase = this._loadApiBase();
     this.activePackSession = null;
     this._mainHandler = null;
     this._sdkRequested = false;
     this._sdkBound = false;
+    this._sdkReadyPromise = null;
+    this._resolveSdkReady = null;
     this._lastHashHandled = "";
+    this._isPublishing = false;
+    this._isSendingSingle = false;
   }
   _loadApiBase() {
     try {
-      const saved = localStorage.getItem("tgs_tma_api_base") || "";
-      return this._sanitizeApiBase(saved);
+      const saved = localStorage.getItem("tgs_tma_api_base");
+      if (saved === "__DISABLED__") return "";
+      const clean = this._sanitizeApiBase(saved || "");
+      return clean || this.defaultApiBase;
     } catch (_) {
-      return "";
+      return this.defaultApiBase;
     }
   }
   _sanitizeApiBase(url) {
@@ -12307,15 +12361,45 @@ class TelegramMiniAppBridge {
     } catch (_) {}
     return "";
   }
-  setApiBase(url) {
+  setApiBase(url, explicitClear = false) {
     const clean = this._sanitizeApiBase(url);
     this.apiBase = clean;
     try {
       if (clean) localStorage.setItem("tgs_tma_api_base", clean);
+      else if (explicitClear) localStorage.setItem("tgs_tma_api_base", "__DISABLED__");
       else localStorage.removeItem("tgs_tma_api_base");
     } catch (_) {}
     this._syncSettingsUI();
+    this._syncInPageControls();
     return clean;
+  }
+  _captureRawInitData() {
+    try {
+      const rawHash = String(window.location.hash || "").replace(/^#/, "");
+      const rawSearch = String(window.location.search || "").replace(/^\?/, "");
+      const hp = new URLSearchParams(rawHash);
+      const sp = new URLSearchParams(rawSearch);
+      const fromUrl = hp.get("tgWebAppData") || sp.get("tgWebAppData") || "";
+      if (fromUrl && fromUrl.includes("hash=")) {
+        this._rawInitData = fromUrl;
+        try { sessionStorage.setItem("tgs_tma_raw_init_data", fromUrl); } catch (_) {}
+        return fromUrl;
+      }
+      const cached = sessionStorage.getItem("tgs_tma_raw_init_data") || "";
+      if (cached && cached.includes("hash=")) {
+        this._rawInitData = cached;
+        return cached;
+      }
+    } catch (_) {}
+    return this._rawInitData || "";
+  }
+  getInitData() {
+    if (this.tg && this.tg.initData) {
+      this._rawInitData = this.tg.initData;
+      try { sessionStorage.setItem("tgs_tma_raw_init_data", this.tg.initData); } catch (_) {}
+      return this.tg.initData;
+    }
+    return this._rawInitData || this._captureRawInitData();
   }
   detectContext() {
     if (window.Telegram && window.Telegram.WebApp && (window.Telegram.WebApp.initData || (window.Telegram.WebApp.platform && window.Telegram.WebApp.platform !== "unknown"))) {
@@ -12324,31 +12408,64 @@ class TelegramMiniAppBridge {
     if (typeof window.TelegramWebviewProxy !== "undefined" || typeof window.TelegramWebview !== "undefined") {
       return true;
     }
+    if (this._rawInitData) return true;
     const h = String(window.location.hash || "");
     const q = String(window.location.search || "");
     return /tgWebApp(Data|Version|Platform|ThemeParams|StartParam)=/i.test(h) || /tgWebApp(Data|Version|Platform|StartParam)=/i.test(q);
   }
+  async _waitForAuthIfNeeded(timeoutMs = 3500) {
+    if (this.getInitData()) return this.getInitData();
+    if (!this._sdkReadyPromise) return "";
+    await Promise.race([
+      this._sdkReadyPromise,
+      new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+    ]);
+    return this.getInitData();
+  }
   init() {
+    this._captureRawInitData();
+
     const closeBtn = $("btnTmaIncomingClose");
     if (closeBtn) closeBtn.addEventListener("click", () => this.hideIncomingBanner());
+
     const apiInput = $("tmaApiBaseInput");
     if (apiInput) apiInput.value = this.apiBase;
+
     const saveApiBtn = $("btnSaveTmaApi");
     if (saveApiBtn) {
       saveApiBtn.addEventListener("click", () => {
         const val = ($("tmaApiBaseInput")?.value || "").trim();
         if (!val) {
-          this.setApiBase("");
-          NS.UI.toast("آدرس سرور ربات پاک شد", "info");
+          this.setApiBase("", true);
+          NS.UI.toast("آدرس سرور ربات غیرفعال شد", "info");
           return;
         }
-        const saved = this.setApiBase(val);
+        const saved = this.setApiBase(val, false);
         if (!saved) {
           NS.UI.toast("آدرس باید با https:// شروع شود", "error", 3200);
           return;
         }
         NS.Haptics.notify("success");
         NS.UI.toast("آدرس سرور ربات ذخیره شد ✓", "success");
+      });
+    }
+
+    const pubBtn = $("btnTmaPublishPack");
+    if (pubBtn) {
+      pubBtn.addEventListener("click", () => this.publishPackToBot());
+    }
+    const sendSingleBtn = $("btnSendStickerToTg");
+    if (sendSingleBtn) {
+      sendSingleBtn.addEventListener("click", () => this.sendCurrentStickerToBot());
+    }
+    const pubUrlEl = $("tmaPublishUrl");
+    if (pubUrlEl) {
+      pubUrlEl.addEventListener("click", (e) => {
+        const href = pubUrlEl.getAttribute("href") || "";
+        if (this.tg && typeof this.tg.openTelegramLink === "function" && href.startsWith("https://t.me/")) {
+          e.preventDefault();
+          this.tg.openTelegramLink(href);
+        }
       });
     }
 
@@ -12359,10 +12476,12 @@ class TelegramMiniAppBridge {
       if (window.Telegram && window.Telegram.WebApp) {
         this._bindSdk(window.Telegram.WebApp);
       } else {
+        this._sdkReadyPromise = new Promise((resolve) => { this._resolveSdkReady = resolve; });
         this._loadTelegramSdk();
       }
     }
     this._syncSettingsUI();
+    this._syncInPageControls();
     this._handleIncomingParams();
     window.addEventListener("hashchange", () => this._handleIncomingParams());
   }
@@ -12388,20 +12507,30 @@ class TelegramMiniAppBridge {
     const script = document.createElement("script");
     script.src = "https://telegram.org/js/telegram-web-app.js";
     script.async = true;
+    const finish = () => {
+      if (this._resolveSdkReady) {
+        const fn = this._resolveSdkReady;
+        this._resolveSdkReady = null;
+        fn();
+      }
+    };
     const timer = setTimeout(() => {
       if (!this._sdkBound && window.Telegram && window.Telegram.WebApp) {
         this._bindSdk(window.Telegram.WebApp);
       }
-    }, 4500);
+      finish();
+    }, 3500);
     script.onload = () => {
       clearTimeout(timer);
       if (window.Telegram && window.Telegram.WebApp) {
         this._bindSdk(window.Telegram.WebApp);
       }
+      finish();
     };
     script.onerror = () => {
       clearTimeout(timer);
       this._syncSettingsUI();
+      finish();
     };
     document.head.appendChild(script);
   }
@@ -12410,6 +12539,10 @@ class TelegramMiniAppBridge {
     this._sdkBound = true;
     this.tg = tg;
     this.isActive = true;
+    if (tg.initData) {
+      this._rawInitData = tg.initData;
+      try { sessionStorage.setItem("tgs_tma_raw_init_data", tg.initData); } catch (_) {}
+    }
     document.documentElement.setAttribute("data-tma", "1");
     try { tg.ready(); } catch (_) {}
     try { tg.expand(); } catch (_) {}
@@ -12422,6 +12555,7 @@ class TelegramMiniAppBridge {
     } catch (_) {}
     this._syncViewportVars();
     this._syncSettingsUI();
+    this._syncInPageControls();
     this.syncMainButton();
     this.syncBackButton();
     const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
@@ -12456,6 +12590,37 @@ class TelegramMiniAppBridge {
     try { if (typeof this.tg.setHeaderColor === "function") this.tg.setHeaderColor(bg); } catch (_) {}
     try { if (typeof this.tg.setBackgroundColor === "function") this.tg.setBackgroundColor(bg); } catch (_) {}
   }
+  _syncInPageControls() {
+    const st = NS.Store.state;
+    const hasAuth = Boolean(this.getInitData());
+    const hasApi = Boolean(this.apiBase);
+    const sendSingleBtn = $("btnSendStickerToTg");
+    if (sendSingleBtn) {
+      sendSingleBtn.style.display = hasAuth && hasApi && st.workingLottie ? "inline-flex" : "none";
+    }
+    const pubBox = $("tmaBatchPublishBox");
+    const pubBadge = $("tmaBatchPubBadge");
+    const pubBtn = $("btnTmaPublishPack");
+    if (pubBox) {
+      const showBox = hasAuth || this.isActive || Boolean(this.activePackSession);
+      pubBox.style.display = showBox ? "flex" : "none";
+      if (pubBadge) {
+        pubBadge.textContent = hasAuth && hasApi ? "متصل به ربات ✓" : "از داخل ربات باز کن";
+      }
+      if (pubBtn) {
+        const total = (st.batchItems || []).length;
+        pubBtn.disabled = this._isPublishing || (!total && !st.workingLottie);
+      }
+    }
+    const titleIn = $("tmaPackTitleInput");
+    if (titleIn && !titleIn.value && this.activePackSession?.title) {
+      titleIn.value = `${this.activePackSession.title} (Recolored)`.slice(0, 64);
+    }
+    const typeSel = $("tmaPackTypeSelect");
+    if (typeSel && this.activePackSession?.stickerType) {
+      typeSel.value = this.activePackSession.stickerType === "custom_emoji" ? "custom_emoji" : "regular";
+    }
+  }
   _syncSettingsUI() {
     const sub = $("tmaStatusSub");
     const badge = $("tmaStatusBadge");
@@ -12466,7 +12631,7 @@ class TelegramMiniAppBridge {
       const user = this.tg.initDataUnsafe && this.tg.initDataUnsafe.user;
       const who = user ? (user.first_name || user.username || "کاربر تلگرام") : "تلگرام";
       badge.textContent = "مینی‌اپ فعال ✓";
-      sub.textContent = `متصل به تلگرام (${who}) • تم، Haptic و دکمه‌های نیتیو فعال است`;
+      sub.textContent = `متصل به تلگرام (${who}) • تم، Haptic و انتشار مستقیم فعال است`;
     } else if (this.apiBase) {
       badge.textContent = "آماده اتصال";
       sub.textContent = "حالت وب • سرور ربات تنظیم شده و آماده باز شدن داخل تلگرام است";
@@ -12504,9 +12669,12 @@ class TelegramMiniAppBridge {
     }
   }
   syncMainButton() {
+    this._syncInPageControls();
     if (!this.isActive || !this.tg || !this.tg.MainButton) return;
     const mb = this.tg.MainButton;
     const st = NS.Store.state;
+    const hasAuth = Boolean(this.getInitData());
+    const canPublish = hasAuth && Boolean(this.apiBase);
     const hasEdits = (st.mutationDiffs && st.mutationDiffs.length > 0) || Object.keys(st.opacityOverrides || {}).length > 0;
     try {
       if (hasEdits && typeof this.tg.enableClosingConfirmation === "function") this.tg.enableClosingConfirmation();
@@ -12516,12 +12684,16 @@ class TelegramMiniAppBridge {
     let text = "";
     let handler = null;
     if (st.activeView === "studio") {
+      const batchLen = (st.batchItems || []).length;
       if (!st.workingLottie) {
         text = "انتخاب استیکر (.tgs)";
         handler = () => $("fileInputSingle")?.click();
-      } else if (hasEdits && this.activePackSession && this.apiBase) {
-        text = "ساخت و انتشار پک در تلگرام ✨";
+      } else if (hasEdits && canPublish && (this.activePackSession || batchLen > 0)) {
+        text = batchLen > 1 ? `رنگ‌آمیزی و انتشار پک (${batchLen}) ✨` : "ساخت و انتشار پک در تلگرام ✨";
         handler = () => this.publishPackToBot();
+      } else if (canPublish) {
+        text = hasEdits ? "ارسال استیکر به چت تلگرام ✈️" : "ارسال فایل .tgs به چت ✈️";
+        handler = () => this.sendCurrentStickerToBot();
       } else {
         text = hasEdits ? "خروجی و ذخیره استیکر (.tgs)" : "دانلود استیکر (.tgs)";
         handler = () => NS.UI.exportCurrentTgs(true);
@@ -12532,11 +12704,11 @@ class TelegramMiniAppBridge {
       if (!items.length) {
         text = "افزودن فایل‌های پک (.tgs)";
         handler = () => $("fileInputBatch")?.click();
-      } else if (doneCount === 0) {
+      } else if (doneCount === 0 && !canPublish) {
         text = "تغییر رنگ همه استیکرها";
         handler = () => $("btnBatchRun")?.click();
-      } else if (this.activePackSession && this.apiBase) {
-        text = `انتشار ${doneCount} استیکر در تلگرام ✨`;
+      } else if (canPublish) {
+        text = doneCount > 0 ? `انتشار ${doneCount} استیکر در تلگرام ✨` : `رنگ‌آمیزی و انتشار ${items.length} استیکر ✨`;
         handler = () => this.publishPackToBot();
       } else {
         text = `دانلود پکیج ZIP (${doneCount} فایل)`;
@@ -12684,7 +12856,7 @@ class TelegramMiniAppBridge {
     }
   }
 
-  /* ---- Incoming Pack (?set=, ?api=) & Recipe (#r=, ?recipe=, startapp) ---- */
+  /* ---- Incoming Pack (?set=), Single File (?file=), & Recipe (#r=, startapp) ---- */
   _handleIncomingParams() {
     const key = `${window.location.search}|${window.location.hash}`;
     if (key === this._lastHashHandled) return;
@@ -12695,13 +12867,16 @@ class TelegramMiniAppBridge {
     const hashParams = new URLSearchParams(rawHash);
 
     const apiParam = searchParams.get("api");
-    if (apiParam) this.setApiBase(apiParam);
+    if (apiParam) this.setApiBase(apiParam, false);
 
     const startParam = searchParams.get("startapp") || searchParams.get("tgWebAppStartParam") || hashParams.get("tgWebAppStartParam");
     if (startParam) this._handleStartParam(startParam);
 
     const recipeToken = hashParams.get("r") || searchParams.get("recipe") || searchParams.get("r");
     if (recipeToken) this._presentIncomingRecipe(recipeToken);
+
+    const fileId = searchParams.get("file");
+    if (fileId) this._handleIncomingFile(fileId, searchParams.get("name") || "sticker.tgs");
 
     const setName = searchParams.get("set") || searchParams.get("pack");
     if (setName) this._handleIncomingPack(setName);
@@ -12763,6 +12938,48 @@ class TelegramMiniAppBridge {
       ],
     });
   }
+  async _handleIncomingFile(fileId, fileName = "sticker.tgs") {
+    const cleanId = String(fileId || "").trim();
+    if (!cleanId || !this.apiBase) return;
+    const safeName = String(fileName || "sticker.tgs").slice(0, 64);
+    this.showIncomingBanner({
+      badge: "در حال دریافت فایل...",
+      title: safeName,
+      sub: "در حال بارگذاری فایل متحرک .tgs از تلگرام به روی بوم استودیو...",
+      actions: [],
+    });
+    try {
+      const initData = await this._waitForAuthIfNeeded();
+      if (!initData) throw new Error("احراز هویت تلگرام یافت نشد — لطفاً از دکمه داخل ربات باز کن");
+      const res = await fetch(`${this.apiBase}/api/file/${encodeURIComponent(cleanId)}`, {
+        headers: { Authorization: `tma ${initData}` },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const file = new File([blob], safeName.toLowerCase().endsWith(".tgs") ? safeName : `${safeName}.tgs`, { type: "application/x-tgsticker" });
+      await NS.UI.loadFile(file);
+      NS.Haptics.notify("success");
+      this.showIncomingBanner({
+        badge: "استیکر آماده است ✓",
+        title: safeName,
+        sub: "رنگش رو عوض کن و بعد با دکمه «ارسال به چت ✈️» یا «انتشار پک» تحویل بگیر.",
+        actions: [
+          { label: "ارسال به چت ✈️", cls: "lg-btn lime xs", onClick: () => this.sendCurrentStickerToBot() },
+        ],
+      });
+      this.syncMainButton();
+    } catch (err) {
+      NS.Haptics.notify("error");
+      this.showIncomingBanner({
+        badge: "خطای دریافت فایل",
+        title: safeName,
+        sub: `دریافت فایل کامل نشد (${err.message}). می‌توانی فایل را دستی انتخاب کنی.`,
+        actions: [
+          { label: "انتخاب فایل دستی", cls: "lg-btn dark xs", onClick: () => $("fileInputSingle")?.click() },
+        ],
+      });
+    }
+  }
   async _handleIncomingPack(packName) {
     const clean = String(packName || "").trim().replace(/[^A-Za-z0-9_]/g, "");
     if (!clean) return;
@@ -12783,14 +13000,20 @@ class TelegramMiniAppBridge {
     this.showIncomingBanner({
       badge: "در حال دریافت از تلگرام...",
       title: clean,
-      sub: "در حال دریافت لیست استیکرهای متحرک پک از سرور ربات...",
+      sub: "در حال احراز هویت و دریافت لیست استیکرهای متحرک پک از سرور ربات...",
       actions: [],
     });
     try {
-      const headers = {};
-      if (this.tg && this.tg.initData) headers["Authorization"] = `tma ${this.tg.initData}`;
+      const initData = await this._waitForAuthIfNeeded();
+      if (!initData) {
+        throw new Error("احراز هویت تلگرام یافت نشد — از دکمه داخل ربات باز کن");
+      }
+      const headers = { Authorization: `tma ${initData}` };
       const res = await fetch(`${this.apiBase}/api/pack/${encodeURIComponent(clean)}`, { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        const ej = await res.json().catch(() => null);
+        throw new Error(ej?.error || `HTTP ${res.status}`);
+      }
       const meta = await res.json();
       const animated = (meta.stickers || []).filter((s) => s && s.file_id && s.is_animated !== false);
       if (!animated.length) throw new Error("استیکر متحرک (.tgs) در این پک پیدا نشد");
@@ -12800,6 +13023,7 @@ class TelegramMiniAppBridge {
         stickerType: meta.sticker_type || "regular",
         emojis: animated.map((s) => (Array.isArray(s.emoji_list) && s.emoji_list[0]) || s.emoji || "✨"),
       };
+      this._syncInPageControls();
       this.showIncomingBanner({
         badge: "پک تلگرام 📦",
         title: meta.title || clean,
@@ -12822,16 +13046,24 @@ class TelegramMiniAppBridge {
         if (i === 0 && files.length > 0) {
           await NS.UI.loadFile(files[0]);
         }
+        this.showIncomingBanner({
+          badge: `بارگذاری ${files.length} از ${animated.length}`,
+          title: meta.title || clean,
+          sub: "استیکر اول روی بوم آماده است؛ بقیه فایل‌ها در پس‌زمینه اضافه می‌شوند...",
+          actions: [],
+        });
       }
       if (files.length > 0) {
         await NS.Batch.addFiles(files);
         NS.Haptics.notify("success");
+        const kindLabel = this.activePackSession.stickerType === "custom_emoji" ? "ایموجی کاستوم" : "استیکر";
         this.showIncomingBanner({
           badge: "آماده رنگ‌آمیزی ✓",
           title: meta.title || clean,
-          sub: `${files.length} استیکر از تلگرام بارگذاری شد. رنگ‌ها را تنظیم کن و بعد کل پک را در تب گروهی منتشر کن.`,
+          sub: `${files.length} ${kindLabel} از تلگرام بارگذاری شد. رنگش رو اینجا عوض کن و بعد یک‌کلیکه در تلگرام منتشر کن.`,
           actions: [
             { label: "رفتن به صف گروهی", cls: "lg-btn lime xs", onClick: () => NS.UI.switchView("batch") },
+            { label: "انتشار پک در تلگرام ✨", cls: "lg-btn dark xs", onClick: () => this.publishPackToBot() },
           ],
         });
       }
@@ -12841,11 +13073,53 @@ class TelegramMiniAppBridge {
       this.showIncomingBanner({
         badge: "خطای دریافت پک",
         title: clean,
-        sub: `اتصال به سرور ربات کامل نشد (${err.message}). می‌توانی فایل‌ها را دستی اضافه کنی.`,
+        sub: `اتصال به سرور ربات کامل نشد (${err.message}). می‌توانی دوباره تلاش کنی یا فایل‌ها را دستی اضافه کنی.`,
         actions: [
+          { label: "تلاش مجدد ↻", cls: "lg-btn lime xs", onClick: () => this._handleIncomingPack(clean) },
           { label: "انتخاب فایل دستی", cls: "lg-btn dark xs", onClick: () => $("fileInputBatch")?.click() },
         ],
       });
+    }
+  }
+  async sendCurrentStickerToBot() {
+    if (this._isSendingSingle) return;
+    const initData = await this._waitForAuthIfNeeded();
+    if (!this.apiBase || !initData) {
+      NS.UI.toast("برای ارسال مستقیم به چت، از داخل ربات تلگرام باز کن", "warn", 3200);
+      return;
+    }
+    const st = NS.Store.state;
+    if (!st.workingLottie) {
+      NS.UI.toast("اول یک استیکر باز کن", "warn");
+      return;
+    }
+    this._isSendingSingle = true;
+    try {
+      this.tg?.MainButton?.showProgress?.(true);
+      NS.UI.toast("در حال آماده‌سازی و ارسال فایل .tgs به چت...", "info", 2200);
+      const fit = await NS.LottieAST.autoFitTelegram64KB(st.workingLottie);
+      const gzipBytes = fit?.gzipBytes || (await NS.TgsCodec.encode(st.workingLottie));
+      const baseName = (st.fileName || "sticker.tgs").replace(/\.tgs$/i, "") + "_recolored.tgs";
+      const fd = new FormData();
+      fd.append("file", new Blob([gzipBytes], { type: "application/x-tgsticker" }), baseName);
+      fd.append("filename", baseName);
+      const res = await fetch(`${this.apiBase}/api/send-sticker`, {
+        method: "POST",
+        headers: { Authorization: `tma ${initData}` },
+        body: fd,
+      });
+      if (!res.ok) {
+        const ej = await res.json().catch(() => null);
+        throw new Error(ej?.error || `HTTP ${res.status}`);
+      }
+      NS.Haptics.notify("success");
+      NS.UI.toast("فایل .tgs مستقیم به چتت در تلگرام ارسال شد ✈️", "success", 3400);
+    } catch (err) {
+      NS.Haptics.notify("error");
+      NS.UI.toast(`خطا در ارسال به چت: ${err.message}`, "error", 3800);
+    } finally {
+      this._isSendingSingle = false;
+      this.tg?.MainButton?.hideProgress?.();
     }
   }
   _setPublishProgress(pct, statusText, resultUrl = "") {
@@ -12871,23 +13145,69 @@ class TelegramMiniAppBridge {
     }
   }
   async publishPackToBot() {
-    if (!this.apiBase || !this.tg || !this.tg.initData) {
-      NS.UI.toast("برای انتشار خودکار پک، از داخل ربات تلگرام باز کن", "warn", 3200);
+    if (this._isPublishing) return;
+    const initData = await this._waitForAuthIfNeeded();
+    if (!this.apiBase || !initData) {
+      NS.UI.toast("برای انتشار خودکار پک، مینی‌اپ را از داخل ربات تلگرام باز کن", "warn", 3400);
       return;
     }
+    this._isPublishing = true;
+    this._syncInPageControls();
     const st = NS.Store.state;
-    const ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
-    if (!ready.length) {
-      NS.UI.toast("اول در تب گروهی «تغییر رنگ همه» را بزن تا فایل‌ها آماده شوند", "warn", 3200);
-      NS.UI.switchView("batch");
-      return;
-    }
-    const title = (this.activePackSession?.title || "TGS Studio Pack") + " (Recolored)";
-    const stickerType = this.activePackSession?.stickerType === "custom_emoji" ? "custom_emoji" : "regular";
-    const emojis = this.activePackSession?.emojis || [];
     try {
-      this.tg.MainButton?.showProgress?.(true);
-      this._setPublishProgress(4, `در حال آماده‌سازی ${ready.length} استیکر...`);
+      let ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
+
+      // Auto-run Batch processing if files are queued in batch but not recolored yet!
+      if (!ready.length && (st.batchItems || []).length > 0) {
+        NS.UI.switchView("batch");
+        this._setPublishProgress(2, `ابتدا در حال رنگ‌آمیزی ${st.batchItems.length} استیکر...`);
+        const selVal = $("selectBatchConcept")?.value || "__STUDIO__";
+        await NS.Batch.processAll(selVal, true);
+        ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
+      }
+
+      // Fallback: allow publishing the single active sticker in Studio as a 1-sticker pack!
+      if (!ready.length && st.workingLottie) {
+        this._setPublishProgress(5, "در حال آماده‌سازی استیکر فعلی برای انتشار...");
+        const fit = await NS.LottieAST.autoFitTelegram64KB(st.workingLottie);
+        const gzipBytes = fit?.gzipBytes || (await NS.TgsCodec.encode(st.workingLottie));
+        ready = [{
+          name: (st.fileName || "sticker.tgs").replace(/\.tgs$/i, "") + ".tgs",
+          outputGzip: gzipBytes,
+          outputBytes: gzipBytes.byteLength,
+          status: "done",
+        }];
+      }
+
+      if (!ready.length) {
+        NS.UI.toast("اول یک استیکر یا پک اضافه کن", "warn", 3200);
+        return;
+      }
+
+      // Auto-optimize any heavy items > 64KB before sending to Telegram
+      const heavy = ready.filter((b) => (b.outputGzip?.byteLength || 0) > 64 * 1024);
+      if (heavy.length > 0 && st.batchItems?.length) {
+        this._setPublishProgress(6, `در حال سبک‌سازی ${heavy.length} فایل بالای 64KB...`);
+        for (const item of heavy) {
+          if (item.outputLottie) {
+            const fit = await NS.LottieAST.autoFitTelegram64KB(item.outputLottie);
+            if (fit?.gzipBytes) {
+              item.outputGzip = fit.gzipBytes;
+              item.outputBytes = fit.gzipBytes.byteLength;
+            }
+          }
+        }
+      }
+
+      const customTitle = ($("tmaPackTitleInput")?.value || "").trim();
+      const title = (customTitle || ((this.activePackSession?.title || "TGS Studio Pack") + " (Recolored)")).slice(0, 64);
+      const selectedType = $("tmaPackTypeSelect")?.value;
+      const stickerType = (selectedType === "custom_emoji" || this.activePackSession?.stickerType === "custom_emoji") ? "custom_emoji" : "regular";
+      const emojis = this.activePackSession?.emojis || [];
+
+      NS.UI.switchView("batch");
+      this.tg?.MainButton?.showProgress?.(true);
+      this._setPublishProgress(8, `در حال ارسال ${ready.length} استیکر به تلگرام...`);
       let createdName = null;
       let finalUrl = "";
       const CHUNK = 4;
@@ -12908,7 +13228,7 @@ class TelegramMiniAppBridge {
         });
         const res = await fetch(`${this.apiBase}/api/publish`, {
           method: "POST",
-          headers: { Authorization: `tma ${this.tg.initData}` },
+          headers: { Authorization: `tma ${initData}` },
           body: fd,
         });
         if (!res.ok) {
@@ -12921,7 +13241,7 @@ class TelegramMiniAppBridge {
         const doneSoFar = Math.min(ready.length, i + slice.length);
         this._setPublishProgress((doneSoFar / ready.length) * 100, `ارسال ${doneSoFar} از ${ready.length} استیکر...`);
       }
-      this.tg.MainButton?.hideProgress?.();
+      this.tg?.MainButton?.hideProgress?.();
       NS.Haptics.notify("success");
       if (createdName) {
         const url = finalUrl || (stickerType === "custom_emoji" ? `https://t.me/addemoji/${createdName}` : `https://t.me/addstickers/${createdName}`);
@@ -12934,13 +13254,16 @@ class TelegramMiniAppBridge {
           };
         }
         NS.UI.toast("پک جدیدت توی تلگرام ساخته شد! 🎉", "success", 3600);
-        if (typeof this.tg.openTelegramLink === "function") this.tg.openTelegramLink(url);
+        if (this.tg && typeof this.tg.openTelegramLink === "function") this.tg.openTelegramLink(url);
       }
     } catch (err) {
-      this.tg.MainButton?.hideProgress?.();
+      this.tg?.MainButton?.hideProgress?.();
       this._setPublishProgress(0, `خطا در انتشار: ${err.message}`);
       NS.Haptics.notify("error");
       NS.UI.toast(`خطا در انتشار پک: ${err.message}`, "error", 4200);
+    } finally {
+      this._isPublishing = false;
+      this._syncInPageControls();
     }
   }
   showIncomingBanner({ badge, title, sub, colors, actions }) {
