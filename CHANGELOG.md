@@ -4,6 +4,19 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.7.1] — 2026-12-28
+### Fixed
+- **Eyedropper Loupe Stuck at Top-Left `(0, 0)`:** Moved `loupePopIn` scale animation from `.eyedropper-loupe` to `.loupe-ring` / `.loupe-readout` so CSS `animation` fill-mode no longer overrides inline `translate3d(x, y, 0)` positioning.
+- **Vazirmatn Font on All Buttons:** Added `button { font-family: inherit; }` to the base reset so buttons no longer fall back to system Arial/Roboto.
+- **Dark Mode `<select>` / `<option>` & Scrollbars:** Added `color-scheme: light` / `dark` and explicit `<option>` colors so dropdown menus stay legible in Dark Mode on Android/Windows/Telegram.
+- **Liquid Glass Lens Misalignment After Async Font Load:** Added `document.fonts.ready` and `ResizeObserver` resync on `#floatingNav` and `#studioTabTrack`.
+- **List Flicker During Editing & Searching:** Scoped `rowRevealIn` stagger animation to `.stagger-enter` (active only on view/tab switch) so tapping color rows, locking colors, searching themes, or running batch no longer flashes every row.
+- **Split Before/After Alignment in Telegram Chat Mode:** Reset `.stage-canvas` scale while `.split-active` is enabled so the vertical divider aligns 1:1 with the rendered canvas split.
+- **Eyedropper Dock & Modal Mobile Safe Area:** Added `max-height` + internal scroll to `.eyedropper-dock`, TMA bottom inset padding, and `flex-wrap` for narrow screens.
+- **Small Screen Overflow (`<= 420px`) & Toast Dismiss:** Added `flex-shrink: 0` on circular controls, compact small-screen header/nav sizing, `pointer-events: auto` + `isSwiping` guard + dark contrast on `.toast-item`, removed `contain: paint` focus clipping on `.lg-card`, and added smooth `scrollIntoView` for newly opened inline color pickers.
+
+---
+
 ## [4.7.0] — 2026-12-28
 ### Fixed
 - **Telegram Mini App Auth Race Condition (Critical 401 Fix):** Captured `#tgWebAppData` immediately on boot (persisted to `sessionStorage`) and added `_waitForAuthIfNeeded()` so incoming `?set=` and `?file=` requests never fire before Telegram `initData` is ready.
