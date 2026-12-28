@@ -51,17 +51,17 @@
 
 
 /* ============================================================================
-   v4.3.1 — ZERO-LAG 120Hz MOBILE PERFORMANCE + CRISP NATIVE MOTION
+   v4.4.0 — ALL-SURFACE 120Hz KINETIC MOTION (100% GPU transform & opacity)
    ============================================================================ */
 :root {
   --ease-fast: cubic-bezier(0.2, 0.9, 0.25, 1);
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
-  --dur-fast: 115ms;
-  --dur-spring: 220ms;
-  --dur-gentle: 170ms;
-  /* Zero blur on scrolling content cards -> solid 120Hz on mobile GPUs */
+  --dur-fast: 130ms;
+  --dur-spring: 260ms;
+  --dur-gentle: 200ms;
+  /* Zero blur on scrolling content cards -> locked 120Hz on mobile GPUs */
   --blur-card: none;
   --glass: rgba(255, 255, 255, 0.84);
   --glass-strong: rgba(255, 255, 255, 0.94);
@@ -74,7 +74,7 @@
   --blur-float: blur(10px) saturate(140%);
 }
 
-/* Mobile GPU fill-rate & compositor optimization */
+/* Mobile GPU fill-rate & compositor protection */
 @media (max-width: 899px), (pointer: coarse) {
   :root {
     --shadow-card: 0 6px 18px rgba(16, 22, 16, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -87,7 +87,6 @@
     --shadow-float: 0 14px 32px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     --shadow-dock: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
-  /* Modals & inline controls animate at pure 120Hz with ZERO live blur passes */
   .modal-box,
   .two-tab-track,
   .coach-bar {
@@ -97,83 +96,304 @@
   }
 }
 
-/* Paint & layout isolation on cards so tapping/scrolling never repaints neighbors */
-.lg-card {
-  contain: layout style paint;
-}
-.batch-card {
+/* Paint & layout isolation on cards so animations never repaint neighbors */
+.lg-card,
+.batch-item-card,
+.mini-stat {
   contain: layout style paint;
 }
 
-/* Crisp, instant tactile press feedback (transform only, zero overshoot wobble) */
-.guide-pill-btn,
-.profile-pill,
-.stage-zoom-chip,
-.duck-quick-btn,
-.swatch-orb,
-.lock-btn,
-.icon-ghost,
-.change-chip,
-.btn-primary,
-.btn-soft,
-.theme-card-v39,
-.rec-card {
-  transition: transform var(--dur-fast) var(--ease-fast);
+/* 1. App Boot Choreography: Header, Brand Dot, Floating Dock */
+.app-header {
+  animation: headerDropIn 320ms var(--ease-gentle) both;
 }
-.lock-btn:active,
-.icon-ghost:active,
-.change-chip:active,
-.btn-primary:active,
-.btn-soft:active,
-.rec-card:active {
+@keyframes headerDropIn {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.brand-dot {
+  animation: brandDotBreathe 3.2s ease-in-out infinite;
+}
+@keyframes brandDotBreathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.78; }
+}
+.floating-nav {
+  animation: navRiseIn 360ms var(--ease-spring) 40ms both;
+}
+@keyframes navRiseIn {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.nav-pill-btn {
+  transition: transform var(--dur-fast) var(--ease-spring), color 160ms ease, opacity 160ms ease;
+}
+.nav-pill-btn svg {
+  transition: transform 240ms var(--ease-spring);
+}
+.nav-pill-btn.active svg {
+  transform: scale(1.1) translate3d(0, -1px, 0);
+}
+.nav-pill-btn:active {
+  transform: scale(0.93);
+}
+.seg-tab {
+  transition: transform var(--dur-fast) var(--ease-spring), color 160ms ease, opacity 160ms ease;
+}
+.seg-tab:active {
   transform: scale(0.95);
 }
 
-/* Subtle RTL-Aware Directional Page & Studio Sub-Tab Transitions (170ms) */
+/* 2. Universal Tactile Spring Physics on EVERY Button, Pill, Tile, Row & Card */
+.lg-btn,
+.btn-primary,
+.btn-soft,
+.guide-pill-btn,
+.profile-pill,
+.preview-shape-btn,
+.pack-bg-btn,
+.kf-pill,
+.candidate-chip,
+.stage-zoom-chip,
+.play-glass-btn,
+.bg-dot,
+.lock-btn,
+.icon-ghost,
+.change-chip,
+.swatch-orb,
+.duck-quick-btn,
+.smart-rec-card,
+.theme-card-v39,
+.theme-card,
+.guide-goal-card,
+.diff-launch-card,
+.diff-slot-box,
+.pack-grid-tile,
+.batch-dropzone,
+.batch-thumb-box,
+.color-row,
+.mini-stat,
+.split-knob,
+.batch-cmp-knob,
+.lg-input,
+.lg-select {
+  transition: transform var(--dur-fast) var(--ease-spring), opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+.lg-btn:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-soft:active:not(:disabled),
+.guide-pill-btn:active,
+.profile-pill:active,
+.preview-shape-btn:active,
+.pack-bg-btn:active,
+.kf-pill:active,
+.candidate-chip:active,
+.stage-zoom-chip:active,
+.lock-btn:active,
+.icon-ghost:active,
+.change-chip:active {
+  transform: scale(0.92);
+}
+.play-glass-btn:active,
+.swatch-orb:active,
+.bg-dot:active {
+  transform: scale(0.88);
+}
+.duck-quick-btn:active,
+.smart-rec-card:active,
+.pack-grid-tile:active,
+.diff-slot-box:active,
+.batch-thumb-box:active {
+  transform: scale(0.94);
+}
+.theme-card-v39:active,
+.guide-goal-card:active,
+.diff-launch-card:active,
+.batch-dropzone:active,
+.color-row:active {
+  transform: scale(0.975);
+}
+.split-knob:active,
+.batch-cmp-knob:active {
+  transform: translate(-50%, -50%) scale(1.16);
+}
+.bg-dot.active {
+  transform: scale(1.16);
+}
+.profile-pill.active,
+.preview-shape-btn.active,
+.pack-bg-btn.active,
+.candidate-chip.active {
+  animation: pillActivePop 220ms var(--ease-spring);
+}
+@keyframes pillActivePop {
+  0% { transform: scale(0.93); }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.duck-quick-btn.active,
+.smart-rec-card.active {
+  animation: tileActivePop 250ms var(--ease-spring);
+}
+@keyframes tileActivePop {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+/* Desktop hover micro-lifts (touch devices ignore cleanly) */
+@media (hover: hover) {
+  .lg-btn:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled),
+  .btn-soft:hover:not(:disabled),
+  .guide-pill-btn:hover,
+  .profile-pill:hover,
+  .duck-quick-btn:hover,
+  .smart-rec-card:hover,
+  .pack-grid-tile:hover,
+  .guide-goal-card:hover,
+  .diff-launch-card:hover {
+    transform: translate3d(0, -1.5px, 0);
+  }
+  .swatch-orb:hover {
+    transform: scale(1.08);
+  }
+  .play-glass-btn:hover {
+    transform: scale(1.06);
+  }
+}
+
+/* 3. RTL-Aware Directional Page Transitions + Staggered Card Cascade */
 .page-wrap.active {
   display: flex;
   animation: viewSlideIn var(--dur-gentle) var(--ease-gentle) both;
 }
 @keyframes viewSlideIn {
-  from {
-    opacity: 0;
-    transform: translate3d(var(--enter-x, 0px), 4px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.studio-subpane.active {
-  display: flex;
-  animation: paneSlideIn 160ms var(--ease-gentle) both;
+.page-wrap.active .lg-card,
+.page-wrap.active .mini-stat {
+  animation: cardCascadeIn 260ms var(--ease-gentle) both;
 }
-@keyframes paneSlideIn {
-  from {
-    opacity: 0;
-    transform: translate3d(var(--enter-x, 0px), 2px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.page-wrap.active .lg-card:nth-child(2),
+.page-wrap.active .mini-stat:nth-child(2) { animation-delay: 35ms; }
+.page-wrap.active .lg-card:nth-child(3),
+.page-wrap.active .mini-stat:nth-child(3) { animation-delay: 70ms; }
+.page-wrap.active .lg-card:nth-child(4),
+.page-wrap.active .mini-stat:nth-child(4) { animation-delay: 105ms; }
+@keyframes cardCascadeIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-/* Ultra-smooth 120Hz Modal & Bottom Sheet Open/Close + Mobile Swipe-to-Dismiss */
+/* Studio Sub-Panes (Colors <-> Templates) + Light Item Stagger (capped at 8 for 120Hz!) */
+.studio-subpane.active {
+  display: flex;
+  animation: paneSlideIn 190ms var(--ease-gentle) both;
+}
+@keyframes paneSlideIn {
+  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.studio-subpane.active .color-row,
+.studio-subpane.active .theme-card-v39,
+.batch-item-card,
+.pack-grid-tile {
+  animation: rowRevealIn 210ms var(--ease-gentle) both;
+}
+.studio-subpane.active .color-row:nth-child(2),
+.studio-subpane.active .theme-card-v39:nth-child(2),
+.batch-item-card:nth-child(2),
+.pack-grid-tile:nth-child(2) { animation-delay: 18ms; }
+.studio-subpane.active .color-row:nth-child(3),
+.studio-subpane.active .theme-card-v39:nth-child(3),
+.batch-item-card:nth-child(3),
+.pack-grid-tile:nth-child(3) { animation-delay: 36ms; }
+.studio-subpane.active .color-row:nth-child(4),
+.studio-subpane.active .theme-card-v39:nth-child(4),
+.batch-item-card:nth-child(4),
+.pack-grid-tile:nth-child(4) { animation-delay: 54ms; }
+.studio-subpane.active .color-row:nth-child(5),
+.studio-subpane.active .theme-card-v39:nth-child(5),
+.batch-item-card:nth-child(5),
+.pack-grid-tile:nth-child(5) { animation-delay: 72ms; }
+.studio-subpane.active .color-row:nth-child(6),
+.studio-subpane.active .theme-card-v39:nth-child(6),
+.batch-item-card:nth-child(6),
+.pack-grid-tile:nth-child(6) { animation-delay: 90ms; }
+.studio-subpane.active .color-row:nth-child(7),
+.studio-subpane.active .theme-card-v39:nth-child(7),
+.batch-item-card:nth-child(7),
+.pack-grid-tile:nth-child(7) { animation-delay: 108ms; }
+.studio-subpane.active .color-row:nth-child(8),
+.studio-subpane.active .theme-card-v39:nth-child(8),
+.batch-item-card:nth-child(8),
+.pack-grid-tile:nth-child(8) { animation-delay: 126ms; }
+@keyframes rowRevealIn {
+  from { opacity: 0; transform: translate3d(0, 7px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* 4. Stage, Empty State Levitation, Drawers, Banners & Dropzone */
+.empty-drop-orb {
+  animation: orbFloat 3.4s ease-in-out infinite;
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+.stage-extras.open,
+.batch-naming-drawer.open {
+  animation: extrasReveal 220ms var(--ease-spring) both;
+}
+@keyframes extrasReveal {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.stage-heavy-banner.visible,
+.smart-detect-banner.visible,
+.smart-recs-box.visible,
+.batch-health-bar.visible,
+.storage-notice-card.visible {
+  animation: bannerSlideIn 260ms var(--ease-spring) both;
+}
+@keyframes bannerSlideIn {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.stage-zoom-chip.visible {
+  animation: chipPopIn 210ms var(--ease-spring) both;
+}
+@keyframes chipPopIn {
+  from { opacity: 0; transform: scale(0.84) translate3d(0, -4px, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+.batch-dropzone.drag-over {
+  transform: scale(1.018);
+}
+.split-badge {
+  animation: chipPopIn 190ms var(--ease-gentle) both;
+}
+
+/* 5. Ultra-Smooth 120Hz Modal & Bottom Sheet Open/Close + Mobile Swipe-to-Dismiss */
 .modal-backdrop.open {
   display: flex;
-  animation: backdropIn 160ms var(--ease-gentle) both;
+  animation: backdropIn 180ms var(--ease-gentle) both;
 }
 .modal-backdrop.closing {
   display: flex;
   pointer-events: none;
-  animation: backdropOut 150ms var(--ease-exit) forwards;
+  animation: backdropOut 165ms var(--ease-exit) forwards;
 }
 .modal-backdrop.open .modal-box {
   animation: sheetSpringUp var(--dur-spring) var(--ease-spring) both;
 }
 .modal-backdrop.closing .modal-box {
-  animation: sheetSlideDown 155ms var(--ease-exit) forwards;
+  animation: sheetSlideDown 165ms var(--ease-exit) forwards;
+}
+.modal-backdrop.open .modal-body {
+  animation: modalInnerFade 240ms var(--ease-gentle) 45ms both;
 }
 .modal-backdrop.dragging .modal-box {
   animation: none !important;
@@ -181,7 +401,7 @@
 }
 .modal-backdrop.spring-back .modal-box {
   animation: none !important;
-  transition: transform 220ms var(--ease-spring);
+  transition: transform 240ms var(--ease-spring);
 }
 @keyframes backdropIn {
   from { opacity: 0; }
@@ -192,24 +412,16 @@
   to { opacity: 0; }
 }
 @keyframes sheetSpringUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes sheetSlideDown {
-  from {
-    opacity: 1;
-    transform: translate3d(0, var(--drag-y, 0px), 0);
-  }
-  to {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0);
-  }
+  from { opacity: 1; transform: translate3d(0, var(--drag-y, 0px), 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.97); }
+}
+@keyframes modalInnerFade {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (max-width: 639px) {
   .modal-header {
@@ -233,62 +445,103 @@
   }
 }
 
-/* Crisp Eyedropper Dock */
+/* 6. Eyedropper Dock & Loupe Smooth Open + Close */
 .eyedropper-dock.visible {
   display: flex;
-  animation: dockSpringUp 190ms var(--ease-spring) both;
+  animation: dockSpringUp 240ms var(--ease-spring) both;
+}
+.eyedropper-dock.closing {
+  display: flex;
+  pointer-events: none;
+  animation: dockSlideDown 160ms var(--ease-exit) forwards;
 }
 @keyframes dockSpringUp {
-  from { opacity: 0; transform: translate3d(-50%, 12px, 0); }
-  to { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  from { opacity: 0; transform: translate3d(-50%, 16px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+}
+@keyframes dockSlideDown {
+  from { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(-50%, 16px, 0) scale(0.96); }
+}
+.eyedropper-loupe {
+  animation: loupePopIn 140ms var(--ease-spring) both;
+}
+@keyframes loupePopIn {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* Toasts: Fast Drop-In + Smooth Exit + Swipe-Up Dismiss */
+/* 7. Coach Guide & Toasts */
+.coach-bar {
+  animation: coachSpringIn 260ms var(--ease-spring) both;
+}
+@keyframes coachSpringIn {
+  from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.coach-dot {
+  transition: transform 220ms var(--ease-spring), opacity 180ms ease;
+}
+.coach-dot.active {
+  transform: scale(1.25);
+}
 .toast-item {
-  animation: toastSpringIn 190ms var(--ease-spring) both;
+  animation: toastSpringIn 230ms var(--ease-spring) both;
   touch-action: pan-x;
   cursor: pointer;
 }
 .toast-item.leaving {
-  animation: toastSlideOut 150ms var(--ease-exit) forwards;
+  animation: toastSlideOut 160ms var(--ease-exit) forwards;
   pointer-events: none;
 }
 @keyframes toastSpringIn {
-  from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.96); }
+  from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.94); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes toastSlideOut {
-  from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to { opacity: 0; transform: translate3d(0, -10px, 0); }
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.95); }
 }
 
-/* Targeted Micro-Interactions: Tight & Subtle */
+/* 8. Expressive Micro-Interactions: Play/Pause Pop, Lock Wiggle, Swatch Pop, Stage Pulse */
+.play-glass-btn.play-pop {
+  animation: playBounce 240ms var(--ease-spring);
+}
+@keyframes playBounce {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
 .lock-btn.lock-pop {
-  animation: lockWiggle 220ms var(--ease-spring);
+  animation: lockWiggle 280ms var(--ease-spring);
 }
 @keyframes lockWiggle {
-  0% { transform: scale(0.88); }
-  55% { transform: scale(1.09); }
-  100% { transform: scale(1); }
+  0% { transform: scale(0.84) rotate(-9deg); }
+  48% { transform: scale(1.13) rotate(7deg); }
+  78% { transform: scale(0.97) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 .swatch-orb.swatch-pop {
-  animation: swatchPop 200ms var(--ease-spring);
+  animation: swatchPop 240ms var(--ease-spring);
 }
 @keyframes swatchPop {
-  0% { transform: scale(0.9); }
-  55% { transform: scale(1.07); }
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.1); }
   100% { transform: scale(1); }
 }
+.swatch-orig-tiny {
+  animation: chipPopIn 180ms var(--ease-spring) both;
+}
 #stageViewport.stage-pulse {
-  animation: stageApplyPulse 200ms var(--ease-gentle);
+  animation: stageApplyPulse 240ms var(--ease-gentle);
 }
 @keyframes stageApplyPulse {
-  0% { transform: scale(0.992); }
-  50% { transform: scale(1.008); }
+  0% { transform: scale(0.988); }
+  50% { transform: scale(1.012); }
   100% { transform: scale(1); }
 }
 
-/* Pure GPU scaleX() Batch Progress Bar (ZERO width reflow!) */
+/* 9. Pure GPU scaleX() Batch Progress Bar + Shimmer (ZERO width reflow!) */
 .progress-fill {
   position: relative;
   height: 100%;
@@ -303,27 +556,44 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.44) 50%, transparent 100%);
   transform: translate3d(100%, 0, 0);
-  animation: progressShimmer 1.1s linear infinite;
+  animation: progressShimmer 1.05s linear infinite;
 }
 @keyframes progressShimmer {
   from { transform: translate3d(100%, 0, 0); }
   to { transform: translate3d(-100%, 0, 0); }
 }
 
-/* Respect Reduced Motion strictly */
+/* 10. Respect Reduced Motion Strictly Across ALL Surfaces */
 @media (prefers-reduced-motion: reduce) {
-  .progress-fill.is-running::after { animation: none !important; display: none; }
+  .brand-dot,
+  .empty-drop-orb,
+  .progress-fill.is-running::after {
+    animation: none !important;
+  }
+  .progress-fill.is-running::after { display: none; }
+  .app-header,
+  .floating-nav,
   .page-wrap.active,
+  .page-wrap.active .lg-card,
+  .page-wrap.active .mini-stat,
   .studio-subpane.active,
+  .studio-subpane.active .color-row,
+  .studio-subpane.active .theme-card-v39,
+  .batch-item-card,
+  .pack-grid-tile,
   .modal-backdrop.open,
   .modal-backdrop.closing,
   .modal-backdrop.open .modal-box,
   .modal-backdrop.closing .modal-box,
+  .modal-backdrop.open .modal-body,
+  .eyedropper-dock.visible,
+  .eyedropper-dock.closing,
   .toast-item,
   .toast-item.leaving {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -7190,8 +7460,8 @@ this._loadGlassPref();
 this._applyThemeAndGlass();
 NS.Renderer.attach($("mainStageCanvas"));
 NS.Viewport.init();
-this.navLens = new LiquidSpringLens($("navLiquidLens"), { stiffness: 560, damping: 38, stretchFactor: 0.00014 });
-this.tabLens = new LiquidSpringLens($("pillSlidingLens"), { stiffness: 600, damping: 40, stretchFactor: 0.00012 });
+this.navLens = new LiquidSpringLens($("navLiquidLens"), { stiffness: 500, damping: 32, stretchFactor: 0.00020 });
+this.tabLens = new LiquidSpringLens($("pillSlidingLens"), { stiffness: 540, damping: 34, stretchFactor: 0.00016 });
 this._bindHeaderAndNav();
 this._bindDraggableLiquidDock();
 this._bindScrollSmoothness();
@@ -7671,7 +7941,7 @@ $("emptyStageOverlay").classList.add("hidden");
 $("stageBar").classList.remove("hidden");
 $("stageWhisper").classList.remove("hidden");
 $("paletteFootBar").style.display = "flex";
-$("eyedropperDock").classList.remove("visible");
+this.hideEyedropperDock();
 $("headerTitle").textContent = U.stripExt(fileName);
 $("headerPrimaryLabel").textContent = "دانلود استیکر";
 $("btnHeaderPrimary").classList.remove("dark");
@@ -8575,13 +8845,35 @@ this._renderGradientModalContent();
 });
 });
 }
+hideEyedropperDock() {
+const dock = $("eyedropperDock");
+if (!dock) return;
+const wasVisible = dock.classList.contains("visible");
+dock.classList.remove("visible");
+const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (wasVisible && !reduced) {
+dock.classList.add("closing");
+clearTimeout(dock._tgsDockTimer);
+dock._tgsDockTimer = setTimeout(() => {
+dock.classList.remove("closing");
+dock._tgsDockTimer = null;
+}, 170);
+} else {
+dock.classList.remove("closing");
+}
+}
 renderEyedropperDock(picked) {
 if (!picked) {
-$("eyedropperDock").classList.remove("visible");
+this.hideEyedropperDock();
 return;
 }
+const dock = $("eyedropperDock");
+if (dock) {
+clearTimeout(dock._tgsDockTimer);
+dock.classList.remove("closing");
+dock.classList.add("visible");
+}
 $("stageWhisper").classList.add("hidden");
-$("eyedropperDock").classList.add("visible");
 $("dockPickedSwatch").style.background = picked.selectedMatchHex;
 $("dockPickedHex").textContent = picked.selectedMatchHex;
 $("dockTargetSwatch").style.background = picked.targetHex;
@@ -9688,6 +9980,12 @@ NS.Bus.on("eyedropper:picked", (picked) => this.renderEyedropperDock(picked));
 NS.Bus.on("playback:tick", () => this._updateFrameTelemetry());
 NS.Bus.on("playback:changed", () => {
 $("iconPlayPause").innerHTML = NS.Store.state.playing ? ICON_PAUSE : ICON_PLAY;
+const playBtn = $("btnPlayPause");
+if (playBtn) {
+playBtn.classList.remove("play-pop");
+void playBtn.offsetWidth;
+playBtn.classList.add("play-pop");
+}
 });
 NS.Bus.on("storage:status", (status) => this.updateStorageUI(status));
 NS.Bus.on("storage:write-failed", () => {
