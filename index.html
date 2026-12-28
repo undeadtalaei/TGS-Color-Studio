@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.2.2 — 120Hz Liquid Glass</title>
+  <title>TGS Color Studio v4.6.0 — Telegram Mini App & 120Hz Studio</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -930,6 +930,95 @@
   }
 }
 
+
+
+/* ============================================================================
+   v4.6.0 — TELEGRAM MINI APP (TMA) + ZERO-SERVER RECIPE SHARE BANNER
+   ============================================================================ */
+[data-tma="1"] .app-shell {
+  height: var(--tg-viewport-stable-height, 100dvh);
+  padding-top: calc(env(safe-area-inset-top) + var(--tg-content-safe-area-inset-top, 0px));
+}
+[data-tma="1"] .floating-nav-wrap {
+  bottom: calc(10px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom, 0px));
+}
+[data-tma="1"] .main-scroll {
+  padding-bottom: calc(116px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom, 0px));
+}
+
+.tma-incoming-wrap {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 16px 8px;
+  display: none;
+}
+.tma-incoming-wrap.visible {
+  display: block;
+  animation: bannerSlideIn 340ms var(--ease-spring) both;
+}
+.tma-incoming-card {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tma-incoming-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tma-incoming-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.tma-incoming-sub {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.tma-incoming-strip {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.tma-incoming-strip span {
+  flex: 1;
+  border-radius: 99px;
+}
+.tma-incoming-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tma-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: var(--lime-soft);
+  color: var(--lime-ink);
+}
+[data-theme="dark"] .tma-badge-pill {
+  color: var(--lime-hi);
+}
+
 </style>
 </head>
 <body>
@@ -978,6 +1067,20 @@
 <button class="lg-btn dark xs" id="btnCoachNext">مرحله بعد</button>
 </div>
 </div>
+</div>
+</div>
+<div class="tma-incoming-wrap" id="tmaIncomingWrap" aria-live="polite">
+<div class="tma-incoming-card">
+  <div class="tma-incoming-head">
+    <div class="tma-incoming-title">
+      <span class="tma-badge-pill" id="tmaIncomingBadge">لینک اشتراک</span>
+      <span id="tmaIncomingTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    </div>
+    <button type="button" class="icon-ghost" id="btnTmaIncomingClose" style="width:28px;height:28px" aria-label="بستن اعلان" title="بستن">✕</button>
+  </div>
+  <div class="tma-incoming-sub" id="tmaIncomingSub"></div>
+  <div class="tma-incoming-strip" id="tmaIncomingStrip" style="display:none"></div>
+  <div class="tma-incoming-actions" id="tmaIncomingActions"></div>
 </div>
 </div>
 <main class="main-scroll" id="mainScroll">
@@ -1113,6 +1216,7 @@
 <div class="card-foot-bar" id="paletteFootBar" style="display:none">
 <div style="display:flex; gap:6px; flex-wrap:wrap">
 <button class="lg-btn lime xs" id="btnSaveConceptQuick" style="display:none">ذخیره این رنگ‌ها</button>
+<button class="lg-btn ghost xs" id="btnShareRecipeLink" style="display:none" title="کپی لینک مستقیم اشتراک این قالب">لینک اشتراک 🔗</button>
 <button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">چی عوض شد؟</button>
 <button class="lg-btn ghost xs" id="btnResetAllColors" style="display:none">حالت اول</button>
 </div>
@@ -1332,6 +1436,23 @@
 <button class="lg-btn ghost sm" id="btnToggleGlassMode">عادی (شیشه‌ای)</button>
 </div>
 <div class="pro-drawer" id="proSettingsDrawer">
+<div class="setting-row">
+<div>
+<div style="font-weight:700">اتصال مینی‌اپ تلگرام (TMA)</div>
+<div style="font-size:11.5px; color:var(--ink-2)" id="tmaStatusSub">حالت وب فعال • آماده باز شدن داخل تلگرام</div>
+</div>
+<span class="soft-tag" id="tmaStatusBadge">وب</span>
+</div>
+<div class="setting-row" style="flex-direction:column; align-items:stretch; gap:8px">
+<div>
+<div style="font-weight:700">آدرس سرور ربات (اختیاری — برای دریافت و انتشار خودکار پک)</div>
+<div style="font-size:11.5px; color:var(--ink-2)">وقتی بک‌اند ربات را دیپلوی کردی، آدرس HTTPS آن را اینجا وارد کن</div>
+</div>
+<div style="display:flex; gap:6px; align-items:center">
+<input type="url" class="lg-input" id="tmaApiBaseInput" placeholder="آدرس HTTPS سرور ربات" style="flex:1; height:36px; font-size:12px; direction:ltr" aria-label="آدرس سرور ربات تلگرام" />
+<button type="button" class="lg-btn dark xs" id="btnSaveTmaApi">ذخیره</button>
+</div>
+</div>
 <div class="setting-row">
 <div>
 <div style="font-weight:700">نمایشگر سرعت صفحه</div>
@@ -7926,6 +8047,7 @@ if (NS.PWA) NS.PWA.init();
 if (NS.BatchCompare) NS.BatchCompare.init();
 if (NS.PackGrid) NS.PackGrid.init();
 if (NS.BundleShare) NS.BundleShare.init();
+if (NS.TMA) NS.TMA.init();
 requestAnimationFrame(() => {
 this._syncNavLens(true);
 this._syncPillLens(true);
@@ -8031,9 +8153,7 @@ this.navLens.moveTo(desiredLeft, 1.07);
 if (closest.view !== activeDragView) {
 activeDragView = closest.view;
 btnMetrics.forEach((m) => m.btn.classList.toggle("active", m.view === activeDragView));
-if (typeof navigator.vibrate === "function") {
-try { navigator.vibrate(6); } catch (_) {}
-}
+if (NS.Haptics) NS.Haptics.impact("light");
 }
 });
 const endDrag = (e, isCancel = false) => {
@@ -8137,6 +8257,7 @@ if (themeBtn) themeBtn.textContent = st.theme === "dark" ? "شب (تاریک)" :
 const glassBtn = $("btnToggleGlassMode");
 if (glassBtn) glassBtn.textContent = this.glassMode === "turbo" ? "حالت سریع ✓" : "عادی (شیشه‌ای)";
 this._syncAmbientCaustics();
+if (NS.TMA) NS.TMA.syncChrome(st.theme);
 }
 toast(message, type = "info", duration = 2400) {
 const container = $("toastContainer");
@@ -8147,6 +8268,11 @@ const el = document.createElement("div");
 el.className = `toast-item ${type}`;
 el.innerHTML = `<span class="toast-dot"></span><span>${U.escapeHtml(message)}</span>`;
 container.appendChild(el);
+if (NS.Haptics) {
+  if (type === "success") NS.Haptics.notify("success");
+  else if (type === "error") NS.Haptics.notify("error");
+  else if (type === "warn") NS.Haptics.notify("warning");
+}
 let dismissed = false;
 let timer = null;
 const dismiss = () => {
@@ -8228,6 +8354,8 @@ el.style.removeProperty("opacity");
 el.setAttribute("aria-hidden", "false");
 el.classList.add("open");
 if (NS.Renderer && NS.Renderer.setModalPaused) NS.Renderer.setModalPaused(true);
+if (NS.Haptics) NS.Haptics.impact("soft");
+if (NS.TMA) NS.TMA.syncBackButton();
 requestAnimationFrame(() => {
 if (!dialog) return;
 const first = dialog.querySelector(
@@ -8269,6 +8397,7 @@ dialog.style.removeProperty("--drag-y");
 if (!document.querySelector(".modal-backdrop.open") && NS.Renderer && NS.Renderer.setModalPaused) {
 NS.Renderer.setModalPaused(false);
 }
+if (NS.TMA) NS.TMA.syncBackButton();
 const returnFocus = el._tgsReturnFocus;
 if (returnFocus && returnFocus.isConnected && typeof returnFocus.focus === "function") {
 requestAnimationFrame(() => returnFocus.focus({ preventScroll: true }));
@@ -8526,6 +8655,9 @@ NS.Renderer.renderCurrentFrame(true);
 }
 const hasChanges = diffs.length > 0 || Object.keys(st.opacityOverrides || {}).length > 0;
 $("btnSaveConceptQuick").style.display = hasChanges ? "inline-flex" : "none";
+const shareLinkBtn = $("btnShareRecipeLink");
+if (shareLinkBtn) shareLinkBtn.style.display = hasChanges || st.activeConceptId ? "inline-flex" : "none";
+if (NS.TMA) NS.TMA.syncMainButton();
 $("btnResetAllColors").style.display = hasChanges ? "inline-flex" : "none";
 const quickRst = $("btnStageQuickReset");
 if (quickRst) quickRst.style.display = hasChanges ? "inline-flex" : "none";
@@ -8657,6 +8789,7 @@ toggleColorLock(hex) {
 const st = NS.Store.state;
 const n = CM.normalizeHex(hex);
 this._lastLockPopHex = n;
+if (NS.Haptics) NS.Haptics.impact("medium");
 NS.Store.pushHistory(`Lock ${n}`);
 if (this.isColorLocked(n)) {
 st.lockedColors = st.lockedColors.filter((lh) => CM.deltaEHex(lh, n) > 2.2);
@@ -9349,6 +9482,7 @@ return `
                 <span class="soft-tag">${badge}</span>
               </div>
               <div style="display:flex; gap:5px">
+                <button class="lg-btn ghost xs js-cpt-link" data-id="${c.id}" title="کپی لینک اشتراک قالب">لینک 🔗</button>
                 <button class="lg-btn ghost xs js-cpt-edit" data-id="${c.id}">ویرایش</button>
                 <button class="lg-btn ghost xs js-cpt-exp" data-id="${c.id}">JSON</button>
                 <button class="lg-btn danger xs js-cpt-del" data-id="${c.id}">حذف</button>
@@ -9363,6 +9497,9 @@ const customHtml = userCustom.length
 box.innerHTML =
 customHtml +
 `<div style="font-size:11.5px; color:var(--ok); font-weight:700; padding:6px 4px 0">✓ ${builtinsCount} قالب آماده پیش‌فرض با پیش‌نمایش نمونه در تب «تم آماده» فعال است.</div>`;
+box.querySelectorAll(".js-cpt-link").forEach((b) => {
+b.addEventListener("click", () => NS.TMA && NS.TMA.shareConceptById(b.dataset.id));
+});
 box.querySelectorAll(".js-cpt-edit").forEach((b) => {
 b.addEventListener("click", () => {
 const cpt = NS.Concepts.getById(b.dataset.id);
@@ -9630,6 +9767,7 @@ const dock = $("eyedropperDock");
 if (!dock) return;
 const wasVisible = dock.classList.contains("visible");
 dock.classList.remove("visible");
+if (NS.TMA) NS.TMA.syncBackButton();
 const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (wasVisible && !reduced) {
 dock.classList.add("closing");
@@ -9652,6 +9790,7 @@ if (dock) {
 clearTimeout(dock._tgsDockTimer);
 dock.classList.remove("closing");
 dock.classList.add("visible");
+if (NS.TMA) NS.TMA.syncBackButton();
 }
 $("stageWhisper").classList.add("hidden");
 $("dockPickedSwatch").style.background = picked.selectedMatchHex;
@@ -10040,6 +10179,7 @@ this.renderConceptManageList();
 }
 if (viewName === "batch") this.renderBatchView();
 if (NS.Guide) NS.Guide.refresh();
+if (NS.TMA) { NS.TMA.syncMainButton(); NS.TMA.syncBackButton(); }
 }
 selectStudioTab(tabName) {
 const tabOrder = { palette: 0, concepts: 1 };
@@ -10059,6 +10199,7 @@ if (tabName === "concepts" && (!this._conceptsRendered || this._conceptsDirty)) 
 this.renderQuickConcepts();
 }
 this._syncPillLens(false);
+if (NS.Haptics) NS.Haptics.select();
 }
 updateStorageUI(status) {
 const st = status || NS.Storage.getStatus();
@@ -10216,9 +10357,7 @@ dot.addEventListener("click", () => this.setStageBackground(dot.dataset.bg));
 $("btnToggleTgPreview")?.addEventListener("click", () => {
 const next = this._stageBgMode === "tg-day" ? "tg-night" : this._stageBgMode === "tg-night" ? "checker" : "tg-day";
 this.setStageBackground(next);
-if (typeof navigator.vibrate === "function") {
-try { navigator.vibrate(5); } catch (_) {}
-}
+if (NS.Haptics) NS.Haptics.select();
 });
 $("timelineScrubber").addEventListener("input", (e) => {
 NS.Store.state.playing = false;
@@ -10409,6 +10548,7 @@ this.openModal("modalAdvanced");
 });
 $("btnOpenMatchReport").addEventListener("click", () => NS.MatchReport && NS.MatchReport.open());
 $("btnSaveConceptQuick").addEventListener("click", () => this.openConceptModal(null, true));
+$("btnShareRecipeLink")?.addEventListener("click", () => NS.TMA && NS.TMA.shareCurrentStudioRecipe());
 $("btnQuickNewConcept").addEventListener("click", () => this.openConceptModal(null, true));
 $("btnResetAllColors").addEventListener("click", () => {
 const st = NS.Store.state;
@@ -10842,6 +10982,7 @@ if (NS.Guide) NS.Guide.refresh();
 NS.Bus.on("batch:changed", () => {
 this._updateBadges();
 this.renderBatchView();
+if (NS.TMA) NS.TMA.syncMainButton();
 });
 NS.Bus.on("engine:lottie-ready", () => {
 const opt = $("selectEngine")?.querySelector('option[value="lottie"]');
@@ -12035,6 +12176,704 @@ sel.value = groups[0];
 }
 }
 }
+
+class HapticsController {
+  _tgHaptic() {
+    return window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback
+      ? window.Telegram.WebApp.HapticFeedback
+      : null;
+  }
+  impact(style = "light") {
+    const h = this._tgHaptic();
+    if (h && typeof h.impactOccurred === "function") {
+      try { h.impactOccurred(style); return; } catch (_) {}
+    }
+    if (typeof navigator.vibrate === "function") {
+      const ms = style === "heavy" ? 12 : style === "medium" ? 8 : 5;
+      try { navigator.vibrate(ms); } catch (_) {}
+    }
+  }
+  notify(type = "success") {
+    const h = this._tgHaptic();
+    if (h && typeof h.notificationOccurred === "function") {
+      try { h.notificationOccurred(type); return; } catch (_) {}
+    }
+    if (typeof navigator.vibrate === "function") {
+      const pat = type === "error" ? [14, 40, 14] : type === "warning" ? [10, 30, 6] : 7;
+      try { navigator.vibrate(pat); } catch (_) {}
+    }
+  }
+  select() {
+    const h = this._tgHaptic();
+    if (h && typeof h.selectionChanged === "function") {
+      try { h.selectionChanged(); return; } catch (_) {}
+    }
+    if (typeof navigator.vibrate === "function") {
+      try { navigator.vibrate(4); } catch (_) {}
+    }
+  }
+}
+
+class TelegramMiniAppBridge {
+  constructor() {
+    this.isActive = false;
+    this.tg = null;
+    this.apiBase = this._loadApiBase();
+    this.activePackSession = null;
+    this._mainHandler = null;
+    this._sdkRequested = false;
+    this._sdkBound = false;
+    this._lastHashHandled = "";
+  }
+  _loadApiBase() {
+    try {
+      const saved = localStorage.getItem("tgs_tma_api_base") || "";
+      return this._sanitizeApiBase(saved);
+    } catch (_) {
+      return "";
+    }
+  }
+  _sanitizeApiBase(url) {
+    const raw = String(url || "").trim().replace(/\/+$/, "");
+    if (!raw) return "";
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === "https:" || (parsed.protocol === "http:" && (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1"))) {
+        return parsed.origin + parsed.pathname.replace(/\/+$/, "");
+      }
+    } catch (_) {}
+    return "";
+  }
+  setApiBase(url) {
+    const clean = this._sanitizeApiBase(url);
+    this.apiBase = clean;
+    try {
+      if (clean) localStorage.setItem("tgs_tma_api_base", clean);
+      else localStorage.removeItem("tgs_tma_api_base");
+    } catch (_) {}
+    this._syncSettingsUI();
+    return clean;
+  }
+  detectContext() {
+    if (window.Telegram && window.Telegram.WebApp && (window.Telegram.WebApp.initData || (window.Telegram.WebApp.platform && window.Telegram.WebApp.platform !== "unknown"))) {
+      return true;
+    }
+    if (typeof window.TelegramWebviewProxy !== "undefined" || typeof window.TelegramWebview !== "undefined") {
+      return true;
+    }
+    const h = String(window.location.hash || "");
+    const q = String(window.location.search || "");
+    return /tgWebApp(Data|Version|Platform|ThemeParams|StartParam)=/i.test(h) || /tgWebApp(Data|Version|Platform|StartParam)=/i.test(q);
+  }
+  init() {
+    const closeBtn = $("btnTmaIncomingClose");
+    if (closeBtn) closeBtn.addEventListener("click", () => this.hideIncomingBanner());
+    const apiInput = $("tmaApiBaseInput");
+    if (apiInput) apiInput.value = this.apiBase;
+    const saveApiBtn = $("btnSaveTmaApi");
+    if (saveApiBtn) {
+      saveApiBtn.addEventListener("click", () => {
+        const val = ($("tmaApiBaseInput")?.value || "").trim();
+        if (!val) {
+          this.setApiBase("");
+          NS.UI.toast("آدرس سرور ربات پاک شد", "info");
+          return;
+        }
+        const saved = this.setApiBase(val);
+        if (!saved) {
+          NS.UI.toast("آدرس باید با https:// شروع شود", "error", 3200);
+          return;
+        }
+        NS.Haptics.notify("success");
+        NS.UI.toast("آدرس سرور ربات ذخیره شد ✓", "success");
+      });
+    }
+
+    this._applyEarlyHashTheme();
+    const inTg = this.detectContext();
+    if (inTg) {
+      document.documentElement.setAttribute("data-tma", "1");
+      if (window.Telegram && window.Telegram.WebApp) {
+        this._bindSdk(window.Telegram.WebApp);
+      } else {
+        this._loadTelegramSdk();
+      }
+    }
+    this._syncSettingsUI();
+    this._handleIncomingParams();
+    window.addEventListener("hashchange", () => this._handleIncomingParams());
+  }
+  _applyEarlyHashTheme() {
+    try {
+      const hash = String(window.location.hash || "").replace(/^#/, "");
+      if (!hash.includes("tgWebAppThemeParams=")) return;
+      const params = new URLSearchParams(hash);
+      const raw = params.get("tgWebAppThemeParams");
+      if (!raw) return;
+      const tp = JSON.parse(raw);
+      if (tp && tp.bg_color && CM.isValidHex(tp.bg_color)) {
+        const rgb = CM.hexToRgb(tp.bg_color);
+        const lum = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+        NS.Store.state.theme = lum < 0.5 ? "dark" : "light";
+        NS.UI._applyThemeAndGlass();
+      }
+    } catch (_) {}
+  }
+  _loadTelegramSdk() {
+    if (this._sdkRequested) return;
+    this._sdkRequested = true;
+    const script = document.createElement("script");
+    script.src = "https://telegram.org/js/telegram-web-app.js";
+    script.async = true;
+    const timer = setTimeout(() => {
+      if (!this._sdkBound && window.Telegram && window.Telegram.WebApp) {
+        this._bindSdk(window.Telegram.WebApp);
+      }
+    }, 4500);
+    script.onload = () => {
+      clearTimeout(timer);
+      if (window.Telegram && window.Telegram.WebApp) {
+        this._bindSdk(window.Telegram.WebApp);
+      }
+    };
+    script.onerror = () => {
+      clearTimeout(timer);
+      this._syncSettingsUI();
+    };
+    document.head.appendChild(script);
+  }
+  _bindSdk(tg) {
+    if (!tg || this._sdkBound) return;
+    this._sdkBound = true;
+    this.tg = tg;
+    this.isActive = true;
+    document.documentElement.setAttribute("data-tma", "1");
+    try { tg.ready(); } catch (_) {}
+    try { tg.expand(); } catch (_) {}
+    try { if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes(); } catch (_) {}
+    this._syncThemeFromTelegram();
+    try {
+      tg.onEvent("themeChanged", () => this._syncThemeFromTelegram());
+      tg.onEvent("viewportChanged", () => this._syncViewportVars());
+      tg.onEvent("backButtonClicked", () => this._onNativeBack());
+    } catch (_) {}
+    this._syncViewportVars();
+    this._syncSettingsUI();
+    this.syncMainButton();
+    this.syncBackButton();
+    const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+    if (startParam) this._handleStartParam(startParam);
+  }
+  _syncViewportVars() {
+    if (!this.tg) return;
+    const root = document.documentElement;
+    if (this.tg.viewportStableHeight) {
+      root.style.setProperty("--tg-viewport-stable-height", `${Math.round(this.tg.viewportStableHeight)}px`);
+    }
+    if (this.tg.contentSafeAreaInset && typeof this.tg.contentSafeAreaInset.top === "number") {
+      root.style.setProperty("--tg-content-safe-area-inset-top", `${Math.round(this.tg.contentSafeAreaInset.top)}px`);
+    }
+    if (this.tg.safeAreaInset && typeof this.tg.safeAreaInset.bottom === "number") {
+      root.style.setProperty("--tg-safe-area-inset-bottom", `${Math.round(this.tg.safeAreaInset.bottom)}px`);
+    }
+  }
+  _syncThemeFromTelegram() {
+    if (!this.tg) return;
+    const scheme = this.tg.colorScheme === "dark" ? "dark" : "light";
+    if (NS.Store.state.theme !== scheme) {
+      NS.Store.state.theme = scheme;
+      NS.UI._applyThemeAndGlass();
+    } else {
+      this.syncChrome(scheme);
+    }
+  }
+  syncChrome(theme) {
+    if (!this.isActive || !this.tg) return;
+    const bg = theme === "dark" ? "#080a09" : "#edf0ea";
+    try { if (typeof this.tg.setHeaderColor === "function") this.tg.setHeaderColor(bg); } catch (_) {}
+    try { if (typeof this.tg.setBackgroundColor === "function") this.tg.setBackgroundColor(bg); } catch (_) {}
+  }
+  _syncSettingsUI() {
+    const sub = $("tmaStatusSub");
+    const badge = $("tmaStatusBadge");
+    const apiInput = $("tmaApiBaseInput");
+    if (apiInput && document.activeElement !== apiInput) apiInput.value = this.apiBase;
+    if (!sub || !badge) return;
+    if (this.isActive && this.tg) {
+      const user = this.tg.initDataUnsafe && this.tg.initDataUnsafe.user;
+      const who = user ? (user.first_name || user.username || "کاربر تلگرام") : "تلگرام";
+      badge.textContent = "مینی‌اپ فعال ✓";
+      sub.textContent = `متصل به تلگرام (${who}) • تم، Haptic و دکمه‌های نیتیو فعال است`;
+    } else if (this.apiBase) {
+      badge.textContent = "آماده اتصال";
+      sub.textContent = "حالت وب • سرور ربات تنظیم شده و آماده باز شدن داخل تلگرام است";
+    } else {
+      badge.textContent = "وب";
+      sub.textContent = "حالت وب فعال • با باز شدن داخل تلگرام، تم و Haptic خودکار فعال می‌شوند";
+    }
+  }
+  syncBackButton() {
+    if (!this.isActive || !this.tg || !this.tg.BackButton) return;
+    const hasModal = Boolean(document.querySelector(".modal-backdrop.open"));
+    const hasDock = Boolean($("eyedropperDock")?.classList.contains("visible"));
+    const notStudio = NS.Store.state.activeView !== "studio";
+    try {
+      if (hasModal || hasDock || notStudio) this.tg.BackButton.show();
+      else this.tg.BackButton.hide();
+    } catch (_) {}
+  }
+  _onNativeBack() {
+    NS.Haptics.select();
+    const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+    if (openModals.length > 0) {
+      const top = openModals[openModals.length - 1];
+      NS.UI.closeModal(top.id);
+      return;
+    }
+    if ($("eyedropperDock")?.classList.contains("visible")) {
+      NS.Store.state.pickedPixel = null;
+      NS.Store.state.selectedClusterHex = null;
+      NS.UI.hideEyedropperDock();
+      return;
+    }
+    if (NS.Store.state.activeView !== "studio") {
+      NS.UI.switchView("studio");
+    }
+  }
+  syncMainButton() {
+    if (!this.isActive || !this.tg || !this.tg.MainButton) return;
+    const mb = this.tg.MainButton;
+    const st = NS.Store.state;
+    const hasEdits = (st.mutationDiffs && st.mutationDiffs.length > 0) || Object.keys(st.opacityOverrides || {}).length > 0;
+    try {
+      if (hasEdits && typeof this.tg.enableClosingConfirmation === "function") this.tg.enableClosingConfirmation();
+      else if (!hasEdits && typeof this.tg.disableClosingConfirmation === "function") this.tg.disableClosingConfirmation();
+    } catch (_) {}
+
+    let text = "";
+    let handler = null;
+    if (st.activeView === "studio") {
+      if (!st.workingLottie) {
+        text = "انتخاب استیکر (.tgs)";
+        handler = () => $("fileInputSingle")?.click();
+      } else if (hasEdits && this.activePackSession && this.apiBase) {
+        text = "ساخت و انتشار پک در تلگرام ✨";
+        handler = () => this.publishPackToBot();
+      } else {
+        text = hasEdits ? "خروجی و ذخیره استیکر (.tgs)" : "دانلود استیکر (.tgs)";
+        handler = () => NS.UI.exportCurrentTgs(true);
+      }
+    } else if (st.activeView === "batch") {
+      const items = st.batchItems || [];
+      const doneCount = items.filter((b) => b.status === "done" && b.outputGzip).length;
+      if (!items.length) {
+        text = "افزودن فایل‌های پک (.tgs)";
+        handler = () => $("fileInputBatch")?.click();
+      } else if (doneCount === 0) {
+        text = "تغییر رنگ همه استیکرها";
+        handler = () => $("btnBatchRun")?.click();
+      } else if (this.activePackSession && this.apiBase) {
+        text = `انتشار ${doneCount} استیکر در تلگرام ✨`;
+        handler = () => this.publishPackToBot();
+      } else {
+        text = `دانلود پکیج ZIP (${doneCount} فایل)`;
+        handler = () => $("btnBatchDownloadZip")?.click();
+      }
+    }
+
+    if (this._mainHandler) {
+      try { mb.offClick(this._mainHandler); } catch (_) {}
+      this._mainHandler = null;
+    }
+    if (!text || !handler) {
+      try { mb.hide(); } catch (_) {}
+      return;
+    }
+    this._mainHandler = () => {
+      NS.Haptics.impact("medium");
+      handler();
+    };
+    try {
+      mb.setParams({ text, color: "#b8dc46", text_color: "#161f05", is_active: true, is_visible: true });
+      mb.onClick(this._mainHandler);
+      mb.show();
+    } catch (_) {}
+  }
+
+  /* ---- Zero-Server Recipe Share Links (#r=<base64url>) ---- */
+  _toBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  _fromBase64Url(b64u) {
+    const norm = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/");
+    const pad = norm.length % 4 === 0 ? "" : "=".repeat(4 - (norm.length % 4));
+    const bin = atob(norm + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  encodeRecipeToken(concept) {
+    if (!concept) return "";
+    const payload = {
+      v: 1,
+      n: String(concept.name || "قالب اشتراکی").slice(0, 48),
+      g: String(concept.group || "اشتراکی").slice(0, 32),
+      m: concept.mode || (concept.mappings?.length ? "exact" : "palette"),
+      t: Number(concept.defaultTolerance ?? 2),
+      mp: (concept.mappings || []).filter((m) => m.enabled !== false && CM.isValidHex(m.source) && CM.isValidHex(m.target)).slice(0, 24).map((m) => [CM.normalizeHex(m.source), CM.normalizeHex(m.target), Number(m.tolerance ?? 2)]),
+      p: (concept.palette || []).filter((h) => CM.isValidHex(h)).slice(0, 10).map((h) => CM.normalizeHex(h)),
+    };
+    const adj = concept.adjustments;
+    if (adj && (adj.hue || adj.sat || adj.light || adj.contrast)) {
+      payload.a = { h: Number(adj.hue || 0), s: Number(adj.sat || 0), l: Number(adj.light || 0), c: Number(adj.contrast || 0) };
+    }
+    return this._toBase64Url(JSON.stringify(payload));
+  }
+  decodeRecipeToken(token) {
+    try {
+      const raw = JSON.parse(this._fromBase64Url(token));
+      if (!raw || raw.v !== 1) return null;
+      const mappings = Array.isArray(raw.mp)
+        ? raw.mp.filter((x) => Array.isArray(x) && CM.isValidHex(x[0]) && CM.isValidHex(x[1])).map((x) => ({
+            id: U.uid("map"),
+            source: CM.normalizeHex(x[0]),
+            target: CM.normalizeHex(x[1]),
+            tolerance: Number(x[2] ?? raw.t ?? 2),
+            enabled: true,
+            label: "",
+          }))
+        : [];
+      const palette = Array.isArray(raw.p) ? raw.p.filter((h) => CM.isValidHex(h)).map((h) => CM.normalizeHex(h)) : [];
+      if (!mappings.length && !palette.length) return null;
+      const adj = NS.defaultAdjustments();
+      if (raw.a && typeof raw.a === "object") {
+        adj.hue = Number(raw.a.h || 0);
+        adj.sat = Number(raw.a.s || 0);
+        adj.light = Number(raw.a.l || 0);
+        adj.contrast = Number(raw.a.c || 0);
+      }
+      return {
+        name: String(raw.n || "قالب اشتراکی").trim(),
+        group: String(raw.g || "اشتراکی").trim(),
+        mode: raw.m === "palette" || raw.m === "exact" || raw.m === "hybrid" ? raw.m : (mappings.length ? "exact" : "palette"),
+        defaultTolerance: Number(raw.t ?? 2),
+        mappings,
+        palette,
+        adjustments: adj,
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+  buildRecipeShareUrl(concept) {
+    const token = this.encodeRecipeToken(concept);
+    if (!token) return "";
+    const base = `${window.location.origin}${window.location.pathname}`;
+    return `${base}#r=${token}`;
+  }
+  shareConceptById(id) {
+    const cpt = NS.Concepts.getById(id);
+    if (!cpt) return;
+    this.shareRecipeObject(cpt);
+  }
+  shareCurrentStudioRecipe() {
+    const st = NS.Store.state;
+    if (st.activeConceptId) {
+      const active = NS.Concepts.getById(st.activeConceptId);
+      if (active) {
+        this.shareRecipeObject(active);
+        return;
+      }
+    }
+    const rules = (st.rules || []).filter((r) => r.enabled !== false);
+    const palette = Array.isArray(st.activePaletteRemap) ? st.activePaletteRemap : [];
+    if (!rules.length && !palette.length) {
+      NS.UI.toast("اول حداقل یک رنگ یا قالب روی استیکر اعمال کن", "warn");
+      return;
+    }
+    this.shareRecipeObject({
+      name: st.fileName ? `تم ${st.fileName.replace(/\.tgs$/i, "").slice(0, 22)}` : "قالب اختصاصی",
+      group: "اشتراکی",
+      mode: rules.length ? (palette.length ? "hybrid" : "exact") : "palette",
+      defaultTolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
+      mappings: rules,
+      palette,
+      adjustments: st.adjustments,
+    });
+  }
+  async shareRecipeObject(concept) {
+    const url = this.buildRecipeShareUrl(concept);
+    if (!url) {
+      NS.UI.toast("ساخت لینک اشتراک ممکن نشد", "error");
+      return;
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(url);
+      }
+      NS.Haptics.notify("success");
+      NS.UI.toast(`لینک اشتراک «${concept.name}» کپی شد 🔗`, "success", 2800);
+    } catch (_) {
+      window.prompt("لینک اشتراک قالب را کپی کن:", url);
+    }
+  }
+
+  /* ---- Incoming Pack (?set=, ?api=) & Recipe (#r=, ?recipe=, startapp) ---- */
+  _handleIncomingParams() {
+    const key = `${window.location.search}|${window.location.hash}`;
+    if (key === this._lastHashHandled) return;
+    this._lastHashHandled = key;
+
+    const searchParams = new URLSearchParams(window.location.search || "");
+    const rawHash = String(window.location.hash || "").replace(/^#/, "");
+    const hashParams = new URLSearchParams(rawHash);
+
+    const apiParam = searchParams.get("api");
+    if (apiParam) this.setApiBase(apiParam);
+
+    const startParam = searchParams.get("startapp") || searchParams.get("tgWebAppStartParam") || hashParams.get("tgWebAppStartParam");
+    if (startParam) this._handleStartParam(startParam);
+
+    const recipeToken = hashParams.get("r") || searchParams.get("recipe") || searchParams.get("r");
+    if (recipeToken) this._presentIncomingRecipe(recipeToken);
+
+    const setName = searchParams.get("set") || searchParams.get("pack");
+    if (setName) this._handleIncomingPack(setName);
+  }
+  _handleStartParam(param) {
+    const s = String(param || "").trim();
+    if (!s) return;
+    if (s.startsWith("pack_")) {
+      this._handleIncomingPack(s.slice(5));
+    } else if (s.startsWith("r_")) {
+      this._presentIncomingRecipe(s.slice(2));
+    } else if (/^[A-Za-z0-9_]{3,64}$/.test(s)) {
+      this._handleIncomingPack(s);
+    }
+  }
+  _presentIncomingRecipe(token) {
+    const recipe = this.decodeRecipeToken(token);
+    if (!recipe) {
+      NS.UI.toast("لینک قالب معتبر نیست یا ناقص کپی شده", "warn", 3200);
+      return;
+    }
+    const colors = recipe.mode === "exact"
+      ? recipe.mappings.map((m) => m.target)
+      : (recipe.palette.length ? recipe.palette : recipe.mappings.map((m) => m.target));
+    const applyRecipe = () => {
+      if (!NS.Store.state.originalLottie) {
+        const d = NS.Demos.loadByKey("prism");
+        if (d) NS.UI.loadLottieDocument(d.name, d.lottie);
+      }
+      const st = NS.Store.state;
+      NS.Store.pushHistory(`Shared Recipe: ${recipe.name}`);
+      st.activeConceptId = null;
+      st.layerOverrides = {};
+      st.adjustments = U.deepClone(recipe.adjustments || NS.defaultAdjustments());
+      st.rules = recipe.mode === "palette" ? [] : U.deepClone(recipe.mappings || []);
+      st.activePaletteRemap = recipe.mode === "exact" ? null : (recipe.palette.length ? [...recipe.palette] : null);
+      NS.UI.recomputePipeline(false, { morph: true });
+      NS.UI.pulseStage();
+      NS.Haptics.notify("success");
+      NS.UI.toast(`قالب اشتراکی «${recipe.name}» اعمال شد ✨`, "success");
+    };
+    const saveRecipe = () => {
+      const saved = NS.Concepts.upsert(recipe);
+      NS.Haptics.notify("success");
+      NS.UI.toast(`قالب «${saved.name}» در کتابخانه ذخیره شد ✓`, "success");
+      this.hideIncomingBanner();
+      if (NS.Store.state.originalLottie) NS.Concepts.applyToStudio(saved.id);
+    };
+    this.showIncomingBanner({
+      badge: "قالب اشتراکی 🔗",
+      title: recipe.name,
+      sub: recipe.mode === "exact"
+        ? `قالب دقیق (${recipe.mappings.length} نگاشت رنگ) — می‌تونی همین الان روی استیکر اعمال یا ذخیره کنی.`
+        : `تم رنگی اشتراکی (${colors.length} رنگ) — آماده اعمال روی استیکر یا کل پک.`,
+      colors: colors.slice(0, 8),
+      actions: [
+        { label: "اعمال روی استیکر ✨", cls: "lg-btn lime xs", onClick: applyRecipe },
+        { label: "ذخیره در قالب‌ها", cls: "lg-btn dark xs", onClick: saveRecipe },
+      ],
+    });
+  }
+  async _handleIncomingPack(packName) {
+    const clean = String(packName || "").trim().replace(/[^A-Za-z0-9_]/g, "");
+    if (!clean) return;
+    this.activePackSession = { setName: clean, title: clean, stickerType: "regular", emojis: [] };
+    if (!this.apiBase) {
+      this.showIncomingBanner({
+        badge: "پک تلگرام 📦",
+        title: clean,
+        sub: "شناسه پک دریافت شد. برای دانلود خودکار از تلگرام، آدرس سرور ربات را در «بیشتر ← تنظیمات تخصصی» وارد کن یا فایل‌های .tgs را مستقیم انتخاب کن.",
+        actions: [
+          { label: "انتخاب فایل‌های پک (.tgs)", cls: "lg-btn lime xs", onClick: () => { NS.UI.switchView("batch"); $("fileInputBatch")?.click(); } },
+          { label: "تنظیم سرور ربات", cls: "lg-btn ghost xs", onClick: () => { NS.UI.switchView("more"); $("proSettingsDrawer")?.classList.add("open"); $("tmaApiBaseInput")?.focus(); } },
+        ],
+      });
+      this.syncMainButton();
+      return;
+    }
+    this.showIncomingBanner({
+      badge: "در حال دریافت از تلگرام...",
+      title: clean,
+      sub: "در حال دریافت لیست استیکرهای متحرک پک از سرور ربات...",
+      actions: [],
+    });
+    try {
+      const headers = {};
+      if (this.tg && this.tg.initData) headers["Authorization"] = `tma ${this.tg.initData}`;
+      const res = await fetch(`${this.apiBase}/api/pack/${encodeURIComponent(clean)}`, { headers });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const meta = await res.json();
+      const animated = (meta.stickers || []).filter((s) => s && s.file_id && s.is_animated !== false);
+      if (!animated.length) throw new Error("استیکر متحرک (.tgs) در این پک پیدا نشد");
+      this.activePackSession = {
+        setName: clean,
+        title: meta.title || clean,
+        stickerType: meta.sticker_type || "regular",
+        emojis: animated.map((s) => (Array.isArray(s.emoji_list) && s.emoji_list[0]) || s.emoji || "✨"),
+      };
+      this.showIncomingBanner({
+        badge: "پک تلگرام 📦",
+        title: meta.title || clean,
+        sub: `در حال بارگذاری ${animated.length} استیکر متحرک به استودیو و صف گروهی...`,
+        actions: [],
+      });
+      const files = [];
+      const CONC = 4;
+      for (let i = 0; i < animated.length; i += CONC) {
+        const chunk = animated.slice(i, i + CONC);
+        const fetched = await Promise.all(
+          chunk.map(async (item, idx) => {
+            const fRes = await fetch(`${this.apiBase}/api/file/${encodeURIComponent(item.file_id)}`, { headers });
+            if (!fRes.ok) return null;
+            const blob = await fRes.blob();
+            return new File([blob], `${clean}_${i + idx + 1}.tgs`, { type: "application/x-tgsticker" });
+          })
+        );
+        for (const f of fetched) if (f) files.push(f);
+        if (i === 0 && files.length > 0) {
+          await NS.UI.loadFile(files[0]);
+        }
+      }
+      if (files.length > 0) {
+        await NS.Batch.addFiles(files);
+        NS.Haptics.notify("success");
+        this.showIncomingBanner({
+          badge: "آماده رنگ‌آمیزی ✓",
+          title: meta.title || clean,
+          sub: `${files.length} استیکر از تلگرام بارگذاری شد. رنگ‌ها را تنظیم کن و بعد کل پک را در تب گروهی منتشر کن.`,
+          actions: [
+            { label: "رفتن به صف گروهی", cls: "lg-btn lime xs", onClick: () => NS.UI.switchView("batch") },
+          ],
+        });
+      }
+      this.syncMainButton();
+    } catch (err) {
+      NS.Haptics.notify("error");
+      this.showIncomingBanner({
+        badge: "خطای دریافت پک",
+        title: clean,
+        sub: `اتصال به سرور ربات کامل نشد (${err.message}). می‌توانی فایل‌ها را دستی اضافه کنی.`,
+        actions: [
+          { label: "انتخاب فایل دستی", cls: "lg-btn dark xs", onClick: () => $("fileInputBatch")?.click() },
+        ],
+      });
+    }
+  }
+  async publishPackToBot() {
+    if (!this.apiBase || !this.tg || !this.tg.initData) {
+      NS.UI.toast("برای انتشار خودکار پک، از داخل ربات تلگرام باز کن", "warn", 3200);
+      return;
+    }
+    const st = NS.Store.state;
+    const ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
+    if (!ready.length) {
+      NS.UI.toast("اول در تب گروهی «تغییر رنگ همه» را بزن تا فایل‌ها آماده شوند", "warn", 3200);
+      NS.UI.switchView("batch");
+      return;
+    }
+    const title = (this.activePackSession?.title || "TGS Studio Pack") + " (Recolored)";
+    const stickerType = this.activePackSession?.stickerType || "regular";
+    const emojis = this.activePackSession?.emojis || [];
+    try {
+      this.tg.MainButton?.showProgress?.(true);
+      let createdName = null;
+      const CHUNK = 4;
+      for (let i = 0; i < ready.length; i += CHUNK) {
+        const slice = ready.slice(i, i + CHUNK);
+        const fd = new FormData();
+        fd.append("title", title);
+        fd.append("sticker_type", stickerType);
+        if (createdName) fd.append("set_name", createdName);
+        slice.forEach((item, idx) => {
+          const blob = new Blob([item.outputGzip], { type: "application/x-tgsticker" });
+          fd.append("files", blob, item.name || `sticker_${i + idx + 1}.tgs`);
+          fd.append("emojis", emojis[i + idx] || "✨");
+        });
+        const res = await fetch(`${this.apiBase}/api/publish`, {
+          method: "POST",
+          headers: { Authorization: `tma ${this.tg.initData}` },
+          body: fd,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.set_name) createdName = data.set_name;
+      }
+      this.tg.MainButton?.hideProgress?.();
+      NS.Haptics.notify("success");
+      if (createdName) {
+        const url = `https://t.me/addstickers/${createdName}`;
+        NS.UI.toast("پک جدیدت توی تلگرام ساخته شد! 🎉", "success", 3600);
+        if (typeof this.tg.openTelegramLink === "function") this.tg.openTelegramLink(url);
+      }
+    } catch (err) {
+      this.tg.MainButton?.hideProgress?.();
+      NS.Haptics.notify("error");
+      NS.UI.toast(`خطا در انتشار پک: ${err.message}`, "error", 4200);
+    }
+  }
+  showIncomingBanner({ badge, title, sub, colors, actions }) {
+    const wrap = $("tmaIncomingWrap");
+    if (!wrap) return;
+    $("tmaIncomingBadge").textContent = badge || "اعلان";
+    $("tmaIncomingTitle").textContent = title || "";
+    $("tmaIncomingSub").textContent = sub || "";
+    const strip = $("tmaIncomingStrip");
+    if (strip) {
+      if (colors && colors.length) {
+        strip.style.display = "flex";
+        strip.innerHTML = colors.map((c) => `<span style="background:${c}"></span>`).join("");
+      } else {
+        strip.style.display = "none";
+        strip.innerHTML = "";
+      }
+    }
+    const actBox = $("tmaIncomingActions");
+    if (actBox) {
+      actBox.innerHTML = "";
+      (actions || []).forEach((a) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = a.cls || "lg-btn ghost xs";
+        btn.textContent = a.label;
+        btn.addEventListener("click", a.onClick);
+        actBox.appendChild(btn);
+      });
+    }
+    wrap.classList.add("visible");
+  }
+  hideIncomingBanner() {
+    $("tmaIncomingWrap")?.classList.remove("visible");
+  }
+}
+
+NS.Haptics = new HapticsController();
+NS.TMA = new TelegramMiniAppBridge();
 NS.PackGrid = new PackGridUI();
 NS.BundleShare = new BundleShareUI();
 NS.PWA = new PWAManager();
