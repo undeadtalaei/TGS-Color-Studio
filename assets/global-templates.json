@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798493696250,
+  "updatedAt": 1798510295209,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -56,6 +56,326 @@
       "isGlobal": true,
       "createdAt": 1798493696147,
       "updatedAt": 1798493696249,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_v10_iridescent_chrome",
+      "name": "اردک کروم هفت‌رنگ",
+      "shortLabel": "کروم",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نسخه مفهومی v10 — بدنه کروم نقره‌ای متالیک با هایلایت یخی و نوک بنفش-هولوگرام",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#A5B4C8",
+        "stroke": "#475569",
+        "highlight": "#E0F2FE",
+        "beak": "#C084FC",
+        "beakStroke": "#6B21A8",
+        "beakHighlight": "#F5D0FE",
+        "mouth": "#1E1B4B"
+      },
+      "mappings": [
+        {
+          "id": "m_v10_chr_body",
+          "source": "#FFD527",
+          "target": "#A5B4C8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کروم نقره‌ای"
+        },
+        {
+          "id": "m_v10_chr_stroke",
+          "source": "#FA9016",
+          "target": "#475569",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← تیتانیوم"
+        },
+        {
+          "id": "m_v10_chr_hi",
+          "source": "#FCEE21",
+          "target": "#E0F2FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← درخشش یخی"
+        },
+        {
+          "id": "m_v10_chr_beak",
+          "source": "#FF5D1F",
+          "target": "#C084FC",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← بنفش هولوگرام"
+        },
+        {
+          "id": "m_v10_chr_bstr",
+          "source": "#CF3502",
+          "target": "#6B21A8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← بنفش تیره"
+        },
+        {
+          "id": "m_v10_chr_bhi",
+          "source": "#FFB484",
+          "target": "#F5D0FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← یاسی روشن"
+        },
+        {
+          "id": "m_v10_chr_mouth",
+          "source": "#7D0909",
+          "target": "#1E1B4B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← نیلی عمیق"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "sat": 0,
+        "light": 0,
+        "contrast": 0
+      },
+      "isGlobal": true,
+      "createdAt": 1798510295209,
+      "updatedAt": 1798510295209,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_v10_pearl_white",
+      "name": "اردک مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نسخه مفهومی v10 — بدنه صدفی مرواریدی با دورخط نقره‌ای سرد و نوک نارنجی کلاسیک",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F1F5F9",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m_v10_prl_body",
+          "source": "#FFD527",
+          "target": "#F1F5F9",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← مروارید صدفی"
+        },
+        {
+          "id": "m_v10_prl_stroke",
+          "source": "#FA9016",
+          "target": "#94A3B8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← نقره‌ای سرد"
+        },
+        {
+          "id": "m_v10_prl_hi",
+          "source": "#FCEE21",
+          "target": "#FFFFFF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← درخشش شیشه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "sat": 0,
+        "light": 0,
+        "contrast": 0
+      },
+      "isGlobal": true,
+      "createdAt": 1798510295209,
+      "updatedAt": 1798510295209,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_v10_cyber_neon_lime",
+      "name": "اردک نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نسخه مفهومی v10 — تمام‌نئون لایم سایبری با هایلایت فسفری و دورخط عمیق",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#84CC16",
+        "beakStroke": "#365314",
+        "beakHighlight": "#D9F99D",
+        "mouth": "#1A2E05"
+      },
+      "mappings": [
+        {
+          "id": "m_v10_nlm_body",
+          "source": "#FFD527",
+          "target": "#A3E635",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← نئون لایم"
+        },
+        {
+          "id": "m_v10_nlm_stroke",
+          "source": "#FA9016",
+          "target": "#3F6212",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← سبز نئون تیره"
+        },
+        {
+          "id": "m_v10_nlm_hi",
+          "source": "#FCEE21",
+          "target": "#ECFCCB",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← درخشش فسفری"
+        },
+        {
+          "id": "m_v10_nlm_beak",
+          "source": "#FF5D1F",
+          "target": "#84CC16",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← لایم سایبری"
+        },
+        {
+          "id": "m_v10_nlm_bstr",
+          "source": "#CF3502",
+          "target": "#365314",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← زیتونی تیره"
+        },
+        {
+          "id": "m_v10_nlm_bhi",
+          "source": "#FFB484",
+          "target": "#D9F99D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← لایم روشن"
+        },
+        {
+          "id": "m_v10_nlm_mouth",
+          "source": "#7D0909",
+          "target": "#1A2E05",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← سایه سبز عمیق"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "sat": 0,
+        "light": 0,
+        "contrast": 0
+      },
+      "isGlobal": true,
+      "createdAt": 1798510295209,
+      "updatedAt": 1798510295209,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_v10_obsidian_gold",
+      "name": "اردک آبسیدین طلایی",
+      "shortLabel": "آبسیدین",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نسخه مفهومی v10 — بدنه آبسیدین دودی لوکس با دورخط برنزی و نوک طلای متالیک",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#1C1917",
+        "stroke": "#78633A",
+        "highlight": "#57534E",
+        "beak": "#EAB308",
+        "beakStroke": "#854D0E",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#422006"
+      },
+      "mappings": [
+        {
+          "id": "m_v10_obs_body",
+          "source": "#FFD527",
+          "target": "#1C1917",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← آبسیدین مشکی"
+        },
+        {
+          "id": "m_v10_obs_stroke",
+          "source": "#FA9016",
+          "target": "#78633A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← برنز طلایی"
+        },
+        {
+          "id": "m_v10_obs_hi",
+          "source": "#FCEE21",
+          "target": "#57534E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← شیشه دودی"
+        },
+        {
+          "id": "m_v10_obs_beak",
+          "source": "#FF5D1F",
+          "target": "#EAB308",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← طلای متالیک"
+        },
+        {
+          "id": "m_v10_obs_bstr",
+          "source": "#CF3502",
+          "target": "#854D0E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← برنز تیره"
+        },
+        {
+          "id": "m_v10_obs_bhi",
+          "source": "#FFB484",
+          "target": "#FEF08A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← درخشش طلایی"
+        },
+        {
+          "id": "m_v10_obs_mouth",
+          "source": "#7D0909",
+          "target": "#422006",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← قهوه عمیق"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "sat": 0,
+        "light": 0,
+        "contrast": 0
+      },
+      "isGlobal": true,
+      "createdAt": 1798510295209,
+      "updatedAt": 1798510295209,
       "addedBy": "@UndeadTalaei"
     }
   ]
