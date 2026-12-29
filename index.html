@@ -2561,6 +2561,16 @@ select option {
   max-height: 480px;
 }
 
+
+/* Home: one primary "pick sticker" button while the stage is empty */
+body:has(#view-studio.active #emptyStageOverlay:not(.hidden)) #btnHeaderPrimary{display:none}
+/* Comfortable touch targets on phones */
+@media (pointer:coarse){
+.lg-btn,.lg-btn.sm,.lg-btn.xs,.guide-pill-btn,.change-chip,.seg-tab,.lg-input,.lg-select,.profile-pill,.kf-pill{min-height:44px}
+.icon-ghost{width:44px;height:44px}
+.lock-btn{min-width:44px;min-height:44px}
+.role-chip-btn{min-height:32px}
+}
 </style>
 </head>
 <body>
@@ -2600,7 +2610,7 @@ select option {
 <span class="brand-name" id="headerTitle">TGS Studio</span>
 <span class="brand-meta">
 <span class="size-dot" id="heroSizeDot"></span>
-<span id="headerSubtitle">استیکرت رو بیار، رنگش رو عوض کن</span>
+<span id="headerSubtitle">تغییر رنگ استیکر تلگرام</span>
 </span>
 </div>
 </div>
