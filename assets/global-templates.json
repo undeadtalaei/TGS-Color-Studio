@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798517155538,
+  "updatedAt": 1798523315367,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -4270,6 +4270,1098 @@
       "updatedAt": 1798511139316,
       "addedBy": "@UndeadTalaei",
       "targetPack": "UtyaDuck"
+    },
+    {
+      "id": "cpt_pack_hotcherry_red_blue",
+      "name": "گیلاس بازیگوش • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (قرمز • آبی • ساقه گیلاس: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_red_blue_0",
+          "source": "#4D0F0A",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← قرمز • آبی"
+        },
+        {
+          "id": "mp_hotcherry_red_blue_1",
+          "source": "#F4226E",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← قرمز • آبی"
+        },
+        {
+          "id": "mp_hotcherry_red_blue_2",
+          "source": "#C21C50",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← قرمز • آبی"
+        },
+        {
+          "id": "mp_hotcherry_red_blue_3",
+          "source": "#1DD6D6",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_hotcherry_red_blue_5",
+          "source": "#FF5794",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← قرمز • آبی"
+        },
+        {
+          "id": "mp_hotcherry_red_blue_6",
+          "source": "#43FFFA",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_hotcherry_red_blue_7",
+          "source": "#00726F",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← آبی فیروزه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315183,
+      "updatedAt": 1798523315366,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_obsidian_gold",
+      "name": "گیلاس بازیگوش • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (آبسیدین طلایی • ساقه گیلاس: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_obsidian_gold_0",
+          "source": "#4D0F0A",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_hotcherry_obsidian_gold_1",
+          "source": "#F4226E",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_hotcherry_obsidian_gold_2",
+          "source": "#C21C50",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_hotcherry_obsidian_gold_3",
+          "source": "#1DD6D6",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_hotcherry_obsidian_gold_5",
+          "source": "#FF5794",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_hotcherry_obsidian_gold_6",
+          "source": "#43FFFA",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_hotcherry_obsidian_gold_7",
+          "source": "#00726F",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← طلای ۲۴ عیار"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315184,
+      "updatedAt": 1798523315367,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_iridescent_chrome",
+      "name": "گیلاس بازیگوش • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (کروم یاسی • ساقه گیلاس: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_iridescent_chrome_0",
+          "source": "#4D0F0A",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← کروم یاسی"
+        },
+        {
+          "id": "mp_hotcherry_iridescent_chrome_1",
+          "source": "#F4226E",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← کروم یاسی"
+        },
+        {
+          "id": "mp_hotcherry_iridescent_chrome_2",
+          "source": "#C21C50",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← کروم یاسی"
+        },
+        {
+          "id": "mp_hotcherry_iridescent_chrome_3",
+          "source": "#1DD6D6",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_hotcherry_iridescent_chrome_5",
+          "source": "#FF5794",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← کروم یاسی"
+        },
+        {
+          "id": "mp_hotcherry_iridescent_chrome_6",
+          "source": "#43FFFA",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_hotcherry_iridescent_chrome_7",
+          "source": "#00726F",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← یاسی هولوگرام"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315185,
+      "updatedAt": 1798523315368,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_pearl_coral",
+      "name": "گیلاس بازیگوش • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (مرواریدی • ساقه گیلاس: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_pearl_coral_0",
+          "source": "#4D0F0A",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← مرواریدی"
+        },
+        {
+          "id": "mp_hotcherry_pearl_coral_1",
+          "source": "#F4226E",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← مرواریدی"
+        },
+        {
+          "id": "mp_hotcherry_pearl_coral_2",
+          "source": "#C21C50",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← مرواریدی"
+        },
+        {
+          "id": "mp_hotcherry_pearl_coral_3",
+          "source": "#1DD6D6",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← مرجانی زنده"
+        },
+        {
+          "id": "mp_hotcherry_pearl_coral_5",
+          "source": "#FF5794",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← مرواریدی"
+        },
+        {
+          "id": "mp_hotcherry_pearl_coral_6",
+          "source": "#43FFFA",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← مرجانی زنده"
+        },
+        {
+          "id": "mp_hotcherry_pearl_coral_7",
+          "source": "#00726F",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← مرجانی زنده"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315186,
+      "updatedAt": 1798523315369,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_cyber_lime",
+      "name": "گیلاس بازیگوش • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (نئون لایم • ساقه گیلاس: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_cyber_lime_0",
+          "source": "#4D0F0A",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← نئون لایم"
+        },
+        {
+          "id": "mp_hotcherry_cyber_lime_1",
+          "source": "#F4226E",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← نئون لایم"
+        },
+        {
+          "id": "mp_hotcherry_cyber_lime_2",
+          "source": "#C21C50",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← نئون لایم"
+        },
+        {
+          "id": "mp_hotcherry_cyber_lime_3",
+          "source": "#1DD6D6",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← لایم سایبری"
+        },
+        {
+          "id": "mp_hotcherry_cyber_lime_5",
+          "source": "#FF5794",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← نئون لایم"
+        },
+        {
+          "id": "mp_hotcherry_cyber_lime_6",
+          "source": "#43FFFA",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← لایم سایبری"
+        },
+        {
+          "id": "mp_hotcherry_cyber_lime_7",
+          "source": "#00726F",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← لایم سایبری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315187,
+      "updatedAt": 1798523315370,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_sakura_mint",
+      "name": "گیلاس بازیگوش • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (ساکورا نعنا • ساقه گیلاس: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_sakura_mint_0",
+          "source": "#4D0F0A",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_hotcherry_sakura_mint_1",
+          "source": "#F4226E",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_hotcherry_sakura_mint_2",
+          "source": "#C21C50",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_hotcherry_sakura_mint_3",
+          "source": "#1DD6D6",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← نعنایی خنک"
+        },
+        {
+          "id": "mp_hotcherry_sakura_mint_5",
+          "source": "#FF5794",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_hotcherry_sakura_mint_6",
+          "source": "#43FFFA",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← نعنایی خنک"
+        },
+        {
+          "id": "mp_hotcherry_sakura_mint_7",
+          "source": "#00726F",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← نعنایی خنک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315188,
+      "updatedAt": 1798523315371,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_cobalt_gold",
+      "name": "گیلاس بازیگوش • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (کبالت طلایی • ساقه گیلاس: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_cobalt_gold_0",
+          "source": "#4D0F0A",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← کبالت طلایی"
+        },
+        {
+          "id": "mp_hotcherry_cobalt_gold_1",
+          "source": "#F4226E",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← کبالت طلایی"
+        },
+        {
+          "id": "mp_hotcherry_cobalt_gold_2",
+          "source": "#C21C50",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← کبالت طلایی"
+        },
+        {
+          "id": "mp_hotcherry_cobalt_gold_3",
+          "source": "#1DD6D6",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← طلایی روشن"
+        },
+        {
+          "id": "mp_hotcherry_cobalt_gold_5",
+          "source": "#FF5794",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← کبالت طلایی"
+        },
+        {
+          "id": "mp_hotcherry_cobalt_gold_6",
+          "source": "#43FFFA",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← طلایی روشن"
+        },
+        {
+          "id": "mp_hotcherry_cobalt_gold_7",
+          "source": "#00726F",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← طلایی روشن"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315189,
+      "updatedAt": 1798523315372,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_galaxy_cyan",
+      "name": "گیلاس بازیگوش • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (کهکشانی سیان • ساقه گیلاس: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_galaxy_cyan_0",
+          "source": "#4D0F0A",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_hotcherry_galaxy_cyan_1",
+          "source": "#F4226E",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_hotcherry_galaxy_cyan_2",
+          "source": "#C21C50",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_hotcherry_galaxy_cyan_3",
+          "source": "#1DD6D6",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سیان برقی"
+        },
+        {
+          "id": "mp_hotcherry_galaxy_cyan_5",
+          "source": "#FF5794",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_hotcherry_galaxy_cyan_6",
+          "source": "#43FFFA",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سیان برقی"
+        },
+        {
+          "id": "mp_hotcherry_galaxy_cyan_7",
+          "source": "#00726F",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سیان برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315190,
+      "updatedAt": 1798523315373,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_gold_ruby",
+      "name": "گیلاس بازیگوش • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (طلایی یاقوتی • ساقه گیلاس: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_gold_ruby_0",
+          "source": "#4D0F0A",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_hotcherry_gold_ruby_1",
+          "source": "#F4226E",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_hotcherry_gold_ruby_2",
+          "source": "#C21C50",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_hotcherry_gold_ruby_3",
+          "source": "#1DD6D6",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← یاقوتی تند"
+        },
+        {
+          "id": "mp_hotcherry_gold_ruby_5",
+          "source": "#FF5794",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_hotcherry_gold_ruby_6",
+          "source": "#43FFFA",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← یاقوتی تند"
+        },
+        {
+          "id": "mp_hotcherry_gold_ruby_7",
+          "source": "#00726F",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← یاقوتی تند"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315191,
+      "updatedAt": 1798523315374,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_cyberpunk_pink",
+      "name": "گیلاس بازیگوش • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (سایبرپانک • ساقه گیلاس: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_0",
+          "source": "#4D0F0A",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← سایبرپانک"
+        },
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_1",
+          "source": "#F4226E",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← سایبرپانک"
+        },
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_2",
+          "source": "#C21C50",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← سایبرپانک"
+        },
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_3",
+          "source": "#1DD6D6",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سرخابی برقی"
+        },
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_5",
+          "source": "#FF5794",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← سایبرپانک"
+        },
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_6",
+          "source": "#43FFFA",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سرخابی برقی"
+        },
+        {
+          "id": "mp_hotcherry_cyberpunk_pink_7",
+          "source": "#00726F",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سرخابی برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315192,
+      "updatedAt": 1798523315375,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_matrix_green",
+      "name": "گیلاس بازیگوش • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (ماتریکس • ساقه گیلاس: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_matrix_green_0",
+          "source": "#4D0F0A",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← ماتریکس"
+        },
+        {
+          "id": "mp_hotcherry_matrix_green_1",
+          "source": "#F4226E",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← ماتریکس"
+        },
+        {
+          "id": "mp_hotcherry_matrix_green_2",
+          "source": "#C21C50",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← ماتریکس"
+        },
+        {
+          "id": "mp_hotcherry_matrix_green_3",
+          "source": "#1DD6D6",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سبز هکری"
+        },
+        {
+          "id": "mp_hotcherry_matrix_green_5",
+          "source": "#FF5794",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← ماتریکس"
+        },
+        {
+          "id": "mp_hotcherry_matrix_green_6",
+          "source": "#43FFFA",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سبز هکری"
+        },
+        {
+          "id": "mp_hotcherry_matrix_green_7",
+          "source": "#00726F",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← سبز هکری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315193,
+      "updatedAt": 1798523315376,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_hotcherry_arctic_cobalt",
+      "name": "گیلاس بازیگوش • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🍒 گیلاس بازیگوش",
+      "targetPack": "HotCherry",
+      "description": "قالب تخصصی گیلاس بازیگوش (یخی قطبی • ساقه گیلاس: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_hotcherry_arctic_cobalt_0",
+          "source": "#4D0F0A",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه گیلاس ← یخی قطبی"
+        },
+        {
+          "id": "mp_hotcherry_arctic_cobalt_1",
+          "source": "#F4226E",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه گیلاس ← یخی قطبی"
+        },
+        {
+          "id": "mp_hotcherry_arctic_cobalt_2",
+          "source": "#C21C50",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه گیلاس ← یخی قطبی"
+        },
+        {
+          "id": "mp_hotcherry_arctic_cobalt_3",
+          "source": "#1DD6D6",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← کبالت سرد"
+        },
+        {
+          "id": "mp_hotcherry_arctic_cobalt_5",
+          "source": "#FF5794",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی بدنه گیلاس ← یخی قطبی"
+        },
+        {
+          "id": "mp_hotcherry_arctic_cobalt_6",
+          "source": "#43FFFA",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← کبالت سرد"
+        },
+        {
+          "id": "mp_hotcherry_arctic_cobalt_7",
+          "source": "#00726F",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه گیلاس ← کبالت سرد"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798523315194,
+      "updatedAt": 1798523315377,
+      "addedBy": "@UndeadTalaei"
     }
   ]
 }
