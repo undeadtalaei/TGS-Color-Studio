@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798510601589,
+  "updatedAt": 1798510879018,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -65,75 +65,75 @@
       "name": "اردک کروم هفت‌رنگ",
       "shortLabel": "کروم",
       "group": "🦆 اردک (Utya Duck)",
-      "description": "نسخه مفهومی v10 — بدنه کروم نقره‌ای متالیک با هایلایت یخی و نوک بنفش-هولوگرام",
+      "description": "کروم آینه‌ای با بدنه نقره‌ای درخشان، دورخط نیلی-تیتانیوم هفت‌رنگ، هایلایت یخی و نوک هولوگرام یاسی",
       "mode": "exact",
       "defaultTolerance": 3,
       "previewType": "utya_duck",
       "previewColors": {
-        "body": "#A5B4C8",
-        "stroke": "#475569",
-        "highlight": "#E0F2FE",
-        "beak": "#C084FC",
-        "beakStroke": "#6B21A8",
-        "beakHighlight": "#F5D0FE",
-        "mouth": "#1E1B4B"
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#1E1736"
       },
       "mappings": [
         {
           "id": "m_v10_chr_body",
           "source": "#FFD527",
-          "target": "#A5B4C8",
+          "target": "#CFD9E8",
           "tolerance": 3,
           "enabled": true,
-          "label": "بدنه ← کروم نقره‌ای"
+          "label": "بدنه ← کروم آینه‌ای"
         },
         {
           "id": "m_v10_chr_stroke",
           "source": "#FA9016",
-          "target": "#475569",
+          "target": "#463E6B",
           "tolerance": 3,
           "enabled": true,
-          "label": "دورخط ← تیتانیوم"
+          "label": "دورخط ← تیتانیوم نیلی هفت‌رنگ"
         },
         {
           "id": "m_v10_chr_hi",
           "source": "#FCEE21",
-          "target": "#E0F2FE",
+          "target": "#E8FFFE",
           "tolerance": 3,
           "enabled": true,
-          "label": "هایلایت ← درخشش یخی"
+          "label": "هایلایت ← برق یخی سیان"
         },
         {
           "id": "m_v10_chr_beak",
           "source": "#FF5D1F",
-          "target": "#C084FC",
+          "target": "#C89BFF",
           "tolerance": 3,
           "enabled": true,
-          "label": "نوک ← بنفش هولوگرام"
+          "label": "نوک ← هولوگرام یاسی"
         },
         {
           "id": "m_v10_chr_bstr",
           "source": "#CF3502",
-          "target": "#6B21A8",
+          "target": "#5B3782",
           "tolerance": 3,
           "enabled": true,
-          "label": "دورخط نوک ← بنفش تیره"
+          "label": "دورخط نوک ← آمیتیست متالیک"
         },
         {
           "id": "m_v10_chr_bhi",
           "source": "#FFB484",
-          "target": "#F5D0FE",
+          "target": "#FFF0FB",
           "tolerance": 3,
           "enabled": true,
-          "label": "هایلایت نوک ← یاسی روشن"
+          "label": "هایلایت نوک ← درخشش صدفی"
         },
         {
           "id": "m_v10_chr_mouth",
           "source": "#7D0909",
-          "target": "#1E1B4B",
+          "target": "#1E1736",
           "tolerance": 3,
           "enabled": true,
-          "label": "دهان ← نیلی عمیق"
+          "label": "دهان ← سایه نیلی عمیق"
         }
       ],
       "palette": [],
@@ -147,7 +147,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798510295209,
-      "updatedAt": 1798510601589,
+      "updatedAt": 1798510879018,
       "addedBy": "@UndeadTalaei"
     },
     {
@@ -301,77 +301,77 @@
     {
       "id": "cpt_global_duck_v10_obsidian_gold",
       "name": "اردک آبسیدین طلایی",
-      "shortLabel": "آبسیدین",
+      "shortLabel": "آبسیدین طلایی",
       "group": "🦆 اردک (Utya Duck)",
-      "description": "نسخه مفهومی v10 — بدنه آبسیدین دودی لوکس با دورخط برنزی و نوک طلای متالیک",
+      "description": "آبسیدین مشکی شیشه‌ای با دورخط طلای ۲۴ عیار درخشان، بازتاب برنزی و نوک طلای مذاب",
       "mode": "exact",
       "defaultTolerance": 3,
       "previewType": "utya_duck",
       "previewColors": {
-        "body": "#1C1917",
-        "stroke": "#78633A",
-        "highlight": "#57534E",
-        "beak": "#EAB308",
-        "beakStroke": "#854D0E",
-        "beakHighlight": "#FEF08A",
-        "mouth": "#422006"
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2E1B06"
       },
       "mappings": [
         {
           "id": "m_v10_obs_body",
           "source": "#FFD527",
-          "target": "#1C1917",
+          "target": "#171412",
           "tolerance": 3,
           "enabled": true,
-          "label": "بدنه ← آبسیدین مشکی"
+          "label": "بدنه ← آبسیدین عمیق"
         },
         {
           "id": "m_v10_obs_stroke",
           "source": "#FA9016",
-          "target": "#78633A",
+          "target": "#D4A138",
           "tolerance": 3,
           "enabled": true,
-          "label": "دورخط ← برنز طلایی"
+          "label": "دورخط ← طلای ۲۴ عیار"
         },
         {
           "id": "m_v10_obs_hi",
           "source": "#FCEE21",
-          "target": "#57534E",
+          "target": "#9A7730",
           "tolerance": 3,
           "enabled": true,
-          "label": "هایلایت ← شیشه دودی"
+          "label": "هایلایت ← بازتاب برنز طلایی"
         },
         {
           "id": "m_v10_obs_beak",
           "source": "#FF5D1F",
-          "target": "#EAB308",
+          "target": "#F5C443",
           "tolerance": 3,
           "enabled": true,
-          "label": "نوک ← طلای متالیک"
+          "label": "نوک ← طلای مذاب براق"
         },
         {
           "id": "m_v10_obs_bstr",
           "source": "#CF3502",
-          "target": "#854D0E",
+          "target": "#9A6B11",
           "tolerance": 3,
           "enabled": true,
-          "label": "دورخط نوک ← برنز تیره"
+          "label": "دورخط نوک ← طلای کهنه"
         },
         {
           "id": "m_v10_obs_bhi",
           "source": "#FFB484",
-          "target": "#FEF08A",
+          "target": "#FFF6C4",
           "tolerance": 3,
           "enabled": true,
-          "label": "هایلایت نوک ← درخشش طلایی"
+          "label": "هایلایت نوک ← درخشش شامپاینی"
         },
         {
           "id": "m_v10_obs_mouth",
           "source": "#7D0909",
-          "target": "#422006",
+          "target": "#2E1B06",
           "tolerance": 3,
           "enabled": true,
-          "label": "دهان ← قهوه عمیق"
+          "label": "دهان ← برنز مخملی تیره"
         }
       ],
       "palette": [],
@@ -385,7 +385,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798510295209,
-      "updatedAt": 1798510601589,
+      "updatedAt": 1798510879018,
       "addedBy": "@UndeadTalaei"
     }
   ]
