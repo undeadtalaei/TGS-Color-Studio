@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798586684123,
+  "updatedAt": 1798588062547,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -1896,6 +1896,1002 @@
       "isGlobal": true,
       "createdAt": 1798523315194,
       "updatedAt": 1798525469978,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_red_blue",
+      "name": "Utya Duck 2 • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (قرمز • آبی • نوک: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_red_blue_2",
+          "source": "#FFD527",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_3",
+          "source": "#FA9016",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_7",
+          "source": "#FCEE21",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_9",
+          "source": "#0090FF",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_10",
+          "source": "#0067A9",
+          "target": "#00726F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_11",
+          "source": "#003D52",
+          "target": "#00726F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← آبی فیروزه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062412,
+      "updatedAt": 1798588062546,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_obsidian_gold",
+      "name": "Utya Duck 2 • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (آبسیدین طلایی • نوک: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_2",
+          "source": "#FFD527",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_3",
+          "source": "#FA9016",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_7",
+          "source": "#FCEE21",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_9",
+          "source": "#0090FF",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_10",
+          "source": "#0067A9",
+          "target": "#9A6B11",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_11",
+          "source": "#003D52",
+          "target": "#9A6B11",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← طلای ۲۴ عیار"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062413,
+      "updatedAt": 1798588062547,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_iridescent_chrome",
+      "name": "Utya Duck 2 • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (کروم یاسی • نوک: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_2",
+          "source": "#FFD527",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_3",
+          "source": "#FA9016",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_7",
+          "source": "#FCEE21",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_9",
+          "source": "#0090FF",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_10",
+          "source": "#0067A9",
+          "target": "#5B3782",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_11",
+          "source": "#003D52",
+          "target": "#5B3782",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← یاسی هولوگرام"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062414,
+      "updatedAt": 1798588062548,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_pearl_coral",
+      "name": "Utya Duck 2 • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (مرواریدی • نوک: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_pearl_coral_2",
+          "source": "#FFD527",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_3",
+          "source": "#FA9016",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_7",
+          "source": "#FCEE21",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_9",
+          "source": "#0090FF",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← مرجانی زنده"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_10",
+          "source": "#0067A9",
+          "target": "#C23608",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← مرجانی زنده"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_11",
+          "source": "#003D52",
+          "target": "#C23608",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← مرجانی زنده"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062415,
+      "updatedAt": 1798588062549,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_cyber_lime",
+      "name": "Utya Duck 2 • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (نئون لایم • نوک: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_cyber_lime_2",
+          "source": "#FFD527",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_3",
+          "source": "#FA9016",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_7",
+          "source": "#FCEE21",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_9",
+          "source": "#0090FF",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← لایم سایبری"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_10",
+          "source": "#0067A9",
+          "target": "#14532D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← لایم سایبری"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_11",
+          "source": "#003D52",
+          "target": "#14532D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← لایم سایبری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062416,
+      "updatedAt": 1798588062550,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_sakura_mint",
+      "name": "Utya Duck 2 • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (ساکورا نعنا • نوک: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_sakura_mint_2",
+          "source": "#FFD527",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_3",
+          "source": "#FA9016",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_7",
+          "source": "#FCEE21",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_9",
+          "source": "#0090FF",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← نعنایی خنک"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_10",
+          "source": "#0067A9",
+          "target": "#047857",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← نعنایی خنک"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_11",
+          "source": "#003D52",
+          "target": "#047857",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← نعنایی خنک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062417,
+      "updatedAt": 1798588062551,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_cobalt_gold",
+      "name": "Utya Duck 2 • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (کبالت طلایی • نوک: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_2",
+          "source": "#FFD527",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_3",
+          "source": "#FA9016",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_7",
+          "source": "#FCEE21",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_9",
+          "source": "#0090FF",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← طلایی روشن"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_10",
+          "source": "#0067A9",
+          "target": "#A16207",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← طلایی روشن"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_11",
+          "source": "#003D52",
+          "target": "#A16207",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← طلایی روشن"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062418,
+      "updatedAt": 1798588062552,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_galaxy_cyan",
+      "name": "Utya Duck 2 • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (کهکشانی سیان • نوک: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_2",
+          "source": "#FFD527",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_3",
+          "source": "#FA9016",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_7",
+          "source": "#FCEE21",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_9",
+          "source": "#0090FF",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← سیان برقی"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_10",
+          "source": "#0067A9",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← سیان برقی"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_11",
+          "source": "#003D52",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← سیان برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062419,
+      "updatedAt": 1798588062553,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_gold_ruby",
+      "name": "Utya Duck 2 • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (طلایی یاقوتی • نوک: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_gold_ruby_2",
+          "source": "#FFD527",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_3",
+          "source": "#FA9016",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_7",
+          "source": "#FCEE21",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_9",
+          "source": "#0090FF",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← یاقوتی تند"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_10",
+          "source": "#0067A9",
+          "target": "#881337",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← یاقوتی تند"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_11",
+          "source": "#003D52",
+          "target": "#881337",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← یاقوتی تند"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062420,
+      "updatedAt": 1798588062554,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_cyberpunk_pink",
+      "name": "Utya Duck 2 • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (سایبرپانک • نوک: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_2",
+          "source": "#FFD527",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_3",
+          "source": "#FA9016",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_7",
+          "source": "#FCEE21",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_9",
+          "source": "#0090FF",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← سرخابی برقی"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_10",
+          "source": "#0067A9",
+          "target": "#831843",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← سرخابی برقی"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_11",
+          "source": "#003D52",
+          "target": "#831843",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← سرخابی برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062421,
+      "updatedAt": 1798588062555,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_matrix_green",
+      "name": "Utya Duck 2 • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (ماتریکس • نوک: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_matrix_green_2",
+          "source": "#FFD527",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_3",
+          "source": "#FA9016",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_7",
+          "source": "#FCEE21",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_9",
+          "source": "#0090FF",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← سبز هکری"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_10",
+          "source": "#0067A9",
+          "target": "#166534",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← سبز هکری"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_11",
+          "source": "#003D52",
+          "target": "#166534",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← سبز هکری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062422,
+      "updatedAt": 1798588062556,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduckfull_arctic_cobalt",
+      "name": "Utya Duck 2 • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "📰 Utya Duck 2",
+      "targetPack": "UtyaDuckFull",
+      "description": "قالب تخصصی Utya Duck 2 (یخی قطبی • نوک: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_2",
+          "source": "#FFD527",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_3",
+          "source": "#FA9016",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_7",
+          "source": "#FCEE21",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_9",
+          "source": "#0090FF",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک ← کبالت سرد"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_10",
+          "source": "#0067A9",
+          "target": "#1E3A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← کبالت سرد"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_11",
+          "source": "#003D52",
+          "target": "#1E3A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط نوک ← کبالت سرد"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798588062423,
+      "updatedAt": 1798588062557,
       "addedBy": "@UndeadTalaei"
     }
   ]
