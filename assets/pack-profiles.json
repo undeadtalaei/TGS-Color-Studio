@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798516350086,
+  "updatedAt": 1798523314302,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -91,6 +91,100 @@
       ],
       "learnedBy": "system",
       "updatedAt": 1798516350086
+    },
+    {
+      "id": "pack_hotcherry",
+      "setName": "HotCherry",
+      "title": "گیلاس بازیگوش",
+      "icon": "🍒",
+      "sampleCount": 6,
+      "parts": [
+        {
+          "hex": "#4D0F0A",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 58,
+          "strokeCount": 84,
+          "label": "خط دور بدنه گیلاس"
+        },
+        {
+          "hex": "#F4226E",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 35,
+          "strokeCount": 9,
+          "label": "رنگ اصلی بدنه گیلاس"
+        },
+        {
+          "hex": "#C21C50",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 18,
+          "strokeCount": 0,
+          "label": "سایه بدنه گیلاس"
+        },
+        {
+          "hex": "#1DD6D6",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 15,
+          "strokeCount": 4,
+          "label": "رنگ ساقه"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 6,
+          "strokeCount": 24,
+          "label": "سفیدی چشم و درخشش"
+        },
+        {
+          "hex": "#FF5794",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 12,
+          "strokeCount": 0,
+          "label": "روشنایی بدنه گیلاس"
+        },
+        {
+          "hex": "#43FFFA",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 11,
+          "strokeCount": 1,
+          "label": "هایلایت ساقه"
+        },
+        {
+          "hex": "#00726F",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 17,
+          "label": "خط دور ساقه"
+        },
+        {
+          "hex": "#F5F5F5",
+          "role": "protected",
+          "coverage": 0.83,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "قطره اشک و سفیدی دندان"
+        }
+      ],
+      "fingerprint": [
+        "#4D0F0A",
+        "#F4226E",
+        "#1DD6D6",
+        "#FF5794"
+      ],
+      "preserveProps": true,
+      "accentLabel": "ساقه گیلاس",
+      "sampleFileId": "CAACAgIAAxUAAWszIUm9fpmlFNSDCrzQdnkY32aVAAIBAAPANk8TGC5zMKs_LVE9BA",
+      "learnedBy": "@UndeadTalaei",
+      "updatedAt": 1798523314302,
+      "visionAnalyzed": true,
+      "visionSummary": "بدنه صورتی گیلاس همراه با ساقه فیروزه‌ای قابل رنگ‌آمیزی است، در حالی که چشم‌ها، دهان و اشک‌ها ثابت می‌مانند."
     }
   ]
 }
