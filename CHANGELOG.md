@@ -4,6 +4,17 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.11.0] — 2026-12-29
+### Added — Studio Motion Design & Micro-interactions Overhaul
+- **Animated Ambient Background Gradient:** Dual GPU-composited drifting mesh layers (`.prism-layer-a` & `.prism-layer-b`) softly breathing at 24s/32s cycles and dynamically tinted by the active sticker's live colors (`--orb-1/2/3`), pausing automatically in `turbo` mode or `prefers-reduced-motion`.
+- **Interactive Buttons:** Delegated pointer-originated radial tap ripple bursts (`.btn-ripple-wave`), tactile spring press/release feedback, desktop specular light sheen sweep on primary buttons, and dedicated icon micro-animations (360° refresh spin, dice tumble bounce, swatch halo burst).
+- **Smooth Page & Subpane Transitions:** Upgraded directional spring page/subpane transitions (`viewFluidIn`, `paneFluidIn`) and elastic drawer reveals (`drawerFluidOpen`) synchronized with the `LiquidSpringLens` dock.
+- **Animated Notifications:** Enhanced toast notifications with animated SVG status icons (self-drawing checkmark, error shake, warn/info badges) and a live GPU countdown progress bar that pauses on hover.
+- **Advanced Live Progress Animations:** Added real-time animated SVG circular progress rings (`#batchProgressRingBox` and `#tmaPublishRingBox`) with smooth `stroke-dashoffset` sweeps, pulsing status dots, animated checkmark morph on completion, amber pause state for Telegram FloodWait, and liquid shimmer progress tracks.
+- **Control Micro-interactions:** Live filled-track gradients + elastic thumb halo + floating live value bubble (`#sliderFloatTip`) on all sliders; custom animated elastic checkboxes with checkmark bounce; animated pill toggle switches for Theme and Glass Mode; and smooth focus/selection halos across color pickers, swatches, and inputs.
+
+---
+
 ## [4.10.0] — 2026-12-29
 ### Added & Unified
 - **Web ↔ Telegram Mini App Full Parity:** Unified default `"liquid"` glass mode and GPU-friendly floating refraction across both Desktop/Mobile Web and Telegram Mini App (while keeping scroll cards blur-free for 120Hz), ensuring identical spring animations, transitions, and visual look everywhere.

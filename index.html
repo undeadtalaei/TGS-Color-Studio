@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.10.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.11.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -1233,12 +1233,683 @@ select option {
   background: var(--glass-strong);
 }
 
+
+
+/* ============================================================================
+   v4.11.0 — MOTION DESIGN, ANIMATED GRADIENT, INTERACTIVE BUTTONS,
+   ANIMATED NOTIFICATIONS, LIVE PROGRESS RINGS & MICRO-INTERACTIONS (120Hz GPU)
+   ============================================================================ */
+
+/* 1. Calm Animated Ambient Background Gradients (GPU-composited drift) */
+.ambient-prism {
+  overflow: hidden;
+}
+.prism-layer {
+  position: absolute;
+  inset: -22%;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+.prism-layer-a {
+  background:
+    radial-gradient(54% 46% at 18% 16%, var(--orb-1) 0%, transparent 68%),
+    radial-gradient(48% 42% at 84% 28%, var(--orb-2) 0%, transparent 70%),
+    radial-gradient(56% 46% at 46% 88%, var(--orb-3) 0%, transparent 72%);
+  animation: ambientDriftA 24s ease-in-out infinite alternate;
+  opacity: 0.92;
+}
+.prism-layer-b {
+  background:
+    radial-gradient(44% 40% at 76% 78%, var(--orb-1) 0%, transparent 68%),
+    radial-gradient(46% 38% at 22% 72%, var(--orb-3) 0%, transparent 70%),
+    radial-gradient(40% 34% at 54% 18%, var(--orb-2) 0%, transparent 72%);
+  animation: ambientDriftB 32s ease-in-out infinite alternate;
+  opacity: 0.56;
+}
+[data-theme="dark"] .prism-layer-a { opacity: 0.85; }
+[data-theme="dark"] .prism-layer-b { opacity: 0.48; }
+[data-glass="turbo"] .prism-layer-a,
+[data-glass="turbo"] .prism-layer-b {
+  animation: none !important;
+}
+@keyframes ambientDriftA {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(3.5%, 2.5%, 0) scale(1.06) rotate(3deg); }
+  100% { transform: translate3d(-1.5%, 4%, 0) scale(1.02) rotate(-2.5deg); }
+}
+@keyframes ambientDriftB {
+  0%   { transform: translate3d(3%, 3%, 0) scale(1.03) rotate(0deg); }
+  50%  { transform: translate3d(-3.5%, -2.5%, 0) scale(0.97) rotate(-4deg); }
+  100% { transform: translate3d(2%, -3%, 0) scale(1.05) rotate(3deg); }
+}
+
+/* 2. Interactive Buttons — Tactile Spring Press, Specular Sweep & Tap Ripple */
+.lg-btn,
+.duck-quick-btn,
+.smart-rec-card,
+.play-glass-btn,
+.icon-ghost,
+.guide-pill-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 240ms var(--ease-elastic),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    opacity 180ms ease;
+}
+.lg-btn:active:not(:disabled),
+.duck-quick-btn:active,
+.smart-rec-card:active,
+.play-glass-btn:active,
+.icon-ghost:active,
+.guide-pill-btn:active {
+  transform: scale(0.945) translate3d(0, 1px, 0);
+  transition-duration: 90ms;
+}
+.lg-btn.lime::after,
+.lg-btn.dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.28) 48%, transparent 74%);
+  transform: translate3d(-125%, 0, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+@media (hover: hover) {
+  .lg-btn.lime:hover:not(:disabled)::after,
+  .lg-btn.dark:hover:not(:disabled)::after {
+    opacity: 1;
+    animation: btnSheenSweep 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .lg-btn.lime:hover:not(:disabled) {
+    box-shadow: 0 6px 18px rgba(184, 220, 70, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+  .lg-btn.dark:hover:not(:disabled) {
+    box-shadow: 0 7px 18px rgba(16, 22, 16, 0.26);
+  }
+}
+@keyframes btnSheenSweep {
+  from { transform: translate3d(-125%, 0, 0); }
+  to   { transform: translate3d(135%, 0, 0); }
+}
+.btn-ripple-wave {
+  position: absolute;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.52) 0%, rgba(208, 236, 116, 0.22) 55%, transparent 75%);
+  transform: scale(0.2);
+  opacity: 0.9;
+  animation: btnRippleBurst 480ms cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+  z-index: 1;
+}
+.lg-btn.ghost .btn-ripple-wave,
+.duck-quick-btn .btn-ripple-wave,
+.icon-ghost .btn-ripple-wave {
+  background: radial-gradient(circle, rgba(184, 220, 70, 0.42) 0%, rgba(184, 220, 70, 0.12) 58%, transparent 76%);
+}
+@keyframes btnRippleBurst {
+  0%   { transform: scale(0.25); opacity: 0.85; }
+  100% { transform: scale(9.5); opacity: 0; }
+}
+.is-spin-burst { animation: iconSpin360 560ms var(--ease-spring) !important; }
+@keyframes iconSpin360 {
+  0%   { transform: rotate(0deg) scale(0.94); }
+  65%  { transform: rotate(382deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.is-dice-pop { animation: dicePopBounce 460ms var(--ease-elastic) !important; }
+@keyframes dicePopBounce {
+  0%   { transform: scale(0.92) rotate(0deg); }
+  45%  { transform: scale(1.08) rotate(-8deg); }
+  75%  { transform: scale(0.98) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 3. Smooth Page & Subpane Transitions */
+.page-wrap.active {
+  animation: viewFluidIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes viewFluidIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--enter-x, 0px), 10px, 0) scale(0.986);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.studio-subpane.active {
+  animation: paneFluidIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes paneFluidIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--enter-x, 0px), 6px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.pro-drawer.open,
+.batch-naming-drawer.open {
+  animation: drawerFluidOpen 260ms var(--ease-spring) both;
+  transform-origin: top center;
+}
+@keyframes drawerFluidOpen {
+  0%   { opacity: 0; transform: translate3d(0, -6px, 0) scaleY(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); }
+}
+
+/* 4. Animated Notifications (Toasts with Live Icon & Countdown Bar) */
+.toast-item {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px 12px;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: toastFluidIn 360ms var(--ease-spring) both;
+}
+.toast-item.error {
+  animation: toastErrorShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.toast-item.leaving {
+  animation: toastFluidOut 230ms var(--ease-exit) forwards;
+}
+@keyframes toastFluidIn {
+  0%   { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.88); }
+  70%  { opacity: 1; transform: translate3d(0, 2px, 0) scale(1.02); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes toastErrorShake {
+  0%   { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.92); }
+  25%  { opacity: 1; transform: translate3d(-6px, 0, 0) scale(1); }
+  45%  { transform: translate3d(5px, 0, 0); }
+  65%  { transform: translate3d(-3px, 0, 0); }
+  82%  { transform: translate3d(2px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes toastFluidOut {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.9); }
+}
+.toast-icon-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+.toast-item.success .toast-icon-badge { background: rgba(184, 220, 70, 0.24); color: #d0ec74; }
+.toast-item.warn .toast-icon-badge    { background: rgba(250, 185, 55, 0.24); color: #ffd166; }
+.toast-item.error .toast-icon-badge   { background: rgba(255, 86, 86, 0.24); color: #ff7b7b; }
+.toast-item.info .toast-icon-badge    { background: rgba(127, 231, 220, 0.22); color: #7fe7dc; }
+.toast-icon-svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.toast-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: drawStrokeCheck 420ms 90ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes drawStrokeCheck {
+  to { stroke-dashoffset: 0; }
+}
+.toast-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.32);
+  transform-origin: right center;
+  animation: toastCountdown var(--toast-dur, 2400ms) linear forwards;
+}
+.toast-item.success .toast-progress-bar { background: linear-gradient(90deg, #b8dc46, #e5f89f); }
+.toast-item.warn .toast-progress-bar    { background: linear-gradient(90deg, #f59e0b, #fde047); }
+.toast-item.error .toast-progress-bar   { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+.toast-item.info .toast-progress-bar    { background: linear-gradient(90deg, #38bdf8, #a5f3fc); }
+.toast-item:hover .toast-progress-bar {
+  animation-play-state: paused;
+}
+@keyframes toastCountdown {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* 5. Advanced Progress Animations — Circular SVG Rings & Liquid Bars */
+.live-progress-shell,
+.tma-pub-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+}
+.live-progress-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-ring-box {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.progress-ring-box.sm {
+  width: 44px;
+  height: 44px;
+}
+.progress-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.progress-ring-track {
+  fill: none;
+  stroke: var(--glass-hair);
+  stroke-width: 4;
+}
+.progress-ring-arc {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-dasharray: 119.38;
+  stroke-dashoffset: 119.38;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms ease;
+  filter: drop-shadow(0 0 5px rgba(184, 220, 70, 0.42));
+}
+.progress-ring-check {
+  fill: none;
+  stroke: var(--lime-ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  opacity: 0;
+  transform: rotate(90deg);
+  transform-origin: 24px 24px;
+  transition: opacity 180ms ease;
+}
+[data-theme="dark"] .progress-ring-check {
+  stroke: var(--lime-hi);
+}
+.progress-ring-pct {
+  position: absolute;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  transition: opacity 200ms ease, transform 240ms var(--ease-spring);
+}
+[data-state="running"] .progress-ring-svg {
+  animation: ringBreathe 1.6s ease-in-out infinite;
+}
+[data-state="running"] .progress-ring-arc {
+  stroke: var(--lime);
+}
+[data-state="paused"] .progress-ring-arc {
+  stroke: #f59e0b;
+  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.42));
+}
+[data-state="error"] .progress-ring-arc {
+  stroke: #ef4444;
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.4));
+}
+[data-state="done"] .progress-ring-pct {
+  opacity: 0;
+  transform: scale(0.5);
+}
+[data-state="done"] .progress-ring-check {
+  opacity: 1;
+  animation: drawStrokeCheck 420ms 80ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+[data-state="done"] .progress-ring-box {
+  animation: ringDonePop 440ms var(--ease-elastic);
+}
+@keyframes ringBreathe {
+  0%, 100% { transform: rotate(-90deg) scale(1); }
+  50%      { transform: rotate(-90deg) scale(1.045); }
+}
+@keyframes ringDonePop {
+  0%   { transform: scale(0.9); }
+  55%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.live-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  flex-shrink: 0;
+  display: inline-block;
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+[data-state="running"] .status-pulse-dot {
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgba(184, 220, 70, 0.65);
+  animation: statusDotPulse 1.25s ease-out infinite;
+}
+[data-state="paused"] .status-pulse-dot {
+  background: #f59e0b;
+  animation: statusDotPulse 1.7s ease-out infinite;
+}
+[data-state="done"] .status-pulse-dot {
+  background: #22c55e;
+  transform: scale(1.1);
+}
+[data-state="error"] .status-pulse-dot {
+  background: #ef4444;
+}
+@keyframes statusDotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(184, 220, 70, 0.62); }
+  75%  { box-shadow: 0 0 0 7px rgba(184, 220, 70, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(184, 220, 70, 0); }
+}
+
+.live-progress-track,
+.tma-publish-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.16);
+  overflow: hidden;
+}
+.progress-fill,
+.tma-publish-fill {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #98c72a 0%, #c8ea5f 55%, #e5f89f 100%);
+  transform-origin: right center;
+  transform: scaleX(var(--p, 0));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.progress-fill.is-running::after,
+.tma-publish-bar[data-state="running"] .tma-publish-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.56) 50%, transparent 80%);
+  animation: progressShimmer 1.05s linear infinite;
+}
+
+/* 6. Micro-interactions — Sliders, Toggles, Checkboxes, Color Swatches & Inputs */
+.aura-slider {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to left,
+    var(--lime) 0%,
+    var(--lime) var(--slider-pct, 0%),
+    var(--glass-hair) var(--slider-pct, 0%),
+    var(--glass-hair) 100%
+  );
+  transition: filter 160ms ease;
+}
+[dir="ltr"] .aura-slider,
+.aura-slider[dir="ltr"] {
+  background: linear-gradient(
+    to right,
+    var(--lime) 0%,
+    var(--lime) var(--slider-pct, 0%),
+    var(--glass-hair) var(--slider-pct, 0%),
+    var(--glass-hair) 100%
+  );
+}
+.aura-slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  transition: transform 200ms var(--ease-elastic), box-shadow 200ms ease, border-color 160ms ease;
+}
+.aura-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 3px 10px rgba(184, 220, 70, 0.45), 0 0 0 4px rgba(184, 220, 70, 0.16);
+}
+.aura-slider:active::-webkit-slider-thumb,
+.aura-slider.is-scrubbing::-webkit-slider-thumb {
+  transform: scale(1.26);
+  box-shadow: 0 4px 14px rgba(184, 220, 70, 0.55), 0 0 0 7px rgba(184, 220, 70, 0.25);
+}
+.aura-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 200ms var(--ease-elastic), box-shadow 200ms ease;
+}
+.aura-slider:active::-moz-range-thumb {
+  transform: scale(1.26);
+  box-shadow: 0 0 0 7px rgba(184, 220, 70, 0.25);
+}
+
+/* Floating Live Value Bubble when dragging any slider */
+.slider-float-tip {
+  position: fixed;
+  z-index: 260;
+  left: 0;
+  top: 0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(16, 20, 16, 0.92);
+  color: #e5f89f;
+  border: 1px solid rgba(208, 236, 116, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--tx, -999px), var(--ty, -999px), 0) translate(-50%, -135%) scale(0.76);
+  transition: opacity 150ms ease, transform 200ms var(--ease-spring);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+}
+.slider-float-tip.visible {
+  opacity: 1;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) translate(-50%, -155%) scale(1);
+}
+
+/* Custom Animated Elastic Checkboxes */
+.diff-check-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.8px solid var(--glass-border);
+  background: var(--glass-strong);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 240ms var(--ease-elastic),
+    box-shadow 200ms ease;
+}
+.diff-check-input::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2.3px solid #101410;
+  border-bottom: 2.3px solid #101410;
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  opacity: 0;
+  transition: transform 240ms var(--ease-elastic), opacity 140ms ease;
+}
+.diff-check-input:checked {
+  background: var(--lime);
+  border-color: var(--lime);
+  box-shadow: 0 2px 10px rgba(184, 220, 70, 0.42);
+  animation: checkboxBounce 300ms var(--ease-elastic);
+}
+.diff-check-input:checked::after {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+  opacity: 1;
+}
+.diff-check-input:active {
+  transform: scale(0.86);
+}
+@keyframes checkboxBounce {
+  0%   { transform: scale(0.82); }
+  55%  { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+/* Animated Switch-Pill Indicator inside Toggle Buttons (Theme, Glass, Smart Lock) */
+.lg-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-switch-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.24);
+  border: 1px solid var(--glass-hair);
+  flex-shrink: 0;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.lg-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+  transition: transform 280ms var(--ease-elastic);
+}
+.is-switch-on .lg-switch-track {
+  background: var(--lime);
+  border-color: rgba(184, 220, 70, 0.85);
+  box-shadow: 0 0 12px rgba(184, 220, 70, 0.35);
+}
+.is-switch-on .lg-switch-thumb {
+  transform: translate3d(14px, 0, 0);
+}
+.lg-switch-wrap:active .lg-switch-thumb {
+  transform: scaleX(1.25);
+}
+.lg-switch-wrap.is-switch-on:active .lg-switch-thumb {
+  transform: translate3d(12px, 0, 0) scaleX(1.25);
+}
+
+/* Color Swatch, Picker & Small Controls Micro-interactions */
+.swatch-orb,
+.duck-quick-dot {
+  transition: transform 260ms var(--ease-elastic), box-shadow 220ms ease, border-color 180ms ease;
+}
+.swatch-orb:active,
+.duck-quick-btn:active .duck-quick-dot {
+  transform: scale(0.88);
+}
+.swatch-burst {
+  animation: swatchHaloPop 420ms var(--ease-elastic) !important;
+}
+@keyframes swatchHaloPop {
+  0%   { transform: scale(0.86); box-shadow: 0 0 0 0 rgba(184, 220, 70, 0.72); }
+  55%  { transform: scale(1.16); box-shadow: 0 0 0 9px rgba(184, 220, 70, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(184, 220, 70, 0); }
+}
+.duck-quick-btn.active .duck-quick-dot {
+  box-shadow: 0 0 0 3px var(--lime), 0 5px 14px rgba(184, 220, 70, 0.38);
+  transform: scale(1.06);
+}
+.inline-cp-sv-cursor {
+  transition: transform 180ms var(--ease-elastic), box-shadow 180ms ease;
+}
+.inline-cp-sv-pad:active .inline-cp-sv-cursor {
+  transform: translate(-50%, -50%) scale(1.28);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.34), 0 3px 10px rgba(0, 0, 0, 0.38);
+}
+.lg-input,
+.lg-select,
+.batch-emoji-input {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease, transform 200ms var(--ease-elastic);
+}
+.lg-input:focus,
+.lg-select:focus,
+.batch-emoji-input:focus {
+  box-shadow: 0 0 0 3.5px rgba(184, 220, 70, 0.24);
+  transform: translate3d(0, -0.5px, 0);
+}
+.color-row {
+  transition: transform 220ms var(--ease-spring), background-color 180ms ease, border-color 180ms ease;
+}
+.color-row:active {
+  transform: scale(0.985);
+}
+
+/* Reduced-Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  .prism-layer-a,
+  .prism-layer-b,
+  .btn-ripple-wave,
+  .toast-progress-bar,
+  .status-pulse-dot,
+  [data-state="running"] .progress-ring-svg,
+  .progress-fill.is-running::after,
+  .tma-publish-bar[data-state="running"] .tma-publish-fill::after {
+    animation: none !important;
+  }
+  .progress-ring-arc,
+  .slider-float-tip,
+  .lg-switch-thumb,
+  .diff-check-input::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
 <div class="fps-pill" id="fpsPill">120 FPS</div>
 <div class="ambient-prism" aria-hidden="true">
-<div class="prism-layer" id="prismLayer"></div>
+<div class="prism-layer prism-layer-a" id="prismLayer"></div>
+<div class="prism-layer prism-layer-b" id="prismLayerB"></div>
 </div>
 <div class="app-shell">
 <header class="app-header">
@@ -1561,10 +2232,22 @@ select option {
 <button class="lg-btn dark" id="btnBatchRun" style="flex:1">تغییر رنگ همه</button>
 <button class="lg-btn lime" id="btnBatchDownloadZip" disabled style="flex:1">دانلود پک کامل (ZIP)</button>
 </div>
-<div class="progress-track"><div class="progress-fill" id="batchProgressFill"></div></div>
-<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
-<span style="font-size:11px; color:var(--ink-2)" id="batchWorkerStatus">⚡ آماده و فوق‌سریع (حجم تلگرام خودکار تنظیم می‌شه)</span>
-<button class="lg-btn ghost xs" id="btnBatchNamingToggle">اسم فایل‌ها و راهنمای تلگرام ▾</button>
+<div class="live-progress-shell" id="batchProgressShell" data-state="idle">
+  <div class="progress-ring-box" id="batchProgressRingBox" aria-hidden="true">
+    <svg class="progress-ring-svg" viewBox="0 0 48 48">
+      <circle class="progress-ring-track" cx="24" cy="24" r="19" />
+      <circle class="progress-ring-arc" id="batchProgressArc" cx="24" cy="24" r="19" />
+      <path class="progress-ring-check" d="M16.5 24.5 L21.8 29.8 L32 18.8" />
+    </svg>
+    <span class="progress-ring-pct mono" id="batchProgressPct">0%</span>
+  </div>
+  <div class="live-progress-body">
+    <div class="progress-track live-progress-track"><div class="progress-fill" id="batchProgressFill" style="--p:0"></div></div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
+      <span class="live-status-text" style="font-size:11px; color:var(--ink-2)" id="batchWorkerStatus"><span class="status-pulse-dot" id="batchStatusDot"></span>⚡ آماده و فوق‌سریع (حجم تلگرام خودکار تنظیم می‌شه)</span>
+      <button class="lg-btn ghost xs" id="btnBatchNamingToggle">اسم فایل‌ها و راهنمای تلگرام ▾</button>
+    </div>
+  </div>
 </div>
 <div class="batch-naming-drawer" id="batchNamingDrawer">
 <div style="display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center">
@@ -1601,12 +2284,23 @@ select option {
     <button type="button" class="lg-btn lime sm" id="btnTmaPublishPack">انتشار در تلگرام ✨</button>
   </div>
 </div>
-<div class="tma-publish-bar" id="tmaPublishBar" aria-live="polite">
-  <div class="tma-publish-head">
-    <span id="tmaPublishStatus">آماده انتشار در تلگرام</span>
-    <span class="mono" id="tmaPublishPct">0%</span>
+<div class="tma-publish-bar" id="tmaPublishBar" data-state="idle" aria-live="polite">
+  <div class="tma-pub-ring-row">
+    <div class="progress-ring-box sm" id="tmaPublishRingBox" aria-hidden="true">
+      <svg class="progress-ring-svg" viewBox="0 0 48 48">
+        <circle class="progress-ring-track" cx="24" cy="24" r="19" />
+        <circle class="progress-ring-arc" id="tmaPublishArc" cx="24" cy="24" r="19" />
+        <path class="progress-ring-check" d="M16.5 24.5 L21.8 29.8 L32 18.8" />
+      </svg>
+      <span class="progress-ring-pct mono" id="tmaPublishPct">0%</span>
+    </div>
+    <div class="live-progress-body">
+      <div class="tma-publish-head">
+        <span class="live-status-text"><span class="status-pulse-dot" id="tmaPublishDot"></span><span id="tmaPublishStatus">آماده انتشار در تلگرام</span></span>
+      </div>
+      <div class="tma-publish-track"><div class="tma-publish-fill" id="tmaPublishFill" style="--p:0"></div></div>
+    </div>
   </div>
-  <div class="tma-publish-track"><div class="tma-publish-fill" id="tmaPublishFill" style="--p:0"></div></div>
   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
     <span style="font-size:11px; color:var(--ink-2)" id="tmaPublishHint">با اتصال سرور ربات، کل پک مستقیم توی تلگرام ساخته می‌شه.</span>
     <button type="button" class="lg-btn lime xs" id="btnResumeTmaPublish" style="display:none">ادامه انتشار ↻</button>
@@ -2216,6 +2910,7 @@ select option {
 <input type="file" id="fileInputSingle" accept=".tgs,.json,application/gzip,application/json" style="display:none" />
 <input type="file" id="fileInputBatch" multiple style="display:none" />
 <input type="file" id="fileInputConceptImport" accept=".tgsbundle,.json,.tgsconcept" style="display:none" />
+<div class="slider-float-tip mono" id="sliderFloatTip" aria-hidden="true"></div>
 <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
 <script id="tgsEmbeddedData" type="application/json">{"concepts":[]}</script>
 
@@ -7281,6 +7976,7 @@ return;
 NS.Store.state.batchItems = [];
 const progressFill = document.getElementById("batchProgressFill");
 if (progressFill) { progressFill.style.setProperty("--p", "0"); progressFill.classList.remove("is-running"); }
+if (NS.Motion) NS.Motion.setBatchProgress(0, "idle");
 NS.Bus.emit("batch:changed");
 }
 removeItem(id) {
@@ -7345,6 +8041,7 @@ document.querySelectorAll("#batchGrid .js-batch-dl-one, #batchGrid .js-batch-cmp
 button.disabled = true;
 });
 if (progressFill) { progressFill.style.setProperty("--p", "0.04"); progressFill.classList.add("is-running"); }
+if (NS.Motion) NS.Motion.setBatchProgress(4, "running");
 let usedWorker = false;
 try {
 const pipelineOpts = this._buildPipelineOpts(conceptSelectorValue);
@@ -7390,9 +8087,11 @@ item.status = "done";
 console.error("[BatchEngine] Failed item:", item.name, err);
 item.status = "error";
 }
+const pctNow = Math.round(Math.min(1, (i + 1) / st.batchItems.length) * 100);
 if (progressFill) {
-progressFill.style.setProperty("--p", String(Math.min(1, (i + 1) / st.batchItems.length)));
+progressFill.style.setProperty("--p", String(pctNow / 100));
 }
+if (NS.Motion) NS.Motion.setBatchProgress(pctNow, "running");
 if (statusEl) {
 statusEl.textContent = `در حال آماده‌سازی استیکر ${i + 1} از ${st.batchItems.length}...`;
 }
@@ -7402,6 +8101,7 @@ const doneItems = st.batchItems.filter((b) => b.status === "done");
 const doneCount = doneItems.length;
 const errorCount = st.batchItems.filter((b) => b.status === "error").length;
 const heavyCount = doneItems.filter((b) => b.outputBytes > 64 * 1024).length;
+if (NS.Motion) NS.Motion.setBatchProgress(100, errorCount > 0 && doneCount === 0 ? "error" : "done");
 if (statusEl) {
 statusEl.textContent = errorCount > 0
 ? `پایان پردازش: ${doneCount} آماده، ${errorCount} ناموفق`
@@ -7418,6 +8118,7 @@ NS.UI.toast(`همه ${doneCount} استیکر زیر 64KB و آماده تلگر
 }
 } catch (err) {
 console.error("[BatchEngine] Batch run failed:", err);
+if (NS.Motion) NS.Motion.setBatchProgress(0, "error");
 if (statusEl) statusEl.textContent = "پردازش گروهی متوقف شد؛ جزئیات خطا را بررسی کن.";
 NS.Bus.emit("batch:changed");
 NS.UI.toast(`پردازش گروهی متوقف شد: ${err?.message || "خطای ناشناخته"}`, "error", 4800);
@@ -7460,6 +8161,7 @@ document.querySelectorAll("#batchGrid .js-batch-dl-one, #batchGrid .js-batch-cmp
 button.disabled = true;
 });
 if (progressFill) { progressFill.style.setProperty("--p", "0.04"); progressFill.classList.add("is-running"); }
+if (NS.Motion) NS.Motion.setBatchProgress(4, "running");
 if (statusEl) statusEl.textContent = `در حال سبک‌سازی ${heavyItems.length} فایل سنگین...`;
 try {
 for (let i = 0; i < heavyItems.length; i++) {
@@ -7488,9 +8190,11 @@ if (item.outputBytes <= 64 * 1024) fixed++;
 failed++;
 console.warn("[BatchEngine] Heavy optimize failed:", item.name, err);
 }
+const optPct = Math.round(Math.min(1, (i + 1) / heavyItems.length) * 100);
 if (progressFill) {
-progressFill.style.setProperty("--p", String(Math.min(1, (i + 1) / heavyItems.length)));
+progressFill.style.setProperty("--p", String(optPct / 100));
 }
+if (NS.Motion) NS.Motion.setBatchProgress(optPct, optPct >= 100 ? "done" : "running");
 if (statusEl) {
 statusEl.textContent = `در حال سبک‌سازی فایل ${i + 1} از ${heavyItems.length}...`;
 }
@@ -8622,9 +9326,17 @@ document.documentElement.setAttribute("data-glass", this.glassMode);
 const metaTheme = $("metaThemeColor");
 if (metaTheme) metaTheme.setAttribute("content", st.theme === "dark" ? "#080a09" : "#edf0ea");
 const themeBtn = $("btnToggleTheme");
-if (themeBtn) themeBtn.textContent = st.theme === "dark" ? "شب (تاریک)" : "روز (روشن)";
+if (themeBtn) {
+themeBtn.classList.add("lg-switch-wrap");
+themeBtn.classList.toggle("is-switch-on", st.theme === "dark");
+themeBtn.innerHTML = `<span class="lg-switch-track" aria-hidden="true"><span class="lg-switch-thumb"></span></span><span>${st.theme === "dark" ? "شب (تاریک)" : "روز (روشن)"}</span>`;
+}
 const glassBtn = $("btnToggleGlassMode");
-if (glassBtn) glassBtn.textContent = this.glassMode === "turbo" ? "حالت سریع ✓" : "عادی (شیشه‌ای)";
+if (glassBtn) {
+glassBtn.classList.add("lg-switch-wrap");
+glassBtn.classList.toggle("is-switch-on", this.glassMode === "turbo");
+glassBtn.innerHTML = `<span class="lg-switch-track" aria-hidden="true"><span class="lg-switch-thumb"></span></span><span>${this.glassMode === "turbo" ? "حالت سریع ✓" : "شیشه‌ای زنده"}</span>`;
+}
 this._syncAmbientCaustics();
 if (NS.TMA) NS.TMA.syncChrome(st.theme);
 }
@@ -8633,9 +9345,16 @@ const container = $("toastContainer");
 while (container.children.length >= 2) {
 container.firstElementChild?.remove();
 }
+const icons = {
+success: '<svg class="toast-icon-svg" viewBox="0 0 16 16"><path class="toast-check-path" d="M3.2 8.4 L6.6 11.8 L13 4.8"/></svg>',
+warn: '<svg class="toast-icon-svg" viewBox="0 0 16 16"><path d="M8 4.2v4.6"/><circle cx="8" cy="11.8" r="0.8" fill="currentColor" stroke="none"/></svg>',
+error: '<svg class="toast-icon-svg" viewBox="0 0 16 16"><path d="M4.5 4.5 L11.5 11.5 M11.5 4.5 L4.5 11.5"/></svg>',
+info: '<svg class="toast-icon-svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/></svg>',
+};
 const el = document.createElement("div");
 el.className = `toast-item ${type}`;
-el.innerHTML = `<span class="toast-dot"></span><span>${U.escapeHtml(message)}</span>`;
+el.style.setProperty("--toast-dur", `${Math.max(800, Number(duration) || 2400)}ms`);
+el.innerHTML = `<span class="toast-icon-badge" aria-hidden="true">${icons[type] || icons.info}</span><span style="flex:1; min-width:0">${U.escapeHtml(message)}</span><span class="toast-progress-bar" aria-hidden="true"></span>`;
 container.appendChild(el);
 if (NS.Haptics) {
   if (type === "success") NS.Haptics.notify("success");
@@ -13623,6 +14342,9 @@ class TelegramMiniAppBridge {
     if (fill) fill.style.setProperty("--p", String(clamped / 100));
     if (stEl) stEl.textContent = statusText;
     if (pctEl) pctEl.textContent = `${clamped}%`;
+    const pubState = resultUrl || clamped >= 100 ? "done" : /توقف|محدودیت|شمارش/.test(String(statusText || "")) ? "paused" : /خطا/.test(String(statusText || "")) ? "error" : clamped > 0 ? "running" : "idle";
+    bar.dataset.state = pubState;
+    if (NS.Motion) NS.Motion.setPublishRing(clamped, pubState);
     if (resBox && linkEl) {
       if (resultUrl) {
         linkEl.href = resultUrl;
@@ -13828,6 +14550,171 @@ class TelegramMiniAppBridge {
   }
 }
 
+
+class MotionMicroEngine {
+  constructor() {
+    this._circ = 2 * Math.PI * 19;
+    this._tipTimer = null;
+    this._activeSlider = null;
+    this._bound = false;
+  }
+  init() {
+    if (this._bound) return;
+    this._bound = true;
+    this._bindInteractiveRipples();
+    this._bindSliders();
+    this._bindSmallControlFeedback();
+    this.syncAllSliders();
+    this.setBatchProgress(0, "idle");
+    this.setPublishRing(0, "idle");
+  }
+  _isReduced() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  _bindInteractiveRipples() {
+    document.addEventListener("pointerdown", (e) => {
+      if (this._isReduced()) return;
+      const target = e.target.closest(".lg-btn, .duck-quick-btn, .smart-rec-card, .play-glass-btn, .icon-ghost, .guide-pill-btn");
+      if (!target || target.disabled) return;
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const wave = document.createElement("span");
+      wave.className = "btn-ripple-wave";
+      wave.style.setProperty("--rx", `${Math.round(e.clientX - rect.left)}px`);
+      wave.style.setProperty("--ry", `${Math.round(e.clientY - rect.top)}px`);
+      target.appendChild(wave);
+      setTimeout(() => wave.remove(), 500);
+    }, { passive: true });
+  }
+  _bindSmallControlFeedback() {
+    document.addEventListener("click", (e) => {
+      const refBtn = e.target.closest("#btnRefreshGlobalTemplates");
+      if (refBtn) {
+        refBtn.classList.remove("is-spin-burst");
+        void refBtn.offsetWidth;
+        refBtn.classList.add("is-spin-burst");
+        setTimeout(() => refBtn.classList.remove("is-spin-burst"), 580);
+      }
+      const harmBtn = e.target.closest("#btnSmartHarmony, #btnQuickRandomHarmony");
+      if (harmBtn) {
+        harmBtn.classList.remove("is-dice-pop");
+        void harmBtn.offsetWidth;
+        harmBtn.classList.add("is-dice-pop");
+        setTimeout(() => harmBtn.classList.remove("is-dice-pop"), 480);
+      }
+      const sw = e.target.closest(".swatch-orb, .duck-quick-dot");
+      if (sw) {
+        sw.classList.remove("swatch-burst");
+        void sw.offsetWidth;
+        sw.classList.add("swatch-burst");
+        setTimeout(() => sw.classList.remove("swatch-burst"), 440);
+      }
+    }, { passive: true });
+  }
+  _formatSliderLabel(el) {
+    const id = el.id || "";
+    const v = Number(el.value);
+    if (id === "timelineScrubber") return `فریم ${Math.round(v)}`;
+    if (id === "adjHue") return `${v > 0 ? "+" : ""}${Math.round(v)}°`;
+    if (id === "adjSat" || id === "adjLight" || id === "adjContrast") return `${v > 0 ? "+" : ""}${Math.round(v)}%`;
+    if (id === "sliderClusterTol" || id === "dockToleranceSlider") return `ΔE ${v}`;
+    if (id === "gradModalShapeOpacity" || id === "batchCmpSlider" || el.classList.contains("js-layer-opacity") || el.classList.contains("js-grad-stop-alpha")) {
+      return `${Math.round(v)}%`;
+    }
+    return String(v);
+  }
+  syncSliderTrack(el) {
+    if (!el || el.type !== "range") return 0;
+    const min = Number(el.min || 0);
+    const max = Number(el.max || 100);
+    const val = Number(el.value || 0);
+    const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+    el.style.setProperty("--slider-pct", `${pct.toFixed(1)}%`);
+    return pct;
+  }
+  syncAllSliders() {
+    document.querySelectorAll('input[type="range"].aura-slider').forEach((s) => this.syncSliderTrack(s));
+  }
+  _showSliderTip(el, pct) {
+    const tip = $("sliderFloatTip");
+    if (!tip || !el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width) return;
+    const isRtl = getComputedStyle(el).direction === "rtl";
+    const ratio = pct / 100;
+    const x = isRtl ? rect.right - ratio * rect.width : rect.left + ratio * rect.width;
+    const clampedX = Math.max(36, Math.min(window.innerWidth - 36, x));
+    tip.textContent = this._formatSliderLabel(el);
+    tip.style.setProperty("--tx", `${Math.round(clampedX)}px`);
+    tip.style.setProperty("--ty", `${Math.round(rect.top)}px`);
+    tip.classList.add("visible");
+    clearTimeout(this._tipTimer);
+  }
+  _hideSliderTip(delay = 180) {
+    clearTimeout(this._tipTimer);
+    this._tipTimer = setTimeout(() => {
+      $("sliderFloatTip")?.classList.remove("visible");
+      if (this._activeSlider) {
+        this._activeSlider.classList.remove("is-scrubbing");
+        this._activeSlider = null;
+      }
+    }, delay);
+  }
+  _bindSliders() {
+    document.addEventListener("input", (e) => {
+      const el = e.target;
+      if (!el || el.tagName !== "INPUT" || el.type !== "range") return;
+      const pct = this.syncSliderTrack(el);
+      if (el.classList.contains("aura-slider")) {
+        el.classList.add("is-scrubbing");
+        this._activeSlider = el;
+        this._showSliderTip(el, pct);
+      }
+    });
+    document.addEventListener("change", (e) => {
+      const el = e.target;
+      if (el && el.tagName === "INPUT" && el.type === "range") {
+        this.syncSliderTrack(el);
+        this._hideSliderTip(240);
+      }
+    });
+    const endScrub = () => {
+      if (this._activeSlider) this._hideSliderTip(140);
+    };
+    document.addEventListener("pointerup", endScrub, { passive: true });
+    document.addEventListener("pointercancel", endScrub, { passive: true });
+    NS.Bus.on("pipeline:updated", () => this.syncAllSliders());
+  }
+  _updateRing(arcEl, pctEl, containerEl, pct, state) {
+    const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    if (containerEl) containerEl.dataset.state = state || "idle";
+    if (arcEl) {
+      const offset = this._circ * (1 - clamped / 100);
+      arcEl.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (pctEl) pctEl.textContent = `${clamped}%`;
+  }
+  setBatchProgress(pct, state = "idle") {
+    this._updateRing(
+      $("batchProgressArc"),
+      $("batchProgressPct"),
+      $("batchProgressShell"),
+      pct,
+      state
+    );
+  }
+  setPublishRing(pct, state = "idle") {
+    this._updateRing(
+      $("tmaPublishArc"),
+      $("tmaPublishPct"),
+      $("tmaPublishBar"),
+      pct,
+      state
+    );
+  }
+}
+
+NS.Motion = new MotionMicroEngine();
 NS.Haptics = new HapticsController();
 NS.TMA = new TelegramMiniAppBridge();
 NS.PackGrid = new PackGridUI();
@@ -13840,6 +14727,7 @@ NS.Guide = new GuideAssistant();
 NS.UI = new StudioUI();
 function bootApp() {
 NS.UI.init();
+if (NS.Motion) NS.Motion.init();
 }
 if (document.readyState === "loading") {
 document.addEventListener("DOMContentLoaded", bootApp);
