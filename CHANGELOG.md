@@ -4,6 +4,12 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.11.1] — 2026-12-29
+### Refined
+- **Calmer, Legible Section Transitions:** Extended main view transitions to `440ms` (`±32px` directional glide + soft `viewCardSettle` stagger for top cards) and studio subpane switches to `360ms` (`±22px`) using `cubic-bezier(0.16, 1, 0.3, 1)` for a distinctly smooth, unhurried feel.
+
+---
+
 ## [4.11.0] — 2026-12-29
 ### Added — Studio Motion Design & Micro-interactions Overhaul
 - **Animated Ambient Background Gradient:** Dual GPU-composited drifting mesh layers (`.prism-layer-a` & `.prism-layer-b`) softly breathing at 24s/32s cycles and dynamically tinted by the active sticker's live colors (`--orb-1/2/3`), pausing automatically in `turbo` mode or `prefers-reduced-motion`.

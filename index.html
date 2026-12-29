@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.11.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.11.1 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -1377,27 +1377,50 @@ select option {
   100% { transform: scale(1) rotate(0deg); }
 }
 
-/* 3. Smooth Page & Subpane Transitions */
+/* 3. Smooth Page & Subpane Transitions (Calm, Legible 440ms Cinematic Glide) */
 .page-wrap.active {
-  animation: viewFluidIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  animation: viewFluidIn 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes viewFluidIn {
   0% {
     opacity: 0;
-    transform: translate3d(var(--enter-x, 0px), 10px, 0) scale(0.986);
+    transform: translate3d(var(--enter-x, 0px), 16px, 0) scale(0.974);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
+.page-wrap.active > .lg-card:nth-child(1),
+.page-wrap.active > .studio-grid > .studio-col:nth-child(1) {
+  animation: viewCardSettle 460ms 35ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-wrap.active > .lg-card:nth-child(2),
+.page-wrap.active > .studio-grid > .studio-col:nth-child(2) {
+  animation: viewCardSettle 480ms 85ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-wrap.active > .lg-card:nth-child(3) {
+  animation: viewCardSettle 500ms 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes viewCardSettle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
 .studio-subpane.active {
-  animation: paneFluidIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  animation: paneFluidIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes paneFluidIn {
   0% {
     opacity: 0;
-    transform: translate3d(var(--enter-x, 0px), 6px, 0) scale(0.99);
+    transform: translate3d(var(--enter-x, 0px), 10px, 0) scale(0.984);
   }
   100% {
     opacity: 1;
@@ -1887,6 +1910,8 @@ select option {
 @media (prefers-reduced-motion: reduce) {
   .prism-layer-a,
   .prism-layer-b,
+  .page-wrap.active > .lg-card,
+  .page-wrap.active > .studio-grid > .studio-col,
   .btn-ripple-wave,
   .toast-progress-bar,
   .status-pulse-dot,
@@ -11396,10 +11421,10 @@ if (NS.Store.state.activeView === viewName && this._lastView === viewName) retur
 const order = { studio: 0, batch: 1, more: 2 };
 const prevIdx = order[this._lastView] ?? 0;
 const nextIdx = order[viewName] ?? 0;
-const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -10 : 10;
+const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -32 : 32;
 this._lastView = viewName;
 NS.Store.state.activeView = viewName;
-if (NS.Renderer && NS.Renderer.pauseBriefly) NS.Renderer.pauseBriefly(150);
+if (NS.Renderer && NS.Renderer.pauseBriefly) NS.Renderer.pauseBriefly(260);
 document.querySelectorAll(".nav-pill-btn").forEach((b) => {
 b.classList.toggle("active", b.dataset.view === viewName);
 });
@@ -11436,9 +11461,9 @@ selectStudioTab(tabName) {
 const tabOrder = { palette: 0, concepts: 1 };
 const prevIdx = tabOrder[this._lastStudioTab] ?? 0;
 const nextIdx = tabOrder[tabName] ?? 0;
-const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -8 : 8;
+const enterX = nextIdx === prevIdx ? 0 : nextIdx > prevIdx ? -22 : 22;
 this._lastStudioTab = tabName;
-if (NS.Renderer && NS.Renderer.pauseBriefly) NS.Renderer.pauseBriefly(130);
+if (NS.Renderer && NS.Renderer.pauseBriefly) NS.Renderer.pauseBriefly(200);
 document.querySelectorAll("[data-studio-tab]").forEach((p) => {
 p.classList.toggle("active", p.dataset.studioTab === tabName);
 });
