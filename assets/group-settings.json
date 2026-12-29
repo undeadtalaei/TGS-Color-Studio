@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updatedAt": 1798515591421,
+  "groups": {
+    "-1003633305908": {
+      "chatId": -1003633305908,
+      "title": "\"Celestial nest\"",
+      "enabled": true,
+      "cooldownSec": 8,
+      "adminsOnly": false,
+      "defaultTheme": null,
+      "groupPack": null,
+      "updatedAt": 1798515591421,
+      "updatedBy": 8457819674
+    }
+  }
+}
