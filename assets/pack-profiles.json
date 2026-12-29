@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "updatedAt": 1798516350086,
+  "profiles": [
+    {
+      "id": "pack_utyaduck",
+      "setName": "UtyaDuck",
+      "title": "Utya Duck (اردک زرد تلگرام)",
+      "icon": "🦆",
+      "sampleCount": 40,
+      "preserveProps": true,
+      "fingerprint": [
+        "#FFD527",
+        "#FA9016",
+        "#FCEE21",
+        "#FF5D1F"
+      ],
+      "parts": [
+        {
+          "hex": "#FFD527",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 12,
+          "strokeCount": 0,
+          "label": "بدنه اصلی"
+        },
+        {
+          "hex": "#FA9016",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 10,
+          "label": "دورخط بدنه"
+        },
+        {
+          "hex": "#FCEE21",
+          "role": "highlight",
+          "coverage": 0.9,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#FF5D1F",
+          "role": "accent",
+          "coverage": 0.95,
+          "fillCount": 5,
+          "strokeCount": 0,
+          "label": "نوک"
+        },
+        {
+          "hex": "#CF3502",
+          "role": "protected",
+          "coverage": 0.9,
+          "fillCount": 1,
+          "strokeCount": 4,
+          "label": "دورخط نوک"
+        },
+        {
+          "hex": "#FFB484",
+          "role": "protected",
+          "coverage": 0.85,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "هایلایت نوک"
+        },
+        {
+          "hex": "#7D0909",
+          "role": "protected",
+          "coverage": 0.85,
+          "fillCount": 2,
+          "strokeCount": 1,
+          "label": "داخل دهان"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 4,
+          "label": "چشم و ابرو"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 0.9,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "سفیدی چشم"
+        }
+      ],
+      "learnedBy": "system",
+      "updatedAt": 1798516350086
+    }
+  ]
+}

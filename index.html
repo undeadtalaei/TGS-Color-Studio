@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.13.2 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.14.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -5119,9 +5119,22 @@ if (!Array.isArray(targetPaletteHexes) || targetPaletteHexes.length === 0) retur
 const sortedTarget = [...targetPaletteHexes]
 .map((h) => CM.normalizeHex(h))
 .sort((a, b) => CM.luminance(a) - CM.luminance(b));
-const uniqueHexes = Array.from(new Set(colorNodes.map((n) => n.hex)));
-if (uniqueHexes.length === 0) return lookup;
-const sortedSrc = uniqueHexes.sort((a, b) => CM.luminance(a) - CM.luminance(b));
+const freq = new Map();
+for (const n of (colorNodes || [])) {
+if (!n || !n.hex) continue;
+freq.set(n.hex, (freq.get(n.hex) || 0) + 1);
+}
+const allUnique = Array.from(freq.keys());
+if (allUnique.length === 0) return lookup;
+// Protect pure/near-pure black (eyes, pupils, crisp ink) and pure white (sclera, highlights)
+const editable = allUnique.filter((hex) => {
+const rgb = CM.hexToRgb(hex);
+const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
+if (hsl.l < 14 && hsl.s < 24) return false;
+if (hsl.l > 95 && hsl.s < 14 && (freq.get(hex) || 0) <= 5) return false;
+return true;
+});
+const sortedSrc = (editable.length > 0 ? editable : allUnique).sort((a, b) => CM.luminance(a) - CM.luminance(b));
 if (sortedSrc.length === 1) {
 lookup.set(sortedSrc[0], sortedTarget[Math.floor(sortedTarget.length / 2)]);
 return lookup;
@@ -5971,6 +5984,50 @@ subtitle: "۴ رنگ اختصاصی اردک برات آماده‌ست — چش
 group: "🦆 اردک (Utya Duck)",
 lockLabel: "🔒 قفل چشم و نوک",
 protectedColors,
+};
+}
+// Check learned Pack Anatomy Brain (synced from assets/pack-profiles.json & /api/public/profiles)
+const learnedList = Array.isArray(NS.PackProfiles) ? NS.PackProfiles : [];
+const activeSetName = String(NS.TMA?.activePackSession?.name || "").trim().toLowerCase();
+let matchedLearned = null;
+if (activeSetName) {
+matchedLearned = learnedList.find((p) => p && String(p.setName || "").trim().toLowerCase() === activeSetName) || null;
+}
+if (!matchedLearned) {
+let bestRatio = 0;
+for (const prof of learnedList) {
+if (!prof || !Array.isArray(prof.parts)) continue;
+const fp = Array.isArray(prof.fingerprint) && prof.fingerprint.length >= 2
+? prof.fingerprint
+: prof.parts.filter((x) => x.role === "body" || x.role === "stroke").map((x) => x.hex);
+if (fp.length < 2) continue;
+const hits = fp.filter((h) => Boolean(hasColorNear(h, 6.0))).length;
+const ratio = hits / fp.length;
+if (hits >= 2 && ratio >= 0.65 && ratio > bestRatio) {
+bestRatio = ratio;
+matchedLearned = prof;
+}
+}
+}
+if (matchedLearned) {
+const prot = [];
+for (const part of (matchedLearned.parts || [])) {
+if (part.role === "protected") {
+const m = hasColorNear(part.hex, 5.5);
+if (m && !prot.includes(m)) prot.push(m);
+}
+}
+if (whiteMatch && !prot.includes(whiteMatch) && !matchedLearned.parts.some((p) => p.role === "body" && CM.deltaEHex(p.hex, "#FFFFFF") < 6)) prot.push(whiteMatch);
+if (blackMatch && !prot.includes(blackMatch)) prot.push(blackMatch);
+return {
+id: matchedLearned.id || `learned_${matchedLearned.setName}`,
+icon: matchedLearned.icon || "🧠",
+title: `آناتومی پک «${matchedLearned.title || matchedLearned.setName}» شناسایی شد!`,
+subtitle: `شناخته‌شده در مغز ربات (${matchedLearned.parts.length} جزء • ${prot.length} رنگ ثابت محافظت‌شده)`,
+group: null,
+lockLabel: `🔒 قفل اجزای ثابت (${prot.length})`,
+protectedColors: prot,
+learnedProfile: matchedLearned,
 };
 }
 const protectedColors = [];
@@ -8200,7 +8257,39 @@ break;
 if (NS.UI && typeof NS.UI.renderGlobalTemplatesBar === "function") {
 NS.UI.renderGlobalTemplatesBar(synced);
 }
+this.syncPackProfiles(apiBase);
 return synced;
+}
+async syncPackProfiles(apiBase = "") {
+try {
+const rawCached = localStorage.getItem("tgs_pack_profiles_cache_v1");
+if (rawCached) {
+const parsed = JSON.parse(rawCached);
+if (Array.isArray(parsed) && parsed.length) NS.PackProfiles = parsed;
+}
+} catch (_) {}
+const urls = [];
+const cleanApi = String(apiBase || NS.TMA?.apiBase || NS.TMA?.defaultApiBase || "").replace(/\/+$/, "");
+if (cleanApi) urls.push(`${cleanApi}/api/public/profiles?t=${Date.now()}`);
+urls.push(`./assets/pack-profiles.json?t=${Date.now()}`);
+for (const url of urls) {
+try {
+const res = await fetch(url, { cache: "no-store" });
+if (!res.ok) continue;
+const data = await res.json();
+if (Array.isArray(data?.profiles) && data.profiles.length) {
+NS.PackProfiles = data.profiles;
+try { localStorage.setItem("tgs_pack_profiles_cache_v1", JSON.stringify(data.profiles)); } catch (_) {}
+const st = NS.Store.state;
+if (st.originalLottie && NS.LottieAST?.detectStickerProfile) {
+st.detectedPack = NS.LottieAST.detectStickerProfile(st.originalLottie, st.colorNodes, st.layerTree);
+NS.UI?.renderSmartDetections?.();
+}
+return true;
+}
+} catch (_) {}
+}
+return false;
 }
 applyToStudio(conceptId, overrideMode = "auto") {
 const cpt = this.getById(conceptId);
@@ -8236,9 +8325,39 @@ cpt.palette && cpt.palette.length > 0 ? [...cpt.palette] : null;
 NS.Bus.emit("pipeline:recompute");
 if (NS.UI && NS.UI.pulseStage) NS.UI.pulseStage();
 if (mode === "exact") {
-const changedUnique = new Set((st.mutationDiffs || []).map((d) => d.before)).size;
+let changedUnique = new Set((st.mutationDiffs || []).map((d) => d.before)).size;
+if (changedUnique === 0 && st.originalLottie && st.colorClusters?.length) {
+const pc = cpt.previewColors || {};
+const tBody = pc.body || cpt.mappings?.[0]?.target || "";
+const tStroke = pc.stroke || cpt.mappings?.[1]?.target || "";
+const tHi = pc.highlight || cpt.mappings?.[2]?.target || "";
+const tBeak = pc.beak && CM.normalizeHex(pc.beak) !== "#FF5D1F" ? CM.normalizeHex(pc.beak) : "";
+const learned = st.detectedPack?.learnedProfile;
+const adaptedRules = [];
+if (tBody && learned && Array.isArray(learned.parts) && learned.parts.length) {
+const bRgb = CM.hexToRgb(tBody);
+const sRgb = CM.hexToRgb(tStroke || tBody);
+const tShadow = CM.rgbToHex(Math.round(bRgb.r * 0.62 + sRgb.r * 0.38), Math.round(bRgb.g * 0.62 + sRgb.g * 0.38), Math.round(bRgb.b * 0.62 + sRgb.b * 0.38));
+for (const part of learned.parts) {
+if (part.role === "protected") continue;
+if (part.role === "accent" && !tBeak) continue;
+const target = part.role === "body" ? tBody : part.role === "stroke" ? (tStroke || tBody) : part.role === "shadow" ? tShadow : part.role === "highlight" ? (tHi || tBody) : tBeak;
+if (target) {
+adaptedRules.push({ id: NS.Utils.uid("rule"), source: part.hex, target, tolerance: 5, enabled: true, label: `${cpt.name} (${part.label || part.role})` });
+}
+}
+} else if (tBody && NS.RoleEngine) {
+const built = NS.RoleEngine.buildStructuralRules({ base: tBody, accent: tBeak, autoAccent: !tBeak, style: "swiss_flat", outline: "auto_tinted", temp: "cool", contrast: 35, preserveShading: true, contrastGuard: true, name: cpt.name });
+if (built?.rules?.length) adaptedRules.push(...built.rules);
+}
+if (adaptedRules.length > 0) {
+st.rules = adaptedRules;
+NS.Bus.emit("pipeline:recompute");
+changedUnique = new Set((st.mutationDiffs || []).map((d) => d.before)).size;
+}
+}
 if (changedUnique > 0) {
-NS.UI.toast(`قالب «${cpt.name}» اعمال شد — فقط ${changedUnique} رنگ عوض شد، بقیه دست‌نخورده`, "success", 3000);
+NS.UI.toast(`قالب «${cpt.name}» با تطبیق آناتومی طبیعی اعمال شد (${changedUnique} رنگ) ✓`, "success", 3000);
 } else {
 NS.UI.toast(`هیچ‌کدام از رنگ‌های قالب «${cpt.name}» در این استیکر نبود`, "warn", 3200);
 }

@@ -4,6 +4,14 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.14.0] — 2026-12-29
+### Added & Fixed
+- **Pack Anatomy Brain Sync (`assets/pack-profiles.json` & `/api/public/profiles`):** Automatically syncs all pack anatomy profiles taught by the admin inside Telegram Bot into the Web App & Mini App. `detectStickerProfile()` now recognizes every learned pack by name or color fingerprint and automatically locks its `protected` anatomical features (eyes, cheeks, mouths, props).
+- **Natural Cross-Pack Template Adaptation:** Applying any of the 55+ global character colorways (Chrome, Obsidian Gold, Pearl, Neon Lime, etc.) to a non-Duck pack now adapts `{ body, stroke, shadow, highlight }` cleanly onto the sticker's learned/detected anatomical roles while protecting eyes, cheeks, and props.
+- **Fixed Palette Monochrome Washout (`buildSmartPaletteLookup`):** Palette themes now strictly preserve near-black eyes/ink and near-white highlights instead of washing every color on the sticker into a single tint.
+
+---
+
 ## [4.13.2] — 2026-12-29
 ### Added
 - **50 New Curated Global Duck Templates (55 Total Global Ducks):** Added 50 distinct, contrast-verified Utya Duck colorways across 7 art-directed families (Oceanic Blues, Nature Greens, Galaxy Purples, Sakura & Corals, Warm Golds & Earth, Minimal Metallics, and 7 Dual-Tone Collector Editions like Cyberpunk, Vaporwave, Volcanic Lava, Aurora, and Matrix).

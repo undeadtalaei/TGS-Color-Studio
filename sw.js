@@ -1,5 +1,5 @@
-const CACHE_NAME = "tgs-color-studio-v4.13.2";
-const RUNTIME_CACHE = "tgs-runtime-v4.13.2";
+const CACHE_NAME = "tgs-color-studio-v4.14.0";
+const RUNTIME_CACHE = "tgs-runtime-v4.14.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -61,7 +61,8 @@ self.addEventListener("fetch", (event) => {
     event.request.mode === "navigate" ||
     url.pathname.endsWith("/") ||
     url.pathname.endsWith("/index.html") ||
-    url.pathname.endsWith("/global-templates.json");
+    url.pathname.endsWith("/global-templates.json") ||
+    url.pathname.endsWith("/pack-profiles.json");
 
   if (isFreshAsset) {
     event.respondWith(
@@ -69,13 +70,13 @@ self.addEventListener("fetch", (event) => {
         fetch(new Request(event.request.url, { cache: "no-store" }))
           .then((resp) => {
             if (resp && resp.status === 200) {
-              const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : "./index.html";
+              const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : url.pathname.endsWith("/pack-profiles.json") ? "./assets/pack-profiles.json" : "./index.html";
               cache.put(key, resp.clone());
             }
             return resp;
           })
           .catch(() => {
-            const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : "./index.html";
+            const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : url.pathname.endsWith("/pack-profiles.json") ? "./assets/pack-profiles.json" : "./index.html";
             return cache.match(key) || cache.match(event.request, { ignoreSearch: true });
           })
       )
