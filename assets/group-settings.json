@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798515720679,
+  "updatedAt": 1798525506779,
   "groups": {
     "-1003633305908": {
       "chatId": -1003633305908,
@@ -30,6 +30,24 @@
       },
       "groupPack": null,
       "updatedAt": 1798515720679,
+      "updatedBy": 8457819674
+    },
+    "-1005640045323": {
+      "chatId": -1005640045323,
+      "title": "evry پلشتs",
+      "enabled": true,
+      "cooldownSec": 8,
+      "adminsOnly": false,
+      "defaultTheme": null,
+      "groupPack": {
+        "name": "u8457819674_evry_s_869107_by_TGSColorStudioBot",
+        "title": "evry پلشتs • TGS Studio",
+        "count": 1,
+        "ownerUserId": 8457819674,
+        "url": "https://t.me/addstickers/u8457819674_evry_s_869107_by_TGSColorStudioBot",
+        "updatedAt": 1798525506677
+      },
+      "updatedAt": 1798525506779,
       "updatedBy": 8457819674
     }
   }
