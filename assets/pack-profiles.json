@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798525469978,
+  "updatedAt": 1798588061453,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -186,6 +186,122 @@
       "updatedAt": 1798523314302,
       "visionAnalyzed": true,
       "visionSummary": "بدنه صورتی گیلاس همراه با ساقه فیروزه‌ای قابل رنگ‌آمیزی است، در حالی که چشم‌ها، دهان و اشک‌ها ثابت می‌مانند."
+    },
+    {
+      "id": "pack_utyaduckfull",
+      "setName": "UtyaDuckFull",
+      "title": "Utya Duck 2",
+      "icon": "📰",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 30,
+          "strokeCount": 57,
+          "label": "چشم"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 27,
+          "strokeCount": 4,
+          "label": "چشم / خطوط مشکی"
+        },
+        {
+          "hex": "#FFD527",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 11,
+          "strokeCount": 0,
+          "label": "بدنه اصلی"
+        },
+        {
+          "hex": "#FA9016",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 11,
+          "label": "دورخط بدنه"
+        },
+        {
+          "hex": "#7D0909",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 1,
+          "strokeCount": 3,
+          "label": "دهان / نوک / گونه"
+        },
+        {
+          "hex": "#FF5D1F",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "دهان / نوک / گونه"
+        },
+        {
+          "hex": "#CF3502",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "دهان / نوک / گونه"
+        },
+        {
+          "hex": "#FCEE21",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#2766E6",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 36,
+          "label": "جزئیات ثابت"
+        },
+        {
+          "hex": "#0090FF",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "اکسنت / لباس"
+        },
+        {
+          "hex": "#0067A9",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "اکسنت / لباس"
+        },
+        {
+          "hex": "#003D52",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "اکسنت / لباس"
+        }
+      ],
+      "fingerprint": [
+        "#FFD527",
+        "#FA9016",
+        "#FCEE21",
+        "#0090FF"
+      ],
+      "preserveProps": true,
+      "accentLabel": "نوک",
+      "sampleFileId": "CAACAgIAAxUAAWszH0Denb_soINYoz_UeLNDGzzvAAJNFQAC8laoSQk2TJK0yqSOPQQ",
+      "learnedBy": "@UndeadTalaei",
+      "updatedAt": 1798588061452
     }
   ]
 }
