@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798510295209,
+  "updatedAt": 1798510601589,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -49,13 +49,15 @@
       "palette": [],
       "adjustments": {
         "hue": 0,
-        "sat": 0,
-        "light": 0,
-        "contrast": 0
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
       },
       "isGlobal": true,
       "createdAt": 1798493696147,
-      "updatedAt": 1798493696249,
+      "updatedAt": 1798510601589,
       "addedBy": "@UndeadTalaei"
     },
     {
@@ -137,13 +139,15 @@
       "palette": [],
       "adjustments": {
         "hue": 0,
-        "sat": 0,
-        "light": 0,
-        "contrast": 0
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
       },
       "isGlobal": true,
       "createdAt": 1798510295209,
-      "updatedAt": 1798510295209,
+      "updatedAt": 1798510601589,
       "addedBy": "@UndeadTalaei"
     },
     {
@@ -193,13 +197,15 @@
       "palette": [],
       "adjustments": {
         "hue": 0,
-        "sat": 0,
-        "light": 0,
-        "contrast": 0
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
       },
       "isGlobal": true,
       "createdAt": 1798510295209,
-      "updatedAt": 1798510295209,
+      "updatedAt": 1798510601589,
       "addedBy": "@UndeadTalaei"
     },
     {
@@ -281,13 +287,15 @@
       "palette": [],
       "adjustments": {
         "hue": 0,
-        "sat": 0,
-        "light": 0,
-        "contrast": 0
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
       },
       "isGlobal": true,
       "createdAt": 1798510295209,
-      "updatedAt": 1798510295209,
+      "updatedAt": 1798510601589,
       "addedBy": "@UndeadTalaei"
     },
     {
@@ -369,13 +377,15 @@
       "palette": [],
       "adjustments": {
         "hue": 0,
-        "sat": 0,
-        "light": 0,
-        "contrast": 0
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
       },
       "isGlobal": true,
       "createdAt": 1798510295209,
-      "updatedAt": 1798510295209,
+      "updatedAt": 1798510601589,
       "addedBy": "@UndeadTalaei"
     }
   ]

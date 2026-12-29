@@ -4,6 +4,12 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.13.1] — 2026-12-29
+### Fixed
+- **Critical Fix — Global Templates Black-Silhouette Bug:** Global templates saved with legacy `{ sat, light }` keys instead of `{ saturation, lightness }` caused `undefined !== 0` in `ColorMath.applyAdjustments()`, producing `NaN` HSL values and turning every color on the sticker black (`#000000`). Normalized `applyAdjustments()`, `mergeGlobalTemplates()`, `applyToStudio()`, and all entries in `assets/global-templates.json` to full safe numeric defaults.
+
+---
+
 ## [4.13.0] — 2026-12-29
 ### Upgraded — IP Identity & Family Engine v2.0 (OKLCH Art-Direction Suite)
 - **Perceptually Uniform OKLCH Engine:** Replaced crude HSL offsets with full Björn Ottosson OKLCH forward/inverse color science, binary-search sRGB gamut clipping, warm/cool artistic shading temperature curves, and an automatic Telegram Day & Night WCAG contrast guard.

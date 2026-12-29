@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.13.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.13.1 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -4538,33 +4538,39 @@ return this.deltaE2000(this.hexToLab(h1), this.hexToLab(h2));
 },
 applyAdjustments(hex, adj) {
 if (!adj) return this.normalizeHex(hex);
+const hue = Number(adj.hue ?? 0) || 0;
+const saturation = Number(adj.saturation ?? adj.sat ?? 0) || 0;
+const lightness = Number(adj.lightness ?? adj.light ?? 0) || 0;
+const contrast = Number(adj.contrast ?? 0) || 0;
+const grayscale = Boolean(adj.grayscale);
+const invert = Boolean(adj.invert);
 const hasAny =
-adj.hue !== 0 ||
-adj.saturation !== 0 ||
-adj.lightness !== 0 ||
-adj.contrast !== 0 ||
-adj.grayscale ||
-adj.invert;
+hue !== 0 ||
+saturation !== 0 ||
+lightness !== 0 ||
+contrast !== 0 ||
+grayscale ||
+invert;
 if (!hasAny) return this.normalizeHex(hex);
 let { r, g, b } = this.hexToRgb(hex);
-if (adj.contrast !== 0) {
-const c = (adj.contrast / 100) * 255;
+if (contrast !== 0) {
+const c = (contrast / 100) * 255;
 const factor = (259 * (c + 255)) / (255 * (259 - c));
 r = clamp(factor * (r - 128) + 128, 0, 255);
 g = clamp(factor * (g - 128) + 128, 0, 255);
 b = clamp(factor * (b - 128) + 128, 0, 255);
 }
-if (adj.grayscale) {
+if (grayscale) {
 const y = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
 r = y;
 g = y;
 b = y;
 }
-if (adj.hue !== 0 || adj.saturation !== 0 || adj.lightness !== 0) {
+if (hue !== 0 || saturation !== 0 || lightness !== 0) {
 const hsl = this.rgbToHsl(r, g, b);
-hsl.h = (hsl.h + adj.hue + 360) % 360;
-hsl.s = clamp(hsl.s + adj.saturation, 0, 100);
-hsl.l = clamp(hsl.l + adj.lightness, 0, 100);
+hsl.h = (hsl.h + hue + 360) % 360;
+hsl.s = clamp(hsl.s + saturation, 0, 100);
+hsl.l = clamp(hsl.l + lightness, 0, 100);
 const rgb2 = this.hslToRgb(hsl.h, hsl.s, hsl.l);
 r = rgb2.r;
 g = rgb2.g;
@@ -8120,7 +8126,14 @@ const tpl = {
 isGlobal: true,
 mappings: Array.isArray(raw.mappings) ? raw.mappings : [],
 palette: Array.isArray(raw.palette) ? raw.palette : [],
-adjustments: raw.adjustments || NS.defaultAdjustments(),
+adjustments: {
+hue: Number(raw.adjustments?.hue ?? 0) || 0,
+saturation: Number(raw.adjustments?.saturation ?? raw.adjustments?.sat ?? 0) || 0,
+lightness: Number(raw.adjustments?.lightness ?? raw.adjustments?.light ?? 0) || 0,
+contrast: Number(raw.adjustments?.contrast ?? 0) || 0,
+grayscale: Boolean(raw.adjustments?.grayscale),
+invert: Boolean(raw.adjustments?.invert),
+},
 };
 const idx = this.concepts.findIndex((c) => c.id === tpl.id);
 if (idx >= 0) {
@@ -8182,7 +8195,15 @@ NS.Store.pushHistory(`Apply Concept: ${cpt.name}`);
 const mode = overrideMode === "auto" ? cpt.mode : overrideMode;
 st.activeConceptId = cpt.id;
 st.layerOverrides = {};
-st.adjustments = NS.Utils.deepClone(cpt.adjustments || NS.defaultAdjustments());
+const rawAdj = cpt.adjustments || {};
+st.adjustments = {
+hue: Number(rawAdj.hue ?? 0) || 0,
+saturation: Number(rawAdj.saturation ?? rawAdj.sat ?? 0) || 0,
+lightness: Number(rawAdj.lightness ?? rawAdj.light ?? 0) || 0,
+contrast: Number(rawAdj.contrast ?? 0) || 0,
+grayscale: Boolean(rawAdj.grayscale),
+invert: Boolean(rawAdj.invert),
+};
 if (mode === "exact") {
 st.rules = NS.Utils.deepClone(cpt.mappings || []);
 st.activePaletteRemap = null;

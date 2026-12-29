@@ -26,8 +26,8 @@ jobs:
           manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           sw = Path("sw.js").read_text(encoding="utf-8")
           assert manifest.get("name") == "TGS Color Studio"
-          assert "v4.13.0" in manifest.get("description", ""), "Manifest version is stale"
-          assert "tgs-color-studio-v4.13.0" in sw and "tgs-runtime-v4.13.0" in sw, "Service-worker cache version is stale"
+          assert "v4.13.1" in manifest.get("description", ""), "Manifest version is stale"
+          assert "tgs-color-studio-v4.13.1" in sw and "tgs-runtime-v4.13.1" in sw, "Service-worker cache version is stale"
 
           class AppParser(HTMLParser):
               def __init__(self):
@@ -91,27 +91,28 @@ jobs:
           for control_id in ("timelineScrubber", "conceptSearchInput", "selectBatchConcept", "selectBatchNaming", "exportFileName", "selectEngine", "selectApplyMode", "dockTargetPicker", "dockTargetHexInput", "dockToleranceSlider", "sliderClusterTol", "adjHue", "adjSat", "adjLight", "adjContrast", "cptName", "cptMode", "cptTolerance", "cptGroup", "gradModalShapeOpacity", "diffTemplateName", "diffTemplateTolerance", "batchCmpSlider", "selectBundleGroup", "bundleImportCodeIn", "tmaApiBaseInput", "tmaPackTitleInput"):
               assert control_id in parser.accessible_ids, f"Accessible name missing: {control_id}"
 
-          assert "--ease-spring:" in css and "scaleX(var(--p, 0))" in css, "v4.13.0 GPU spring motion tokens missing"
+          assert "--ease-spring:" in css and "scaleX(var(--p, 0))" in css, "v4.13.1 GPU spring motion tokens missing"
           assert "transition:width" not in css and "transition: width" not in css, "Layout-thrashing width transition found in CSS"
           assert "_bindModalSwipeDismiss(" in js and "setModalPaused(" in js, "Modal swipe-to-dismiss or canvas pause missing"
           assert 'this.stageCtx = canvasEl.getContext("2d");' in js and 'this.workCtx = this.workCanvas.getContext("2d");' in js, "Stage/work canvases must remain GPU-accelerated"
           assert "mask-image" not in css, "Scroll-jank mask-image must not be present in CSS"
-          assert "viewSlideIn" in css and "paneSlideIn" in css and "--ease-elastic:" in css and "hideEyedropperDock(" in js, "v4.13.0 instant transitions missing"
-          assert "_mountInlineColorPicker(" in js and "inline-cp-sv-pad" in css, "v4.13.0 in-place color picker missing"
-          assert "_startColorMorph(" in js and "collectColorSlots" in js, "v4.13.0 live color morph missing"
-          assert "bg-tg-day" in css and "bg-tg-night" in css and "tgChatOverlay" in src, "v4.13.0 Telegram chat preview missing"
-          assert "telegram-web-app.js" in js and "class TelegramMiniAppBridge" in js and "class HapticsController" in js, "v4.13.0 Telegram Mini App bridge or haptics missing"
-          assert "encodeRecipeToken(" in js and "decodeRecipeToken(" in js and "_handleIncomingPack(" in js, "v4.13.0 recipe share or incoming pack handler missing"
-          assert "_waitForAuthIfNeeded(" in js and "sendCurrentStickerToBot(" in js and "_handleIncomingFile(" in js, "v4.13.0 TMA auth race fix or single-file support missing"
-          assert "split-active" in js and "btnTmaPublishPack" in src, "v4.13.0 split-active fix or in-UI publish button missing"
-          assert "color-scheme: dark" in css and "button{font-family:inherit" in css, "v4.13.0 dark select or button font inheritance missing"
-          assert ".eyedropper-loupe.visible .loupe-ring" in css and "document.fonts.ready" in js, "v4.13.0 loupe transform fix or font-ready lens resync missing"
-          assert "pauseBriefly(" in js and "--blur-float: none;" in css and "cardCascadeIn" not in css, "v4.13.0 120Hz zero-lag performance overhaul checks failed"
-          assert "applySmartHarmony(" in js and "loadPackFromInput(" in js and "btnResumeTmaPublish" in src and "js-batch-emoji" in js and "js-batch-open-studio" in js and "syncGlobalTemplates(" in js and "globalDuckGrid" in src and "_startResumeCountdown(" in js and "updateViaCache" in js, "v4.13.0 unified parity & global sync features missing"
-          assert "class MotionMicroEngine" in js and "ambientDriftA" in css and "btn-ripple-wave" in css and "toast-progress-bar" in css and "batchProgressArc" in src and "tmaPublishArc" in src and "sliderFloatTip" in src and "lg-switch-track" in css, "v4.13.0 motion design & micro-interactions checks failed"
-          assert "class CharacterRoleEngine" in js and "headerAvatarBtn" in src and "modalIpFamily" in src and "tmaPublishLedger" in src and "chkAutoResumePublish" in src and "btnPageExportWebm" in src and "tgs_publish_queue_v2" in js, "v4.13.0 IP Family Engine, Profile Avatar, or Bulletproof Publish Queue missing"
-          assert "rgbToOklch(" in js and "oklchToHex(" in js and "extractIdentityFromImage(" in js and "applyIdentityToEntireBatch(" in js and "ipPreviewDayCanvas" in src and "ipPreviewNightCanvas" in src and "TGSIP2:" in js, "v4.13.0 OKLCH IP Identity Engine v2 checks failed"
-          assert 'property="og:title"' in src and "tmaStudioPackInput" in src and "tmaBatchPackInput" in src, "v4.13.0 OG metadata or direct pack inputs missing"
+          assert "viewSlideIn" in css and "paneSlideIn" in css and "--ease-elastic:" in css and "hideEyedropperDock(" in js, "v4.13.1 instant transitions missing"
+          assert "_mountInlineColorPicker(" in js and "inline-cp-sv-pad" in css, "v4.13.1 in-place color picker missing"
+          assert "_startColorMorph(" in js and "collectColorSlots" in js, "v4.13.1 live color morph missing"
+          assert "bg-tg-day" in css and "bg-tg-night" in css and "tgChatOverlay" in src, "v4.13.1 Telegram chat preview missing"
+          assert "telegram-web-app.js" in js and "class TelegramMiniAppBridge" in js and "class HapticsController" in js, "v4.13.1 Telegram Mini App bridge or haptics missing"
+          assert "encodeRecipeToken(" in js and "decodeRecipeToken(" in js and "_handleIncomingPack(" in js, "v4.13.1 recipe share or incoming pack handler missing"
+          assert "_waitForAuthIfNeeded(" in js and "sendCurrentStickerToBot(" in js and "_handleIncomingFile(" in js, "v4.13.1 TMA auth race fix or single-file support missing"
+          assert "split-active" in js and "btnTmaPublishPack" in src, "v4.13.1 split-active fix or in-UI publish button missing"
+          assert "color-scheme: dark" in css and "button{font-family:inherit" in css, "v4.13.1 dark select or button font inheritance missing"
+          assert ".eyedropper-loupe.visible .loupe-ring" in css and "document.fonts.ready" in js, "v4.13.1 loupe transform fix or font-ready lens resync missing"
+          assert "pauseBriefly(" in js and "--blur-float: none;" in css and "cardCascadeIn" not in css, "v4.13.1 120Hz zero-lag performance overhaul checks failed"
+          assert "applySmartHarmony(" in js and "loadPackFromInput(" in js and "btnResumeTmaPublish" in src and "js-batch-emoji" in js and "js-batch-open-studio" in js and "syncGlobalTemplates(" in js and "globalDuckGrid" in src and "_startResumeCountdown(" in js and "updateViaCache" in js, "v4.13.1 unified parity & global sync features missing"
+          assert "class MotionMicroEngine" in js and "ambientDriftA" in css and "btn-ripple-wave" in css and "toast-progress-bar" in css and "batchProgressArc" in src and "tmaPublishArc" in src and "sliderFloatTip" in src and "lg-switch-track" in css, "v4.13.1 motion design & micro-interactions checks failed"
+          assert "class CharacterRoleEngine" in js and "headerAvatarBtn" in src and "modalIpFamily" in src and "tmaPublishLedger" in src and "chkAutoResumePublish" in src and "btnPageExportWebm" in src and "tgs_publish_queue_v2" in js, "v4.13.1 IP Family Engine, Profile Avatar, or Bulletproof Publish Queue missing"
+          assert "rgbToOklch(" in js and "oklchToHex(" in js and "extractIdentityFromImage(" in js and "applyIdentityToEntireBatch(" in js and "ipPreviewDayCanvas" in src and "ipPreviewNightCanvas" in src and "TGSIP2:" in js, "v4.13.1 OKLCH IP Identity Engine v2 checks failed"
+          assert "adj.saturation ?? adj.sat ?? 0" in js and "adj.lightness ?? adj.light ?? 0" in js, "v4.13.1 adjustment NaN-blackout guard missing"
+          assert 'property="og:title"' in src and "tmaStudioPackInput" in src and "tmaBatchPackInput" in src, "v4.13.1 OG metadata or direct pack inputs missing"
           assert 'el.classList.add("closing")' in js, "Smooth modal exit transition missing"
 
           for source in (js, sw):
