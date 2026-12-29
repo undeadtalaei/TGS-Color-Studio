@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798523315367,
+  "updatedAt": 1798524415572,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -5361,6 +5361,1002 @@
       "isGlobal": true,
       "createdAt": 1798523315194,
       "updatedAt": 1798523315377,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_red_blue",
+      "name": "آلبالوی خندان • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (قرمز • آبی • ساقه میوه: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_red_blue_0",
+          "source": "#4D0F0A",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduck_red_blue_2",
+          "source": "#F4226E",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduck_red_blue_3",
+          "source": "#BFC9D8",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduck_red_blue_4",
+          "source": "#C31D51",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduck_red_blue_6",
+          "source": "#FF5794",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduck_red_blue_7",
+          "source": "#00726F",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← آبی فیروزه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415436,
+      "updatedAt": 1798524415572,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_obsidian_gold",
+      "name": "آلبالوی خندان • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (آبسیدین طلایی • ساقه میوه: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_obsidian_gold_0",
+          "source": "#4D0F0A",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduck_obsidian_gold_2",
+          "source": "#F4226E",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduck_obsidian_gold_3",
+          "source": "#BFC9D8",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduck_obsidian_gold_4",
+          "source": "#C31D51",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduck_obsidian_gold_6",
+          "source": "#FF5794",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduck_obsidian_gold_7",
+          "source": "#00726F",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← طلای ۲۴ عیار"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415437,
+      "updatedAt": 1798524415573,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_iridescent_chrome",
+      "name": "آلبالوی خندان • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (کروم یاسی • ساقه میوه: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_iridescent_chrome_0",
+          "source": "#4D0F0A",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduck_iridescent_chrome_2",
+          "source": "#F4226E",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduck_iridescent_chrome_3",
+          "source": "#BFC9D8",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduck_iridescent_chrome_4",
+          "source": "#C31D51",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduck_iridescent_chrome_6",
+          "source": "#FF5794",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduck_iridescent_chrome_7",
+          "source": "#00726F",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← یاسی هولوگرام"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415438,
+      "updatedAt": 1798524415574,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_pearl_coral",
+      "name": "آلبالوی خندان • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (مرواریدی • ساقه میوه: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_pearl_coral_0",
+          "source": "#4D0F0A",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduck_pearl_coral_2",
+          "source": "#F4226E",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduck_pearl_coral_3",
+          "source": "#BFC9D8",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduck_pearl_coral_4",
+          "source": "#C31D51",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduck_pearl_coral_6",
+          "source": "#FF5794",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduck_pearl_coral_7",
+          "source": "#00726F",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← مرجانی زنده"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415439,
+      "updatedAt": 1798524415575,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_cyber_lime",
+      "name": "آلبالوی خندان • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (نئون لایم • ساقه میوه: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_cyber_lime_0",
+          "source": "#4D0F0A",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduck_cyber_lime_2",
+          "source": "#F4226E",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduck_cyber_lime_3",
+          "source": "#BFC9D8",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduck_cyber_lime_4",
+          "source": "#C31D51",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduck_cyber_lime_6",
+          "source": "#FF5794",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduck_cyber_lime_7",
+          "source": "#00726F",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← لایم سایبری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415440,
+      "updatedAt": 1798524415576,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_sakura_mint",
+      "name": "آلبالوی خندان • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (ساکورا نعنا • ساقه میوه: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_sakura_mint_0",
+          "source": "#4D0F0A",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduck_sakura_mint_2",
+          "source": "#F4226E",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduck_sakura_mint_3",
+          "source": "#BFC9D8",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduck_sakura_mint_4",
+          "source": "#C31D51",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduck_sakura_mint_6",
+          "source": "#FF5794",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduck_sakura_mint_7",
+          "source": "#00726F",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← نعنایی خنک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415441,
+      "updatedAt": 1798524415577,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_cobalt_gold",
+      "name": "آلبالوی خندان • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (کبالت طلایی • ساقه میوه: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_cobalt_gold_0",
+          "source": "#4D0F0A",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduck_cobalt_gold_2",
+          "source": "#F4226E",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduck_cobalt_gold_3",
+          "source": "#BFC9D8",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduck_cobalt_gold_4",
+          "source": "#C31D51",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduck_cobalt_gold_6",
+          "source": "#FF5794",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduck_cobalt_gold_7",
+          "source": "#00726F",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← طلایی روشن"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415442,
+      "updatedAt": 1798524415578,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_galaxy_cyan",
+      "name": "آلبالوی خندان • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (کهکشانی سیان • ساقه میوه: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_galaxy_cyan_0",
+          "source": "#4D0F0A",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduck_galaxy_cyan_2",
+          "source": "#F4226E",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduck_galaxy_cyan_3",
+          "source": "#BFC9D8",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduck_galaxy_cyan_4",
+          "source": "#C31D51",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduck_galaxy_cyan_6",
+          "source": "#FF5794",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduck_galaxy_cyan_7",
+          "source": "#00726F",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← سیان برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415443,
+      "updatedAt": 1798524415579,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_gold_ruby",
+      "name": "آلبالوی خندان • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (طلایی یاقوتی • ساقه میوه: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_gold_ruby_0",
+          "source": "#4D0F0A",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduck_gold_ruby_2",
+          "source": "#F4226E",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduck_gold_ruby_3",
+          "source": "#BFC9D8",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduck_gold_ruby_4",
+          "source": "#C31D51",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduck_gold_ruby_6",
+          "source": "#FF5794",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduck_gold_ruby_7",
+          "source": "#00726F",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← یاقوتی تند"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415444,
+      "updatedAt": 1798524415580,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_cyberpunk_pink",
+      "name": "آلبالوی خندان • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (سایبرپانک • ساقه میوه: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_cyberpunk_pink_0",
+          "source": "#4D0F0A",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduck_cyberpunk_pink_2",
+          "source": "#F4226E",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduck_cyberpunk_pink_3",
+          "source": "#BFC9D8",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduck_cyberpunk_pink_4",
+          "source": "#C31D51",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduck_cyberpunk_pink_6",
+          "source": "#FF5794",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduck_cyberpunk_pink_7",
+          "source": "#00726F",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← سرخابی برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415445,
+      "updatedAt": 1798524415581,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_matrix_green",
+      "name": "آلبالوی خندان • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (ماتریکس • ساقه میوه: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_matrix_green_0",
+          "source": "#4D0F0A",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduck_matrix_green_2",
+          "source": "#F4226E",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduck_matrix_green_3",
+          "source": "#BFC9D8",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduck_matrix_green_4",
+          "source": "#C31D51",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduck_matrix_green_6",
+          "source": "#FF5794",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduck_matrix_green_7",
+          "source": "#00726F",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← سبز هکری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415446,
+      "updatedAt": 1798524415582,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_pack_utyaduck_arctic_cobalt",
+      "name": "آلبالوی خندان • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🍒 آلبالوی خندان",
+      "targetPack": "UtyaDuck",
+      "description": "قالب تخصصی آلبالوی خندان (یخی قطبی • ساقه میوه: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_utyaduck_arctic_cobalt_0",
+          "source": "#4D0F0A",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور و اجزای چهره ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduck_arctic_cobalt_2",
+          "source": "#F4226E",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "رنگ اصلی بدنه میوه ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduck_arctic_cobalt_3",
+          "source": "#BFC9D8",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه زیر کاراکتر ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduck_arctic_cobalt_4",
+          "source": "#C31D51",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و تیرگی بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduck_arctic_cobalt_6",
+          "source": "#FF5794",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "روشنایی و هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduck_arctic_cobalt_7",
+          "source": "#00726F",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "ساقه میوه ← کبالت سرد"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798524415447,
+      "updatedAt": 1798524415583,
       "addedBy": "@UndeadTalaei"
     }
   ]
