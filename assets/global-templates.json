@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798511139366,
+  "updatedAt": 1798517155538,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -58,7 +58,8 @@
       "isGlobal": true,
       "createdAt": 1798493696147,
       "updatedAt": 1798510601589,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_v10_iridescent_chrome",
@@ -148,7 +149,8 @@
       "isGlobal": true,
       "createdAt": 1798510295209,
       "updatedAt": 1798510879018,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_v10_pearl_white",
@@ -206,7 +208,8 @@
       "isGlobal": true,
       "createdAt": 1798510295209,
       "updatedAt": 1798510601589,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_v10_cyber_neon_lime",
@@ -296,7 +299,8 @@
       "isGlobal": true,
       "createdAt": 1798510295209,
       "updatedAt": 1798510601589,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_v10_obsidian_gold",
@@ -386,7 +390,8 @@
       "isGlobal": true,
       "createdAt": 1798510295209,
       "updatedAt": 1798510879018,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_01_sky_blue",
@@ -444,7 +449,8 @@
       "isGlobal": true,
       "createdAt": 1798511139267,
       "updatedAt": 1798511139267,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_02_cobalt_electric",
@@ -502,7 +508,8 @@
       "isGlobal": true,
       "createdAt": 1798511139268,
       "updatedAt": 1798511139268,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_03_klein_blue",
@@ -592,7 +599,8 @@
       "isGlobal": true,
       "createdAt": 1798511139269,
       "updatedAt": 1798511139269,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_04_arctic_ice",
@@ -682,7 +690,8 @@
       "isGlobal": true,
       "createdAt": 1798511139270,
       "updatedAt": 1798511139270,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_05_deep_teal",
@@ -740,7 +749,8 @@
       "isGlobal": true,
       "createdAt": 1798511139271,
       "updatedAt": 1798511139271,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_06_midnight_navy",
@@ -830,7 +840,8 @@
       "isGlobal": true,
       "createdAt": 1798511139272,
       "updatedAt": 1798511139272,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_07_steel_blue",
@@ -888,7 +899,8 @@
       "isGlobal": true,
       "createdAt": 1798511139273,
       "updatedAt": 1798511139273,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_08_sapphire_royal",
@@ -978,7 +990,8 @@
       "isGlobal": true,
       "createdAt": 1798511139274,
       "updatedAt": 1798511139274,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_09_emerald_gem",
@@ -1036,7 +1049,8 @@
       "isGlobal": true,
       "createdAt": 1798511139275,
       "updatedAt": 1798511139275,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_10_matcha_cream",
@@ -1094,7 +1108,8 @@
       "isGlobal": true,
       "createdAt": 1798511139276,
       "updatedAt": 1798511139276,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_11_mint_sorbet",
@@ -1184,7 +1199,8 @@
       "isGlobal": true,
       "createdAt": 1798511139277,
       "updatedAt": 1798511139277,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_12_olive_moss",
@@ -1242,7 +1258,8 @@
       "isGlobal": true,
       "createdAt": 1798511139278,
       "updatedAt": 1798511139278,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_13_jade_imperial",
@@ -1332,7 +1349,8 @@
       "isGlobal": true,
       "createdAt": 1798511139279,
       "updatedAt": 1798511139279,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_14_forest_pine",
@@ -1422,7 +1440,8 @@
       "isGlobal": true,
       "createdAt": 1798511139280,
       "updatedAt": 1798511139280,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_15_sage_minimal",
@@ -1480,7 +1499,8 @@
       "isGlobal": true,
       "createdAt": 1798511139281,
       "updatedAt": 1798511139281,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_16_cloud_lavender",
@@ -1538,7 +1558,8 @@
       "isGlobal": true,
       "createdAt": 1798511139282,
       "updatedAt": 1798511139282,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_17_royal_violet",
@@ -1596,7 +1617,8 @@
       "isGlobal": true,
       "createdAt": 1798511139283,
       "updatedAt": 1798511139283,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_18_ultraviolet_cyber",
@@ -1686,7 +1708,8 @@
       "isGlobal": true,
       "createdAt": 1798511139284,
       "updatedAt": 1798511139284,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_19_velvet_plum",
@@ -1776,7 +1799,8 @@
       "isGlobal": true,
       "createdAt": 1798511139285,
       "updatedAt": 1798511139285,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_20_orchid_bloom",
@@ -1834,7 +1858,8 @@
       "isGlobal": true,
       "createdAt": 1798511139286,
       "updatedAt": 1798511139286,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_21_taro_milk",
@@ -1924,7 +1949,8 @@
       "isGlobal": true,
       "createdAt": 1798511139287,
       "updatedAt": 1798511139287,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_22_galaxy_indigo",
@@ -2014,7 +2040,8 @@
       "isGlobal": true,
       "createdAt": 1798511139288,
       "updatedAt": 1798511139288,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_23_sakura_blossom",
@@ -2104,7 +2131,8 @@
       "isGlobal": true,
       "createdAt": 1798511139289,
       "updatedAt": 1798511139289,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_24_coral_reef",
@@ -2162,7 +2190,8 @@
       "isGlobal": true,
       "createdAt": 1798511139290,
       "updatedAt": 1798511139290,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_25_velvet_burgundy",
@@ -2252,7 +2281,8 @@
       "isGlobal": true,
       "createdAt": 1798511139291,
       "updatedAt": 1798511139291,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_26_hyper_magenta",
@@ -2342,7 +2372,8 @@
       "isGlobal": true,
       "createdAt": 1798511139292,
       "updatedAt": 1798511139292,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_27_strawberry_milk",
@@ -2400,7 +2431,8 @@
       "isGlobal": true,
       "createdAt": 1798511139293,
       "updatedAt": 1798511139293,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_28_rose_gold",
@@ -2490,7 +2522,8 @@
       "isGlobal": true,
       "createdAt": 1798511139294,
       "updatedAt": 1798511139294,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_29_watermelon_pop",
@@ -2580,7 +2613,8 @@
       "isGlobal": true,
       "createdAt": 1798511139295,
       "updatedAt": 1798511139295,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_30_pure_gold_24k",
@@ -2670,7 +2704,8 @@
       "isGlobal": true,
       "createdAt": 1798511139296,
       "updatedAt": 1798511139296,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_31_champagne_silk",
@@ -2728,7 +2763,8 @@
       "isGlobal": true,
       "createdAt": 1798511139297,
       "updatedAt": 1798511139297,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_32_peach_cream",
@@ -2786,7 +2822,8 @@
       "isGlobal": true,
       "createdAt": 1798511139298,
       "updatedAt": 1798511139298,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_33_terracotta_clay",
@@ -2844,7 +2881,8 @@
       "isGlobal": true,
       "createdAt": 1798511139299,
       "updatedAt": 1798511139299,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_34_dark_chocolate",
@@ -2934,7 +2972,8 @@
       "isGlobal": true,
       "createdAt": 1798511139300,
       "updatedAt": 1798511139300,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_35_caramel_latte",
@@ -2992,7 +3031,8 @@
       "isGlobal": true,
       "createdAt": 1798511139301,
       "updatedAt": 1798511139301,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_36_amber_honey",
@@ -3082,7 +3122,8 @@
       "isGlobal": true,
       "createdAt": 1798511139302,
       "updatedAt": 1798511139302,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_37_matte_graphite",
@@ -3172,7 +3213,8 @@
       "isGlobal": true,
       "createdAt": 1798511139303,
       "updatedAt": 1798511139303,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_38_brushed_titanium",
@@ -3230,7 +3272,8 @@
       "isGlobal": true,
       "createdAt": 1798511139304,
       "updatedAt": 1798511139304,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_39_dieter_silver",
@@ -3320,7 +3363,8 @@
       "isGlobal": true,
       "createdAt": 1798511139305,
       "updatedAt": 1798511139305,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_40_antique_bronze",
@@ -3378,7 +3422,8 @@
       "isGlobal": true,
       "createdAt": 1798511139306,
       "updatedAt": 1798511139306,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_41_desert_sand",
@@ -3436,7 +3481,8 @@
       "isGlobal": true,
       "createdAt": 1798511139307,
       "updatedAt": 1798511139307,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_42_archival_cream",
@@ -3494,7 +3540,8 @@
       "isGlobal": true,
       "createdAt": 1798511139308,
       "updatedAt": 1798511139308,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_43_phantom_smoke",
@@ -3584,7 +3631,8 @@
       "isGlobal": true,
       "createdAt": 1798511139309,
       "updatedAt": 1798511139309,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_44_cyberpunk_2077",
@@ -3674,7 +3722,8 @@
       "isGlobal": true,
       "createdAt": 1798511139310,
       "updatedAt": 1798511139310,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_45_vaporwave_retro",
@@ -3764,7 +3813,8 @@
       "isGlobal": true,
       "createdAt": 1798511139311,
       "updatedAt": 1798511139311,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_46_joker_edition",
@@ -3854,7 +3904,8 @@
       "isGlobal": true,
       "createdAt": 1798511139312,
       "updatedAt": 1798511139312,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_47_mecha_unit",
@@ -3944,7 +3995,8 @@
       "isGlobal": true,
       "createdAt": 1798511139313,
       "updatedAt": 1798511139313,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_48_volcanic_lava",
@@ -4034,7 +4086,8 @@
       "isGlobal": true,
       "createdAt": 1798511139314,
       "updatedAt": 1798511139314,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_49_aurora_borealis",
@@ -4124,7 +4177,8 @@
       "isGlobal": true,
       "createdAt": 1798511139315,
       "updatedAt": 1798511139315,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     },
     {
       "id": "cpt_global_duck_col50_50_matrix_code",
@@ -4214,7 +4268,8 @@
       "isGlobal": true,
       "createdAt": 1798511139316,
       "updatedAt": 1798511139316,
-      "addedBy": "@UndeadTalaei"
+      "addedBy": "@UndeadTalaei",
+      "targetPack": "UtyaDuck"
     }
   ]
 }

@@ -4,6 +4,14 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.15.0] — 2026-12-29
+### Changed — Strict Pack-Exclusive Templates (Zero Generic Clutter)
+- **Removed All 100 Generic Palette Themes (`BUILTIN_THEME_SPECS = []`):** Purged generic palette themes from the catalog and auto-cleaned legacy cached generic builtins so stickers are never ruined by unrelated color palettes.
+- **Pack-Exclusive Template Filtering (`targetPack`):** Every template is strictly bound to its target pack (`UtyaDuck` or any pack learned via Bot `/learn`). Opening `UtyaDuck` shows ONLY Utya Duck templates; opening a learned pack (e.g., Cherry) dynamically transforms the quick bar and template list to show ONLY that pack's specialized dual-part templates (e.g., Red Cherry + Blue Stem), completely hiding Duck and other packs.
+- **Tagged All 55 Global Duck Templates:** Added `"targetPack": "UtyaDuck"` to all existing global Duck templates in `assets/global-templates.json`.
+
+---
+
 ## [4.14.0] — 2026-12-29
 ### Added & Fixed
 - **Pack Anatomy Brain Sync (`assets/pack-profiles.json` & `/api/public/profiles`):** Automatically syncs all pack anatomy profiles taught by the admin inside Telegram Bot into the Web App & Mini App. `detectStickerProfile()` now recognizes every learned pack by name or color fingerprint and automatically locks its `protected` anatomical features (eyes, cheeks, mouths, props).
