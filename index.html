@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.12.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.13.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -2078,7 +2078,7 @@ select option {
   flex: 1;
 }
 
-/* Structural Role Chips on Color Rows */
+/* Structural Role Chips on Color Rows (7 Roles) */
 .role-chip-btn {
   border: 1px solid var(--glass-hair);
   border-radius: 999px;
@@ -2092,16 +2092,141 @@ select option {
 }
 .role-chip-btn:active { transform: scale(0.9); }
 .role-chip-btn[data-role="surface"]   { background: rgba(184, 220, 70, 0.18); border-color: rgba(184, 220, 70, 0.45); color: var(--lime-ink); }
+.role-chip-btn[data-role="secondary"] { background: rgba(14, 165, 233, 0.15); border-color: rgba(14, 165, 233, 0.42); color: #0284c7; }
 .role-chip-btn[data-role="outline"]   { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.36); color: #6366f1; }
 .role-chip-btn[data-role="shadow"]    { background: rgba(100, 116, 139, 0.18); border-color: rgba(100, 116, 139, 0.4); color: var(--ink-2); }
 .role-chip-btn[data-role="highlight"] { background: rgba(250, 204, 21, 0.2); border-color: rgba(250, 204, 21, 0.48); color: #b45309; }
+.role-chip-btn[data-role="accent"]    { background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.44); color: #ea580c; }
 .role-chip-btn[data-role="signature"] { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.4); color: #e11d48; }
 [data-theme="dark"] .role-chip-btn[data-role="surface"]   { color: var(--lime-hi); }
+[data-theme="dark"] .role-chip-btn[data-role="secondary"] { color: #7dd3fc; }
 [data-theme="dark"] .role-chip-btn[data-role="outline"]   { color: #a5b4fc; }
 [data-theme="dark"] .role-chip-btn[data-role="highlight"] { color: #fde047; }
+[data-theme="dark"] .role-chip-btn[data-role="accent"]    { color: #fdba74; }
 [data-theme="dark"] .role-chip-btn[data-role="signature"] { color: #fda4af; }
 
-/* IP Family Engine Modal */
+/* IP Identity Engine v2.0 Modal */
+.ip-studio-modal {
+  max-width: 650px !important;
+}
+.ip-studio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.ip-hero-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
+}
+@media (min-width: 560px) {
+  .ip-hero-preview {
+    grid-template-columns: 224px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.ip-dual-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.ip-stage-card {
+  position: relative;
+  border-radius: 16px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--glass-hair);
+}
+.ip-stage-card.day {
+  background: radial-gradient(circle at 30% 20%, #f1f8e9 0%, #dbead5 100%);
+}
+.ip-stage-card.night {
+  background: radial-gradient(circle at 30% 20%, #1d2a38 0%, #0e1621 100%);
+}
+.ip-stage-card canvas {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  display: block;
+}
+.ip-stage-badge {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: rgba(16, 20, 16, 0.72);
+  color: #ffffff;
+}
+.ip-stage-card.day .ip-stage-badge {
+  background: rgba(255, 255, 255, 0.88);
+  color: #121712;
+}
+.ip-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ip-active-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ip-hero-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ip-tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
+}
+.ip-tab-btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 7px 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-elastic), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.ip-tab-btn.active {
+  background: var(--glass-strong);
+  color: var(--ink);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-btn);
+}
+.ip-tab-btn:active { transform: scale(0.95); }
+.ip-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.ip-pane.active {
+  display: flex;
+  animation: paneFluidIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 .ip-section-box {
   padding: 11px 12px;
   border-radius: 18px;
@@ -2109,7 +2234,80 @@ select option {
   border: 1px solid var(--glass-hair);
   display: flex;
   flex-direction: column;
+  gap: 9px;
+}
+.ip-sec-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ip-color-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ip-color-pill {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-hair);
+  cursor: pointer;
+  flex: 1;
+  min-width: 126px;
+}
+.ip-color-native {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ip-extracted-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+.ip-img-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-hair);
+  background: var(--glass-strong);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ip-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 500px) {
+  .ip-controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ip-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ip-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
 }
 .ip-roles-strip,
 .ip-locks-row,
@@ -2134,45 +2332,111 @@ select option {
 .ip-synth-swatch {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
+  gap: 4px;
+  padding: 3px 7px;
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--glass-hair);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
 }
 .ip-synth-dot {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+.ip-cat-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.ip-cat-strip::-webkit-scrollbar { display: none; }
+.ip-cat-pill {
+  border: 1px solid var(--glass-hair);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: var(--glass-strong);
+  color: var(--ink-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-elastic), background-color 180ms ease, border-color 180ms ease;
+}
+.ip-cat-pill.active {
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-color: var(--ink);
+}
+.ip-cat-pill.special.active {
+  background: var(--lime);
+  color: #101410;
+  border-color: var(--lime);
+}
+.ip-proc-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 .ip-family-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  max-height: 260px;
+  gap: 8px;
+  max-height: 310px;
   overflow-y: auto;
   padding: 2px;
 }
-@media (min-width: 520px) {
+@media (min-width: 540px) {
   .ip-family-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .ip-var-card {
-  padding: 8px 9px;
-  border-radius: 14px;
+  padding: 7px 8px;
+  border-radius: 16px;
   background: var(--glass-strong);
   border: 1px solid var(--glass-hair);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: transform 200ms var(--ease-elastic), border-color 180ms ease;
+  transition: transform 200ms var(--ease-elastic), border-color 180ms ease, box-shadow 200ms ease;
 }
 .ip-var-card.selected {
   border-color: var(--lime);
-  box-shadow: 0 0 0 1.5px rgba(184, 220, 70, 0.35);
+  box-shadow: 0 0 0 1.5px rgba(184, 220, 70, 0.36);
+}
+.ip-var-card.previewing {
+  border-color: var(--ink);
+}
+.ip-var-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 92px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 45%, rgba(184, 220, 70, 0.08), rgba(128, 128, 128, 0.08));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.ip-var-thumb-wrap canvas {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  display: block;
+}
+.ip-var-check-float {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
 }
 .ip-var-head {
   display: flex;
@@ -2180,14 +2444,45 @@ select option {
   justify-content: space-between;
   gap: 4px;
 }
+.ip-var-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ip-var-swatches {
   display: flex;
-  gap: 3px;
-  height: 10px;
+  gap: 2.5px;
+  height: 7px;
   border-radius: 99px;
   overflow: hidden;
 }
 .ip-var-swatches span { flex: 1; }
+.ip-cluster-map {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+.ip-cluster-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 12px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-hair);
+}
+.ip-cluster-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
 
 /* Bulletproof Publish Queue Ledger & Telemetry */
 .pub-autoresume-label {
@@ -3252,58 +3547,210 @@ select option {
 </div>
 </div>
 <div class="modal-backdrop" id="modalIpFamily">
-<div class="modal-box" style="max-width:560px">
+<div class="modal-box ip-studio-modal">
 <div class="modal-header">
 <div>
-<div class="modal-title">🧬 موتور هویت هم‌خانواده (IP Family Engine)</div>
-<div style="font-size:11.5px; color:var(--ink-2)">جداسازی ساختاری بدنه، خط دور، سایه، هایلایت و چشم/امضا — ساخت کالکشن یکدست از هر کاراکتر</div>
+<div class="modal-title">🧬 استودیو هویت هم‌خانواده (IP Engine v2)</div>
+<div style="font-size:11.5px; color:var(--ink-2)">تبدیل یک کاراکتر به صدها هویت استاندارد با موتور ادراکی OKLCH، حفظ سایه‌روشن و پیش‌نمایش زنده</div>
 </div>
 <button class="icon-ghost" data-close-modal="modalIpFamily" aria-label="بستن" title="بستن">✕</button>
 </div>
-<div class="modal-body" style="display:flex; flex-direction:column; gap:12px">
-  <div class="ip-section-box">
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
-      <span style="font-size:12px; font-weight:800">۱. نقشه نقش‌های ساختاری این کاراکتر</span>
-      <span class="soft-tag" id="ipDetectedSummary">تحلیل ساختاری فعال</span>
-    </div>
-    <div class="ip-roles-strip" id="ipRolesStrip"></div>
-    <div class="ip-locks-row">
-      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockSignature" checked aria-label="قفل چشم و امضا" /><span>🔒 چشم / امضا</span></label>
-      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockOutline" aria-label="قفل خط دور" /><span>خط دور ثابت</span></label>
-      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockShadow" aria-label="قفل سایه" /><span>سایه ثابت</span></label>
-      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockHighlight" aria-label="قفل هایلایت" /><span>هایلایت ثابت</span></label>
-    </div>
-  </div>
-
-  <div class="ip-section-box">
-    <span style="font-size:12px; font-weight:800">۲. سنتز هویت دلخواه (تغییر ۱ رنگ ➔ تولید خودکار خط‌دور، سایه و هایلایت)</span>
-    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
-      <input type="color" id="ipBaseColorPicker" value="#C2E755" style="width:42px; height:38px; border-radius:12px; border:1px solid var(--glass-border); background:transparent; cursor:pointer" aria-label="انتخاب رنگ پایه بدنه" />
-      <select class="lg-select" id="ipStyleSelect" style="flex:1; min-width:150px" aria-label="انتخاب سبک ساختاری">
-        <option value="swiss_flat">فلت سوئیسی (دقیق و مدرن)</option>
-        <option value="velvet_pastel">پاستل مخملی (نرم و لطیف)</option>
-        <option value="midnight_metal">متالیک شب (کنتراست عمیق)</option>
-        <option value="cyber_neon">نئون سایبری (درخشش زنده)</option>
-        <option value="luxury_mono">مونوکروم لوکس (تک‌فام)</option>
-        <option value="print_contrast">کنتراست چاپی (دورخط تیره)</option>
-      </select>
-      <button type="button" class="lg-btn lime sm" id="btnIpApplyCustom">اعمال فوری</button>
-    </div>
-    <div class="ip-synth-preview" id="ipSynthPreview"></div>
-  </div>
-
-  <div class="ip-section-box">
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
-      <span style="font-size:12px; font-weight:800">۳. کالکشن کلکسیونی هم‌خانواده (۱۲ هویت هماهنگ)</span>
-      <div style="display:flex; gap:5px">
-        <button type="button" class="lg-btn ghost xs" id="btnIpSelectAll">انتخاب همه</button>
-        <button type="button" class="lg-btn ghost xs" id="btnIpSelectTop6">۶تایی برتر</button>
+<div class="modal-body ip-studio-body">
+  <!-- LIVE DUAL-STAGE PREVIEW (TELEGRAM DAY + NIGHT) -->
+  <div class="ip-hero-preview">
+    <div class="ip-dual-stage">
+      <div class="ip-stage-card day">
+        <canvas id="ipPreviewDayCanvas" width="160" height="160"></canvas>
+        <span class="ip-stage-badge" id="ipContrastDay">روز تلگرام</span>
+      </div>
+      <div class="ip-stage-card night">
+        <canvas id="ipPreviewNightCanvas" width="160" height="160"></canvas>
+        <span class="ip-stage-badge" id="ipContrastNight">شب تلگرام</span>
       </div>
     </div>
-    <div class="ip-family-grid" id="ipFamilyGrid"></div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:4px">
-      <button type="button" class="lg-btn dark sm" id="btnIpPushFamilyToBatch" style="flex:1; min-width:170px">📦 ساخت پک کلکسیونی در صف گروهی</button>
-      <button type="button" class="lg-btn lime sm" id="btnIpSaveFamilyTemplates" style="flex:1; min-width:150px">💾 ذخیره کل خانواده در قالب‌ها</button>
+    <div class="ip-hero-meta">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+        <span class="ip-active-title" id="ipActiveIdentityTitle">هویت ساختاری زنده</span>
+        <span class="soft-tag mono" id="ipOutlineRatioBadge">کنتراست --</span>
+      </div>
+      <div class="ip-synth-preview" id="ipSynthPreview"></div>
+      <div class="ip-hero-actions">
+        <button type="button" class="lg-btn lime sm" id="btnIpApplyCustom" style="flex:1">✨ اعمال در استودیو</button>
+        <button type="button" class="lg-btn dark sm" id="btnIpApplyToBatchPack" style="flex:1; display:none">📦 اعمال روی کل پک</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-TAB STUDIO NAVIGATION -->
+  <div class="ip-tab-bar" id="ipStudioTabBar">
+    <button type="button" class="ip-tab-btn active" data-iptab="studio">🎨 استودیو DNA</button>
+    <button type="button" class="ip-tab-btn" data-iptab="matrix">🗂️ کالکشن و طیف (۱۰۰+)</button>
+    <button type="button" class="ip-tab-btn" data-iptab="anatomy">🧩 نقشه ۷ نقش</button>
+  </div>
+
+  <!-- TAB 1: OKLCH ART-DIRECTION & DNA STUDIO -->
+  <div class="ip-pane active" id="ipPane-studio">
+    <div class="ip-section-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+        <span class="ip-sec-label">رنگ پایه بدنه و اکسنت</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap">
+          <button type="button" class="lg-btn ghost xs" id="btnIpExtractFromImage">🖼️ استخراج از عکس</button>
+          <button type="button" class="lg-btn ghost xs" id="btnIpRandomIdentity">🎲 تصادفی هوشمند</button>
+          <input type="file" id="ipImageInput" accept="image/*" style="display:none" aria-label="انتخاب عکس برای استخراج هویت رنگی" />
+        </div>
+      </div>
+      <div class="ip-color-pair-row">
+        <label class="ip-color-pill">
+          <input type="color" id="ipBaseColorPicker" value="#C2E755" class="ip-color-native" aria-label="انتخاب رنگ پایه بدنه" />
+          <div style="display:flex; flex-direction:column; min-width:0">
+            <span style="font-size:10.5px; color:var(--ink-2)">رنگ بدنه اصلی</span>
+            <span class="mono" id="ipBaseHexLabel" style="font-size:11.5px; font-weight:800">#C2E755</span>
+          </div>
+        </label>
+        <label class="ip-color-pill">
+          <input type="color" id="ipAccentColorPicker" value="#FF6B5B" class="ip-color-native" aria-label="انتخاب رنگ فرعی و اکسنت" />
+          <div style="display:flex; flex-direction:column; min-width:0">
+            <span style="font-size:10.5px; color:var(--ink-2)">بدنه فرعی / اکسنت</span>
+            <span class="mono" id="ipAccentHexLabel" style="font-size:11.5px; font-weight:800">خودکار</span>
+          </div>
+        </label>
+        <label class="ip-lock-pill" style="height:40px">
+          <input type="checkbox" class="diff-check-input" id="ipAutoAccent" checked aria-label="محاسبه خودکار رنگ مکمل و هماهنگ" />
+          <span>اکسنت خودکار</span>
+        </label>
+      </div>
+      <div class="ip-extracted-strip" id="ipImagePaletteStrip" style="display:none"></div>
+    </div>
+
+    <div class="ip-section-box">
+      <span class="ip-sec-label">کارگردانی هنری و فیزیک نور (OKLCH)</span>
+      <div class="ip-controls-grid">
+        <div class="ip-field">
+          <label for="ipStyleSelect">سبک و فینیش</label>
+          <select class="lg-select" id="ipStyleSelect" aria-label="انتخاب سبک و فینیش ساختاری">
+            <option value="swiss_flat">فلت سوئیسی (مدرن و تمیز)</option>
+            <option value="velvet_pastel">پاستل مخملی (نرم و لطیف)</option>
+            <option value="glossy_vinyl">وینیل براق (اسباب‌بازی سه‌بعدی)</option>
+            <option value="midnight_metal">متالیک شب (کنتراست عمیق)</option>
+            <option value="cyber_neon">نئون سایبری (درخشش زنده)</option>
+            <option value="luxury_mono">مونوکروم لوکس (تک‌فام)</option>
+            <option value="print_ink">چاپی / کمیک (خط دور پرقدرت)</option>
+            <option value="retro_risograph">ریسوگراف رترو (کاغذی گرم)</option>
+          </select>
+        </div>
+        <div class="ip-field">
+          <label for="ipOutlineStrategy">استراتژی خط دور</label>
+          <select class="lg-select" id="ipOutlineStrategy" aria-label="استراتژی خط دور کاراکتر">
+            <option value="auto_tinted">خودکار هم‌فام (پیشنهادی)</option>
+            <option value="deep_ink">جوهر تیره (حداکثر خوانایی)</option>
+            <option value="soft_tonal">نرم هم‌رنگ (مینیمال)</option>
+            <option value="white_cutout">کات‌اوت سفید (استیکری)</option>
+            <option value="luminous_rim">حاشیه درخشان (حالت شب)</option>
+          </select>
+        </div>
+        <div class="ip-field">
+          <label for="ipShadowTemp">دمای سایه و هایلایت</label>
+          <select class="lg-select" id="ipShadowTemp" aria-label="دمای سایه و نور">
+            <option value="cool">سرد سینمایی (حرفه‌ای)</option>
+            <option value="warm">گرم غروب</option>
+            <option value="neutral">خنثی دقیق</option>
+          </select>
+        </div>
+        <div class="ip-field">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <label for="ipContrastBoost">تقویت کنتراست</label>
+            <span class="mono" id="ipContrastVal" style="font-size:10.5px; color:var(--ink-2)">35%</span>
+          </div>
+          <input type="range" class="aura-slider" id="ipContrastBoost" min="0" max="100" step="5" value="35" aria-label="میزان تقویت کنتراست ساختاری" />
+        </div>
+      </div>
+      <div class="ip-locks-row">
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipPreserveShading" checked aria-label="حفظ حجم و سایه‌روشن اصلی کاراکتر" /><span>✨ حفظ حجم و طیف سایه‌روشن (ΔL/ΔC)</span></label>
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipAutoContrastGuard" checked aria-label="تضمین کنتراست استاندارد خط دور" /><span>🛡️ گارد کنتراست تلگرام</span></label>
+      </div>
+    </div>
+
+    <div class="ip-section-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+        <span class="ip-sec-label">کد DNA هویت (اشتراک‌گذاری و انتشار)</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap">
+          <button type="button" class="lg-btn ghost xs" id="btnIpCopyDna">📋 کپی کد DNA</button>
+          <button type="button" class="lg-btn ghost xs" id="btnIpImportDna">📥 ورود کد DNA</button>
+          <button type="button" class="lg-btn lime xs" id="btnIpPublishGlobal" style="display:none">👑 انتشار جهانی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 60 CURATED EDITIONS + PROCEDURAL 100+ SPECTRUM MATRIX -->
+  <div class="ip-pane" id="ipPane-matrix">
+    <div class="ip-section-box">
+      <div class="ip-cat-strip" id="ipCategoryBar">
+        <button type="button" class="ip-cat-pill active" data-ipcat="collector">💎 کلکسیونی</button>
+        <button type="button" class="ip-cat-pill" data-ipcat="cyber">⚡ سایبر</button>
+        <button type="button" class="ip-cat-pill" data-ipcat="pastel">🌸 پاستل</button>
+        <button type="button" class="ip-cat-pill" data-ipcat="luxury">👑 لوکس</button>
+        <button type="button" class="ip-cat-pill" data-ipcat="nature">🌿 طبیعت</button>
+        <button type="button" class="ip-cat-pill" data-ipcat="swiss">◼ سوئیسی</button>
+        <button type="button" class="ip-cat-pill special" data-ipcat="procedural">♾️ طیف انبوه (تا ۶۰)</button>
+      </div>
+
+      <div class="ip-proc-bar" id="ipProceduralControls" style="display:none">
+        <select class="lg-select" id="ipProcMode" style="flex:1; min-width:130px" aria-label="حالت تولید انبوه">
+          <option value="spectrum">طیف کامل ۳۶۰° OKLCH</option>
+          <option value="brand_tonal">خانواده هم‌فام برند فعلی</option>
+          <option value="duotone_drops">کالکشن دوتون تصادفی</option>
+        </select>
+        <select class="lg-select" id="ipProcCount" style="width:94px" aria-label="تعداد هویت تولیدی">
+          <option value="12">۱۲ تایی</option>
+          <option value="24" selected>۲۴ تایی</option>
+          <option value="36">۳۶ تایی</option>
+          <option value="60">۶۰ تایی</option>
+        </select>
+        <button type="button" class="lg-btn dark xs" id="btnIpProcReseed">🎲 سری جدید</button>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+        <span style="font-size:11px; color:var(--ink-2)" id="ipSelectedCounter">۶ هویت انتخاب‌شده</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap">
+          <button type="button" class="lg-btn ghost xs" id="btnIpSelectAll">انتخاب کل دسته</button>
+          <button type="button" class="lg-btn ghost xs" id="btnIpSelectTop6">۶تایی برتر</button>
+          <button type="button" class="lg-btn ghost xs" id="btnIpClearSel">پاک‌کردن انتخاب</button>
+        </div>
+      </div>
+
+      <div class="ip-family-grid" id="ipFamilyGrid"></div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:4px">
+        <button type="button" class="lg-btn dark sm" id="btnIpPushFamilyToBatch" style="flex:1; min-width:170px">📦 ساخت پک کلکسیونی در صف</button>
+        <button type="button" class="lg-btn lime sm" id="btnIpSaveFamilyTemplates" style="flex:1; min-width:150px">💾 ذخیره کلکسیون در قالب‌ها</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 7-ROLE STRUCTURAL ANATOMY INSPECTOR -->
+  <div class="ip-pane" id="ipPane-anatomy">
+    <div class="ip-section-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+        <span class="ip-sec-label">قفل نقش‌های ساختاری</span>
+        <button type="button" class="lg-btn ghost xs" id="btnIpResetRoles">↺ تشخیص خودکار مجدد</button>
+      </div>
+      <div class="ip-locks-row">
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockSignature" checked aria-label="قفل چشم و امضا" /><span>🔒 چشم / امضا</span></label>
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockAccent" aria-label="قفل اکسنت و نوک" /><span>اکسنت ثابت</span></label>
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockSecondary" aria-label="قفل بدنه فرعی" /><span>بدنه فرعی ثابت</span></label>
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockOutline" aria-label="قفل خط دور" /><span>خط دور ثابت</span></label>
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockShadow" aria-label="قفل سایه" /><span>سایه ثابت</span></label>
+        <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockHighlight" aria-label="قفل هایلایت" /><span>هایلایت ثابت</span></label>
+      </div>
+    </div>
+    <div class="ip-section-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+        <span class="ip-sec-label">نقشه رنگ‌های این استیکر (لمس هر نقش برای تغییر)</span>
+        <span class="soft-tag" id="ipDetectedSummary">تحلیل ۷ نقشی فعال</span>
+      </div>
+      <div class="ip-roles-strip" id="ipRolesStrip"></div>
+      <div class="ip-cluster-map" id="ipClusterMap"></div>
     </div>
   </div>
 </div>
@@ -15333,76 +15780,358 @@ class TelegramMiniAppBridge {
 
 class CharacterRoleEngine {
   constructor() {
-    this.ROLES = ["surface", "outline", "shadow", "highlight", "signature"];
+    this.ROLES = ["surface", "secondary", "outline", "shadow", "highlight", "accent", "signature"];
     this.LABELS = {
-      surface: "سطح / بدنه",
+      surface: "سطح اصلی",
+      secondary: "بدنه فرعی",
       outline: "خط دور",
       shadow: "سایه",
       highlight: "هایلایت",
+      accent: "اکسنت",
       signature: "چشم / امضا",
     };
     this.STYLES = {
-      swiss_flat:     { name: "فلت سوئیسی", outlineL: -22, outlineS: 4,  shadowL: -14, shadowH: 8,   hiL: 13, hiS: -6 },
-      velvet_pastel:  { name: "پاستل مخملی", outlineL: -18, outlineS: 8,  shadowL: -11, shadowH: 12,  hiL: 16, hiS: -14 },
-      midnight_metal: { name: "متالیک شب",   outlineL: -30, outlineS: 10, shadowL: -20, shadowH: -12, hiL: 22, hiS: -10 },
-      cyber_neon:     { name: "نئون سایبری", outlineL: -24, outlineS: 14, shadowL: -16, shadowH: 22,  hiL: 18, hiS: 6 },
-      luxury_mono:    { name: "مونوکروم لوکس", outlineL: -26, outlineS: -8, shadowL: -15, shadowH: 0,   hiL: 15, hiS: -12 },
-      print_contrast: { name: "کنتراست چاپی", outlineL: -34, outlineS: 0,  shadowL: -18, shadowH: 6,   hiL: 14, hiS: -8 },
+      swiss_flat:      { name: "فلت سوئیسی",   outDL: -0.22, outC: 0.92, shDL: -0.11, shC: 1.05, hiDL: 0.11, hiC: 0.78, secShift: 28,  accShift: 165 },
+      velvet_pastel:   { name: "پاستل مخملی",  outDL: -0.17, outC: 0.95, shDL: -0.09, shC: 1.08, hiDL: 0.12, hiC: 0.62, secShift: 42,  accShift: 150 },
+      glossy_vinyl:    { name: "وینیل براق",   outDL: -0.26, outC: 1.08, shDL: -0.14, shC: 1.15, hiDL: 0.18, hiC: 0.55, secShift: 22,  accShift: 180 },
+      midnight_metal:  { name: "متالیک شب",    outDL: -0.28, outC: 0.84, shDL: -0.16, shC: 0.92, hiDL: 0.20, hiC: 0.74, secShift: -30, accShift: 145 },
+      cyber_neon:      { name: "نئون سایبری",  outDL: -0.20, outC: 1.18, shDL: -0.13, shC: 1.15, hiDL: 0.16, hiC: 0.96, secShift: 55,  accShift: 175 },
+      luxury_mono:     { name: "مونوکروم لوکس", outDL: -0.24, outC: 0.76, shDL: -0.12, shC: 0.88, hiDL: 0.13, hiC: 0.66, secShift: 6,   accShift: 12 },
+      print_ink:       { name: "چاپی / کمیک",  outDL: -0.36, outC: 0.70, shDL: -0.15, shC: 1.04, hiDL: 0.12, hiC: 0.72, secShift: 35,  accShift: 190 },
+      retro_risograph: { name: "ریسوگراف رترو", outDL: -0.24, outC: 0.90, shDL: -0.12, shC: 1.08, hiDL: 0.11, hiC: 0.76, secShift: -44, accShift: 135 },
     };
-    this.FAMILY_PRESETS = [
-      { id: "pearl",    name: "مروارید سفید", base: "#F4F6F8", style: "swiss_flat" },
-      { id: "obsidian", name: "آبسیدین شب",   base: "#242830", style: "midnight_metal" },
-      { id: "acid",     name: "لایم اسیدی",   base: "#C2E755", style: "swiss_flat" },
-      { id: "coral",    name: "مرجانی زنده",  base: "#FF6B5B", style: "swiss_flat" },
-      { id: "cobalt",   name: "کبالت الکتریک", base: "#3B82F6", style: "midnight_metal" },
-      { id: "roseq",    name: "رز کوارتز",    base: "#F598C4", style: "velvet_pastel" },
-      { id: "mint",     name: "نعنا سایبری",  base: "#2EE6B8", style: "cyber_neon" },
-      { id: "amber",    name: "طلایی کهربایی", base: "#F5B82E", style: "print_contrast" },
-      { id: "lavender", name: "یاسی ابری",    base: "#A78BFA", style: "velvet_pastel" },
-      { id: "crimson",  name: "یاقوتی تند",   base: "#E11D48", style: "print_contrast" },
-      { id: "frost",    name: "یخی قطبی",     base: "#7DD3FC", style: "velvet_pastel" },
-      { id: "sand",     name: "خاکی مینیمال", base: "#D6C5A9", style: "luxury_mono" },
-    ];
+    this.COLLECTIONS = {
+      collector: [
+        { id: "col_pearl",    name: "مروارید سفید", base: "#F4F6F9", accent: "#FF6B5B", style: "swiss_flat",    outline: "auto_tinted",  temp: "cool",    emoji: "🤍" },
+        { id: "col_obsidian", name: "آبسیدین شب",   base: "#242933", accent: "#C2E755", style: "midnight_metal", outline: "luminous_rim", temp: "cool",    emoji: "🖤" },
+        { id: "col_acid",     name: "لایم اسیدی",   base: "#C2E755", accent: "#FF5D1F", style: "swiss_flat",    outline: "auto_tinted",  temp: "cool",    emoji: "💚" },
+        { id: "col_coral",    name: "مرجانی زنده",  base: "#FF6B5B", accent: "#FFD166", style: "glossy_vinyl",  outline: "auto_tinted",  temp: "warm",    emoji: "🧡" },
+        { id: "col_cobalt",   name: "کبالت الکتریک", base: "#3B82F6", accent: "#FACC15", style: "glossy_vinyl",  outline: "auto_tinted",  temp: "cool",    emoji: "💙" },
+        { id: "col_crimson",  name: "یاقوتی تند",   base: "#E11D48", accent: "#22D3EE", style: "print_ink",     outline: "deep_ink",     temp: "cool",    emoji: "❤️" },
+        { id: "col_amber",    name: "طلایی آفتاب",  base: "#F5B82E", accent: "#EF4444", style: "glossy_vinyl",  outline: "auto_tinted",  temp: "warm",    emoji: "💛" },
+        { id: "col_violet",   name: "بنفش رویال",   base: "#8B5CF6", accent: "#34D399", style: "swiss_flat",    outline: "auto_tinted",  temp: "cool",    emoji: "💜" },
+        { id: "col_aqua",     name: "فیروزه‌ای یخ", base: "#06B6D4", accent: "#FB7185", style: "glossy_vinyl",  outline: "auto_tinted",  temp: "cool",    emoji: "🩵" },
+        { id: "col_pink",     name: "رز پاپ",       base: "#F472B6", accent: "#FDE047", style: "swiss_flat",    outline: "auto_tinted",  temp: "warm",    emoji: "🩷" },
+      ],
+      cyber: [
+        { id: "cyb_volt",    name: "ولت سمی",      base: "#A3FF12", accent: "#FF00A8", style: "cyber_neon", outline: "deep_ink",     temp: "cool", emoji: "⚡" },
+        { id: "cyb_cyan",    name: "لیزر سیان",    base: "#00F0FF", accent: "#FF2A85", style: "cyber_neon", outline: "deep_ink",     temp: "cool", emoji: "💠" },
+        { id: "cyb_magenta", name: "هایپر سرخابی", base: "#FF1E8E", accent: "#00F5D4", style: "cyber_neon", outline: "deep_ink",     temp: "cool", emoji: "🔮" },
+        { id: "cyb_plasma",  name: "پلاسما نارنجی", base: "#FF5500", accent: "#38BDF8", style: "cyber_neon", outline: "deep_ink",     temp: "warm", emoji: "🔥" },
+        { id: "cyb_ultra",   name: "فرابنفش UV",   base: "#7C3AED", accent: "#C2E755", style: "cyber_neon", outline: "luminous_rim", temp: "cool", emoji: "🌌" },
+        { id: "cyb_matrix",  name: "ماتریکس سبز",  base: "#10B981", accent: "#A3E635", style: "cyber_neon", outline: "luminous_rim", temp: "cool", emoji: "🟢" },
+        { id: "cyb_chrome",  name: "کروم آبی",     base: "#2563EB", accent: "#F43F5E", style: "cyber_neon", outline: "luminous_rim", temp: "cool", emoji: "🔷" },
+        { id: "cyb_acidp",   name: "هولوگرام یاسی", base: "#C084FC", accent: "#22D3EE", style: "cyber_neon", outline: "auto_tinted",  temp: "cool", emoji: "✨" },
+        { id: "cyb_laser",   name: "لیزر قرمز",    base: "#FF1744", accent: "#00E5FF", style: "cyber_neon", outline: "deep_ink",     temp: "cool", emoji: "🚨" },
+        { id: "cyb_solar",   name: "سولار زرد",    base: "#FFE600", accent: "#7C3AED", style: "cyber_neon", outline: "deep_ink",     temp: "warm", emoji: "🌟" },
+      ],
+      pastel: [
+        { id: "pas_matcha",  name: "ماچا شیر",     base: "#B9E39E", accent: "#F6A6B2", style: "velvet_pastel", outline: "auto_tinted", temp: "warm",    emoji: "🍵" },
+        { id: "pas_sakura",  name: "ساکورا",       base: "#FBC4D8", accent: "#A5D8FF", style: "velvet_pastel", outline: "auto_tinted", temp: "warm",    emoji: "🌸" },
+        { id: "pas_peach",   name: "هلو خامه‌ای",  base: "#FFC7A2", accent: "#98E2C6", style: "velvet_pastel", outline: "auto_tinted", temp: "warm",    emoji: "🍑" },
+        { id: "pas_sky",     name: "آبی ابری",     base: "#A8DCFA", accent: "#FFD6A5", style: "velvet_pastel", outline: "auto_tinted", temp: "cool",    emoji: "☁️" },
+        { id: "pas_taro",    name: "تارو یاسی",    base: "#D2B8FA", accent: "#FDE68A", style: "velvet_pastel", outline: "auto_tinted", temp: "cool",    emoji: "🪻" },
+        { id: "pas_lemon",   name: "سوربه لیمو",   base: "#FEF08A", accent: "#F9A8D4", style: "velvet_pastel", outline: "auto_tinted", temp: "warm",    emoji: "🍋" },
+        { id: "pas_mint",    name: "نعنا بستنی",   base: "#A7F3D0", accent: "#FCA5A5", style: "velvet_pastel", outline: "auto_tinted", temp: "cool",    emoji: "🍦" },
+        { id: "pas_butter",  name: "کره وانیلی",   base: "#FDE8C8", accent: "#A5B4FC", style: "velvet_pastel", outline: "soft_tonal",  temp: "warm",    emoji: "🧈" },
+        { id: "pas_berry",   name: "توت‌فرنگی شیر", base: "#FDA4AF", accent: "#BAE6FD", style: "velvet_pastel", outline: "auto_tinted", temp: "warm",    emoji: "🍓" },
+        { id: "pas_lilac",   name: "سوسن پودری",   base: "#E9D5FF", accent: "#99F6E4", style: "velvet_pastel", outline: "soft_tonal",  temp: "cool",    emoji: "🫧" },
+      ],
+      luxury: [
+        { id: "lux_champ",   name: "طلای شامپاین", base: "#E6C78B", accent: "#2B2620", style: "midnight_metal", outline: "auto_tinted",  temp: "warm",    emoji: "🥂" },
+        { id: "lux_roseg",   name: "رز گلد",       base: "#E09F97", accent: "#3B282A", style: "midnight_metal", outline: "auto_tinted",  temp: "warm",    emoji: "🌹" },
+        { id: "lux_titan",   name: "تیتانیوم برس", base: "#94A3B8", accent: "#E2E8F0", style: "midnight_metal", outline: "auto_tinted",  temp: "cool",    emoji: "🪙" },
+        { id: "lux_emerald", name: "زمرد مخملی",   base: "#059669", accent: "#F5D08A", style: "midnight_metal", outline: "auto_tinted",  temp: "cool",    emoji: "💎" },
+        { id: "lux_sapph",   name: "یاقوت کبود",   base: "#1D4ED8", accent: "#EAB308", style: "midnight_metal", outline: "luminous_rim", temp: "cool",    emoji: "👑" },
+        { id: "lux_burg",    name: "زرشکی ابریشم", base: "#881337", accent: "#FDE68A", style: "midnight_metal", outline: "luminous_rim", temp: "warm",    emoji: "🍷" },
+        { id: "lux_bronze",  name: "برنز آنتیک",   base: "#B47447", accent: "#FDE68A", style: "midnight_metal", outline: "auto_tinted",  temp: "warm",    emoji: "🏺" },
+        { id: "lux_plat",    name: "پلاتینیوم",    base: "#CBD5E1", accent: "#38BDF8", style: "glossy_vinyl",   outline: "auto_tinted",  temp: "cool",    emoji: "🪞" },
+        { id: "lux_onyx",    name: "اونیکس طلایی", base: "#18181B", accent: "#FACC15", style: "midnight_metal", outline: "luminous_rim", temp: "warm",    emoji: "♠️" },
+        { id: "lux_plum",    name: "آلویی سلطنتی", base: "#581C87", accent: "#F9A8D4", style: "midnight_metal", outline: "luminous_rim", temp: "cool",    emoji: "🦚" },
+      ],
+      nature: [
+        { id: "nat_terra",   name: "سفال تراکوتا", base: "#D97757", accent: "#4D7C5F", style: "retro_risograph", outline: "auto_tinted", temp: "warm",    emoji: "🪴" },
+        { id: "nat_sage",    name: "مریم‌گلی",     base: "#84A98C", accent: "#E07A5F", style: "swiss_flat",      outline: "auto_tinted", temp: "cool",    emoji: "🌿" },
+        { id: "nat_ocean",   name: "اقیانوس عمیق", base: "#0F766E", accent: "#FDBA74", style: "swiss_flat",      outline: "auto_tinted", temp: "cool",    emoji: "🌊" },
+        { id: "nat_dune",    name: "شن کویر",      base: "#D8B98E", accent: "#9A3412", style: "retro_risograph", outline: "auto_tinted", temp: "warm",    emoji: "🏜️" },
+        { id: "nat_moss",    name: "جنگل خزه",     base: "#4D7C0F", accent: "#FDE047", style: "swiss_flat",      outline: "auto_tinted", temp: "cool",    emoji: "🌲" },
+        { id: "nat_reef",    name: "مرجان دریایی", base: "#F4845F", accent: "#2EC4B6", style: "glossy_vinyl",    outline: "auto_tinted", temp: "warm",    emoji: "🪸" },
+        { id: "nat_slate",   name: "سنگ اسلیت",    base: "#64748B", accent: "#F59E0B", style: "luxury_mono",     outline: "auto_tinted", temp: "cool",    emoji: "🪨" },
+        { id: "nat_clay",    name: "خاک رس",       base: "#B5654D", accent: "#A3B18A", style: "retro_risograph", outline: "auto_tinted", temp: "warm",    emoji: "🍂" },
+        { id: "nat_glacier", name: "یخچال قطبی",   base: "#7DD3FC", accent: "#0284C7", style: "swiss_flat",      outline: "auto_tinted", temp: "cool",    emoji: "🧊" },
+        { id: "nat_olive",   name: "زیتون مدیترانه", base: "#8D9B45", accent: "#F4A261", style: "retro_risograph", outline: "auto_tinted", temp: "warm",    emoji: "🫒" },
+      ],
+      swiss: [
+        { id: "swi_bauhaus", name: "باهاوس قرمز",  base: "#DC2626", accent: "#111827", style: "print_ink",   outline: "deep_ink",     temp: "neutral", emoji: "🟥" },
+        { id: "swi_chalk",   name: "گچ سوئیسی",    base: "#F5F5F4", accent: "#18181B", style: "print_ink",   outline: "deep_ink",     temp: "neutral", emoji: "⬜" },
+        { id: "swi_graph",   name: "گرافیت مات",   base: "#3F3F46", accent: "#E4E4E7", style: "luxury_mono", outline: "luminous_rim", temp: "neutral", emoji: "⬛" },
+        { id: "swi_bluepr",  name: "بلوپرینت",     base: "#1E40AF", accent: "#FFFFFF", style: "print_ink",   outline: "white_cutout", temp: "cool",    emoji: "🟦" },
+        { id: "swi_espres",  name: "اسپرسو تیره",  base: "#451A03", accent: "#FDE68A", style: "luxury_mono", outline: "luminous_rim", temp: "warm",    emoji: "☕" },
+        { id: "swi_sepia",   name: "سپیا آرشیوی",  base: "#C8B393", accent: "#3E2723", style: "retro_risograph", outline: "deep_ink", temp: "warm",    emoji: "📜" },
+        { id: "swi_klein",   name: "آبی کلاین",    base: "#002FA7", accent: "#F8FAFC", style: "swiss_flat",  outline: "white_cutout", temp: "cool",    emoji: "🔵" },
+        { id: "swi_signal",  name: "زرد سیگنال",   base: "#FACC15", accent: "#111111", style: "print_ink",   outline: "deep_ink",     temp: "neutral", emoji: "🟨" },
+        { id: "swi_silver",  name: "نقره‌ای دیتر", base: "#D4D4D8", accent: "#EF4444", style: "luxury_mono", outline: "auto_tinted",  temp: "neutral", emoji: "⚪" },
+        { id: "swi_ink",     name: "جوهر کاغذ",    base: "#E7E5E4", accent: "#292524", style: "print_ink",   outline: "deep_ink",     temp: "warm",    emoji: "🗞️" },
+      ],
+    };
     this.overrides = new Map();
-    this.selectedIds = new Set(["pearl", "obsidian", "acid", "coral", "cobalt", "roseq"]);
+    this.activeTab = "studio";
+    this.activeCategory = "collector";
+    this.procSeed = 17;
+    this.procCache = [];
+    this.selectedMap = new Map();
+    this._thumbCache = new Map();
+    this._thumbQueue = [];
+    this._thumbRaf = null;
+    this._previewConfig = null;
     this._bound = false;
+    // Seed initial 6 selections from collector
+    this.COLLECTIONS.collector.slice(0, 6).forEach((p) => this.selectedMap.set(p.id, p));
   }
+
+  /* ---- PERCEPTUALLY UNIFORM OKLCH COLOR SCIENCE ---- */
+  _srgbToLin(c) {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+  _linToSrgb(v) {
+    const c = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(Math.max(0, v), 1 / 2.4) - 0.055;
+    return Math.round(U.clamp(c, 0, 1) * 255);
+  }
+  rgbToOklch(r, g, b) {
+    const lr = this._srgbToLin(r), lg = this._srgbToLin(g), lb = this._srgbToLin(b);
+    const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+    const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+    const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+    const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+    const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    const C = Math.sqrt(A * A + B * B);
+    let H = (Math.atan2(B, A) * 180) / Math.PI;
+    if (H < 0) H += 360;
+    return { L, C, H };
+  }
+  _oklchToLinRgb(L, C, H) {
+    const rad = (H * Math.PI) / 180;
+    const A = C * Math.cos(rad);
+    const B = C * Math.sin(rad);
+    const l_ = L + 0.3963377774 * A + 0.2158037573 * B;
+    const m_ = L - 0.1055613458 * A - 0.0638541728 * B;
+    const s_ = L - 0.0894841775 * A - 1.2914855480 * B;
+    const l = l_ * l_ * l_;
+    const m = m_ * m_ * m_;
+    const s = s_ * s_ * s_;
+    return [
+      +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+    ];
+  }
+  oklchToHex(L, C, H) {
+    const cL = U.clamp(L, 0.02, 0.992);
+    const cH = ((H % 360) + 360) % 360;
+    let lo = 0, hi = Math.max(0, Math.min(0.37, C));
+    const inGamut = (rgb) => rgb[0] >= -0.002 && rgb[0] <= 1.002 && rgb[1] >= -0.002 && rgb[1] <= 1.002 && rgb[2] >= -0.002 && rgb[2] <= 1.002;
+    let rgb = this._oklchToLinRgb(cL, hi, cH);
+    if (!inGamut(rgb)) {
+      for (let i = 0; i < 10; i++) {
+        const mid = (lo + hi) * 0.5;
+        const test = this._oklchToLinRgb(cL, mid, cH);
+        if (inGamut(test)) { lo = mid; rgb = test; }
+        else hi = mid;
+      }
+    }
+    return CM.rgbToHex(this._linToSrgb(rgb[0]), this._linToSrgb(rgb[1]), this._linToSrgb(rgb[2]));
+  }
+  hexToOklch(hex) {
+    const { r, g, b } = CM.hexToRgb(hex);
+    return this.rgbToOklch(r, g, b);
+  }
+  relLum(hex) {
+    const { r, g, b } = CM.hexToRgb(hex);
+    return 0.2126 * this._srgbToLin(r) + 0.7152 * this._srgbToLin(g) + 0.0722 * this._srgbToLin(b);
+  }
+  wcagContrast(hexA, hexB) {
+    const l1 = this.relLum(hexA), l2 = this.relLum(hexB);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  _contrastGrade(ratio) {
+    if (ratio >= 4.5) return "AAA";
+    if (ratio >= 2.6) return "AA";
+    return "⚠";
+  }
+
+  /* ---- UI INITIALIZATION & EVENT BINDINGS ---- */
   init() {
     if (this._bound) return;
     this._bound = true;
     $("btnOpenIpFamily")?.addEventListener("click", () => this.openModal());
-    $("ipBaseColorPicker")?.addEventListener("input", () => this.renderSynthPreview());
-    $("ipStyleSelect")?.addEventListener("change", () => this.renderSynthPreview());
-    $("btnIpApplyCustom")?.addEventListener("click", () => {
-      const base = $("ipBaseColorPicker")?.value || "#C2E755";
-      const styleId = $("ipStyleSelect")?.value || "swiss_flat";
-      this.applyIdentityToStudio(base, styleId, "هویت ساختاری سفارشی");
+
+    // Tabs inside modal
+    $("ipStudioTabBar")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ip-tab-btn");
+      if (!btn) return;
+      this.switchTab(btn.dataset.iptab);
     });
+
+    // Live studio controls -> instant dual preview update
+    const onControlChange = () => {
+      const base = $("ipBaseColorPicker")?.value || "#C2E755";
+      const autoAcc = $("ipAutoAccent")?.checked !== false;
+      const acc = $("ipAccentColorPicker")?.value || "#FF6B5B";
+      if ($("ipBaseHexLabel")) $("ipBaseHexLabel").textContent = base.toUpperCase();
+      if ($("ipAccentHexLabel")) $("ipAccentHexLabel").textContent = autoAcc ? "خودکار" : acc.toUpperCase();
+      if ($("ipContrastVal")) $("ipContrastVal").textContent = `${$("ipContrastBoost")?.value || 35}%`;
+      this._previewConfig = this.readStudioConfig();
+      this.renderLiveHeroPreview();
+      if (this.activeCategory === "procedural" && $("ipProcMode")?.value === "brand_tonal") {
+        this.rebuildProceduralList();
+        this.renderFamilyGrid();
+      }
+    };
+    ["ipBaseColorPicker", "ipAccentColorPicker", "ipAutoAccent", "ipStyleSelect", "ipOutlineStrategy", "ipShadowTemp", "ipContrastBoost", "ipPreserveShading", "ipAutoContrastGuard"].forEach((id) => {
+      $(id)?.addEventListener("input", onControlChange);
+      $(id)?.addEventListener("change", onControlChange);
+    });
+
+    // Lock checkboxes in anatomy tab
+    ["ipLockSignature", "ipLockAccent", "ipLockSecondary", "ipLockOutline", "ipLockShadow", "ipLockHighlight"].forEach((id) => {
+      $(id)?.addEventListener("change", () => this.renderLiveHeroPreview());
+    });
+
+    // Image-to-IP K-Means++ extractor
+    $("btnIpExtractFromImage")?.addEventListener("click", () => $("ipImageInput")?.click());
+    $("ipImageInput")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) this.extractIdentityFromImage(file);
+      e.target.value = "";
+    });
+    $("ipImagePaletteStrip")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ip-img-dot-btn");
+      if (!btn?.dataset.hex) return;
+      if ($("ipBaseColorPicker")) $("ipBaseColorPicker").value = btn.dataset.hex;
+      onControlChange();
+      NS.UI.toast(`رنگ پایه روی ${btn.dataset.hex} تنظیم شد`, "info", 1400);
+    });
+
+    // Random smart identity
+    $("btnIpRandomIdentity")?.addEventListener("click", () => {
+      const hue = Math.floor(Math.random() * 360);
+      const L = 0.48 + Math.random() * 0.34;
+      const C = 0.11 + Math.random() * 0.14;
+      const baseHex = this.oklchToHex(L, C, hue);
+      const styleKeys = Object.keys(this.STYLES);
+      const styleId = styleKeys[Math.floor(Math.random() * styleKeys.length)];
+      if ($("ipBaseColorPicker")) $("ipBaseColorPicker").value = baseHex;
+      if ($("ipStyleSelect")) $("ipStyleSelect").value = styleId;
+      if ($("ipAutoAccent")) $("ipAutoAccent").checked = true;
+      onControlChange();
+      if (NS.Haptics) NS.Haptics.impact("light");
+    });
+
+    // Apply to Studio & Apply to Entire Batch Pack
+    $("btnIpApplyCustom")?.addEventListener("click", () => {
+      const cfg = this._previewConfig || this.readStudioConfig();
+      this.applyIdentityToStudio(cfg);
+    });
+    $("btnIpApplyToBatchPack")?.addEventListener("click", () => {
+      const cfg = this._previewConfig || this.readStudioConfig();
+      this.applyIdentityToEntireBatch(cfg);
+    });
+
+    // DNA Copy / Import / Admin Global Publish
+    $("btnIpCopyDna")?.addEventListener("click", () => this.copyDnaCode());
+    $("btnIpImportDna")?.addEventListener("click", () => this.importDnaCode());
+    $("btnIpPublishGlobal")?.addEventListener("click", () => this.publishIdentityGlobally());
+
+    // Category tabs & Procedural controls
+    $("ipCategoryBar")?.addEventListener("click", (e) => {
+      const pill = e.target.closest(".ip-cat-pill");
+      if (!pill) return;
+      this.activeCategory = pill.dataset.ipcat;
+      document.querySelectorAll("#ipCategoryBar .ip-cat-pill").forEach((b) => b.classList.toggle("active", b === pill));
+      const procBox = $("ipProceduralControls");
+      if (procBox) procBox.style.display = this.activeCategory === "procedural" ? "flex" : "none";
+      if (this.activeCategory === "procedural") this.rebuildProceduralList();
+      this.renderFamilyGrid();
+    });
+    ["ipProcMode", "ipProcCount"].forEach((id) => {
+      $(id)?.addEventListener("change", () => {
+        this.rebuildProceduralList();
+        this.renderFamilyGrid();
+      });
+    });
+    $("btnIpProcReseed")?.addEventListener("click", () => {
+      this.procSeed = (this.procSeed * 1664525 + 1013904223) >>> 0;
+      this.rebuildProceduralList();
+      this.renderFamilyGrid();
+      if (NS.Haptics) NS.Haptics.impact("light");
+    });
+
+    // Collection selection & export buttons
     $("btnIpSelectAll")?.addEventListener("click", () => {
-      this.FAMILY_PRESETS.forEach((p) => this.selectedIds.add(p.id));
+      this.getActiveCatalogList().forEach((p) => this.selectedMap.set(p.id, p));
       this.renderFamilyGrid();
     });
     $("btnIpSelectTop6")?.addEventListener("click", () => {
-      this.selectedIds = new Set(this.FAMILY_PRESETS.slice(0, 6).map((p) => p.id));
+      this.selectedMap.clear();
+      this.getActiveCatalogList().slice(0, 6).forEach((p) => this.selectedMap.set(p.id, p));
+      this.renderFamilyGrid();
+    });
+    $("btnIpClearSel")?.addEventListener("click", () => {
+      this.selectedMap.clear();
       this.renderFamilyGrid();
     });
     $("btnIpPushFamilyToBatch")?.addEventListener("click", () => this.pushFamilyToBatch());
     $("btnIpSaveFamilyTemplates")?.addEventListener("click", () => this.saveFamilyAsTemplates());
+
+    // Family grid card click (live preview in dual stage + toggle selection)
     $("ipFamilyGrid")?.addEventListener("click", (e) => {
-      const applyBtn = e.target.closest(".js-ip-apply-one");
-      if (applyBtn) {
-        const preset = this.FAMILY_PRESETS.find((p) => p.id === applyBtn.dataset.pid);
-        if (preset) this.applyIdentityToStudio(preset.base, preset.style, preset.name);
-        return;
-      }
       const chk = e.target.closest(".js-ip-sel-one");
       if (chk) {
         const pid = chk.dataset.pid;
-        if (chk.checked) this.selectedIds.add(pid);
-        else this.selectedIds.delete(pid);
+        const item = this.getActiveCatalogList().find((p) => p.id === pid);
+        if (chk.checked && item) this.selectedMap.set(pid, item);
+        else this.selectedMap.delete(pid);
         chk.closest(".ip-var-card")?.classList.toggle("selected", chk.checked);
+        this._syncSelectedCounter();
+        return;
+      }
+      const card = e.target.closest(".ip-var-card");
+      if (!card) return;
+      const pid = card.dataset.pid;
+      const preset = this.getActiveCatalogList().find((p) => p.id === pid);
+      if (!preset) return;
+      this.loadPresetIntoControls(preset);
+      document.querySelectorAll("#ipFamilyGrid .ip-var-card").forEach((c) => c.classList.toggle("previewing", c === card));
+      if (e.target.closest(".js-ip-apply-one")) {
+        this.applyIdentityToStudio(this._previewConfig);
+      } else {
+        NS.UI.toast(`پیش‌نمایش زنده: ${preset.name}`, "info", 1200);
       }
     });
+
+    // Reset auto roles
+    $("btnIpResetRoles")?.addEventListener("click", () => {
+      this.overrides.clear();
+      this.renderAnatomyTab();
+      this.renderLiveHeroPreview();
+      NS.UI.renderPalettePanel();
+      NS.UI.toast("تشخیص هوشمند ۷ نقشی بازنشانی شد ✓", "success", 1800);
+    });
+
+    // Role reassignment inside Anatomy Inspector
+    $("ipClusterMap")?.addEventListener("change", (e) => {
+      const sel = e.target.closest(".js-anatomy-role-sel");
+      if (!sel) return;
+      this.overrides.set(sel.dataset.src, sel.value);
+      this._thumbCache.clear();
+      this.renderAnatomyTab();
+      this.renderLiveHeroPreview();
+      NS.UI.renderPalettePanel();
+    });
+
+    // Quick role cycle chip on Studio palette rows
     document.addEventListener("click", (e) => {
       const roleBtn = e.target.closest(".js-cycle-role");
       if (!roleBtn) return;
@@ -15412,30 +16141,92 @@ class CharacterRoleEngine {
       const cur = roleBtn.dataset.role || "surface";
       const next = this.ROLES[(this.ROLES.indexOf(cur) + 1) % this.ROLES.length];
       this.overrides.set(hex, next);
+      this._thumbCache.clear();
       roleBtn.dataset.role = next;
       roleBtn.textContent = this.getRoleLabel(next);
       NS.UI.toast(`نقش ${hex} ← ${this.getRoleLabel(next)}`, "info", 1400);
     });
   }
+
+  switchTab(tabName) {
+    this.activeTab = tabName;
+    document.querySelectorAll("#ipStudioTabBar .ip-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.iptab === tabName));
+    document.querySelectorAll("#modalIpFamily .ip-pane").forEach((p) => p.classList.toggle("active", p.id === `ipPane-${tabName}`));
+    if (tabName === "matrix") {
+      if (this.activeCategory === "procedural" && !this.procCache.length) this.rebuildProceduralList();
+      this.renderFamilyGrid();
+    } else if (tabName === "anatomy") {
+      this.renderAnatomyTab();
+    }
+    if (NS.Haptics) NS.Haptics.select();
+  }
+
+  readStudioConfig() {
+    const base = CM.normalizeHex($("ipBaseColorPicker")?.value || "#C2E755");
+    const autoAccent = $("ipAutoAccent")?.checked !== false;
+    const accent = autoAccent ? "" : CM.normalizeHex($("ipAccentColorPicker")?.value || "#FF6B5B");
+    const style = $("ipStyleSelect")?.value || "swiss_flat";
+    const outline = $("ipOutlineStrategy")?.value || "auto_tinted";
+    const temp = $("ipShadowTemp")?.value || "cool";
+    const contrast = Number($("ipContrastBoost")?.value ?? 35);
+    const preserveShading = $("ipPreserveShading")?.checked !== false;
+    const contrastGuard = $("ipAutoContrastGuard")?.checked !== false;
+    return {
+      name: this._previewConfig?.name && this._previewConfig.base === base && this._previewConfig.style === style
+        ? this._previewConfig.name
+        : `${this.STYLES[style]?.name || "هویت"} (${base})`,
+      base,
+      accent,
+      autoAccent,
+      style,
+      outline,
+      temp,
+      contrast,
+      preserveShading,
+      contrastGuard,
+      emoji: this._previewConfig?.emoji || "✨",
+    };
+  }
+
+  loadPresetIntoControls(preset) {
+    if ($("ipBaseColorPicker")) $("ipBaseColorPicker").value = preset.base;
+    if ($("ipBaseHexLabel")) $("ipBaseHexLabel").textContent = preset.base.toUpperCase();
+    if ($("ipStyleSelect") && preset.style) $("ipStyleSelect").value = preset.style;
+    if ($("ipOutlineStrategy") && preset.outline) $("ipOutlineStrategy").value = preset.outline;
+    if ($("ipShadowTemp") && preset.temp) $("ipShadowTemp").value = preset.temp;
+    if (preset.accent) {
+      if ($("ipAutoAccent")) $("ipAutoAccent").checked = false;
+      if ($("ipAccentColorPicker")) $("ipAccentColorPicker").value = preset.accent;
+      if ($("ipAccentHexLabel")) $("ipAccentHexLabel").textContent = preset.accent.toUpperCase();
+    } else {
+      if ($("ipAutoAccent")) $("ipAutoAccent").checked = true;
+      if ($("ipAccentHexLabel")) $("ipAccentHexLabel").textContent = "خودکار";
+    }
+    this._previewConfig = { ...this.readStudioConfig(), name: preset.name, emoji: preset.emoji || "✨" };
+    this.renderLiveHeroPreview();
+  }
+
+  /* ---- 7-ROLE AST STRUCTURAL CLASSIFIER ---- */
   getRoleLabel(role) {
     return this.LABELS[role] || this.LABELS.surface;
   }
   _clusterStats(cl) {
-    let fill = 0, stroke = 0, eyeHint = 0, beakHint = 0, bodyHint = 0, shadowHint = 0, hiHint = 0;
+    let fill = 0, stroke = 0, grad = 0, eyeHint = 0, beakHint = 0, bodyHint = 0, secHint = 0, shadowHint = 0, hiHint = 0;
     for (const n of (cl.nodes || [])) {
       const k = String(n.kind || "").toLowerCase();
       if (k.includes("stroke")) stroke++;
       else fill++;
+      if (k.includes("grad")) grad++;
       const lbl = `${n.layerName || ""} ${n.shapeName || ""} ${n.path || ""}`.toLowerCase();
-      if (/(eye|pupil|iris|lash|brow|glare)/.test(lbl)) eyeHint++;
-      if (/(beak|bill|mouth|tongue|lip|nose|cheek|blush)/.test(lbl)) beakHint++;
-      if (/(body|head|wing|hand|arm|leg|foot|duck|torso|skin|fur|face)/.test(lbl)) bodyHint++;
-      if (/(shadow|shade|dark|depth)/.test(lbl)) shadowHint++;
-      if (/(highlight|shine|gloss|light|specular)/.test(lbl)) hiHint++;
+      if (/(eye|pupil|iris|lash|brow|glare|sclera)/.test(lbl)) eyeHint++;
+      if (/(beak|bill|mouth|tongue|lip|nose|cheek|blush|heart|star|spark|flame)/.test(lbl)) beakHint++;
+      if (/(body|head|torso|skin|fur|face|duck|main)/.test(lbl)) bodyHint++;
+      if (/(cloth|shirt|hat|cap|shoe|boot|wing|ear|tail|scarf|tie|glasses|bag|hand|arm|leg)/.test(lbl)) secHint++;
+      if (/(shadow|shade|dark|depth|ao)/.test(lbl)) shadowHint++;
+      if (/(highlight|shine|gloss|light|specular|rim)/.test(lbl)) hiHint++;
     }
-    const rgb = CM.hexToRgb(cl.hex);
-    const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
-    return { fill, stroke, eyeHint, beakHint, bodyHint, shadowHint, hiHint, hsl };
+    const ok = this.hexToOklch(cl.hex);
+    return { fill, stroke, grad, eyeHint, beakHint, bodyHint, secHint, shadowHint, hiHint, ok };
   }
   getClusterRole(cl) {
     if (!cl || !cl.hex) return "surface";
@@ -15444,194 +16235,626 @@ class CharacterRoleEngine {
     const clusters = st.colorClusters || [];
     const protectedSet = new Set((st.detectedPack?.protectedColors || []).map((h) => CM.normalizeHex(h)));
     const hex = CM.normalizeHex(cl.hex);
-    if (protectedSet.has(hex)) return "signature";
     const info = this._clusterStats(cl);
-    if (info.eyeHint > 0 || info.beakHint > 0) return "signature";
-    const isNearPureBW = info.hsl.s < 10 && (info.hsl.l < 11 || info.hsl.l > 95);
-    if (isNearPureBW && info.bodyHint === 0 && (cl.count || 0) <= 4) return "signature";
+    if (info.eyeHint > 0) return "signature";
+    if (protectedSet.has(hex)) {
+      return info.beakHint > 0 || (info.ok.C > 0.10 && info.ok.L > 0.35) ? "accent" : "signature";
+    }
+    if (info.beakHint > 0) return "accent";
+    const isNearPureBW = info.ok.C < 0.025 && (info.ok.L < 0.16 || info.ok.L > 0.96);
+    if (isNearPureBW && info.bodyHint === 0 && (cl.count || 0) <= 5) return "signature";
     if (info.stroke > 0 && info.stroke >= info.fill) return "outline";
     if (info.shadowHint > 0) return "shadow";
     if (info.hiHint > 0) return "highlight";
-    // Compare against dominant body fill cluster
+
+    // Identify primary dominant body surface
     const bodyRef = clusters.find((c) => {
       const s = this._clusterStats(c);
-      return s.fill > 0 && !protectedSet.has(CM.normalizeHex(c.hex)) && !(s.hsl.s < 10 && s.hsl.l < 11);
+      return s.fill > 0 && !protectedSet.has(CM.normalizeHex(c.hex)) && !(s.ok.C < 0.025 && s.ok.L < 0.16);
     }) || clusters[0];
     if (bodyRef && bodyRef.hex === cl.hex) return "surface";
+
     if (bodyRef) {
-      const bRgb = CM.hexToRgb(bodyRef.hex);
-      const bHsl = CM.rgbToHsl(bRgb.r, bRgb.g, bRgb.b);
-      const rawHueDiff = Math.abs(info.hsl.h - bHsl.h);
-      const hueDiff = Math.min(rawHueDiff, 360 - rawHueDiff);
-      if (hueDiff < 46 || info.hsl.s < 16) {
-        if (info.hsl.l < bHsl.l - 12 && info.stroke > 0) return "outline";
-        if (info.hsl.l < bHsl.l - 8) return "shadow";
-        if (info.hsl.l > bHsl.l + 6) return "highlight";
+      const bOk = this.hexToOklch(bodyRef.hex);
+      const rawHDiff = Math.abs(info.ok.H - bOk.H);
+      const hueDiff = Math.min(rawHDiff, 360 - rawHDiff);
+      if (info.secHint > 0 && hueDiff > 30) return "secondary";
+      if (hueDiff < 42 || info.ok.C < 0.04) {
+        if (info.ok.L < bOk.L - 0.16 && info.stroke > 0) return "outline";
+        if (info.ok.L < bOk.L - 0.08) return "shadow";
+        if (info.ok.L > bOk.L + 0.07) return "highlight";
+        return "surface";
+      }
+      if (hueDiff >= 42) {
+        return (cl.count || 0) <= 3 && info.ok.C > 0.12 ? "accent" : "secondary";
       }
     }
     return info.stroke > 0 ? "outline" : "surface";
   }
-  deriveRolePalette(baseHex, styleId = "swiss_flat") {
-    const style = this.STYLES[styleId] || this.STYLES.swiss_flat;
-    const rgb = CM.hexToRgb(baseHex);
-    const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
-    const makeHex = (h, s, l) => {
-      const r = CM.hslToRgb(((h % 360) + 360) % 360, U.clamp(s, 0, 100), U.clamp(l, 5, 98));
-      return CM.rgbToHex(r.r, r.g, r.b);
-    };
-    const isVeryDark = hsl.l < 22;
-    const isVeryLight = hsl.l > 88;
-    const surface = CM.normalizeHex(baseHex);
-    const outline = isVeryDark
-      ? makeHex(hsl.h, hsl.s + 6, Math.max(8, hsl.l - 10))
-      : isVeryLight
-        ? makeHex(hsl.h, Math.min(22, hsl.s + 6), Math.max(62, hsl.l - 20))
-        : makeHex(hsl.h + 4, hsl.s + style.outlineS, hsl.l + style.outlineL);
-    const shadow = isVeryDark
-      ? makeHex(hsl.h, hsl.s, Math.max(6, hsl.l - 7))
-      : makeHex(hsl.h + style.shadowH, hsl.s + 5, hsl.l + style.shadowL);
+
+  /* ---- OKLCH PERCEPTUAL PALETTE SYNTHESIS ---- */
+  deriveRolePalette(cfgInput) {
+    const cfg = typeof cfgInput === "string"
+      ? { base: cfgInput, style: arguments[1] || "swiss_flat", outline: "auto_tinted", temp: "cool", contrast: 35, contrastGuard: true, autoAccent: true }
+      : (cfgInput || this.readStudioConfig());
+    const style = this.STYLES[cfg.style] || this.STYLES.swiss_flat;
+    const baseHex = CM.normalizeHex(cfg.base || "#C2E755");
+    const ok = this.hexToOklch(baseHex);
+    const boost = U.clamp(Number(cfg.contrast ?? 35) / 100, 0, 1);
+    const tempShift = cfg.temp === "cool" ? 18 : cfg.temp === "warm" ? -18 : 0;
+    const hiTempShift = cfg.temp === "cool" ? -10 : cfg.temp === "warm" ? 12 : 0;
+    const isDark = ok.L < 0.34;
+    const isVeryLight = ok.L > 0.89;
+
+    const surface = baseHex;
+    const secL = isDark ? Math.min(0.62, ok.L + 0.14) : isVeryLight ? Math.max(0.76, ok.L - 0.11) : U.clamp(ok.L - 0.04, 0.25, 0.86);
+    const secondary = cfg.accent && !cfg.autoAccent
+      ? this.oklchToHex(secL, Math.max(0.05, this.hexToOklch(cfg.accent).C * 0.88), this.hexToOklch(cfg.accent).H)
+      : this.oklchToHex(secL, Math.max(0.03, ok.C * 0.92), ok.H + style.secShift);
+
+    const accent = cfg.accent && !cfg.autoAccent
+      ? CM.normalizeHex(cfg.accent)
+      : this.oklchToHex(U.clamp(isDark ? 0.72 : 0.64, 0.45, 0.82), Math.max(0.14, Math.min(0.24, ok.C + 0.06)), ok.H + style.accShift);
+
+    // Shadow with artistic temperature shift
+    const shDelta = style.shDL * (0.75 + boost * 0.65);
+    const shadowL = isDark ? Math.max(0.10, ok.L - 0.09) : U.clamp(ok.L + shDelta, 0.12, 0.84);
+    const shadow = this.oklchToHex(shadowL, Math.min(0.28, ok.C * style.shC + (isVeryLight ? 0.015 : 0)), ok.H + tempShift);
+
+    // Highlight with clean luminous lift
+    const hiDelta = style.hiDL * (0.75 + boost * 0.55);
     const highlight = isVeryLight
       ? "#FFFFFF"
-      : makeHex(hsl.h - 4, hsl.s + style.hiS, hsl.l + style.hiL);
-    return { surface, outline, shadow, highlight };
+      : this.oklchToHex(U.clamp(ok.L + hiDelta, 0.32, 0.985), Math.max(0.01, ok.C * style.hiC), ok.H + hiTempShift);
+
+    // Outline based on chosen outline strategy
+    let outline;
+    const strat = cfg.outline || "auto_tinted";
+    if (strat === "deep_ink") {
+      outline = this.oklchToHex(0.18, Math.min(0.05, ok.C * 0.35), ok.H + tempShift * 0.5);
+    } else if (strat === "white_cutout") {
+      outline = "#F8FAFC";
+    } else if (strat === "luminous_rim") {
+      outline = this.oklchToHex(isDark ? Math.min(0.84, ok.L + 0.42) : Math.min(0.95, ok.L + 0.22), Math.max(0.04, ok.C * 0.85), ok.H - 6);
+    } else if (strat === "soft_tonal") {
+      outline = this.oklchToHex(isDark ? ok.L + 0.12 : ok.L - 0.12, Math.max(0.02, ok.C * 0.85), ok.H + tempShift * 0.3);
+    } else {
+      // auto_tinted
+      const oDelta = style.outDL * (0.8 + boost * 0.55);
+      const oL = isDark ? Math.min(0.56, ok.L + 0.24) : isVeryLight ? Math.max(0.64, ok.L - 0.24) : U.clamp(ok.L + oDelta, 0.14, 0.78);
+      outline = this.oklchToHex(oL, Math.min(0.26, ok.C * style.outC + (isVeryLight ? 0.012 : 0)), ok.H + tempShift * 0.6);
+    }
+
+    // Contrast Guard: guarantee legible outline separation unless soft_tonal
+    if (cfg.contrastGuard !== false && strat !== "soft_tonal") {
+      let guardIter = 0;
+      let oOk = this.hexToOklch(outline);
+      while (this.wcagContrast(surface, outline) < 2.55 && guardIter < 8) {
+        oOk.L = ok.L > 0.48 ? Math.max(0.11, oOk.L - 0.06) : Math.min(0.94, oOk.L + 0.06);
+        outline = this.oklchToHex(oOk.L, oOk.C, oOk.H);
+        guardIter++;
+      }
+    }
+
+    return { surface, secondary, outline, shadow, highlight, accent };
   }
+
   getLockedRoles() {
     const locked = new Set();
     if ($("ipLockSignature")?.checked !== false) locked.add("signature");
+    if ($("ipLockAccent")?.checked) locked.add("accent");
+    if ($("ipLockSecondary")?.checked) locked.add("secondary");
     if ($("ipLockOutline")?.checked) locked.add("outline");
     if ($("ipLockShadow")?.checked) locked.add("shadow");
     if ($("ipLockHighlight")?.checked) locked.add("highlight");
     return locked;
   }
-  buildStructuralRules(baseHex, styleId = "swiss_flat", labelPrefix = "هم‌خانواده") {
+
+  /* ---- BUILD STRUCTURAL RULES WITH PROPORTIONAL OKLCH ΔL/ΔC PRESERVATION ---- */
+  buildStructuralRules(cfgInput, customClusters = null) {
     const st = NS.Store.state;
-    const clusters = st.colorClusters || [];
-    const derived = this.deriveRolePalette(baseHex, styleId);
+    const clusters = customClusters || st.colorClusters || [];
+    const cfg = typeof cfgInput === "string"
+      ? { base: cfgInput, style: arguments[1] || "swiss_flat", name: arguments[2] || "هم‌خانواده", outline: "auto_tinted", temp: "cool", contrast: 35, preserveShading: true, contrastGuard: true, autoAccent: true }
+      : (cfgInput || this.readStudioConfig());
+    const derived = this.deriveRolePalette(cfg);
     const lockedRoles = this.getLockedRoles();
+    const preserve = cfg.preserveShading !== false;
+
+    // Group clusters by role to find each role's dominant anchor cluster
+    const roleBuckets = new Map();
+    for (const cl of clusters) {
+      const role = this.getClusterRole(cl);
+      if (!roleBuckets.has(role)) roleBuckets.set(role, []);
+      roleBuckets.get(role).push(cl);
+    }
+    const roleAnchorOk = new Map();
+    for (const [role, arr] of roleBuckets.entries()) {
+      const dominant = arr.reduce((best, cur) => ((cur.count || 0) > (best.count || 0) ? cur : best), arr[0]);
+      roleAnchorOk.set(role, this.hexToOklch(dominant.hex));
+    }
+
     const rules = [];
     for (const cl of clusters) {
-      if (NS.UI.isColorLocked(cl.hex)) continue;
+      if (!customClusters && NS.UI.isColorLocked(cl.hex)) continue;
       const role = this.getClusterRole(cl);
       if (lockedRoles.has(role)) continue;
-      const target = derived[role] || derived.surface;
+      let target = derived[role] || derived.surface;
+
+      // Preserve subtle multi-shade gradations within the same structural role!
+      if (preserve && roleAnchorOk.has(role)) {
+        const anchor = roleAnchorOk.get(role);
+        const curOk = this.hexToOklch(cl.hex);
+        const dL = U.clamp(curOk.L - anchor.L, -0.18, 0.18);
+        const dC = U.clamp(curOk.C - anchor.C, -0.06, 0.06);
+        if (Math.abs(dL) > 0.012 || Math.abs(dC) > 0.012) {
+          const tOk = this.hexToOklch(target);
+          target = this.oklchToHex(
+            U.clamp(tOk.L + dL * 0.78, 0.06, 0.985),
+            Math.max(0.005, tOk.C + dC * 0.55),
+            tOk.H
+          );
+        }
+      }
+
       rules.push({
         id: U.uid("rule"),
         source: cl.hex,
         target,
         tolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
         enabled: true,
-        label: `${labelPrefix} (${this.getRoleLabel(role)})`,
+        label: `${cfg.name || "هویت"} (${this.getRoleLabel(role)})`,
       });
     }
     return { rules, derived };
   }
-  applyIdentityToStudio(baseHex, styleId, name) {
-    const st = NS.Store.state;
-    if (!st.originalLottie || !st.colorClusters?.length) {
-      NS.UI.toast("اول یک استیکر باز کن تا هویت ساختاری بسازم", "warn");
-      return;
+
+  /* ---- IMAGE-TO-IP PERCEPTUAL K-MEANS++ EXTRACTOR ---- */
+  async extractIdentityFromImage(file) {
+    try {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+      const cv = document.createElement("canvas");
+      cv.width = 56; cv.height = 56;
+      const ctx = cv.getContext("2d");
+      ctx.drawImage(img, 0, 0, 56, 56);
+      URL.revokeObjectURL(url);
+      const data = ctx.getImageData(0, 0, 56, 56).data;
+      const pts = [];
+      for (let i = 0; i < data.length; i += 8) {
+        if (data[i + 3] < 140) continue;
+        pts.push([data[i], data[i + 1], data[i + 2]]);
+      }
+      if (!pts.length) {
+        NS.UI.toast("تصویر قابل خواندن نبود", "warn");
+        return;
+      }
+      // Fast deterministic K-Means++ (k = 5)
+      const k = Math.min(5, pts.length);
+      const centers = [pts[Math.floor(pts.length * 0.35)]];
+      while (centers.length < k) {
+        let bestP = pts[0], bestD = -1;
+        for (const p of pts) {
+          let minD = Infinity;
+          for (const c of centers) {
+            const d = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2;
+            if (d < minD) minD = d;
+          }
+          if (minD > bestD) { bestD = minD; bestP = p; }
+        }
+        centers.push(bestP);
+      }
+      let counts = new Array(k).fill(0);
+      for (let iter = 0; iter < 6; iter++) {
+        const sums = Array.from({ length: k }, () => [0, 0, 0]);
+        counts = new Array(k).fill(0);
+        for (const p of pts) {
+          let bi = 0, bd = Infinity;
+          for (let j = 0; j < k; j++) {
+            const d = (p[0] - centers[j][0]) ** 2 + (p[1] - centers[j][1]) ** 2 + (p[2] - centers[j][2]) ** 2;
+            if (d < bd) { bd = d; bi = j; }
+          }
+          sums[bi][0] += p[0]; sums[bi][1] += p[1]; sums[bi][2] += p[2];
+          counts[bi]++;
+        }
+        for (let j = 0; j < k; j++) {
+          if (counts[j] > 0) centers[j] = [sums[j][0] / counts[j], sums[j][1] / counts[j], sums[j][2] / counts[j]];
+        }
+      }
+      const swatches = centers.map((c, idx) => {
+        const hex = CM.rgbToHex(c[0], c[1], c[2]);
+        const ok = this.hexToOklch(hex);
+        const salience = (counts[idx] / pts.length) * (0.45 + ok.C * 4.5);
+        return { hex, ok, salience };
+      }).sort((a, b) => b.salience - a.salience);
+
+      const primary = swatches[0].hex;
+      const secondary = swatches.find((s, i) => i > 0 && Math.abs(s.ok.H - swatches[0].ok.H) > 35)?.hex || swatches[1]?.hex || "";
+      if ($("ipBaseColorPicker")) $("ipBaseColorPicker").value = primary;
+      if ($("ipBaseHexLabel")) $("ipBaseHexLabel").textContent = primary;
+      if (secondary) {
+        if ($("ipAutoAccent")) $("ipAutoAccent").checked = false;
+        if ($("ipAccentColorPicker")) $("ipAccentColorPicker").value = secondary;
+        if ($("ipAccentHexLabel")) $("ipAccentHexLabel").textContent = secondary;
+      }
+      const strip = $("ipImagePaletteStrip");
+      if (strip) {
+        strip.style.display = "flex";
+        strip.innerHTML = `<span style="font-size:10px; color:var(--ink-2)">رنگ‌های عکس:</span>` + swatches.map((s) => `
+          <button type="button" class="ip-img-dot-btn" data-hex="${s.hex}">
+            <span class="ip-synth-dot" style="background:${s.hex}"></span>
+            <span class="mono">${s.hex}</span>
+          </button>
+        `).join("");
+      }
+      this._previewConfig = { ...this.readStudioConfig(), name: `از عکس (${file.name.slice(0, 14)})` };
+      this.renderLiveHeroPreview();
+      NS.UI.toast("هویت رنگی با الگوریتم K-Means++ از عکس استخراج شد ✓", "success", 2800);
+    } catch (err) {
+      NS.UI.toast(`خطا در خواندن عکس: ${err?.message || "نامشخص"}`, "error");
     }
-    const { rules } = this.buildStructuralRules(baseHex, styleId, name);
-    if (!rules.length) {
-      NS.UI.toast("همه نقش‌ها قفل هستند؛ حداقل نقش «سطح» را آزاد بگذار", "warn");
-      return;
-    }
-    NS.Store.pushHistory(`IP Identity: ${name}`);
-    st.activeConceptId = null;
-    st.activePaletteRemap = null;
-    st.rules = rules;
-    NS.UI.recomputePipeline(false, { morph: true });
-    NS.UI.pulseStage();
-    NS.UI.toast(`هویت «${name}» با حفظ ساختار کاراکتر اعمال شد ✓`, "success", 2400);
   }
+
+  /* ---- PROCEDURAL 100+ SPECTRUM / BRAND FAMILY GENERATOR ---- */
+  rebuildProceduralList() {
+    const mode = $("ipProcMode")?.value || "spectrum";
+    const count = Number($("ipProcCount")?.value || 24);
+    const cur = this.readStudioConfig();
+    const baseOk = this.hexToOklch(cur.base);
+    const styleKeys = Object.keys(this.STYLES);
+    const emojis = ["❤️", "🧡", "💛", "💚", "🩵", "💙", "💜", "🩷", "🤍", "🖤", "✨", "💎"];
+    const list = [];
+    let seed = this.procSeed || 17;
+    const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+    for (let i = 0; i < count; i++) {
+      if (mode === "spectrum") {
+        const H = (Math.round((baseOk.H + (360 / count) * i) % 360) + 360) % 360;
+        const L = U.clamp(baseOk.L < 0.25 ? 0.62 : baseOk.L > 0.88 ? 0.74 : baseOk.L, 0.42, 0.82);
+        const C = U.clamp(baseOk.C < 0.06 ? 0.16 : baseOk.C, 0.11, 0.23);
+        const hex = this.oklchToHex(L, C, H);
+        list.push({
+          id: `proc_sp_${count}_${i}_${H}`,
+          name: `طیف #${String(i + 1).padStart(2, "0")} (${H}°)`,
+          base: hex,
+          accent: "",
+          style: cur.style,
+          outline: cur.outline,
+          temp: cur.temp,
+          emoji: emojis[i % emojis.length],
+        });
+      } else if (mode === "brand_tonal") {
+        const ratio = count > 1 ? i / (count - 1) : 0.5;
+        const L = 0.20 + ratio * 0.72;
+        const C = baseOk.C * (0.45 + Math.sin(ratio * Math.PI) * 0.75);
+        const H = (baseOk.H + (i % 3 - 1) * 9 + 360) % 360;
+        const styleId = styleKeys[i % styleKeys.length];
+        list.push({
+          id: `proc_br_${count}_${i}`,
+          name: `تُن برند #${String(i + 1).padStart(2, "0")}`,
+          base: this.oklchToHex(L, C, H),
+          accent: cur.accent || "",
+          style: styleId,
+          outline: L < 0.34 ? "luminous_rim" : cur.outline,
+          temp: cur.temp,
+          emoji: emojis[i % emojis.length],
+        });
+      } else {
+        const H = Math.floor(rand() * 360);
+        const L = 0.34 + rand() * 0.50;
+        const C = 0.08 + rand() * 0.17;
+        const accH = (H + 120 + Math.floor(rand() * 120)) % 360;
+        const styleId = styleKeys[Math.floor(rand() * styleKeys.length)];
+        list.push({
+          id: `proc_duo_${this.procSeed}_${i}`,
+          name: `دراپ #${String(i + 1).padStart(2, "0")} • ${this.STYLES[styleId].name.split(" ")[0]}`,
+          base: this.oklchToHex(L, C, H),
+          accent: this.oklchToHex(0.64, 0.18, accH),
+          style: styleId,
+          outline: L < 0.38 ? "luminous_rim" : "auto_tinted",
+          temp: i % 2 === 0 ? "cool" : "warm",
+          emoji: emojis[i % emojis.length],
+        });
+      }
+    }
+    this.procCache = list;
+    return list;
+  }
+
+  getActiveCatalogList() {
+    if (this.activeCategory === "procedural") {
+      return this.procCache.length ? this.procCache : this.rebuildProceduralList();
+    }
+    return this.COLLECTIONS[this.activeCategory] || this.COLLECTIONS.collector;
+  }
+
+  /* ---- REAL LIVE STICKER CANVAS RENDERING (DUAL HERO + GRID THUMBNAILS) ---- */
+  _renderRecoloredFrameToCanvas(canvas, cfg, size = 140) {
+    const st = NS.Store.state;
+    if (!canvas || !st.originalLottie || !NS.Renderer?.native) return;
+    const { rules } = this.buildStructuralRules(cfg);
+    const res = NS.LottieAST.applyRecolorPipeline(st.originalLottie, {
+      mode: "exact",
+      rules,
+      layerOverrides: {},
+      opacityOverrides: {},
+      lockedColors: st.lockedColors || [],
+      adjustments: NS.defaultAdjustments(),
+    });
+    if (!res?.workingLottie) return;
+    if (canvas.width !== size) canvas.width = size;
+    if (canvas.height !== size) canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const ip = Number(res.workingLottie.ip) || 0;
+    const f = ip + (st.currentFrame || 0);
+    NS.Renderer.native.renderFrame(ctx, res.workingLottie, f, size, size);
+  }
+
+  renderLiveHeroPreview() {
+    const cfg = this._previewConfig || this.readStudioConfig();
+    const d = this.deriveRolePalette(cfg);
+    if ($("ipActiveIdentityTitle")) $("ipActiveIdentityTitle").textContent = cfg.name || "هویت ساختاری زنده";
+
+    const dayC = this.wcagContrast(d.surface, "#E3EFE0");
+    const nightC = this.wcagContrast(d.surface, "#131C26");
+    const outC = this.wcagContrast(d.surface, d.outline);
+    if ($("ipContrastDay")) $("ipContrastDay").textContent = `روز ${this._contrastGrade(Math.max(dayC, this.wcagContrast(d.outline, "#E3EFE0")))}`;
+    if ($("ipContrastNight")) $("ipContrastNight").textContent = `شب ${this._contrastGrade(Math.max(nightC, this.wcagContrast(d.outline, "#131C26")))}`;
+    if ($("ipOutlineRatioBadge")) $("ipOutlineRatioBadge").textContent = `خط‌دور ${outC.toFixed(1)}:1`;
+
+    const box = $("ipSynthPreview");
+    if (box) {
+      box.innerHTML = [
+        ["سطح", d.surface],
+        ["فرعی", d.secondary],
+        ["خط دور", d.outline],
+        ["سایه", d.shadow],
+        ["هایلایت", d.highlight],
+        ["اکسنت", d.accent],
+      ].map(([lbl, hex]) => `
+        <span class="ip-synth-swatch" title="${lbl}: ${hex}">
+          <span class="ip-synth-dot" style="background:${hex}"></span>
+          <span>${lbl}</span>
+        </span>
+      `).join("");
+    }
+
+    const cDay = $("ipPreviewDayCanvas");
+    const cNight = $("ipPreviewNightCanvas");
+    if (cDay && cNight) {
+      this._renderRecoloredFrameToCanvas(cDay, cfg, 160);
+      const nctx = cNight.getContext("2d");
+      nctx.clearRect(0, 0, cNight.width, cNight.height);
+      nctx.drawImage(cDay, 0, 0);
+    }
+
+    const batchBtn = $("btnIpApplyToBatchPack");
+    if (batchBtn) {
+      const cnt = (NS.Store.state.batchItems || []).length;
+      batchBtn.style.display = cnt > 0 ? "inline-flex" : "none";
+      if (cnt > 0) batchBtn.textContent = `📦 اعمال روی کل پک (${cnt})`;
+    }
+    const pubBtn = $("btnIpPublishGlobal");
+    if (pubBtn) pubBtn.style.display = NS.TMA?._isAdmin ? "inline-flex" : "none";
+  }
+
+  _enqueueGridThumbs(items) {
+    if (this._thumbRaf) { cancelAnimationFrame(this._thumbRaf); this._thumbRaf = null; }
+    this._thumbQueue = [...items];
+    const st = NS.Store.state;
+    const baseCfg = this.readStudioConfig();
+    const docKey = `${st.fileName || ""}_${st.currentFrame || 0}_${Array.from(this.overrides.entries()).join(",")}_${Array.from(this.getLockedRoles()).join(",")}`;
+
+    const pump = () => {
+      let budget = 3;
+      while (budget > 0 && this._thumbQueue.length > 0) {
+        const preset = this._thumbQueue.shift();
+        const cv = document.querySelector(`#ipFamilyGrid canvas[data-thumb-id="${CSS.escape(preset.id)}"]`);
+        if (!cv) continue;
+        const key = `${docKey}|${preset.id}|${preset.base}|${preset.style}|${preset.outline || ""}`;
+        const cached = this._thumbCache.get(key);
+        if (cached) {
+          const ctx = cv.getContext("2d");
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(cached, 0, 0);
+        } else {
+          const itemCfg = { ...baseCfg, ...preset, autoAccent: !preset.accent };
+          this._renderRecoloredFrameToCanvas(cv, itemCfg, 96);
+          const off = document.createElement("canvas");
+          off.width = 96; off.height = 96;
+          off.getContext("2d").drawImage(cv, 0, 0);
+          if (this._thumbCache.size > 90) {
+            const firstKey = this._thumbCache.keys().next().value;
+            this._thumbCache.delete(firstKey);
+          }
+          this._thumbCache.set(key, off);
+          budget--;
+        }
+      }
+      if (this._thumbQueue.length > 0) {
+        this._thumbRaf = requestAnimationFrame(pump);
+      } else {
+        this._thumbRaf = null;
+      }
+    };
+    this._thumbRaf = requestAnimationFrame(pump);
+  }
+
+  _syncSelectedCounter() {
+    const el = $("ipSelectedCounter");
+    const n = this.selectedMap.size;
+    if (el) el.textContent = n > 0 ? `${n} هویت انتخاب‌شده برای ساخت کالکشن` : "هیچ هویتی انتخاب نشده";
+    const pushBtn = $("btnIpPushFamilyToBatch");
+    if (pushBtn) pushBtn.textContent = n > 0 ? `📦 ساخت پک کلکسیونی (${n} استیکر)` : "📦 ساخت پک کلکسیونی در صف";
+  }
+
+  renderFamilyGrid() {
+    const grid = $("ipFamilyGrid");
+    if (!grid) return;
+    const list = this.getActiveCatalogList();
+    const baseCfg = this.readStudioConfig();
+    grid.innerHTML = list.map((p) => {
+      const d = this.deriveRolePalette({ ...baseCfg, ...p, autoAccent: !p.accent });
+      const sel = this.selectedMap.has(p.id);
+      return `
+        <div class="ip-var-card ${sel ? "selected" : ""}" data-pid="${U.escapeHtml(p.id)}">
+          <div class="ip-var-thumb-wrap">
+            <input type="checkbox" class="diff-check-input ip-var-check-float js-ip-sel-one" data-pid="${U.escapeHtml(p.id)}" ${sel ? "checked" : ""} aria-label="انتخاب ${U.escapeHtml(p.name)}" style="width:17px;height:17px" />
+            <canvas width="96" height="96" data-thumb-id="${U.escapeHtml(p.id)}"></canvas>
+          </div>
+          <div class="ip-var-head">
+            <span class="ip-var-name">${p.emoji || "✨"} ${U.escapeHtml(p.name)}</span>
+          </div>
+          <div class="ip-var-swatches">
+            <span style="background:${d.surface}"></span>
+            <span style="background:${d.secondary}"></span>
+            <span style="background:${d.outline}"></span>
+            <span style="background:${d.shadow}"></span>
+            <span style="background:${d.highlight}"></span>
+          </div>
+          <button type="button" class="lg-btn ghost xs js-ip-apply-one" data-pid="${U.escapeHtml(p.id)}" style="width:100%">اعمال فوری</button>
+        </div>
+      `;
+    }).join("");
+    this._syncSelectedCounter();
+    this._enqueueGridThumbs(list);
+  }
+
+  renderAnatomyTab() {
+    const st = NS.Store.state;
+    const strip = $("ipRolesStrip");
+    const mapEl = $("ipClusterMap");
+    const sum = $("ipDetectedSummary");
+    const clusters = st.colorClusters || [];
+    const counts = {};
+    const sampleHex = {};
+    this.ROLES.forEach((r) => { counts[r] = 0; });
+    for (const cl of clusters) {
+      const r = this.getClusterRole(cl);
+      counts[r] = (counts[r] || 0) + 1;
+      if (!sampleHex[r]) sampleHex[r] = cl.hex;
+    }
+    if (sum) sum.textContent = `${clusters.length} رنگ ➔ ۷ نقش ساختاری`;
+    if (strip) {
+      strip.innerHTML = this.ROLES.map((r) => `
+        <span class="ip-synth-swatch">
+          <span class="ip-synth-dot" style="background:${sampleHex[r] || "transparent"}"></span>
+          <span>${this.getRoleLabel(r)}: <b>${counts[r]}</b></span>
+        </span>
+      `).join("");
+    }
+    if (mapEl) {
+      mapEl.innerHTML = clusters.map((cl) => {
+        const curRole = this.getClusterRole(cl);
+        const info = this._clusterStats(cl);
+        const kindTag = info.stroke > info.fill ? "خط/Stroke" : info.grad > 0 ? "گرادیان" : "پر/Fill";
+        const opts = this.ROLES.map((r) => `<option value="${r}" ${r === curRole ? "selected" : ""}>${this.getRoleLabel(r)}</option>`).join("");
+        return `
+          <div class="ip-cluster-item">
+            <div class="ip-cluster-left">
+              <span class="ip-synth-dot" style="width:20px; height:20px; background:${cl.hex}"></span>
+              <div style="display:flex; flex-direction:column; min-width:0">
+                <span class="mono" style="font-size:11.5px; font-weight:800">${cl.hex}</span>
+                <span style="font-size:10px; color:var(--ink-2)">${kindTag} • ${cl.count || 1} گره • L=${Math.round(info.ok.L * 100)}%</span>
+              </div>
+            </div>
+            <select class="lg-select js-anatomy-role-sel" data-src="${cl.hex}" style="height:30px; font-size:11px; padding:0 8px" aria-label="تغییر نقش رنگ ${cl.hex}">${opts}</select>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  /* ---- APPLY, PACK-WIDE APPLY, COLLECTIBLE EXPORT & DNA SHARE ---- */
   openModal() {
     const st = NS.Store.state;
     if (!st.originalLottie || !st.colorClusters?.length) {
       NS.UI.toast("ابتدا یک استیکر در استودیو باز کن 🧬", "warn", 2600);
       return;
     }
-    this.renderRoleSummary();
-    this.renderSynthPreview();
-    this.renderFamilyGrid();
+    this._previewConfig = this.readStudioConfig();
+    this.renderLiveHeroPreview();
+    this.renderAnatomyTab();
+    if (this.activeTab === "matrix") this.renderFamilyGrid();
     NS.UI.openModal("modalIpFamily");
   }
-  renderRoleSummary() {
+
+  applyIdentityToStudio(cfgInput) {
     const st = NS.Store.state;
-    const strip = $("ipRolesStrip");
-    const sum = $("ipDetectedSummary");
-    if (!strip) return;
-    const counts = { surface: 0, outline: 0, shadow: 0, highlight: 0, signature: 0 };
-    const sampleHex = {};
-    for (const cl of (st.colorClusters || [])) {
-      const r = this.getClusterRole(cl);
-      counts[r] = (counts[r] || 0) + 1;
-      if (!sampleHex[r]) sampleHex[r] = cl.hex;
+    if (!st.originalLottie || !st.colorClusters?.length) {
+      NS.UI.toast("اول یک استیکر باز کن تا هویت ساختاری بسازم", "warn");
+      return;
     }
-    if (sum) sum.textContent = `${st.colorClusters.length} رنگ در ۵ نقش ساختاری`;
-    strip.innerHTML = this.ROLES.map((r) => `
-      <span class="ip-synth-swatch">
-        <span class="ip-synth-dot" style="background:${sampleHex[r] || "transparent"}"></span>
-        <span>${this.getRoleLabel(r)}: <b>${counts[r]}</b></span>
-      </span>
-    `).join("");
+    const cfg = cfgInput || this.readStudioConfig();
+    const { rules } = this.buildStructuralRules(cfg);
+    if (!rules.length) {
+      NS.UI.toast("همه نقش‌ها قفل هستند؛ حداقل نقش «سطح اصلی» را آزاد بگذار", "warn");
+      return;
+    }
+    NS.Store.pushHistory(`IP Identity: ${cfg.name || cfg.base}`);
+    st.activeConceptId = null;
+    st.activePaletteRemap = null;
+    st.rules = rules;
+    NS.UI.recomputePipeline(false, { morph: true });
+    NS.UI.pulseStage();
+    NS.UI.toast(`هویت «${cfg.name || cfg.base}» با حفظ ساختار OKLCH اعمال شد ✓`, "success", 2400);
   }
-  renderSynthPreview() {
-    const box = $("ipSynthPreview");
-    if (!box) return;
-    const base = $("ipBaseColorPicker")?.value || "#C2E755";
-    const styleId = $("ipStyleSelect")?.value || "swiss_flat";
-    const d = this.deriveRolePalette(base, styleId);
-    box.innerHTML = [
-      ["سطح", d.surface],
-      ["خط دور", d.outline],
-      ["سایه", d.shadow],
-      ["هایلایت", d.highlight],
-    ].map(([lbl, hex]) => `
-      <span class="ip-synth-swatch">
-        <span class="ip-synth-dot" style="background:${hex}"></span>
-        <span>${lbl}</span>
-        <span class="mono" style="opacity:0.75">${hex}</span>
-      </span>
-    `).join("");
+
+  async applyIdentityToEntireBatch(cfgInput) {
+    const st = NS.Store.state;
+    const items = st.batchItems || [];
+    if (!items.length) {
+      NS.UI.toast("صف گروهی خالی است", "warn");
+      return;
+    }
+    const cfg = cfgInput || this.readStudioConfig();
+    NS.UI.toast(`در حال اعمال ساختاری «${cfg.name}» روی کل ${items.length} استیکر پک...`, "info", 3200);
+    const tol = Math.max(2, Math.round(st.clusterTolerance || 3));
+    let okCount = 0;
+    for (const item of items) {
+      if (!item.originalLottie) continue;
+      const scan = NS.LottieAST.scanLottie(item.originalLottie);
+      const clusters = NS.LottieAST.clusterColors(scan.colorNodes || [], tol);
+      const { rules } = this.buildStructuralRules(cfg, clusters);
+      const res = NS.LottieAST.applyRecolorPipeline(item.originalLottie, {
+        mode: "exact",
+        rules,
+        layerOverrides: {},
+        opacityOverrides: {},
+        lockedColors: st.lockedColors || [],
+        adjustments: NS.defaultAdjustments(),
+      });
+      const fit = await NS.LottieAST.autoFitTelegram64KB(res.workingLottie);
+      item.outputLottie = fit.lottie;
+      item.outputGzip = fit.gzipBytes;
+      item.outputBytes = fit.bytes;
+      item.mutations = res.diffs.length;
+      item.optLevel = fit.level || "دقت 3";
+      item.status = "done";
+      okCount++;
+    }
+    NS.Bus.emit("batch:changed");
+    NS.UI.closeModal("modalIpFamily");
+    NS.UI.switchView("batch");
+    NS.UI.toast(`هویت «${cfg.name}» روی همه ${okCount} استیکر پک اعمال و سبک‌سازی شد 🎉`, "success", 3800);
   }
-  renderFamilyGrid() {
-    const grid = $("ipFamilyGrid");
-    if (!grid) return;
-    grid.innerHTML = this.FAMILY_PRESETS.map((p) => {
-      const d = this.deriveRolePalette(p.base, p.style);
-      const sel = this.selectedIds.has(p.id);
-      return `
-        <div class="ip-var-card ${sel ? "selected" : ""}">
-          <div class="ip-var-head">
-            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:11px; font-weight:800; min-width:0">
-              <input type="checkbox" class="diff-check-input js-ip-sel-one" data-pid="${p.id}" ${sel ? "checked" : ""} style="width:16px;height:16px" />
-              <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis">${U.escapeHtml(p.name)}</span>
-            </label>
-          </div>
-          <div class="ip-var-swatches">
-            <span style="background:${d.surface}"></span>
-            <span style="background:${d.outline}"></span>
-            <span style="background:${d.shadow}"></span>
-            <span style="background:${d.highlight}"></span>
-          </div>
-          <button type="button" class="lg-btn ghost xs js-ip-apply-one" data-pid="${p.id}" style="width:100%">پیش‌نمایش زنده</button>
-        </div>
-      `;
-    }).join("");
-  }
+
   async pushFamilyToBatch() {
     const st = NS.Store.state;
     if (!st.originalLottie) return;
-    const chosen = this.FAMILY_PRESETS.filter((p) => this.selectedIds.has(p.id));
+    const chosen = Array.from(this.selectedMap.values());
     if (!chosen.length) {
       NS.UI.toast("حداقل یک هویت از کالکشن انتخاب کن", "warn");
       return;
     }
     const baseName = (st.fileName || "character").replace(/\.(tgs|json)$/i, "");
-    NS.UI.toast(`در حال تولید ${chosen.length} نسخه هم‌خانواده کلکسیونی...`, "info", 2600);
+    const baseCfg = this.readStudioConfig();
+    NS.UI.toast(`در حال تولید ${chosen.length} استیکر هم‌خانواده با استاندارد ۶۴KB...`, "info", 3200);
     const createdItems = [];
     for (const preset of chosen) {
-      const { rules } = this.buildStructuralRules(preset.base, preset.style, preset.name);
+      const cfg = { ...baseCfg, ...preset, autoAccent: !preset.accent };
+      const { rules } = this.buildStructuralRules(cfg);
       const result = NS.LottieAST.applyRecolorPipeline(st.originalLottie, {
         mode: "exact",
         rules,
@@ -15644,7 +16867,7 @@ class CharacterRoleEngine {
       createdItems.push({
         id: U.uid("batch"),
         name: `${baseName}_${preset.id}.tgs`,
-        emoji: "✨",
+        emoji: preset.emoji || "✨",
         originalLottie: U.deepClone(st.originalLottie),
         originalBytes: st.originalSizeBytes || fit.bytes,
         outputLottie: fit.lottie,
@@ -15659,32 +16882,87 @@ class CharacterRoleEngine {
     NS.Bus.emit("batch:changed");
     NS.UI.closeModal("modalIpFamily");
     NS.UI.switchView("batch");
-    NS.UI.toast(`${createdItems.length} استیکر هم‌خانواده آماده انتشار به صف اضافه شد 🎉`, "success", 3600);
+    NS.UI.toast(`${createdItems.length} نسخه کلکسیونی هم‌خانواده به صف انتشار اضافه شد 🎉`, "success", 3600);
   }
+
   saveFamilyAsTemplates() {
     const st = NS.Store.state;
-    const chosen = this.FAMILY_PRESETS.filter((p) => this.selectedIds.has(p.id));
+    const chosen = Array.from(this.selectedMap.values());
     if (!chosen.length) {
       NS.UI.toast("حداقل یک هویت انتخاب کن", "warn");
       return;
     }
     const baseName = (st.fileName || "کاراکتر").replace(/\.(tgs|json)$/i, "").slice(0, 18);
     const groupName = `🧬 کالکشن ${baseName}`;
+    const baseCfg = this.readStudioConfig();
     for (const preset of chosen) {
-      const { rules, derived } = this.buildStructuralRules(preset.base, preset.style, preset.name);
+      const cfg = { ...baseCfg, ...preset, autoAccent: !preset.accent };
+      const { rules, derived } = this.buildStructuralRules(cfg);
       NS.Concepts.saveConcept({
         id: U.uid("cpt_ip"),
         name: `${preset.name} (${baseName})`,
         group: groupName,
-        description: `هویت ساختاری هم‌خانواده — ${this.STYLES[preset.style]?.name || ""}`,
+        description: `هویت OKLCH — ${this.STYLES[cfg.style]?.name || ""}`,
         mode: "exact",
         defaultTolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
         mappings: rules,
-        palette: [derived.surface, derived.outline, derived.shadow, derived.highlight],
+        palette: [derived.surface, derived.secondary, derived.outline, derived.shadow, derived.highlight],
         adjustments: NS.defaultAdjustments(),
       });
     }
     NS.UI.toast(`${chosen.length} قالب هم‌خانواده در دسته «${groupName}» ذخیره شد ✓`, "success", 3400);
+  }
+
+  copyDnaCode() {
+    const cfg = this._previewConfig || this.readStudioConfig();
+    const payload = {
+      v: 2,
+      n: cfg.name,
+      b: cfg.base,
+      a: cfg.autoAccent ? "" : cfg.accent,
+      s: cfg.style,
+      o: cfg.outline,
+      t: cfg.temp,
+      c: cfg.contrast,
+      p: cfg.preserveShading ? 1 : 0,
+      g: cfg.contrastGuard ? 1 : 0,
+    };
+    const code = "TGSIP2:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    navigator.clipboard?.writeText(code).catch(() => {});
+    NS.UI.toast("کد DNA هویت کپی شد — روی هر پک دیگری قابل استفاده است 📋", "success", 3000);
+  }
+
+  importDnaCode() {
+    const raw = (window.prompt("کد DNA هویت (TGSIP2:...) را وارد کن:") || "").trim();
+    if (!raw) return;
+    try {
+      const b64 = raw.replace(/^TGSIP2:/i, "");
+      const obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (!obj || !obj.b) throw new Error("کد نامعتبر است");
+      this.loadPresetIntoControls({
+        name: obj.n || "هویت DNA",
+        base: CM.normalizeHex(obj.b),
+        accent: obj.a ? CM.normalizeHex(obj.a) : "",
+        style: obj.s || "swiss_flat",
+        outline: obj.o || "auto_tinted",
+        temp: obj.t || "cool",
+      });
+      if ($("ipContrastBoost") && typeof obj.c === "number") $("ipContrastBoost").value = String(obj.c);
+      if ($("ipPreserveShading")) $("ipPreserveShading").checked = obj.p !== 0;
+      if ($("ipAutoContrastGuard")) $("ipAutoContrastGuard").checked = obj.g !== 0;
+      this.renderLiveHeroPreview();
+      NS.UI.toast(`هویت DNA «${obj.n || obj.b}» بارگذاری شد ✓`, "success", 2600);
+    } catch (_) {
+      NS.UI.toast("کد DNA معتبر نیست", "error", 2600);
+    }
+  }
+
+  async publishIdentityGlobally() {
+    const cfg = this._previewConfig || this.readStudioConfig();
+    this.applyIdentityToStudio(cfg);
+    if (NS.UI && typeof NS.UI.publishCurrentAsGlobalTemplate === "function") {
+      await NS.UI.publishCurrentAsGlobalTemplate();
+    }
   }
 }
 

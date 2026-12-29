@@ -4,6 +4,15 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.13.0] — 2026-12-29
+### Upgraded — IP Identity & Family Engine v2.0 (OKLCH Art-Direction Suite)
+- **Perceptually Uniform OKLCH Engine:** Replaced crude HSL offsets with full Björn Ottosson OKLCH forward/inverse color science, binary-search sRGB gamut clipping, warm/cool artistic shading temperature curves, and an automatic Telegram Day & Night WCAG contrast guard.
+- **7-Role AST Structural Classifier + Proportional Shading Preservation (ΔL/ΔC):** Expanded structural role detection to 7 roles (`surface`, `secondary`, `outline`, `shadow`, `highlight`, `accent`, `signature`) with an Anatomy Inspector tab and mathematical preservation of relative luminance/chroma shading across multi-tone shapes.
+- **Live Dual-Chat Preview + Real Character Thumbnails:** Added real-time side-by-side Telegram Day & Night sticker previews inside `#modalIpFamily` plus smooth rAF-batched Canvas thumbnails of the user's actual sticker on every variant card.
+- **60 Curated Art-Directed Identities + Infinite Procedural Matrix:** Added 6 curated collections (Collector, Cyber, Pastel, Luxury, Nature, Swiss) plus a procedural generator producing 12/24/36/60 OKLCH spectrum, brand-tonal, or duotone drops, alongside Image-to-IP K-Means++ palette extraction, Pack-Wide structural application, and shareable `TGSIP2:` DNA codes.
+
+---
+
 ## [4.12.0] — 2026-12-29
 ### Added
 - **User Profile Avatar in Header:** Replaced the black `.brand-dot` circle with a live circular user avatar (`#headerAvatarBtn`) displaying Telegram's `photo_url` or fetching `/api/me/avatar` directly from Bot API, complete with an online/admin crown indicator and interactive profile popover.
