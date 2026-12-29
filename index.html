@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.17.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.18.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، تشخیص آناتومی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -2559,6 +2559,53 @@ select option {
 }
 #globalDuckGrid.expanded {
   max-height: 480px;
+}
+
+
+/* === v4.18.0 UI/UX Polish: Neutral Liquid Glass, Zero Dock Overlap, Crisp Pack Grid === */
+.main-scroll {
+  padding-bottom: calc(146px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom, 0px)) !important;
+}
+.smart-detect-banner {
+  background: linear-gradient(145deg, rgba(184, 220, 70, 0.13) 0%, var(--glass-strong) 72%) !important;
+  border-color: rgba(184, 220, 70, 0.28) !important;
+}
+.featured-duck-box {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, var(--glass-soft) 100%) !important;
+  border-color: var(--glass-border) !important;
+  padding: 13px !important;
+  gap: 11px !important;
+}
+#globalDuckGrid.is-pack-grid {
+  max-height: none !important;
+  overflow-y: visible !important;
+  padding: 2px 0 !important;
+}
+.duck-quick-btn {
+  padding: 9px 6px !important;
+  gap: 6px !important;
+  min-width: 0;
+}
+.duck-quick-btn > span:last-child {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 440px) {
+  #globalDuckGrid.is-pack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+.header-avatar-fallback {
+  color: var(--ink) !important;
+  letter-spacing: 0;
+  font-weight: 900;
 }
 
 </style>
@@ -5946,7 +5993,8 @@ const nmStr = `${lottie.nm || ""} ${(scan.layerTree || []).map((l) => l.name || 
 const hasDuckName = nmStr.includes("duck") || nmStr.includes("utya") || nmStr.includes("beak");
 const whiteMatch = hasColorNear("#FFFFFF", 3.5);
 const blackMatch = hasColorNear("#000000", 3.5);
-if (utyaBodyHits >= 2 && (utyaBeakHits >= 1 || hasDuckName)) {
+const activeSetNameEarly = String(NS.TMA?.activePackSession?.setName || NS.TMA?.activePackSession?.name || "").trim().toLowerCase();
+if ((!activeSetNameEarly || activeSetNameEarly === "utyaduck") && utyaBodyHits >= 2 && (utyaBeakHits >= 1 || hasDuckName)) {
 const protectedColors = [];
 for (const h of ["#FFFFFF", "#000000", "#FF5D1F", "#CF3502", "#FFB484", "#7D0909"]) {
 const m = hasColorNear(h, 4.0);
@@ -5956,7 +6004,7 @@ return {
 id: "utya_duck",
 icon: "🦆",
 title: "اردک زرد (Utya Duck) شناسایی شد!",
-subtitle: "۴ رنگ اختصاصی اردک برات آماده‌ست — چشم‌ها و نوکش هم قابل قفل شدنه",
+subtitle: "قالب‌های اختصاصی اردک آماده است — چشم‌ها و نوکش هم قابل قفل شدن است",
 group: "🦆 اردک (Utya Duck)",
 lockLabel: "🔒 قفل چشم و نوک",
 protectedColors,
@@ -8080,7 +8128,7 @@ return null;
 getActivePackContext() {
 const st = NS.Store.state;
 const prof = st.detectedPack;
-if (prof && (prof.id === "utya_duck" || prof.learnedProfile)) {
+if (prof && prof.id === "utya_duck") {
 return { key: "utyaduck", setName: "UtyaDuck", title: "اردک (Utya Duck)", icon: "🦆", isDuck: true, learned: true };
 }
 if (prof && prof.learnedProfile && prof.learnedProfile.setName) {
@@ -10941,9 +10989,11 @@ statusEl.textContent = globalsForPack.length
 if (duckGrid) {
 if (!globalsForPack.length) {
 duckGrid.style.display = "none";
+duckGrid.classList.remove("is-pack-grid");
 duckGrid.innerHTML = "";
 } else {
 duckGrid.style.display = "grid";
+duckGrid.classList.toggle("is-pack-grid", !isActiveDuck && globalsForPack.length <= 16);
 duckGrid.innerHTML = globalsForPack.map((c) => {
 const pc = c.previewColors || {};
 const body = pc.body || c.mappings?.[0]?.target || "#F5F7FA";
@@ -11064,8 +11114,11 @@ try {
 const mapRes = this.buildIsolatedColorMapPng(st.originalLottie, st.colorClusters, st.currentFrame || 0);
 if (!mapRes?.dataUrl) throw new Error("ساخت نقشه رنگی ایزوله ممکن نشد");
 const ctx = NS.Concepts.getActivePackContext ? NS.Concepts.getActivePackContext() : { setName: "", title: "", icon: "✨" };
-const defaultSet = ctx.setName || (st.fileName || "custom_pack").replace(/\.tgs$/i, "").replace(/[^A-Za-z0-9_]/g, "_");
-const setName = (ctx.setName || window.prompt("شناسه پک برای ذخیره در مغز ربات:", defaultSet) || "").trim();
+const sessionSet = String(NS.TMA?.activePackSession?.setName || "").trim();
+const safeCtxSet = ctx.key === "utyaduck" && st.detectedPack?.id !== "utya_duck" ? "" : (ctx.setName || "");
+const resolvedSet = sessionSet || safeCtxSet;
+const defaultSet = resolvedSet || (st.fileName || "custom_pack").replace(/\.tgs$/i, "").replace(/[^A-Za-z0-9_]/g, "_");
+const setName = (resolvedSet || window.prompt("شناسه پک برای ذخیره در مغز ربات:", defaultSet) || "").trim();
 if (!setName) return;
 
 const partsPayload = mapRes.parts.map((cl) => {
@@ -11321,7 +11374,11 @@ const openBtn = $("btnSmartDetectOpen");
 if (iconEl) iconEl.textContent = prof.icon || "✨";
 if (titleEl) titleEl.textContent = prof.title || "پک شناسایی شد";
 if (subEl) subEl.textContent = prof.subtitle || "قالب‌های اختصاصی همین پک آماده است";
-if (openBtn) openBtn.textContent = ctx.title ? `قالب‌های ${ctx.title}` : "قالب‌های این پک";
+if (openBtn) {
+const onConcepts = $("subpane-concepts")?.classList.contains("active");
+openBtn.style.display = onConcepts ? "none" : "inline-flex";
+openBtn.textContent = ctx.title ? `قالب‌های ${ctx.title}` : "قالب‌های این پک";
+}
 banner.classList.add("visible");
 } else {
 banner.classList.remove("visible");
@@ -12720,7 +12777,10 @@ const isTarget = sp.id === `subpane-${tabName}`;
 if (isTarget) sp.style.setProperty("--enter-x", `${enterX}px`);
 sp.classList.toggle("active", isTarget);
 });
-if (tabName === "concepts" && (!this._conceptsRendered || this._conceptsDirty)) {
+const sdBtn = $("btnSmartDetectOpen");
+if (sdBtn) sdBtn.style.display = tabName === "concepts" ? "none" : "inline-flex";
+if (tabName === "concepts") {
+this.renderGlobalTemplatesBar(true);
 this.renderQuickConcepts();
 }
 if (NS.Haptics) NS.Haptics.select();
@@ -13101,9 +13161,9 @@ NS.Concepts.applyToStudio(cptId, $("selectApplyMode")?.value || "auto");
 }
 $("btnSmartLockToggle")?.addEventListener("click", () => this.toggleSmartLock());
 $("btnSmartDetectOpen")?.addEventListener("click", () => {
-const grp = NS.Store.state.detectedPack?.group;
-if (grp) NS.Store.state.conceptFilterGroup = grp;
+NS.Store.state.conceptFilterGroup = "ALL";
 this.selectStudioTab("concepts");
+this.renderGlobalTemplatesBar(true);
 this.renderQuickConcepts();
 });
 $("btnOpenAdvanced").addEventListener("click", () => {
@@ -15103,6 +15163,17 @@ class TelegramMiniAppBridge {
     }
     this._syncProfileAvatar();
   }
+  _getTelegramUser() {
+    if (this.tg?.initDataUnsafe?.user) return this.tg.initDataUnsafe.user;
+    try {
+      const raw = this.getInitData();
+      if (raw) {
+        const uStr = new URLSearchParams(raw).get("user");
+        if (uStr) return JSON.parse(uStr);
+      }
+    } catch (_) {}
+    return null;
+  }
   _setAvatarImageSrc(src) {
     const img1 = $("headerAvatarImg");
     const fb1 = $("headerAvatarFallback");
@@ -15110,12 +15181,18 @@ class TelegramMiniAppBridge {
     const fb2 = $("hppAvatarFallback");
     if (!img1 || !src) return;
     img1.onload = () => {
-      img1.style.display = "block";
-      if (fb1) fb1.style.display = "none";
-      if (img2) { img2.src = src; img2.style.display = "block"; }
-      if (fb2) fb2.style.display = "none";
+      if (img1.naturalWidth > 0) {
+        img1.style.display = "block";
+        if (fb1) fb1.style.display = "none";
+        if (img2) { img2.src = src; img2.style.display = "block"; }
+        if (fb2) fb2.style.display = "none";
+      }
     };
     img1.onerror = () => {
+      img1.style.display = "none";
+      if (fb1) fb1.style.display = "grid";
+      if (img2) img2.style.display = "none";
+      if (fb2) fb2.style.display = "grid";
       if (!this._avatarProxyTried) {
         this._avatarProxyTried = true;
         this._fetchBotAvatarProxy();
@@ -15139,7 +15216,7 @@ class TelegramMiniAppBridge {
     } catch (_) {}
   }
   _syncProfileAvatar() {
-    const user = this.tg?.initDataUnsafe?.user || null;
+    const user = this._getTelegramUser();
     const statusDot = $("headerAvatarStatus");
     const fb1 = $("headerAvatarFallback");
     const fb2 = $("hppAvatarFallback");

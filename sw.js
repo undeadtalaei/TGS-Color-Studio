@@ -1,5 +1,5 @@
-const CACHE_NAME = "tgs-color-studio-v4.17.0";
-const RUNTIME_CACHE = "tgs-runtime-v4.17.0";
+const CACHE_NAME = "tgs-color-studio-v4.18.0";
+const RUNTIME_CACHE = "tgs-runtime-v4.18.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",

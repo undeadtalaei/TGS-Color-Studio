@@ -1,91 +1,97 @@
 {
   "version": 1,
-  "updatedAt": 1798524414564,
+  "updatedAt": 1798525469978,
   "profiles": [
     {
       "id": "pack_utyaduck",
       "setName": "UtyaDuck",
-      "title": "آلبالوی خندان",
-      "icon": "🍒",
-      "sampleCount": 1,
+      "title": "Utya Duck (اردک زرد تلگرام)",
+      "icon": "🦆",
+      "sampleCount": 40,
       "preserveProps": true,
+      "accentLabel": "نوک",
       "fingerprint": [
-        "#4D0F0A",
-        "#F4226E",
-        "#FF5794",
-        "#00726F"
+        "#FFD527",
+        "#FA9016",
+        "#FCEE21",
+        "#FF5D1F"
       ],
       "parts": [
         {
-          "hex": "#4D0F0A",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 7,
-          "strokeCount": 8,
-          "label": "خطوط دور و اجزای چهره"
-        },
-        {
-          "hex": "#1DD6D6",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 5,
-          "strokeCount": 4,
-          "label": "قطرات اشک خنده"
-        },
-        {
-          "hex": "#F4226E",
+          "hex": "#FFD527",
           "role": "body",
           "coverage": 1,
-          "fillCount": 5,
+          "fillCount": 12,
           "strokeCount": 0,
-          "label": "رنگ اصلی بدنه میوه"
+          "label": "بدنه اصلی"
         },
         {
-          "hex": "#BFC9D8",
-          "role": "shadow",
-          "coverage": 1,
-          "fillCount": 1,
-          "strokeCount": 3,
-          "label": "سایه زیر کاراکتر"
-        },
-        {
-          "hex": "#C31D51",
-          "role": "shadow",
+          "hex": "#FA9016",
+          "role": "stroke",
           "coverage": 1,
           "fillCount": 2,
+          "strokeCount": 10,
+          "label": "دورخط بدنه"
+        },
+        {
+          "hex": "#FCEE21",
+          "role": "highlight",
+          "coverage": 0.9,
+          "fillCount": 4,
           "strokeCount": 0,
-          "label": "سایه و تیرگی بدنه"
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#FF5D1F",
+          "role": "accent",
+          "coverage": 0.95,
+          "fillCount": 5,
+          "strokeCount": 0,
+          "label": "نوک"
+        },
+        {
+          "hex": "#CF3502",
+          "role": "protected",
+          "coverage": 0.9,
+          "fillCount": 1,
+          "strokeCount": 4,
+          "label": "دورخط نوک"
+        },
+        {
+          "hex": "#FFB484",
+          "role": "protected",
+          "coverage": 0.85,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "هایلایت نوک"
+        },
+        {
+          "hex": "#7D0909",
+          "role": "protected",
+          "coverage": 0.85,
+          "fillCount": 2,
+          "strokeCount": 1,
+          "label": "داخل دهان"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 4,
+          "label": "چشم و ابرو"
         },
         {
           "hex": "#FFFFFF",
           "role": "protected",
-          "coverage": 1,
-          "fillCount": 1,
-          "strokeCount": 2,
-          "label": "دندان‌ها و برق چشم"
-        },
-        {
-          "hex": "#FF5794",
-          "role": "highlight",
-          "coverage": 1,
-          "fillCount": 2,
+          "coverage": 0.9,
+          "fillCount": 3,
           "strokeCount": 0,
-          "label": "روشنایی و هایلایت بدنه"
-        },
-        {
-          "hex": "#00726F",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 1,
-          "strokeCount": 1,
-          "label": "ساقه میوه"
+          "label": "سفیدی چشم"
         }
       ],
-      "learnedBy": "@UndeadTalaei",
-      "updatedAt": 1798524414564,
-      "accentLabel": "ساقه میوه",
-      "visionAnalyzed": true,
-      "visionSummary": "بدنه آلبالویی با ساقه سبزآبی و خطوط دور تیره مشخص شده و اشک‌های خنده و دندان‌ها دست‌نخورده باقی می‌مانند."
+      "learnedBy": "system",
+      "updatedAt": 1798525469978
     },
     {
       "id": "pack_hotcherry",

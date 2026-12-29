@@ -4,6 +4,15 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.18.0] — 2026-12-29
+### Fixed — Full End-to-End Bug Audit & Mobile UI Polish
+- **Fixed Critical Duck Hijack in `getActivePackContext()`:** Removed an erroneous `|| prof.learnedProfile` condition that caused every AI-learned pack (like `HotCherry`) to resolve as `UtyaDuck` and display 71 Duck templates instead of its own 12 specialized templates.
+- **Repaired `assets/pack-profiles.json` & `assets/global-templates.json`:** Restored `UtyaDuck` profile anatomy, purged 12 corrupted cherry templates accidentally stored under `UtyaDuck`, and upgraded all 12 `HotCherry` templates to full 3-tone stem shading (fill, highlight, outline).
+- **Fixed Bottom Floating-Dock Overlap & Mobile Grid Layout:** Increased `.main-scroll` clearance to `146px + safe-area`, removed nested scroll clipping on 12-template packs (`is-pack-grid`), switched narrow mobile screens to crisp 3-column pack cards with clean ellipsis, and replaced hardcoded yellow Duck banner tints with neutral Liquid Glass.
+- **Fixed Blank Header Avatar Circle:** Added URL `initData` fallback parsing (`_getTelegramUser()`) and ensured `headerAvatarFallback` always stays visible until an image actually loads (`naturalWidth > 0`).
+
+---
+
 ## [4.17.0] — 2026-12-29
 ### Changed & Fixed — Minimalist Studio UI Overhaul & Zero Duck Default Bias
 - **Removed Harmony & Random Clutter:** Removed the Harmony color generator (`btnSmartHarmony`), random harmony button (`btnQuickRandomHarmony`), shape preview switcher (`previewShapeSeg`), redundant 3-card recommendations (`smartRecsBox`), duplicate lock button, and bloated Diff banner card from the Studio workspace.
