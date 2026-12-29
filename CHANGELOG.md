@@ -4,6 +4,13 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.13.2] — 2026-12-29
+### Added
+- **50 New Curated Global Duck Templates (55 Total Global Ducks):** Added 50 distinct, contrast-verified Utya Duck colorways across 7 art-directed families (Oceanic Blues, Nature Greens, Galaxy Purples, Sakura & Corals, Warm Golds & Earth, Minimal Metallics, and 7 Dual-Tone Collector Editions like Cyberpunk, Vaporwave, Volcanic Lava, Aurora, and Matrix).
+- **Compact Scrollable Duck Showcase (`#globalDuckGrid`):** Added smooth scrollable container + `▾ همه / ▴ جمع` toggle so 55+ global Duck templates stay sleek and fast without cluttering the Concepts tab.
+
+---
+
 ## [4.13.1] — 2026-12-29
 ### Fixed
 - **Critical Fix — Global Templates Black-Silhouette Bug:** Global templates saved with legacy `{ sat, light }` keys instead of `{ saturation, lightness }` caused `undefined !== 0` in `ColorMath.applyAdjustments()`, producing `NaN` HSL values and turning every color on the sticker black (`#000000`). Normalized `applyAdjustments()`, `mergeGlobalTemplates()`, `applyToStudio()`, and all entries in `assets/global-templates.json` to full safe numeric defaults.

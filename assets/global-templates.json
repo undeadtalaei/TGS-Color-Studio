@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798510879018,
+  "updatedAt": 1798511139366,
   "templates": [
     {
       "id": "cpt_global_duck_my7spleb_cbk79l",
@@ -386,6 +386,3834 @@
       "isGlobal": true,
       "createdAt": 1798510295209,
       "updatedAt": 1798510879018,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_01_sky_blue",
+      "name": "اردک آبی آسمانی",
+      "shortLabel": "آسمانی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "آبی آسمانی شفاف با دورخط اقیانوسی و نوک کلاسیک",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#60C5FF",
+        "stroke": "#0E6BA8",
+        "highlight": "#D6F2FF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_1_body",
+          "source": "#FFD527",
+          "target": "#60C5FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← آسمانی"
+        },
+        {
+          "id": "m50_1_stroke",
+          "source": "#FA9016",
+          "target": "#0E6BA8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #0E6BA8"
+        },
+        {
+          "id": "m50_1_hi",
+          "source": "#FCEE21",
+          "target": "#D6F2FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #D6F2FF"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139267,
+      "updatedAt": 1798511139267,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_02_cobalt_electric",
+      "name": "اردک آبی کبالت",
+      "shortLabel": "کبالت",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "کبالت الکتریک پرانرژی با دورخط سرمه‌ای عمیق",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_2_body",
+          "source": "#FFD527",
+          "target": "#2F6BFF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کبالت"
+        },
+        {
+          "id": "m50_2_stroke",
+          "source": "#FA9016",
+          "target": "#0E2A8A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #0E2A8A"
+        },
+        {
+          "id": "m50_2_hi",
+          "source": "#FCEE21",
+          "target": "#93B8FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #93B8FF"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139268,
+      "updatedAt": 1798511139268,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_03_klein_blue",
+      "name": "اردک آبی کلاین",
+      "shortLabel": "کلاین",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "آبی کلاین هنری با دورخط روشن کات‌اوت و نوک طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#1841C8",
+        "stroke": "#93C5FD",
+        "highlight": "#60A5FA",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#422006"
+      },
+      "mappings": [
+        {
+          "id": "m50_3_body",
+          "source": "#FFD527",
+          "target": "#1841C8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کلاین"
+        },
+        {
+          "id": "m50_3_stroke",
+          "source": "#FA9016",
+          "target": "#93C5FD",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #93C5FD"
+        },
+        {
+          "id": "m50_3_hi",
+          "source": "#FCEE21",
+          "target": "#60A5FA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #60A5FA"
+        },
+        {
+          "id": "m50_3_beak",
+          "source": "#FF5D1F",
+          "target": "#FACC15",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #FACC15"
+        },
+        {
+          "id": "m50_3_bstr",
+          "source": "#CF3502",
+          "target": "#A16207",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #A16207"
+        },
+        {
+          "id": "m50_3_bhi",
+          "source": "#FFB484",
+          "target": "#FEF08A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF08A"
+        },
+        {
+          "id": "m50_3_mouth",
+          "source": "#7D0909",
+          "target": "#422006",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #422006"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139269,
+      "updatedAt": 1798511139269,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_04_arctic_ice",
+      "name": "اردک یخی قطبی",
+      "shortLabel": "یخی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "یخ شفاف قطبی با دورخط فیروزه‌ای-آبی و نوک یخی سرد",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#38BDF8",
+        "beakStroke": "#0369A1",
+        "beakHighlight": "#E0F2FE",
+        "mouth": "#082F49"
+      },
+      "mappings": [
+        {
+          "id": "m50_4_body",
+          "source": "#FFD527",
+          "target": "#BAE6FD",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← یخی"
+        },
+        {
+          "id": "m50_4_stroke",
+          "source": "#FA9016",
+          "target": "#0284C7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #0284C7"
+        },
+        {
+          "id": "m50_4_hi",
+          "source": "#FCEE21",
+          "target": "#F0F9FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #F0F9FF"
+        },
+        {
+          "id": "m50_4_beak",
+          "source": "#FF5D1F",
+          "target": "#38BDF8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #38BDF8"
+        },
+        {
+          "id": "m50_4_bstr",
+          "source": "#CF3502",
+          "target": "#0369A1",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #0369A1"
+        },
+        {
+          "id": "m50_4_bhi",
+          "source": "#FFB484",
+          "target": "#E0F2FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #E0F2FE"
+        },
+        {
+          "id": "m50_4_mouth",
+          "source": "#7D0909",
+          "target": "#082F49",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #082F49"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139270,
+      "updatedAt": 1798511139270,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_05_deep_teal",
+      "name": "اردک فیروزه‌ای عمیق",
+      "shortLabel": "فیروزه‌ای",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "فیروزه‌ای استوایی با دورخط سبزآبی تیره",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#14B8A6",
+        "stroke": "#0F5E59",
+        "highlight": "#99F6E4",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_5_body",
+          "source": "#FFD527",
+          "target": "#14B8A6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← فیروزه‌ای"
+        },
+        {
+          "id": "m50_5_stroke",
+          "source": "#FA9016",
+          "target": "#0F5E59",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #0F5E59"
+        },
+        {
+          "id": "m50_5_hi",
+          "source": "#FCEE21",
+          "target": "#99F6E4",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #99F6E4"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139271,
+      "updatedAt": 1798511139271,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_06_midnight_navy",
+      "name": "اردک سرمه‌ای شب",
+      "shortLabel": "سرمه‌ای",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سرمه‌ای عمیق با دورخط آبی آسمانی روشن و نوک طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#13203D",
+        "stroke": "#60A5FA",
+        "highlight": "#3B5998",
+        "beak": "#F59E0B",
+        "beakStroke": "#92400E",
+        "beakHighlight": "#FDE68A",
+        "mouth": "#451A03"
+      },
+      "mappings": [
+        {
+          "id": "m50_6_body",
+          "source": "#FFD527",
+          "target": "#13203D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← سرمه‌ای"
+        },
+        {
+          "id": "m50_6_stroke",
+          "source": "#FA9016",
+          "target": "#60A5FA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #60A5FA"
+        },
+        {
+          "id": "m50_6_hi",
+          "source": "#FCEE21",
+          "target": "#3B5998",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #3B5998"
+        },
+        {
+          "id": "m50_6_beak",
+          "source": "#FF5D1F",
+          "target": "#F59E0B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #F59E0B"
+        },
+        {
+          "id": "m50_6_bstr",
+          "source": "#CF3502",
+          "target": "#92400E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #92400E"
+        },
+        {
+          "id": "m50_6_bhi",
+          "source": "#FFB484",
+          "target": "#FDE68A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FDE68A"
+        },
+        {
+          "id": "m50_6_mouth",
+          "source": "#7D0909",
+          "target": "#451A03",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #451A03"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139272,
+      "updatedAt": 1798511139272,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_07_steel_blue",
+      "name": "اردک آبی فولادی",
+      "shortLabel": "فولادی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "آبی دودی-فولادی مدرن با کنتراست خوانا",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#6482A8",
+        "stroke": "#243752",
+        "highlight": "#BDD2EB",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_7_body",
+          "source": "#FFD527",
+          "target": "#6482A8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← فولادی"
+        },
+        {
+          "id": "m50_7_stroke",
+          "source": "#FA9016",
+          "target": "#243752",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #243752"
+        },
+        {
+          "id": "m50_7_hi",
+          "source": "#FCEE21",
+          "target": "#BDD2EB",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #BDD2EB"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139273,
+      "updatedAt": 1798511139273,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_08_sapphire_royal",
+      "name": "اردک یاقوت کبود",
+      "shortLabel": "یاقوت کبود",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "یاقوت کبود لوکس با دورخط نقره‌ای و نوک شامپاینی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#1E3A8A",
+        "stroke": "#94A3B8",
+        "highlight": "#60A5FA",
+        "beak": "#E6C78B",
+        "beakStroke": "#856224",
+        "beakHighlight": "#FEF3C7",
+        "mouth": "#3B2608"
+      },
+      "mappings": [
+        {
+          "id": "m50_8_body",
+          "source": "#FFD527",
+          "target": "#1E3A8A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← یاقوت کبود"
+        },
+        {
+          "id": "m50_8_stroke",
+          "source": "#FA9016",
+          "target": "#94A3B8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #94A3B8"
+        },
+        {
+          "id": "m50_8_hi",
+          "source": "#FCEE21",
+          "target": "#60A5FA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #60A5FA"
+        },
+        {
+          "id": "m50_8_beak",
+          "source": "#FF5D1F",
+          "target": "#E6C78B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #E6C78B"
+        },
+        {
+          "id": "m50_8_bstr",
+          "source": "#CF3502",
+          "target": "#856224",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #856224"
+        },
+        {
+          "id": "m50_8_bhi",
+          "source": "#FFB484",
+          "target": "#FEF3C7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF3C7"
+        },
+        {
+          "id": "m50_8_mouth",
+          "source": "#7D0909",
+          "target": "#3B2608",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #3B2608"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139274,
+      "updatedAt": 1798511139274,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_09_emerald_gem",
+      "name": "اردک زمردی",
+      "shortLabel": "زمردی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "زمرد سبز درخشان با دورخط جنگلی عمیق",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#10B981",
+        "stroke": "#065F46",
+        "highlight": "#86EFAC",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_9_body",
+          "source": "#FFD527",
+          "target": "#10B981",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← زمردی"
+        },
+        {
+          "id": "m50_9_stroke",
+          "source": "#FA9016",
+          "target": "#065F46",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #065F46"
+        },
+        {
+          "id": "m50_9_hi",
+          "source": "#FCEE21",
+          "target": "#86EFAC",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #86EFAC"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139275,
+      "updatedAt": 1798511139275,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_10_matcha_cream",
+      "name": "اردک ماچا",
+      "shortLabel": "ماچا",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سبز ماچا خامه‌ای با دورخط چای سبز تیره",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#A3C97A",
+        "stroke": "#3F6226",
+        "highlight": "#E0F2C2",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_10_body",
+          "source": "#FFD527",
+          "target": "#A3C97A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← ماچا"
+        },
+        {
+          "id": "m50_10_stroke",
+          "source": "#FA9016",
+          "target": "#3F6226",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #3F6226"
+        },
+        {
+          "id": "m50_10_hi",
+          "source": "#FCEE21",
+          "target": "#E0F2C2",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #E0F2C2"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139276,
+      "updatedAt": 1798511139276,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_11_mint_sorbet",
+      "name": "اردک نعنایی",
+      "shortLabel": "نعنایی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نعنا بستنی خنک با دورخط زمردی و نوک مرجانی نرم",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#6EE7B7",
+        "stroke": "#047857",
+        "highlight": "#DCFCE7",
+        "beak": "#FB7185",
+        "beakStroke": "#BE123C",
+        "beakHighlight": "#FFE4E6",
+        "mouth": "#4C0519"
+      },
+      "mappings": [
+        {
+          "id": "m50_11_body",
+          "source": "#FFD527",
+          "target": "#6EE7B7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← نعنایی"
+        },
+        {
+          "id": "m50_11_stroke",
+          "source": "#FA9016",
+          "target": "#047857",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #047857"
+        },
+        {
+          "id": "m50_11_hi",
+          "source": "#FCEE21",
+          "target": "#DCFCE7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #DCFCE7"
+        },
+        {
+          "id": "m50_11_beak",
+          "source": "#FF5D1F",
+          "target": "#FB7185",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #FB7185"
+        },
+        {
+          "id": "m50_11_bstr",
+          "source": "#CF3502",
+          "target": "#BE123C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #BE123C"
+        },
+        {
+          "id": "m50_11_bhi",
+          "source": "#FFB484",
+          "target": "#FFE4E6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FFE4E6"
+        },
+        {
+          "id": "m50_11_mouth",
+          "source": "#7D0909",
+          "target": "#4C0519",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #4C0519"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139277,
+      "updatedAt": 1798511139277,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_12_olive_moss",
+      "name": "اردک زیتونی",
+      "shortLabel": "زیتونی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "زیتونی مدیترانه‌ای با دورخط خزه‌ای تیره",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#849B44",
+        "stroke": "#3B4A14",
+        "highlight": "#C7D88A",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_12_body",
+          "source": "#FFD527",
+          "target": "#849B44",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← زیتونی"
+        },
+        {
+          "id": "m50_12_stroke",
+          "source": "#FA9016",
+          "target": "#3B4A14",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #3B4A14"
+        },
+        {
+          "id": "m50_12_hi",
+          "source": "#FCEE21",
+          "target": "#C7D88A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #C7D88A"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139278,
+      "updatedAt": 1798511139278,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_13_jade_imperial",
+      "name": "اردک یشمی",
+      "shortLabel": "یشمی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سنگ یشم سلطنتی با دورخط عمیق و نوک طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#2EA882",
+        "stroke": "#11503C",
+        "highlight": "#9CE5CB",
+        "beak": "#F5B82E",
+        "beakStroke": "#9A6700",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#422006"
+      },
+      "mappings": [
+        {
+          "id": "m50_13_body",
+          "source": "#FFD527",
+          "target": "#2EA882",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← یشمی"
+        },
+        {
+          "id": "m50_13_stroke",
+          "source": "#FA9016",
+          "target": "#11503C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #11503C"
+        },
+        {
+          "id": "m50_13_hi",
+          "source": "#FCEE21",
+          "target": "#9CE5CB",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #9CE5CB"
+        },
+        {
+          "id": "m50_13_beak",
+          "source": "#FF5D1F",
+          "target": "#F5B82E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #F5B82E"
+        },
+        {
+          "id": "m50_13_bstr",
+          "source": "#CF3502",
+          "target": "#9A6700",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #9A6700"
+        },
+        {
+          "id": "m50_13_bhi",
+          "source": "#FFB484",
+          "target": "#FEF08A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF08A"
+        },
+        {
+          "id": "m50_13_mouth",
+          "source": "#7D0909",
+          "target": "#422006",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #422006"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139279,
+      "updatedAt": 1798511139279,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_14_forest_pine",
+      "name": "اردک سبز جنگلی",
+      "shortLabel": "جنگلی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "کاج جنگلی تیره با دورخط سبز روشن و نوک کهربایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#14532D",
+        "stroke": "#4ADE80",
+        "highlight": "#228B4E",
+        "beak": "#F59E0B",
+        "beakStroke": "#92400E",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#451A03"
+      },
+      "mappings": [
+        {
+          "id": "m50_14_body",
+          "source": "#FFD527",
+          "target": "#14532D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← جنگلی"
+        },
+        {
+          "id": "m50_14_stroke",
+          "source": "#FA9016",
+          "target": "#4ADE80",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #4ADE80"
+        },
+        {
+          "id": "m50_14_hi",
+          "source": "#FCEE21",
+          "target": "#228B4E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #228B4E"
+        },
+        {
+          "id": "m50_14_beak",
+          "source": "#FF5D1F",
+          "target": "#F59E0B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #F59E0B"
+        },
+        {
+          "id": "m50_14_bstr",
+          "source": "#CF3502",
+          "target": "#92400E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #92400E"
+        },
+        {
+          "id": "m50_14_bhi",
+          "source": "#FFB484",
+          "target": "#FEF08A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF08A"
+        },
+        {
+          "id": "m50_14_mouth",
+          "source": "#7D0909",
+          "target": "#451A03",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #451A03"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139280,
+      "updatedAt": 1798511139280,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_15_sage_minimal",
+      "name": "اردک مریم‌گلی",
+      "shortLabel": "مریم‌گلی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "مریم‌گلی مینیمال و آرام با دورخط اسلیت سبز",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#8FB299",
+        "stroke": "#375540",
+        "highlight": "#D1E5D6",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_15_body",
+          "source": "#FFD527",
+          "target": "#8FB299",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← مریم‌گلی"
+        },
+        {
+          "id": "m50_15_stroke",
+          "source": "#FA9016",
+          "target": "#375540",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #375540"
+        },
+        {
+          "id": "m50_15_hi",
+          "source": "#FCEE21",
+          "target": "#D1E5D6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #D1E5D6"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139281,
+      "updatedAt": 1798511139281,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_16_cloud_lavender",
+      "name": "اردک یاسی ابری",
+      "shortLabel": "یاسی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "یاسی پاستلی لطیف با دورخط بنفش عمیق",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#C4B5FD",
+        "stroke": "#5B21B6",
+        "highlight": "#EDE9FE",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_16_body",
+          "source": "#FFD527",
+          "target": "#C4B5FD",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← یاسی"
+        },
+        {
+          "id": "m50_16_stroke",
+          "source": "#FA9016",
+          "target": "#5B21B6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #5B21B6"
+        },
+        {
+          "id": "m50_16_hi",
+          "source": "#FCEE21",
+          "target": "#EDE9FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #EDE9FE"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139282,
+      "updatedAt": 1798511139282,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_17_royal_violet",
+      "name": "اردک بنفش رویال",
+      "shortLabel": "بنفش",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "بنفش سلطنتی غنی با دورخط نیلی تیره",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#8B5CF6",
+        "stroke": "#3B0764",
+        "highlight": "#D8B4FE",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_17_body",
+          "source": "#FFD527",
+          "target": "#8B5CF6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← بنفش"
+        },
+        {
+          "id": "m50_17_stroke",
+          "source": "#FA9016",
+          "target": "#3B0764",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #3B0764"
+        },
+        {
+          "id": "m50_17_hi",
+          "source": "#FCEE21",
+          "target": "#D8B4FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #D8B4FE"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139283,
+      "updatedAt": 1798511139283,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_18_ultraviolet_cyber",
+      "name": "اردک فرابنفش",
+      "shortLabel": "فرابنفش",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "بنفش UV نئونی با دورخط روشن و نوک فیروزه‌ای نئون",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#DDD6FE",
+        "highlight": "#A78BFA",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CCFBF1",
+        "mouth": "#083344"
+      },
+      "mappings": [
+        {
+          "id": "m50_18_body",
+          "source": "#FFD527",
+          "target": "#6D28D9",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← فرابنفش"
+        },
+        {
+          "id": "m50_18_stroke",
+          "source": "#FA9016",
+          "target": "#DDD6FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #DDD6FE"
+        },
+        {
+          "id": "m50_18_hi",
+          "source": "#FCEE21",
+          "target": "#A78BFA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #A78BFA"
+        },
+        {
+          "id": "m50_18_beak",
+          "source": "#FF5D1F",
+          "target": "#00E5FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #00E5FF"
+        },
+        {
+          "id": "m50_18_bstr",
+          "source": "#CF3502",
+          "target": "#0284C7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #0284C7"
+        },
+        {
+          "id": "m50_18_bhi",
+          "source": "#FFB484",
+          "target": "#CCFBF1",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #CCFBF1"
+        },
+        {
+          "id": "m50_18_mouth",
+          "source": "#7D0909",
+          "target": "#083344",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #083344"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139284,
+      "updatedAt": 1798511139284,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_19_velvet_plum",
+      "name": "اردک آلویی مخملی",
+      "shortLabel": "آلویی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "آلویی تیره و مخملی با دورخط رز روشن و نوک صورتی طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#581C5C",
+        "stroke": "#F0ABFC",
+        "highlight": "#9333EA",
+        "beak": "#F472B6",
+        "beakStroke": "#9D174D",
+        "beakHighlight": "#FCE7F3",
+        "mouth": "#500724"
+      },
+      "mappings": [
+        {
+          "id": "m50_19_body",
+          "source": "#FFD527",
+          "target": "#581C5C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← آلویی"
+        },
+        {
+          "id": "m50_19_stroke",
+          "source": "#FA9016",
+          "target": "#F0ABFC",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #F0ABFC"
+        },
+        {
+          "id": "m50_19_hi",
+          "source": "#FCEE21",
+          "target": "#9333EA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #9333EA"
+        },
+        {
+          "id": "m50_19_beak",
+          "source": "#FF5D1F",
+          "target": "#F472B6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #F472B6"
+        },
+        {
+          "id": "m50_19_bstr",
+          "source": "#CF3502",
+          "target": "#9D174D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #9D174D"
+        },
+        {
+          "id": "m50_19_bhi",
+          "source": "#FFB484",
+          "target": "#FCE7F3",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FCE7F3"
+        },
+        {
+          "id": "m50_19_mouth",
+          "source": "#7D0909",
+          "target": "#500724",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #500724"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139285,
+      "updatedAt": 1798511139285,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_20_orchid_bloom",
+      "name": "اردک ارکیده",
+      "shortLabel": "ارکیده",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "ارکیده درخشان با دورخط ارغوانی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#D946EF",
+        "stroke": "#701A75",
+        "highlight": "#F5D0FE",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_20_body",
+          "source": "#FFD527",
+          "target": "#D946EF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← ارکیده"
+        },
+        {
+          "id": "m50_20_stroke",
+          "source": "#FA9016",
+          "target": "#701A75",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #701A75"
+        },
+        {
+          "id": "m50_20_hi",
+          "source": "#FCEE21",
+          "target": "#F5D0FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #F5D0FE"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139286,
+      "updatedAt": 1798511139286,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_21_taro_milk",
+      "name": "اردک تارو شیر",
+      "shortLabel": "تارو",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "تارو شیری محبوب با دورخط بنفش خاکستری",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#C9B1E8",
+        "stroke": "#5E4585",
+        "highlight": "#EFE5FA",
+        "beak": "#FDA4AF",
+        "beakStroke": "#BE123C",
+        "beakHighlight": "#FFE4E6",
+        "mouth": "#4C0519"
+      },
+      "mappings": [
+        {
+          "id": "m50_21_body",
+          "source": "#FFD527",
+          "target": "#C9B1E8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← تارو"
+        },
+        {
+          "id": "m50_21_stroke",
+          "source": "#FA9016",
+          "target": "#5E4585",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #5E4585"
+        },
+        {
+          "id": "m50_21_hi",
+          "source": "#FCEE21",
+          "target": "#EFE5FA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #EFE5FA"
+        },
+        {
+          "id": "m50_21_beak",
+          "source": "#FF5D1F",
+          "target": "#FDA4AF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #FDA4AF"
+        },
+        {
+          "id": "m50_21_bstr",
+          "source": "#CF3502",
+          "target": "#BE123C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #BE123C"
+        },
+        {
+          "id": "m50_21_bhi",
+          "source": "#FFB484",
+          "target": "#FFE4E6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FFE4E6"
+        },
+        {
+          "id": "m50_21_mouth",
+          "source": "#7D0909",
+          "target": "#4C0519",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #4C0519"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139287,
+      "updatedAt": 1798511139287,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_22_galaxy_indigo",
+      "name": "اردک کهکشانی",
+      "shortLabel": "کهکشانی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نیلی فضایی عمیق با دورخط ستاره‌ای سیان و نوک هولوگرام",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#1E1B4B",
+        "stroke": "#38BDF8",
+        "highlight": "#6366F1",
+        "beak": "#E879F9",
+        "beakStroke": "#86198F",
+        "beakHighlight": "#FAE8FF",
+        "mouth": "#3B0764"
+      },
+      "mappings": [
+        {
+          "id": "m50_22_body",
+          "source": "#FFD527",
+          "target": "#1E1B4B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کهکشانی"
+        },
+        {
+          "id": "m50_22_stroke",
+          "source": "#FA9016",
+          "target": "#38BDF8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #38BDF8"
+        },
+        {
+          "id": "m50_22_hi",
+          "source": "#FCEE21",
+          "target": "#6366F1",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #6366F1"
+        },
+        {
+          "id": "m50_22_beak",
+          "source": "#FF5D1F",
+          "target": "#E879F9",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #E879F9"
+        },
+        {
+          "id": "m50_22_bstr",
+          "source": "#CF3502",
+          "target": "#86198F",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #86198F"
+        },
+        {
+          "id": "m50_22_bhi",
+          "source": "#FFB484",
+          "target": "#FAE8FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FAE8FF"
+        },
+        {
+          "id": "m50_22_mouth",
+          "source": "#7D0909",
+          "target": "#3B0764",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #3B0764"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139288,
+      "updatedAt": 1798511139288,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_23_sakura_blossom",
+      "name": "اردک ساکورا",
+      "shortLabel": "ساکورا",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "شکوفه گیلاس ژاپنی با دورخط رز عمیق",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FBCFE8",
+        "stroke": "#BE185D",
+        "highlight": "#FFF1F8",
+        "beak": "#FB7185",
+        "beakStroke": "#9F1239",
+        "beakHighlight": "#FFE4E6",
+        "mouth": "#4C0519"
+      },
+      "mappings": [
+        {
+          "id": "m50_23_body",
+          "source": "#FFD527",
+          "target": "#FBCFE8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← ساکورا"
+        },
+        {
+          "id": "m50_23_stroke",
+          "source": "#FA9016",
+          "target": "#BE185D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #BE185D"
+        },
+        {
+          "id": "m50_23_hi",
+          "source": "#FCEE21",
+          "target": "#FFF1F8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFF1F8"
+        },
+        {
+          "id": "m50_23_beak",
+          "source": "#FF5D1F",
+          "target": "#FB7185",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #FB7185"
+        },
+        {
+          "id": "m50_23_bstr",
+          "source": "#CF3502",
+          "target": "#9F1239",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #9F1239"
+        },
+        {
+          "id": "m50_23_bhi",
+          "source": "#FFB484",
+          "target": "#FFE4E6",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FFE4E6"
+        },
+        {
+          "id": "m50_23_mouth",
+          "source": "#7D0909",
+          "target": "#4C0519",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #4C0519"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139289,
+      "updatedAt": 1798511139289,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_24_coral_reef",
+      "name": "اردک مرجانی",
+      "shortLabel": "مرجانی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "مرجان گرم دریایی با دورخط آلبالویی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FF6F61",
+        "stroke": "#9B1C1C",
+        "highlight": "#FFC1B8",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_24_body",
+          "source": "#FFD527",
+          "target": "#FF6F61",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← مرجانی"
+        },
+        {
+          "id": "m50_24_stroke",
+          "source": "#FA9016",
+          "target": "#9B1C1C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #9B1C1C"
+        },
+        {
+          "id": "m50_24_hi",
+          "source": "#FCEE21",
+          "target": "#FFC1B8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFC1B8"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139290,
+      "updatedAt": 1798511139290,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_25_velvet_burgundy",
+      "name": "اردک زرشکی مخملی",
+      "shortLabel": "زرشکی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "زرشکی لوکس با دورخط شامپاینی روشن و نوک طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#7F1D3A",
+        "stroke": "#FDE68A",
+        "highlight": "#BE123C",
+        "beak": "#F5B82E",
+        "beakStroke": "#92400E",
+        "beakHighlight": "#FEF3C7",
+        "mouth": "#451A03"
+      },
+      "mappings": [
+        {
+          "id": "m50_25_body",
+          "source": "#FFD527",
+          "target": "#7F1D3A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← زرشکی"
+        },
+        {
+          "id": "m50_25_stroke",
+          "source": "#FA9016",
+          "target": "#FDE68A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #FDE68A"
+        },
+        {
+          "id": "m50_25_hi",
+          "source": "#FCEE21",
+          "target": "#BE123C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #BE123C"
+        },
+        {
+          "id": "m50_25_beak",
+          "source": "#FF5D1F",
+          "target": "#F5B82E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #F5B82E"
+        },
+        {
+          "id": "m50_25_bstr",
+          "source": "#CF3502",
+          "target": "#92400E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #92400E"
+        },
+        {
+          "id": "m50_25_bhi",
+          "source": "#FFB484",
+          "target": "#FEF3C7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF3C7"
+        },
+        {
+          "id": "m50_25_mouth",
+          "source": "#7D0909",
+          "target": "#451A03",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #451A03"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139291,
+      "updatedAt": 1798511139291,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_26_hyper_magenta",
+      "name": "اردک سرخابی سایبری",
+      "shortLabel": "سرخابی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سرخابی پرانرژی با دورخط ارغوانی تیره و نوک سیان",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FF1E8E",
+        "stroke": "#6B073A",
+        "highlight": "#FF9AD0",
+        "beak": "#22D3EE",
+        "beakStroke": "#0E7490",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#083344"
+      },
+      "mappings": [
+        {
+          "id": "m50_26_body",
+          "source": "#FFD527",
+          "target": "#FF1E8E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← سرخابی"
+        },
+        {
+          "id": "m50_26_stroke",
+          "source": "#FA9016",
+          "target": "#6B073A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #6B073A"
+        },
+        {
+          "id": "m50_26_hi",
+          "source": "#FCEE21",
+          "target": "#FF9AD0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FF9AD0"
+        },
+        {
+          "id": "m50_26_beak",
+          "source": "#FF5D1F",
+          "target": "#22D3EE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #22D3EE"
+        },
+        {
+          "id": "m50_26_bstr",
+          "source": "#CF3502",
+          "target": "#0E7490",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #0E7490"
+        },
+        {
+          "id": "m50_26_bhi",
+          "source": "#FFB484",
+          "target": "#CFFAFE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #CFFAFE"
+        },
+        {
+          "id": "m50_26_mouth",
+          "source": "#7D0909",
+          "target": "#083344",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #083344"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139292,
+      "updatedAt": 1798511139292,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_27_strawberry_milk",
+      "name": "اردک توت‌فرنگی",
+      "shortLabel": "توت‌فرنگی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "شیر توت‌فرنگی نرم با دورخط تمشکی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FDA4AF",
+        "stroke": "#9F1239",
+        "highlight": "#FFE4E8",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_27_body",
+          "source": "#FFD527",
+          "target": "#FDA4AF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← توت‌فرنگی"
+        },
+        {
+          "id": "m50_27_stroke",
+          "source": "#FA9016",
+          "target": "#9F1239",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #9F1239"
+        },
+        {
+          "id": "m50_27_hi",
+          "source": "#FCEE21",
+          "target": "#FFE4E8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFE4E8"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139293,
+      "updatedAt": 1798511139293,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_28_rose_gold",
+      "name": "اردک رز گلد",
+      "shortLabel": "رز گلد",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "رز گلد متالیک ظریف با دورخط مسی-بنفش",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#E4A49E",
+        "stroke": "#6E3738",
+        "highlight": "#FCE3E0",
+        "beak": "#D97757",
+        "beakStroke": "#7C2D12",
+        "beakHighlight": "#FED7AA",
+        "mouth": "#431407"
+      },
+      "mappings": [
+        {
+          "id": "m50_28_body",
+          "source": "#FFD527",
+          "target": "#E4A49E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← رز گلد"
+        },
+        {
+          "id": "m50_28_stroke",
+          "source": "#FA9016",
+          "target": "#6E3738",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #6E3738"
+        },
+        {
+          "id": "m50_28_hi",
+          "source": "#FCEE21",
+          "target": "#FCE3E0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FCE3E0"
+        },
+        {
+          "id": "m50_28_beak",
+          "source": "#FF5D1F",
+          "target": "#D97757",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #D97757"
+        },
+        {
+          "id": "m50_28_bstr",
+          "source": "#CF3502",
+          "target": "#7C2D12",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #7C2D12"
+        },
+        {
+          "id": "m50_28_bhi",
+          "source": "#FFB484",
+          "target": "#FED7AA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FED7AA"
+        },
+        {
+          "id": "m50_28_mouth",
+          "source": "#7D0909",
+          "target": "#431407",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #431407"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139294,
+      "updatedAt": 1798511139294,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_29_watermelon_pop",
+      "name": "اردک هندوانه‌ای",
+      "shortLabel": "هندوانه‌ای",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "بدنه قرمز هندوانه‌ای شاد با نوک سبز لیمویی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F43F5E",
+        "stroke": "#881337",
+        "highlight": "#FDA4AF",
+        "beak": "#84CC16",
+        "beakStroke": "#3F6212",
+        "beakHighlight": "#ECFCCB",
+        "mouth": "#1A2E05"
+      },
+      "mappings": [
+        {
+          "id": "m50_29_body",
+          "source": "#FFD527",
+          "target": "#F43F5E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← هندوانه‌ای"
+        },
+        {
+          "id": "m50_29_stroke",
+          "source": "#FA9016",
+          "target": "#881337",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #881337"
+        },
+        {
+          "id": "m50_29_hi",
+          "source": "#FCEE21",
+          "target": "#FDA4AF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FDA4AF"
+        },
+        {
+          "id": "m50_29_beak",
+          "source": "#FF5D1F",
+          "target": "#84CC16",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #84CC16"
+        },
+        {
+          "id": "m50_29_bstr",
+          "source": "#CF3502",
+          "target": "#3F6212",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #3F6212"
+        },
+        {
+          "id": "m50_29_bhi",
+          "source": "#FFB484",
+          "target": "#ECFCCB",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #ECFCCB"
+        },
+        {
+          "id": "m50_29_mouth",
+          "source": "#7D0909",
+          "target": "#1A2E05",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #1A2E05"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139295,
+      "updatedAt": 1798511139295,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_30_pure_gold_24k",
+      "name": "اردک طلای ۲۴ عیار",
+      "shortLabel": "طلایی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "طلای خالص درخشان با دورخط برنز عمیق و برق شامپاینی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#D97706",
+        "beakStroke": "#78350F",
+        "beakHighlight": "#FDE68A",
+        "mouth": "#451A03"
+      },
+      "mappings": [
+        {
+          "id": "m50_30_body",
+          "source": "#FFD527",
+          "target": "#F2C14E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← طلایی"
+        },
+        {
+          "id": "m50_30_stroke",
+          "source": "#FA9016",
+          "target": "#7A4B08",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #7A4B08"
+        },
+        {
+          "id": "m50_30_hi",
+          "source": "#FCEE21",
+          "target": "#FFF3B8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFF3B8"
+        },
+        {
+          "id": "m50_30_beak",
+          "source": "#FF5D1F",
+          "target": "#D97706",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #D97706"
+        },
+        {
+          "id": "m50_30_bstr",
+          "source": "#CF3502",
+          "target": "#78350F",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #78350F"
+        },
+        {
+          "id": "m50_30_bhi",
+          "source": "#FFB484",
+          "target": "#FDE68A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FDE68A"
+        },
+        {
+          "id": "m50_30_mouth",
+          "source": "#7D0909",
+          "target": "#451A03",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #451A03"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139296,
+      "updatedAt": 1798511139296,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_31_champagne_silk",
+      "name": "اردک شامپاینی",
+      "shortLabel": "شامپاینی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "شامپاینی روشن ابریشمی با دورخط برنزی ملایم",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#EFE0B9",
+        "stroke": "#7C6232",
+        "highlight": "#FFFBF0",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_31_body",
+          "source": "#FFD527",
+          "target": "#EFE0B9",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← شامپاینی"
+        },
+        {
+          "id": "m50_31_stroke",
+          "source": "#FA9016",
+          "target": "#7C6232",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #7C6232"
+        },
+        {
+          "id": "m50_31_hi",
+          "source": "#FCEE21",
+          "target": "#FFFBF0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFFBF0"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139297,
+      "updatedAt": 1798511139297,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_32_peach_cream",
+      "name": "اردک هلویی",
+      "shortLabel": "هلویی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "هلو خامه‌ای لطیف با دورخط نارنجی سوخته",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FFBE98",
+        "stroke": "#A3451A",
+        "highlight": "#FFE8D9",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_32_body",
+          "source": "#FFD527",
+          "target": "#FFBE98",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← هلویی"
+        },
+        {
+          "id": "m50_32_stroke",
+          "source": "#FA9016",
+          "target": "#A3451A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #A3451A"
+        },
+        {
+          "id": "m50_32_hi",
+          "source": "#FCEE21",
+          "target": "#FFE8D9",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFE8D9"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139298,
+      "updatedAt": 1798511139298,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_33_terracotta_clay",
+      "name": "اردک تراکوتا",
+      "shortLabel": "تراکوتا",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سفال تراکوتا گرم با دورخط خاک رس تیره",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#D97757",
+        "stroke": "#6B2614",
+        "highlight": "#F4B49D",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_33_body",
+          "source": "#FFD527",
+          "target": "#D97757",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← تراکوتا"
+        },
+        {
+          "id": "m50_33_stroke",
+          "source": "#FA9016",
+          "target": "#6B2614",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #6B2614"
+        },
+        {
+          "id": "m50_33_hi",
+          "source": "#FCEE21",
+          "target": "#F4B49D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #F4B49D"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139299,
+      "updatedAt": 1798511139299,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_34_dark_chocolate",
+      "name": "اردک شکلاتی",
+      "shortLabel": "شکلاتی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "شکلات تلخ گرم با دورخط کارامل روشن و نوک طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#3E2216",
+        "stroke": "#D9A066",
+        "highlight": "#7B4B36",
+        "beak": "#F59E0B",
+        "beakStroke": "#92400E",
+        "beakHighlight": "#FEF3C7",
+        "mouth": "#451A03"
+      },
+      "mappings": [
+        {
+          "id": "m50_34_body",
+          "source": "#FFD527",
+          "target": "#3E2216",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← شکلاتی"
+        },
+        {
+          "id": "m50_34_stroke",
+          "source": "#FA9016",
+          "target": "#D9A066",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #D9A066"
+        },
+        {
+          "id": "m50_34_hi",
+          "source": "#FCEE21",
+          "target": "#7B4B36",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #7B4B36"
+        },
+        {
+          "id": "m50_34_beak",
+          "source": "#FF5D1F",
+          "target": "#F59E0B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #F59E0B"
+        },
+        {
+          "id": "m50_34_bstr",
+          "source": "#CF3502",
+          "target": "#92400E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #92400E"
+        },
+        {
+          "id": "m50_34_bhi",
+          "source": "#FFB484",
+          "target": "#FEF3C7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF3C7"
+        },
+        {
+          "id": "m50_34_mouth",
+          "source": "#7D0909",
+          "target": "#451A03",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #451A03"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139300,
+      "updatedAt": 1798511139300,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_35_caramel_latte",
+      "name": "اردک کارامل",
+      "shortLabel": "کارامل",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "کارامل لاته خوش‌رنگ با دورخط اسپرسو",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#C88A52",
+        "stroke": "#593012",
+        "highlight": "#F1CEA8",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_35_body",
+          "source": "#FFD527",
+          "target": "#C88A52",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کارامل"
+        },
+        {
+          "id": "m50_35_stroke",
+          "source": "#FA9016",
+          "target": "#593012",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #593012"
+        },
+        {
+          "id": "m50_35_hi",
+          "source": "#FCEE21",
+          "target": "#F1CEA8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #F1CEA8"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139301,
+      "updatedAt": 1798511139301,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_36_amber_honey",
+      "name": "اردک کهربایی",
+      "shortLabel": "کهربایی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "عسل کهربایی غنی با دورخط قهوه‌ای طلایی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F59E0B",
+        "stroke": "#78350F",
+        "highlight": "#FDE68A",
+        "beak": "#EA580C",
+        "beakStroke": "#9A3412",
+        "beakHighlight": "#FDBA74",
+        "mouth": "#431407"
+      },
+      "mappings": [
+        {
+          "id": "m50_36_body",
+          "source": "#FFD527",
+          "target": "#F59E0B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کهربایی"
+        },
+        {
+          "id": "m50_36_stroke",
+          "source": "#FA9016",
+          "target": "#78350F",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #78350F"
+        },
+        {
+          "id": "m50_36_hi",
+          "source": "#FCEE21",
+          "target": "#FDE68A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FDE68A"
+        },
+        {
+          "id": "m50_36_beak",
+          "source": "#FF5D1F",
+          "target": "#EA580C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #EA580C"
+        },
+        {
+          "id": "m50_36_bstr",
+          "source": "#CF3502",
+          "target": "#9A3412",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #9A3412"
+        },
+        {
+          "id": "m50_36_bhi",
+          "source": "#FFB484",
+          "target": "#FDBA74",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FDBA74"
+        },
+        {
+          "id": "m50_36_mouth",
+          "source": "#7D0909",
+          "target": "#431407",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #431407"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139302,
+      "updatedAt": 1798511139302,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_37_matte_graphite",
+      "name": "اردک گرافیت مات",
+      "shortLabel": "گرافیت",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "گرافیت صنعتی مات با دورخط نقره‌ای روشن و نوک لیمویی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#383C42",
+        "stroke": "#CBD5E1",
+        "highlight": "#6B7280",
+        "beak": "#C2E755",
+        "beakStroke": "#4D7C0F",
+        "beakHighlight": "#ECFCCB",
+        "mouth": "#1A2E05"
+      },
+      "mappings": [
+        {
+          "id": "m50_37_body",
+          "source": "#FFD527",
+          "target": "#383C42",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← گرافیت"
+        },
+        {
+          "id": "m50_37_stroke",
+          "source": "#FA9016",
+          "target": "#CBD5E1",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #CBD5E1"
+        },
+        {
+          "id": "m50_37_hi",
+          "source": "#FCEE21",
+          "target": "#6B7280",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #6B7280"
+        },
+        {
+          "id": "m50_37_beak",
+          "source": "#FF5D1F",
+          "target": "#C2E755",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #C2E755"
+        },
+        {
+          "id": "m50_37_bstr",
+          "source": "#CF3502",
+          "target": "#4D7C0F",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #4D7C0F"
+        },
+        {
+          "id": "m50_37_bhi",
+          "source": "#FFB484",
+          "target": "#ECFCCB",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #ECFCCB"
+        },
+        {
+          "id": "m50_37_mouth",
+          "source": "#7D0909",
+          "target": "#1A2E05",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #1A2E05"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139303,
+      "updatedAt": 1798511139303,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_38_brushed_titanium",
+      "name": "اردک تیتانیوم",
+      "shortLabel": "تیتانیوم",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "تیتانیوم برس‌خورده سرد با دورخط سربی عمیق",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#94A3B8",
+        "stroke": "#2B3648",
+        "highlight": "#E2E8F0",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_38_body",
+          "source": "#FFD527",
+          "target": "#94A3B8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← تیتانیوم"
+        },
+        {
+          "id": "m50_38_stroke",
+          "source": "#FA9016",
+          "target": "#2B3648",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #2B3648"
+        },
+        {
+          "id": "m50_38_hi",
+          "source": "#FCEE21",
+          "target": "#E2E8F0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #E2E8F0"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139304,
+      "updatedAt": 1798511139304,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_39_dieter_silver",
+      "name": "اردک نقره‌ای دیتر",
+      "shortLabel": "نقره‌ای",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "نقره‌ای مینیمال صنعتی با دورخط ذغالی و نوک قرمز سیگنال",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#D4D4D8",
+        "stroke": "#3F3F46",
+        "highlight": "#FAFAFA",
+        "beak": "#EF4444",
+        "beakStroke": "#991B1B",
+        "beakHighlight": "#FCA5A5",
+        "mouth": "#450A0A"
+      },
+      "mappings": [
+        {
+          "id": "m50_39_body",
+          "source": "#FFD527",
+          "target": "#D4D4D8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← نقره‌ای"
+        },
+        {
+          "id": "m50_39_stroke",
+          "source": "#FA9016",
+          "target": "#3F3F46",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #3F3F46"
+        },
+        {
+          "id": "m50_39_hi",
+          "source": "#FCEE21",
+          "target": "#FAFAFA",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FAFAFA"
+        },
+        {
+          "id": "m50_39_beak",
+          "source": "#FF5D1F",
+          "target": "#EF4444",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #EF4444"
+        },
+        {
+          "id": "m50_39_bstr",
+          "source": "#CF3502",
+          "target": "#991B1B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #991B1B"
+        },
+        {
+          "id": "m50_39_bhi",
+          "source": "#FFB484",
+          "target": "#FCA5A5",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FCA5A5"
+        },
+        {
+          "id": "m50_39_mouth",
+          "source": "#7D0909",
+          "target": "#450A0A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #450A0A"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139305,
+      "updatedAt": 1798511139305,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_40_antique_bronze",
+      "name": "اردک برنز آنتیک",
+      "shortLabel": "برنزی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "برنز کهنه متالیک با دورخط قهوه‌ای سوخته",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#B57B4C",
+        "stroke": "#4A2B13",
+        "highlight": "#E8C39E",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_40_body",
+          "source": "#FFD527",
+          "target": "#B57B4C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← برنزی"
+        },
+        {
+          "id": "m50_40_stroke",
+          "source": "#FA9016",
+          "target": "#4A2B13",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #4A2B13"
+        },
+        {
+          "id": "m50_40_hi",
+          "source": "#FCEE21",
+          "target": "#E8C39E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #E8C39E"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139306,
+      "updatedAt": 1798511139306,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_41_desert_sand",
+      "name": "اردک شنی کویر",
+      "shortLabel": "شنی",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "خاکی شنی گرم و مینیمال با دورخط قهوه‌ای مایل به خاکستری",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#D6C2A1",
+        "stroke": "#665238",
+        "highlight": "#F5ECDC",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_41_body",
+          "source": "#FFD527",
+          "target": "#D6C2A1",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← شنی"
+        },
+        {
+          "id": "m50_41_stroke",
+          "source": "#FA9016",
+          "target": "#665238",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #665238"
+        },
+        {
+          "id": "m50_41_hi",
+          "source": "#FCEE21",
+          "target": "#F5ECDC",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #F5ECDC"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139307,
+      "updatedAt": 1798511139307,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_42_archival_cream",
+      "name": "اردک کاغذی کرم",
+      "shortLabel": "کرم",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "کرم آرشیوی گرم مثل کاغذ کتاب با دورخط جوهر سپیا",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#F3EAD8",
+        "stroke": "#6B5B45",
+        "highlight": "#FFFDF7",
+        "beak": "#FF5D1F",
+        "beakStroke": "#CF3502",
+        "beakHighlight": "#FFB484",
+        "mouth": "#7D0909"
+      },
+      "mappings": [
+        {
+          "id": "m50_42_body",
+          "source": "#FFD527",
+          "target": "#F3EAD8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← کرم"
+        },
+        {
+          "id": "m50_42_stroke",
+          "source": "#FA9016",
+          "target": "#6B5B45",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #6B5B45"
+        },
+        {
+          "id": "m50_42_hi",
+          "source": "#FCEE21",
+          "target": "#FFFDF7",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFFDF7"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139308,
+      "updatedAt": 1798511139308,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_43_phantom_smoke",
+      "name": "اردک دودی شبح",
+      "shortLabel": "شبح",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "دودی تاریک اسرارآمیز با دورخط مه‌آلود و نوک سفید یخی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#1F242B",
+        "stroke": "#94A3B8",
+        "highlight": "#4B5563",
+        "beak": "#E2E8F0",
+        "beakStroke": "#64748B",
+        "beakHighlight": "#FFFFFF",
+        "mouth": "#1E293B"
+      },
+      "mappings": [
+        {
+          "id": "m50_43_body",
+          "source": "#FFD527",
+          "target": "#1F242B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← شبح"
+        },
+        {
+          "id": "m50_43_stroke",
+          "source": "#FA9016",
+          "target": "#94A3B8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #94A3B8"
+        },
+        {
+          "id": "m50_43_hi",
+          "source": "#FCEE21",
+          "target": "#4B5563",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #4B5563"
+        },
+        {
+          "id": "m50_43_beak",
+          "source": "#FF5D1F",
+          "target": "#E2E8F0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #E2E8F0"
+        },
+        {
+          "id": "m50_43_bstr",
+          "source": "#CF3502",
+          "target": "#64748B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #64748B"
+        },
+        {
+          "id": "m50_43_bhi",
+          "source": "#FFB484",
+          "target": "#FFFFFF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FFFFFF"
+        },
+        {
+          "id": "m50_43_mouth",
+          "source": "#7D0909",
+          "target": "#1E293B",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #1E293B"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139309,
+      "updatedAt": 1798511139309,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_44_cyberpunk_2077",
+      "name": "اردک سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "زرد نئون سایبرپانک با دورخط بنفش عمیق و نوک سرخابی برقی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#3B0764"
+      },
+      "mappings": [
+        {
+          "id": "m50_44_body",
+          "source": "#FFD527",
+          "target": "#FCEE09",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← سایبرپانک"
+        },
+        {
+          "id": "m50_44_stroke",
+          "source": "#FA9016",
+          "target": "#581C87",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #581C87"
+        },
+        {
+          "id": "m50_44_hi",
+          "source": "#FCEE21",
+          "target": "#FEF9C3",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FEF9C3"
+        },
+        {
+          "id": "m50_44_beak",
+          "source": "#FF5D1F",
+          "target": "#FF007F",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #FF007F"
+        },
+        {
+          "id": "m50_44_bstr",
+          "source": "#CF3502",
+          "target": "#831843",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #831843"
+        },
+        {
+          "id": "m50_44_bhi",
+          "source": "#FFB484",
+          "target": "#FBCFE8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FBCFE8"
+        },
+        {
+          "id": "m50_44_mouth",
+          "source": "#7D0909",
+          "target": "#3B0764",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #3B0764"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139310,
+      "updatedAt": 1798511139310,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_45_vaporwave_retro",
+      "name": "اردک ویپروِیو",
+      "shortLabel": "ویپروِیو",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "صورتی ویپروِیو دهه ۸۰ با دورخط نیلی و نوک فیروزه‌ای برقی",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#FF71CE",
+        "stroke": "#4C1D95",
+        "highlight": "#FFD1F0",
+        "beak": "#01CDFE",
+        "beakStroke": "#0369A1",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#082F49"
+      },
+      "mappings": [
+        {
+          "id": "m50_45_body",
+          "source": "#FFD527",
+          "target": "#FF71CE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← ویپروِیو"
+        },
+        {
+          "id": "m50_45_stroke",
+          "source": "#FA9016",
+          "target": "#4C1D95",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #4C1D95"
+        },
+        {
+          "id": "m50_45_hi",
+          "source": "#FCEE21",
+          "target": "#FFD1F0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFD1F0"
+        },
+        {
+          "id": "m50_45_beak",
+          "source": "#FF5D1F",
+          "target": "#01CDFE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #01CDFE"
+        },
+        {
+          "id": "m50_45_bstr",
+          "source": "#CF3502",
+          "target": "#0369A1",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #0369A1"
+        },
+        {
+          "id": "m50_45_bhi",
+          "source": "#FFB484",
+          "target": "#CFFAFE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #CFFAFE"
+        },
+        {
+          "id": "m50_45_mouth",
+          "source": "#7D0909",
+          "target": "#082F49",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #082F49"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139311,
+      "updatedAt": 1798511139311,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_46_joker_edition",
+      "name": "اردک جوکر",
+      "shortLabel": "جوکر",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "بنفش تند با دورخط عمیق و نوک سبز اسیدی متضاد",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#9D4EDD",
+        "stroke": "#240A47",
+        "highlight": "#D8B4FE",
+        "beak": "#84CC16",
+        "beakStroke": "#365314",
+        "beakHighlight": "#D9F99D",
+        "mouth": "#1A2E05"
+      },
+      "mappings": [
+        {
+          "id": "m50_46_body",
+          "source": "#FFD527",
+          "target": "#9D4EDD",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← جوکر"
+        },
+        {
+          "id": "m50_46_stroke",
+          "source": "#FA9016",
+          "target": "#240A47",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #240A47"
+        },
+        {
+          "id": "m50_46_hi",
+          "source": "#FCEE21",
+          "target": "#D8B4FE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #D8B4FE"
+        },
+        {
+          "id": "m50_46_beak",
+          "source": "#FF5D1F",
+          "target": "#84CC16",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #84CC16"
+        },
+        {
+          "id": "m50_46_bstr",
+          "source": "#CF3502",
+          "target": "#365314",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #365314"
+        },
+        {
+          "id": "m50_46_bhi",
+          "source": "#FFB484",
+          "target": "#D9F99D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #D9F99D"
+        },
+        {
+          "id": "m50_46_mouth",
+          "source": "#7D0909",
+          "target": "#1A2E05",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #1A2E05"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139312,
+      "updatedAt": 1798511139312,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_47_mecha_unit",
+      "name": "اردک مِکا رباتیک",
+      "shortLabel": "رباتیک",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "زره سفید تیتانیوم با دورخط آبی مهندسی و نوک نئون سیان",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#E8EEF5",
+        "stroke": "#1D4ED8",
+        "highlight": "#FFFFFF",
+        "beak": "#06B6D4",
+        "beakStroke": "#155E75",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#083344"
+      },
+      "mappings": [
+        {
+          "id": "m50_47_body",
+          "source": "#FFD527",
+          "target": "#E8EEF5",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← رباتیک"
+        },
+        {
+          "id": "m50_47_stroke",
+          "source": "#FA9016",
+          "target": "#1D4ED8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #1D4ED8"
+        },
+        {
+          "id": "m50_47_hi",
+          "source": "#FCEE21",
+          "target": "#FFFFFF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #FFFFFF"
+        },
+        {
+          "id": "m50_47_beak",
+          "source": "#FF5D1F",
+          "target": "#06B6D4",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #06B6D4"
+        },
+        {
+          "id": "m50_47_bstr",
+          "source": "#CF3502",
+          "target": "#155E75",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #155E75"
+        },
+        {
+          "id": "m50_47_bhi",
+          "source": "#FFB484",
+          "target": "#CFFAFE",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #CFFAFE"
+        },
+        {
+          "id": "m50_47_mouth",
+          "source": "#7D0909",
+          "target": "#083344",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #083344"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139313,
+      "updatedAt": 1798511139313,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_48_volcanic_lava",
+      "name": "اردک آتشفشانی",
+      "shortLabel": "آتشفشان",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سنگ بازالت زغالی با دورخط گدازه نارنجی و نوک مذاب",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#1C1917",
+        "stroke": "#F97316",
+        "highlight": "#EA580C",
+        "beak": "#FB923C",
+        "beakStroke": "#C2410C",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#7C2D12"
+      },
+      "mappings": [
+        {
+          "id": "m50_48_body",
+          "source": "#FFD527",
+          "target": "#1C1917",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← آتشفشان"
+        },
+        {
+          "id": "m50_48_stroke",
+          "source": "#FA9016",
+          "target": "#F97316",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #F97316"
+        },
+        {
+          "id": "m50_48_hi",
+          "source": "#FCEE21",
+          "target": "#EA580C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #EA580C"
+        },
+        {
+          "id": "m50_48_beak",
+          "source": "#FF5D1F",
+          "target": "#FB923C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #FB923C"
+        },
+        {
+          "id": "m50_48_bstr",
+          "source": "#CF3502",
+          "target": "#C2410C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #C2410C"
+        },
+        {
+          "id": "m50_48_bhi",
+          "source": "#FFB484",
+          "target": "#FEF08A",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #FEF08A"
+        },
+        {
+          "id": "m50_48_mouth",
+          "source": "#7D0909",
+          "target": "#7C2D12",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #7C2D12"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139314,
+      "updatedAt": 1798511139314,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_49_aurora_borealis",
+      "name": "اردک شفق قطبی",
+      "shortLabel": "شفق",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "سبزآبی شفق قطبی با دورخط نیلی عمیق و نوک یاسی درخشان",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#2DD4BF",
+        "stroke": "#312E81",
+        "highlight": "#A7F3D0",
+        "beak": "#C084FC",
+        "beakStroke": "#6B21A8",
+        "beakHighlight": "#F3E8FF",
+        "mouth": "#2E1065"
+      },
+      "mappings": [
+        {
+          "id": "m50_49_body",
+          "source": "#FFD527",
+          "target": "#2DD4BF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← شفق"
+        },
+        {
+          "id": "m50_49_stroke",
+          "source": "#FA9016",
+          "target": "#312E81",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #312E81"
+        },
+        {
+          "id": "m50_49_hi",
+          "source": "#FCEE21",
+          "target": "#A7F3D0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #A7F3D0"
+        },
+        {
+          "id": "m50_49_beak",
+          "source": "#FF5D1F",
+          "target": "#C084FC",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #C084FC"
+        },
+        {
+          "id": "m50_49_bstr",
+          "source": "#CF3502",
+          "target": "#6B21A8",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #6B21A8"
+        },
+        {
+          "id": "m50_49_bhi",
+          "source": "#FFB484",
+          "target": "#F3E8FF",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #F3E8FF"
+        },
+        {
+          "id": "m50_49_mouth",
+          "source": "#7D0909",
+          "target": "#2E1065",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #2E1065"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139315,
+      "updatedAt": 1798511139315,
+      "addedBy": "@UndeadTalaei"
+    },
+    {
+      "id": "cpt_global_duck_col50_50_matrix_code",
+      "name": "اردک ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🦆 اردک (Utya Duck)",
+      "description": "مشکی کد ماتریکس با دورخط، هایلایت و نوک سبز هکری نئون",
+      "mode": "exact",
+      "defaultTolerance": 3,
+      "previewType": "utya_duck",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#052E16"
+      },
+      "mappings": [
+        {
+          "id": "m50_50_body",
+          "source": "#FFD527",
+          "target": "#0B120C",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "بدنه ← ماتریکس"
+        },
+        {
+          "id": "m50_50_stroke",
+          "source": "#FA9016",
+          "target": "#22C55E",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط ← #22C55E"
+        },
+        {
+          "id": "m50_50_hi",
+          "source": "#FCEE21",
+          "target": "#15803D",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت ← #15803D"
+        },
+        {
+          "id": "m50_50_beak",
+          "source": "#FF5D1F",
+          "target": "#4ADE80",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "نوک ← #4ADE80"
+        },
+        {
+          "id": "m50_50_bstr",
+          "source": "#CF3502",
+          "target": "#166534",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دورخط نوک ← #166534"
+        },
+        {
+          "id": "m50_50_bhi",
+          "source": "#FFB484",
+          "target": "#BBF7D0",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "هایلایت نوک ← #BBF7D0"
+        },
+        {
+          "id": "m50_50_mouth",
+          "source": "#7D0909",
+          "target": "#052E16",
+          "tolerance": 3,
+          "enabled": true,
+          "label": "دهان ← #052E16"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798511139316,
+      "updatedAt": 1798511139316,
       "addedBy": "@UndeadTalaei"
     }
   ]

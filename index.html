@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.13.1 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.13.2 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -2547,6 +2547,20 @@ select option {
   color: #ef4444;
 }
 
+
+
+/* Compact 120Hz scrollable container for large global Duck catalog (55+ variants) */
+#globalDuckGrid {
+  max-height: 224px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 2px 4px;
+  scrollbar-width: thin;
+}
+#globalDuckGrid.expanded {
+  max-height: 480px;
+}
+
 </style>
 </head>
 <body>
@@ -2822,6 +2836,7 @@ select option {
 <div id="globalAdminBar" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; padding-top:6px; border-top:1px solid var(--glass-hair)">
 <span style="font-size:10.5px; color:var(--ink-2)" id="globalSyncStatus">در حال همگام‌سازی قالب‌های جهانی...</span>
 <div style="display:flex; gap:5px; flex-wrap:wrap">
+<button type="button" class="lg-btn ghost xs" id="btnToggleGlobalDuckExpand" title="باز یا جمع کردن کل لیست اردک‌ها">▾ همه</button>
 <button type="button" class="lg-btn ghost xs" id="btnRefreshGlobalTemplates" title="به‌روزرسانی قالب‌های جهانی">↻ همگام</button>
 <button type="button" class="lg-btn lime xs" id="btnAdminPublishGlobal" style="display:none" title="انتشار قالب فعلی برای همه کاربران">👑 انتشار برای همه</button>
 </div>
@@ -10012,6 +10027,13 @@ const btn = e.target.closest(".duck-quick-btn");
 if (!btn) return;
 const id = btn.dataset.duckCpt;
 if (id && NS.Concepts) NS.Concepts.applyToStudio(id);
+});
+$("btnToggleGlobalDuckExpand")?.addEventListener("click", () => {
+const g = $("globalDuckGrid");
+const b = $("btnToggleGlobalDuckExpand");
+if (!g || !b) return;
+const exp = g.classList.toggle("expanded");
+b.textContent = exp ? "▴ جمع" : "▾ همه";
 });
 $("btnRefreshGlobalTemplates")?.addEventListener("click", () => {
 NS.Concepts?.syncGlobalTemplates(NS.TMA?.apiBase || "");
