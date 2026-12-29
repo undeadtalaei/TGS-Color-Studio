@@ -8118,7 +8118,31 @@ return { key: low, setName: activeSessionName, title: NS.TMA?.activePackSession?
 }
 return { key: null, setName: "", title: "", icon: "✨", isDuck: false, learned: false };
 }
+getGeneratedThemes() {
+const st = NS.Store.state;
+if (!st.originalLottie) return [];
+if (this._genSource === st.originalLottie) return this._generated;
+const hexes = Array.from(new Set(NS.LottieAST.scanLottie(st.originalLottie).colorNodes.map((n) => CM.normalizeHex(n.hex))));
+const hsl = hexes.map((hex) => { const c = CM.hexToRgb(hex); return { hex, ...CM.rgbToHsl(c.r, c.g, c.b) }; });
+// Black, white and grey keep their value so outlines and eyes stay readable
+const colored = hsl.filter((c) => c.s >= 15 && c.l > 8 && c.l < 94);
+const main = colored.length ? colored[0].h : 0;
+const specs = [["blue", "آبی", 215], ["pink", "صورتی", 330], ["green", "سبز", 140], ["purple", "بنفش", 270]];
+this._genSource = st.originalLottie;
+this._generated = !colored.length ? [] : specs.map(([key, name, hue]) => {
+const mappings = colored.map((c, i) => {
+const rgb = CM.hslToRgb((c.h - main + hue + 360) % 360, c.s, c.l);
+return { id: `gen_${key}_${i}`, source: c.hex, target: CM.rgbToHex(rgb.r, rgb.g, rgb.b), tolerance: 1, enabled: true };
+});
+return { id: `cpt_auto_${key}`, name, group: "تم خودکار", mode: "exact", defaultTolerance: 1, mappings, palette: mappings.map((m) => m.target).slice(0, 5), isGlobal: true, createdAt: 0 };
+});
+return this._generated;
+}
 getForActivePack() {
+const scoped = this._getScopedForActivePack();
+return scoped.length || !NS.Store.state.originalLottie ? scoped : this.getGeneratedThemes();
+}
+_getScopedForActivePack() {
 const all = this.getAll();
 const st = NS.Store.state;
 const ctx = this.getActivePackContext();
@@ -8188,7 +8212,7 @@ getAll() {
 return this.concepts;
 }
 getById(id) {
-return this.concepts.find((c) => c.id === id) || null;
+return this.concepts.find((c) => c.id === id) || (this._generated || []).find((c) => c.id === id) || null;
 }
 getGroups() {
 const set = new Set();
@@ -11250,7 +11274,8 @@ cBadge.className = `contrast-pill ${leg.status === "ok" ? "ok" : "warn"}`;
 }
 }
 if (recsBox && recsGrid) {
-const top3 = NS.LottieAST.recommendTopThemes(st.originalLottie, st.colorNodes, NS.Concepts.getAll(), prof);
+let top3 = NS.LottieAST.recommendTopThemes(st.originalLottie, st.colorNodes, NS.Concepts.getAll(), prof);
+if (!top3.length) top3 = NS.Concepts.getForActivePack().slice(0, 3);
 if (top3.length > 0) {
 const shape = st.conceptPreviewShape || "prism";
 recsBox.classList.add("visible");
