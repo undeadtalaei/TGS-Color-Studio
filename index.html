@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.11.1 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.12.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -1928,6 +1928,330 @@ select option {
   }
 }
 
+
+
+/* ============================================================================
+   v4.12.0 — USER PROFILE AVATAR + IP FAMILY STRUCTURAL ENGINE +
+   BULLETPROOF PUBLISH LEDGER & TELEMETRY
+   ============================================================================ */
+.avatar-anchor {
+  position: relative;
+  flex-shrink: 0;
+}
+.brand-dot.header-avatar-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid rgba(184, 220, 70, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(224, 240, 178, 0.72));
+  color: var(--ink);
+  cursor: pointer;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(15, 20, 15, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 240ms var(--ease-elastic), border-color 200ms ease, box-shadow 220ms ease;
+}
+[data-theme="dark"] .brand-dot.header-avatar-btn {
+  background: linear-gradient(145deg, rgba(44, 52, 46, 0.92), rgba(26, 33, 28, 0.96));
+  border-color: rgba(208, 236, 116, 0.42);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.brand-dot.header-avatar-btn::after {
+  display: none !important;
+}
+.brand-dot.header-avatar-btn:active {
+  transform: scale(0.92);
+}
+.header-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.header-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.header-avatar-status {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  border: 2px solid var(--bg-app);
+  display: grid;
+  place-items: center;
+  font-size: 7.5px;
+  line-height: 1;
+  transition: background-color 220ms ease, transform 240ms var(--ease-elastic);
+}
+.header-avatar-status.online {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+}
+.header-avatar-status.admin {
+  width: 16px;
+  height: 16px;
+  bottom: -3px;
+  right: -3px;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #111411;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.55);
+}
+
+.header-profile-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 262px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float);
+  z-index: 220;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-backdrop-filter: var(--blur-float);
+  backdrop-filter: var(--blur-float);
+}
+.header-profile-popover.visible {
+  display: flex;
+  animation: paneFluidIn 240ms var(--ease-spring) both;
+}
+.hpp-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hpp-ava-lg {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--glass-soft);
+  border: 1.5px solid var(--lime);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.hpp-ava-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hpp-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hpp-handle {
+  font-size: 10.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hpp-actions {
+  display: flex;
+  gap: 6px;
+}
+.hpp-actions .lg-btn {
+  flex: 1;
+}
+
+/* Structural Role Chips on Color Rows */
+.role-chip-btn {
+  border: 1px solid var(--glass-hair);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--glass-soft);
+  color: var(--ink-2);
+  transition: transform 200ms var(--ease-elastic), background-color 180ms ease, border-color 180ms ease;
+}
+.role-chip-btn:active { transform: scale(0.9); }
+.role-chip-btn[data-role="surface"]   { background: rgba(184, 220, 70, 0.18); border-color: rgba(184, 220, 70, 0.45); color: var(--lime-ink); }
+.role-chip-btn[data-role="outline"]   { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.36); color: #6366f1; }
+.role-chip-btn[data-role="shadow"]    { background: rgba(100, 116, 139, 0.18); border-color: rgba(100, 116, 139, 0.4); color: var(--ink-2); }
+.role-chip-btn[data-role="highlight"] { background: rgba(250, 204, 21, 0.2); border-color: rgba(250, 204, 21, 0.48); color: #b45309; }
+.role-chip-btn[data-role="signature"] { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.4); color: #e11d48; }
+[data-theme="dark"] .role-chip-btn[data-role="surface"]   { color: var(--lime-hi); }
+[data-theme="dark"] .role-chip-btn[data-role="outline"]   { color: #a5b4fc; }
+[data-theme="dark"] .role-chip-btn[data-role="highlight"] { color: #fde047; }
+[data-theme="dark"] .role-chip-btn[data-role="signature"] { color: #fda4af; }
+
+/* IP Family Engine Modal */
+.ip-section-box {
+  padding: 11px 12px;
+  border-radius: 18px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-hair);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ip-roles-strip,
+.ip-locks-row,
+.ip-synth-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ip-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-hair);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ip-synth-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-hair);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.ip-synth-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+.ip-family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 2px;
+}
+@media (min-width: 520px) {
+  .ip-family-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ip-var-card {
+  padding: 8px 9px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-hair);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 200ms var(--ease-elastic), border-color 180ms ease;
+}
+.ip-var-card.selected {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 1.5px rgba(184, 220, 70, 0.35);
+}
+.ip-var-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.ip-var-swatches {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.ip-var-swatches span { flex: 1; }
+
+/* Bulletproof Publish Queue Ledger & Telemetry */
+.pub-autoresume-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.tma-publish-telemetry {
+  font-size: 10.5px;
+  color: var(--ink-2);
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-hair);
+}
+.tma-publish-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 88px;
+  overflow-y: auto;
+  padding: 4px 2px 2px;
+}
+.pub-ledger-chip {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  transition: transform 200ms var(--ease-elastic), background-color 200ms ease, border-color 200ms ease;
+}
+.pub-ledger-chip.sending {
+  background: rgba(184, 220, 70, 0.25);
+  border-color: var(--lime);
+  color: var(--ink);
+  animation: statusDotPulse 1.1s ease-out infinite;
+}
+.pub-ledger-chip.done {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #16a34a;
+}
+[data-theme="dark"] .pub-ledger-chip.done { color: #86efac; }
+.pub-ledger-chip.waiting {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #d97706;
+}
+.pub-ledger-chip.error {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ef4444;
+}
+
 </style>
 </head>
 <body>
@@ -1939,7 +2263,30 @@ select option {
 <div class="app-shell">
 <header class="app-header">
 <div class="brand-wrap">
-<div class="brand-dot" aria-hidden="true"><svg viewBox="0 0 36 36" width="24" height="24" style="display:block"><defs><linearGradient id="hdDropG" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#e5f89f"/><stop offset="55%" stop-color="#b8dc46"/><stop offset="100%" stop-color="#699924"/></linearGradient></defs><circle cx="18" cy="20" r="11" fill="none" stroke="rgba(208,236,116,0.55)" stroke-width="1.6"/><path d="M18 4.5C18 4.5 27.5 15.2 27.5 21.8C27.5 27.05 23.25 31.3 18 31.3C12.75 31.3 8.5 27.05 8.5 21.8C8.5 15.2 18 4.5 18 4.5Z" fill="url(#hdDropG)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/><path d="M16.2 12.2C14.1 15.4 11.9 18.8 12.2 22.4" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+<div class="avatar-anchor">
+<button type="button" class="brand-dot header-avatar-btn" id="headerAvatarBtn" aria-label="پروفایل کاربر" title="پروفایل کاربر">
+<img id="headerAvatarImg" class="header-avatar-img" alt="پروفایل" style="display:none" />
+<span id="headerAvatarFallback" class="header-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+<span id="headerAvatarStatus" class="header-avatar-status" aria-hidden="true"></span>
+</button>
+<div class="header-profile-popover" id="headerProfilePopover" aria-hidden="true">
+  <div class="hpp-head">
+    <div class="hpp-ava-lg" id="hppAvatarLg">
+      <img id="hppAvatarImg" alt="" style="display:none" />
+      <span id="hppAvatarFallback">👤</span>
+    </div>
+    <div style="min-width:0; flex:1">
+      <div class="hpp-name" id="hppName">کاربر مهمان</div>
+      <div class="hpp-handle mono" id="hppHandle">حالت وب • آفلاین/آنلاین</div>
+    </div>
+    <span class="soft-tag" id="hppRoleBadge">وب</span>
+  </div>
+  <div class="hpp-actions">
+    <button type="button" class="lg-btn ghost xs" id="btnHppSyncTemplates">↻ همگام قالب‌ها</button>
+    <button type="button" class="lg-btn dark xs" id="btnHppOpenSettings">تنظیمات</button>
+  </div>
+</div>
+</div>
 <div class="brand-info">
 <span class="brand-name" id="headerTitle">TGS Studio</span>
 <span class="brand-meta">
@@ -2124,6 +2471,7 @@ select option {
 <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap">
 <button class="lg-btn ghost xs" id="btnSmartLockToggle">🔒 قفل چشم و نوک</button>
 <button type="button" class="lg-btn lime xs" id="btnSmartHarmony" title="تولید خودکار ترکیب رنگی هارمونیک با حفظ رنگ‌های قفل‌شده">🎲 تنوع رنگی</button>
+<button type="button" class="lg-btn dark xs" id="btnOpenIpFamily" title="جداسازی ساختاری سطح/خط‌دور/سایه/امضا و تولید کالکشن هم‌خانواده">🧬 هم‌خانواده IP</button>
 </div>
 <span class="contrast-pill ok" id="studioContrastBadge">✓ خوانا در روز و شب تلگرام</span>
 </div>
@@ -2253,9 +2601,10 @@ select option {
 <button class="lg-btn ghost xs" id="btnBatchOpenDiff">+ کپی رنگ از ۲ استیکر</button>
 </div>
 <select class="lg-select" id="selectBatchConcept" style="width:100%" aria-label="انتخاب قالب برای پردازش گروهی"></select>
-<div style="display:flex; gap:8px">
-<button class="lg-btn dark" id="btnBatchRun" style="flex:1">تغییر رنگ همه</button>
-<button class="lg-btn lime" id="btnBatchDownloadZip" disabled style="flex:1">دانلود پک کامل (ZIP)</button>
+<div style="display:flex; gap:8px; flex-wrap:wrap">
+<button class="lg-btn dark" id="btnBatchRun" style="flex:1; min-width:130px">تغییر رنگ همه</button>
+<button class="lg-btn lime" id="btnBatchDownloadZip" disabled style="flex:1; min-width:130px">دانلود پک کامل (ZIP)</button>
+<button type="button" class="lg-btn ghost sm" id="btnBatchPreflight" title="بررسی ابعاد ۵۱۲×۵۱۲، فریم‌ریت، مدت و حجم زیر ۶۴KB قبل از انتشار">🛡️ تست پیش‌پرواز</button>
 </div>
 <div class="live-progress-shell" id="batchProgressShell" data-state="idle">
   <div class="progress-ring-box" id="batchProgressRingBox" aria-hidden="true">
@@ -2328,12 +2677,22 @@ select option {
   </div>
   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
     <span style="font-size:11px; color:var(--ink-2)" id="tmaPublishHint">با اتصال سرور ربات، کل پک مستقیم توی تلگرام ساخته می‌شه.</span>
-    <button type="button" class="lg-btn lime xs" id="btnResumeTmaPublish" style="display:none">ادامه انتشار ↻</button>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap">
+      <label class="pub-autoresume-label" title="بعد از پایان شمارش معکوس FloodWait، انتشار خودکار ادامه می‌یابد">
+        <input type="checkbox" class="diff-check-input" id="chkAutoResumePublish" checked aria-label="ادامه خودکار انتشار پس از مکث تلگرام" />
+        <span>ادامه خودکار</span>
+      </label>
+      <button type="button" class="lg-btn lime xs" id="btnResumeTmaPublish" style="display:none">ادامه انتشار ↻</button>
+      <button type="button" class="lg-btn ghost xs" id="btnRetryFailedPublish" style="display:none">تلاش مجدد ناموفق‌ها</button>
+      <button type="button" class="lg-btn ghost xs" id="btnClearSavedQueue" style="display:none" title="پاک کردن صف ذخیره شده">✕ لغو صف</button>
+    </div>
     <div id="tmaPublishResult" style="display:none; align-items:center; gap:6px">
       <a class="tma-publish-link" id="tmaPublishUrl" href="#" target="_blank" rel="noopener">➕ افزودن پک به تلگرام</a>
       <button type="button" class="lg-btn ghost xs" id="btnCopyPublishedPackUrl">کپی لینک</button>
     </div>
   </div>
+  <div class="tma-publish-telemetry mono" id="tmaPublishTelemetry" style="display:none"></div>
+  <div class="tma-publish-ledger" id="tmaPublishLedger" style="display:none"></div>
 </div>
 <div class="batch-grid-cards" id="batchGrid" style="display:flex; flex-direction:column; gap:10px"></div>
 </section>
@@ -2371,8 +2730,9 @@ select option {
 </div>
 <div class="pro-drawer" id="moreExportProDrawer">
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
-<button class="lg-btn ghost sm" id="btnPageExportJson">دانلود فایل خام</button>
+<button class="lg-btn ghost sm" id="btnPageExportJson">دانلود Lottie خام (.json)</button>
 <button class="lg-btn ghost sm" id="btnCopyJson">کپی کد انیمیشن</button>
+<button class="lg-btn lime sm" id="btnPageExportWebm" style="grid-column:1 / -1">🎬 خروجی ویدیو اشتراکی (.webm)</button>
 </div>
 </div>
 </div>
@@ -2888,6 +3248,64 @@ select option {
 <div class="modal-footer">
 <button class="lg-btn lime sm" id="btnPackGridFixHeavy" style="display:none">سبک کردن سنگین‌ها</button>
 <button class="lg-btn dark sm" data-close-modal="modalPackGrid">بستن</button>
+</div>
+</div>
+</div>
+<div class="modal-backdrop" id="modalIpFamily">
+<div class="modal-box" style="max-width:560px">
+<div class="modal-header">
+<div>
+<div class="modal-title">🧬 موتور هویت هم‌خانواده (IP Family Engine)</div>
+<div style="font-size:11.5px; color:var(--ink-2)">جداسازی ساختاری بدنه، خط دور، سایه، هایلایت و چشم/امضا — ساخت کالکشن یکدست از هر کاراکتر</div>
+</div>
+<button class="icon-ghost" data-close-modal="modalIpFamily" aria-label="بستن" title="بستن">✕</button>
+</div>
+<div class="modal-body" style="display:flex; flex-direction:column; gap:12px">
+  <div class="ip-section-box">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+      <span style="font-size:12px; font-weight:800">۱. نقشه نقش‌های ساختاری این کاراکتر</span>
+      <span class="soft-tag" id="ipDetectedSummary">تحلیل ساختاری فعال</span>
+    </div>
+    <div class="ip-roles-strip" id="ipRolesStrip"></div>
+    <div class="ip-locks-row">
+      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockSignature" checked aria-label="قفل چشم و امضا" /><span>🔒 چشم / امضا</span></label>
+      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockOutline" aria-label="قفل خط دور" /><span>خط دور ثابت</span></label>
+      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockShadow" aria-label="قفل سایه" /><span>سایه ثابت</span></label>
+      <label class="ip-lock-pill"><input type="checkbox" class="diff-check-input" id="ipLockHighlight" aria-label="قفل هایلایت" /><span>هایلایت ثابت</span></label>
+    </div>
+  </div>
+
+  <div class="ip-section-box">
+    <span style="font-size:12px; font-weight:800">۲. سنتز هویت دلخواه (تغییر ۱ رنگ ➔ تولید خودکار خط‌دور، سایه و هایلایت)</span>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+      <input type="color" id="ipBaseColorPicker" value="#C2E755" style="width:42px; height:38px; border-radius:12px; border:1px solid var(--glass-border); background:transparent; cursor:pointer" aria-label="انتخاب رنگ پایه بدنه" />
+      <select class="lg-select" id="ipStyleSelect" style="flex:1; min-width:150px" aria-label="انتخاب سبک ساختاری">
+        <option value="swiss_flat">فلت سوئیسی (دقیق و مدرن)</option>
+        <option value="velvet_pastel">پاستل مخملی (نرم و لطیف)</option>
+        <option value="midnight_metal">متالیک شب (کنتراست عمیق)</option>
+        <option value="cyber_neon">نئون سایبری (درخشش زنده)</option>
+        <option value="luxury_mono">مونوکروم لوکس (تک‌فام)</option>
+        <option value="print_contrast">کنتراست چاپی (دورخط تیره)</option>
+      </select>
+      <button type="button" class="lg-btn lime sm" id="btnIpApplyCustom">اعمال فوری</button>
+    </div>
+    <div class="ip-synth-preview" id="ipSynthPreview"></div>
+  </div>
+
+  <div class="ip-section-box">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap">
+      <span style="font-size:12px; font-weight:800">۳. کالکشن کلکسیونی هم‌خانواده (۱۲ هویت هماهنگ)</span>
+      <div style="display:flex; gap:5px">
+        <button type="button" class="lg-btn ghost xs" id="btnIpSelectAll">انتخاب همه</button>
+        <button type="button" class="lg-btn ghost xs" id="btnIpSelectTop6">۶تایی برتر</button>
+      </div>
+    </div>
+    <div class="ip-family-grid" id="ipFamilyGrid"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:4px">
+      <button type="button" class="lg-btn dark sm" id="btnIpPushFamilyToBatch" style="flex:1; min-width:170px">📦 ساخت پک کلکسیونی در صف گروهی</button>
+      <button type="button" class="lg-btn lime sm" id="btnIpSaveFamilyTemplates" style="flex:1; min-width:150px">💾 ذخیره کل خانواده در قالب‌ها</button>
+    </div>
+  </div>
 </div>
 </div>
 </div>
@@ -10363,7 +10781,7 @@ return `
                       ${modified ? `<span class="swatch-orig-tiny" style="background:${safeSrc}" title="رنگ قبلی"></span><span style="font-size:11px; color:var(--ink-3)">➔</span>` : ""}
                       <span class="color-code-main js-color-code">${eff}</span>
                     </div>
-                    <span class="color-sub-hint">رنگ ${idx + 1} ${locked ? "• 🔒 قفل‌شده (تغییر نمی‌کنه)" : modified ? "• تغییر یافته" : "• لمس برای تغییر درجا"}</span>
+                    <span class="color-sub-hint" style="display:flex; align-items:center; gap:5px; flex-wrap:wrap"><button type="button" class="role-chip-btn js-cycle-role" data-role="${NS.RoleEngine ? NS.RoleEngine.getClusterRole(cl) : "surface"}" data-src="${safeSrc}" title="نقش ساختاری رنگ — لمس برای تغییر نقش">${NS.RoleEngine ? NS.RoleEngine.getRoleLabel(NS.RoleEngine.getClusterRole(cl)) : "سطح"}</button><span>${locked ? "🔒 قفل‌شده" : modified ? "تغییر یافته" : `رنگ ${idx + 1}`}</span></span>
                   </div>
                 </div>
 
@@ -11539,6 +11957,61 @@ const fname = base.endsWith(".json") ? base : `${base}.json`;
 U.downloadBlob(new Blob([JSON.stringify(st.workingLottie, null, 2)], { type: "application/json" }), fname);
 this.toast(`دانلود شد: ${fname}`, "success");
 }
+async exportLoopWebm() {
+const st = NS.Store.state;
+const canvas = $("mainStageCanvas");
+if (!st.workingLottie || !canvas) {
+this.toast("ابتدا یک استیکر باز کن", "warn");
+return;
+}
+if (typeof canvas.captureStream !== "function" || typeof MediaRecorder === "undefined") {
+this.toast("مرورگر یا وب‌ویوی فعلی ضبط ویدیوی WebM را پشتیبانی نمی‌کند", "warn", 3400);
+return;
+}
+const mime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || "";
+if (!mime) {
+this.toast("کدک WebM روی این دستگاه در دسترس نیست", "warn", 3000);
+return;
+}
+const btn = $("btnPageExportWebm");
+const prevText = btn ? btn.textContent : "";
+if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال ضبط لوپ ویدیو..."; }
+try {
+const fps = Math.min(60, Math.max(24, Number(st.fps) || 30));
+const durMs = Math.max(1100, Math.min(3500, Math.round((st.totalFrames / fps) * 1000)));
+const wasPlaying = st.playing;
+st.playing = true;
+NS.Renderer.goToFrame(0);
+const stream = canvas.captureStream(fps);
+const chunks = [];
+const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2400000 });
+rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+const donePromise = new Promise((resolve) => { rec.onstop = resolve; });
+rec.start();
+this.toast(`در حال ضبط ویدیو (${(durMs / 1000).toFixed(1)} ثانیه)...`, "info", durMs);
+await new Promise((r) => setTimeout(r, durMs + 120));
+rec.stop();
+await donePromise;
+stream.getTracks().forEach((t) => t.stop());
+st.playing = wasPlaying;
+const blob = new Blob(chunks, { type: "video/webm" });
+const base = (($("exportFileName")?.value || st.fileName || "sticker").replace(/\.(tgs|json|webm)$/i, "")).trim() || "sticker";
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = `${base}.webm`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(() => URL.revokeObjectURL(url), 4000);
+this.toast(`ویدیو ذخیره شد: ${base}.webm (${U.formatBytes(blob.size)}) ✓`, "success", 3400);
+} catch (err) {
+this.toast(`خطا در خروجی ویدیو: ${err?.message || "نامشخص"}`, "error", 3600);
+} finally {
+if (btn) { btn.disabled = false; btn.textContent = prevText || "🎬 خروجی ویدیو اشتراکی (.webm)"; }
+}
+}
+
 exportFramePng() {
 const cv = NS.Renderer.getSampleCanvas("recolored");
 if (!cv) return;
@@ -12015,6 +12488,7 @@ _bindMorePage() {
 $("btnPageExportTgs").addEventListener("click", () => this.exportCurrentTgs(true, $("exportFileName").value.trim()));
 $("btnPageExportJson").addEventListener("click", () => this.exportCurrentJson($("exportFileName").value.trim()));
 $("btnPageExportPng").addEventListener("click", () => this.exportFramePng());
+$("btnPageExportWebm")?.addEventListener("click", () => this.exportLoopWebm());
 $("btnCopyJson").addEventListener("click", () => {
 if (!NS.Store.state.workingLottie) return;
 navigator.clipboard?.writeText(JSON.stringify(NS.Store.state.workingLottie)).catch(() => {});
@@ -13565,6 +14039,7 @@ class TelegramMiniAppBridge {
       else if (explicitClear) localStorage.setItem("tgs_tma_api_base", "__DISABLED__");
       else localStorage.removeItem("tgs_tma_api_base");
     } catch (_) {}
+    this._initProfileAvatarUI();
     this._syncSettingsUI();
     this._syncInPageControls();
     return clean;
@@ -13668,6 +14143,20 @@ class TelegramMiniAppBridge {
     if (resumeBtn) {
       resumeBtn.addEventListener("click", () => this.publishPackToBot(true));
     }
+    $("btnBatchPreflight")?.addEventListener("click", () => this.runPreflightValidation());
+    $("btnRetryFailedPublish")?.addEventListener("click", () => this.publishPackToBot(true));
+    $("btnClearSavedQueue")?.addEventListener("click", () => {
+      this._resumePublishState = null;
+      this._savePublishQueueState(null);
+      if (this._resumeTimer) { clearInterval(this._resumeTimer); this._resumeTimer = null; }
+      $("btnResumeTmaPublish").style.display = "none";
+      $("btnClearSavedQueue").style.display = "none";
+      $("btnRetryFailedPublish").style.display = "none";
+      this._renderPublishLedger([], 0);
+      this._setPublishProgress(0, "صف انتشار پاک شد");
+      NS.UI.toast("صف ذخیره‌شده لغو شد", "info");
+    });
+    this._restorePersistedPublishQueue();
 
     const pubBtn = $("btnTmaPublishPack");
     if (pubBtn) {
@@ -13699,6 +14188,7 @@ class TelegramMiniAppBridge {
         this._loadTelegramSdk();
       }
     }
+    this._initProfileAvatarUI();
     this._syncSettingsUI();
     this._syncInPageControls();
     this._handleIncomingParams();
@@ -13782,6 +14272,110 @@ class TelegramMiniAppBridge {
     const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
     if (startParam) this._handleStartParam(startParam);
   }
+  _initProfileAvatarUI() {
+    const btn = $("headerAvatarBtn");
+    const pop = $("headerProfilePopover");
+    if (btn && pop && !this._avatarBound) {
+      this._avatarBound = true;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const next = !pop.classList.contains("visible");
+        pop.classList.toggle("visible", next);
+        pop.setAttribute("aria-hidden", next ? "false" : "true");
+        if (NS.Haptics) NS.Haptics.select();
+      });
+      document.addEventListener("click", (e) => {
+        if (!pop.classList.contains("visible")) return;
+        if (!pop.contains(e.target) && !btn.contains(e.target)) {
+          pop.classList.remove("visible");
+          pop.setAttribute("aria-hidden", "true");
+        }
+      });
+      $("btnHppSyncTemplates")?.addEventListener("click", () => {
+        pop.classList.remove("visible");
+        NS.Concepts?.syncGlobalTemplates(this.apiBase || "");
+        NS.UI.toast("در حال همگام‌سازی قالب‌های جهانی...", "info", 1600);
+      });
+      $("btnHppOpenSettings")?.addEventListener("click", () => {
+        pop.classList.remove("visible");
+        NS.UI.switchView("more");
+      });
+    }
+    this._syncProfileAvatar();
+  }
+  _setAvatarImageSrc(src) {
+    const img1 = $("headerAvatarImg");
+    const fb1 = $("headerAvatarFallback");
+    const img2 = $("hppAvatarImg");
+    const fb2 = $("hppAvatarFallback");
+    if (!img1 || !src) return;
+    img1.onload = () => {
+      img1.style.display = "block";
+      if (fb1) fb1.style.display = "none";
+      if (img2) { img2.src = src; img2.style.display = "block"; }
+      if (fb2) fb2.style.display = "none";
+    };
+    img1.onerror = () => {
+      if (!this._avatarProxyTried) {
+        this._avatarProxyTried = true;
+        this._fetchBotAvatarProxy();
+      }
+    };
+    img1.src = src;
+  }
+  async _fetchBotAvatarProxy() {
+    const initData = this.getInitData();
+    if (!this.apiBase || !initData) return;
+    try {
+      const res = await fetch(`${this.apiBase}/api/me/avatar`, {
+        headers: { Authorization: `tma ${initData}` },
+      });
+      if (res.status !== 200) return;
+      const blob = await res.blob();
+      if (!blob || !blob.size) return;
+      if (this._avatarObjUrl) URL.revokeObjectURL(this._avatarObjUrl);
+      this._avatarObjUrl = URL.createObjectURL(blob);
+      this._setAvatarImageSrc(this._avatarObjUrl);
+    } catch (_) {}
+  }
+  _syncProfileAvatar() {
+    const user = this.tg?.initDataUnsafe?.user || null;
+    const statusDot = $("headerAvatarStatus");
+    const fb1 = $("headerAvatarFallback");
+    const fb2 = $("hppAvatarFallback");
+    const nameEl = $("hppName");
+    const handleEl = $("hppHandle");
+    const roleEl = $("hppRoleBadge");
+    if (user) {
+      const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ").trim() || user.username || "کاربر تلگرام";
+      const initials = Array.from(fullName.replace(/\s+/g, " ").trim())[0] || "U";
+      if (fb1 && $("headerAvatarImg")?.style.display !== "block") fb1.textContent = initials.toUpperCase();
+      if (fb2 && $("hppAvatarImg")?.style.display !== "block") fb2.textContent = initials.toUpperCase();
+      if (nameEl) nameEl.textContent = fullName;
+      if (handleEl) handleEl.textContent = user.username ? `@${user.username}` : `ID: ${user.id}`;
+      if (roleEl) roleEl.textContent = this._isAdmin ? "ادمین 👑" : "تلگرام ✓";
+      if (statusDot) {
+        statusDot.classList.add("online");
+        statusDot.classList.toggle("admin", Boolean(this._isAdmin));
+        statusDot.textContent = this._isAdmin ? "👑" : "";
+      }
+      if (user.photo_url && !this._avatarLoadedUrl) {
+        this._avatarLoadedUrl = user.photo_url;
+        this._setAvatarImageSrc(user.photo_url);
+      } else if (!user.photo_url && !this._avatarProxyTried) {
+        this._avatarProxyTried = true;
+        this._fetchBotAvatarProxy();
+      }
+    } else {
+      if (nameEl) nameEl.textContent = "کاربر وب";
+      if (handleEl) handleEl.textContent = "برای پروفایل تلگرام از ربات باز کن";
+      if (roleEl) roleEl.textContent = "وب";
+      if (statusDot) {
+        statusDot.classList.remove("online", "admin");
+        statusDot.textContent = "";
+      }
+    }
+  }
   async _checkAdminStatus() {
     const initData = this.getInitData();
     if (!this.apiBase || !initData) return;
@@ -13791,9 +14385,119 @@ class TelegramMiniAppBridge {
       });
       if (!res.ok) return;
       const data = await res.json();
+      this._isAdmin = Boolean(data?.is_admin);
       const btn = $("btnAdminPublishGlobal");
-      if (btn) btn.style.display = data?.is_admin ? "inline-flex" : "none";
+      if (btn) btn.style.display = this._isAdmin ? "inline-flex" : "none";
+      this._syncProfileAvatar();
     } catch (_) {}
+  }
+  _savePublishQueueState(state) {
+    try {
+      if (!state) localStorage.removeItem("tgs_publish_queue_v2");
+      else localStorage.setItem("tgs_publish_queue_v2", JSON.stringify({ ...state, savedAt: Date.now() }));
+    } catch (_) {}
+  }
+  _loadPublishQueueState() {
+    try {
+      const raw = localStorage.getItem("tgs_publish_queue_v2");
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.createdName || Date.now() - (parsed.savedAt || 0) > 6 * 3600 * 1000) {
+        localStorage.removeItem("tgs_publish_queue_v2");
+        return null;
+      }
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+  _restorePersistedPublishQueue() {
+    const saved = this._loadPublishQueueState();
+    if (!saved) return;
+    this._resumePublishState = saved;
+    const pct = saved.total > 0 ? Math.round((saved.nextIndex / saved.total) * 100) : 0;
+    const remSec = saved.retryAfterUntil ? Math.max(0, Math.ceil((saved.retryAfterUntil - Date.now()) / 1000)) : 0;
+    this._setPublishProgress(
+      pct,
+      `صف نیمه‌کاره بازیابی شد (${saved.nextIndex} از ${saved.total}) — آماده ادامه انتشار`
+    );
+    this._renderPublishLedger(saved.itemStates || [], saved.total || 0, {
+      chunk: saved.adaptiveChunk || 2,
+      delayMs: saved.adaptiveDelayMs || 900,
+      done: saved.nextIndex || 0,
+    });
+    const resumeBtn = $("btnResumeTmaPublish");
+    const clearBtn = $("btnClearSavedQueue");
+    if (resumeBtn) resumeBtn.style.display = "inline-flex";
+    if (clearBtn) clearBtn.style.display = "inline-flex";
+    if (remSec > 0) this._startResumeCountdown(remSec);
+  }
+  _renderPublishLedger(itemStates, total, meta = {}) {
+    const ledger = $("tmaPublishLedger");
+    const tele = $("tmaPublishTelemetry");
+    if (tele) {
+      if (total > 0) {
+        const done = Number(meta.done || 0);
+        const left = Math.max(0, total - done);
+        const chunk = Number(meta.chunk || 3);
+        const delayMs = Number(meta.delayMs || 450);
+        const etaSec = Math.ceil((left * (delayMs + 380)) / 1000);
+        tele.style.display = "block";
+        tele.textContent = `ثبت‌شده: ${done}/${total} • بسته: ${chunk}تایی • تأخیر تطبیقی: ${delayMs}ms • ETA: ~${etaSec}ث`;
+      } else {
+        tele.style.display = "none";
+      }
+    }
+    if (!ledger) return;
+    if (!total) {
+      ledger.style.display = "none";
+      ledger.innerHTML = "";
+      return;
+    }
+    ledger.style.display = "flex";
+    const chips = [];
+    for (let i = 0; i < total; i++) {
+      const st = itemStates[i] || "pending";
+      const mark = st === "done" ? "✓" : st === "error" ? "!" : st === "waiting" ? "⏳" : String(i + 1);
+      chips.push(`<span class="pub-ledger-chip ${st}" title="استیکر #${i + 1}: ${st}">${mark}</span>`);
+    }
+    ledger.innerHTML = chips.join("");
+  }
+  async runPreflightValidation() {
+    const st = NS.Store.state;
+    const items = st.batchItems || [];
+    if (!items.length) {
+      NS.UI.toast("صف گروهی خالی است؛ اول استیکر یا پک اضافه کن", "warn");
+      return { ok: false, issues: 0 };
+    }
+    let issues = 0;
+    let fixed = 0;
+    for (const item of items) {
+      const lot = item.outputLottie || item.originalLottie;
+      if (!lot) { issues++; continue; }
+      const w = Number(lot.w || 0), h = Number(lot.h || 0), fr = Number(lot.fr || 60);
+      const dur = ((Number(lot.op || 60) - Number(lot.ip || 0)) / Math.max(1, fr));
+      if (w !== 512 || h !== 512 || dur > 3.08 || (fr !== 30 && fr !== 60)) issues++;
+      if (!item.emoji || !String(item.emoji).trim()) item.emoji = "✨";
+      if (item.outputGzip && item.outputGzip.byteLength > 64 * 1024 && item.outputLottie) {
+        const fit = await NS.LottieAST.autoFitTelegram64KB(item.outputLottie);
+        if (fit?.gzipBytes) {
+          item.outputLottie = fit.lottie;
+          item.outputGzip = fit.gzipBytes;
+          item.outputBytes = fit.bytes;
+          fixed++;
+        } else {
+          issues++;
+        }
+      }
+    }
+    NS.Bus.emit("batch:changed");
+    if (issues === 0) {
+      NS.UI.toast(`🛡️ تست پیش‌پرواز ۱۰۰٪ موفق (${items.length} استیکر استاندارد تلگرام${fixed ? ` • ${fixed} فایل خودکار سبک شد` : ""}) ✓`, "success", 3600);
+    } else {
+      NS.UI.toast(`🛡️ پیش‌پرواز: ${issues} مورد هشدار استاندارد یافت شد (${fixed} مورد خودکار اصلاح شد)`, "warn", 3800);
+    }
+    return { ok: issues === 0, issues, fixed };
   }
   _startResumeCountdown(seconds) {
     const btn = $("btnResumeTmaPublish");
@@ -13816,6 +14520,10 @@ class TelegramMiniAppBridge {
         this._resumeTimer = null;
         btn.disabled = false;
         btn.textContent = "ادامه انتشار ↻";
+        if ($("chkAutoResumePublish")?.checked && this._resumePublishState && !this._isPublishing) {
+          NS.UI.toast("شمارش معکوس تمام شد — ادامه خودکار انتشار ↻", "info", 2000);
+          this.publishPackToBot(true);
+        }
         return;
       }
       btn.textContent = `صبر تا ادامه (${left}ث)...`;
@@ -14457,12 +15165,23 @@ class TelegramMiniAppBridge {
       NS.UI.switchView("batch");
       this._setPublishProgress(Math.max(8, (startIdx / ready.length) * 100), startIdx > 0 ? `ادامه انتشار از استیکر ${startIdx + 1} از ${ready.length}...` : `در حال ارسال ${ready.length} استیکر به تلگرام...`);
       let finalUrl = "";
-      const CHUNK = 3;
+      let adaptiveChunk = this._resumePublishState?.adaptiveChunk || 3;
+      let adaptiveDelayMs = this._resumePublishState?.adaptiveDelayMs || 450;
+      const itemStates = Array.from({ length: ready.length }, (_, idx) => (idx < startIdx ? "done" : "pending"));
       let lastRetryAfterSec = 0;
       let cursor = startIdx;
+      const clearBtn = $("btnClearSavedQueue");
+      if (clearBtn) clearBtn.style.display = "none";
+      const retryFailBtn = $("btnRetryFailedPublish");
+      if (retryFailBtn) retryFailBtn.style.display = "none";
+      this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
+
       while (cursor < ready.length) {
-        const slice = ready.slice(cursor, cursor + CHUNK);
+        const slice = ready.slice(cursor, cursor + adaptiveChunk);
         const isLast = cursor + slice.length >= ready.length;
+        for (let k = 0; k < slice.length; k++) itemStates[cursor + k] = "sending";
+        this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
+
         let attempt = 0;
         let chunkOk = false;
         while (!chunkOk && attempt < 3) {
@@ -14470,6 +15189,7 @@ class TelegramMiniAppBridge {
           const fd = new FormData();
           fd.append("title", title);
           fd.append("sticker_type", stickerType);
+          fd.append("chunk_delay_ms", String(adaptiveDelayMs));
           if (createdName) fd.append("set_name", createdName);
           if (isLast) fd.append("notify", "1");
           slice.forEach((item, idx) => {
@@ -14486,22 +15206,50 @@ class TelegramMiniAppBridge {
             const data = await res.json();
             if (data.set_name) createdName = data.set_name;
             if (data.url) finalUrl = data.url;
+            for (let k = 0; k < slice.length; k++) itemStates[cursor + k] = "done";
             cursor += slice.length;
-            this._resumePublishState = createdName ? { createdName, nextIndex: cursor, title, stickerType } : null;
+            this._resumePublishState = createdName
+              ? { createdName, nextIndex: cursor, title, stickerType, total: ready.length, itemStates: [...itemStates], adaptiveChunk, adaptiveDelayMs }
+              : null;
+            this._savePublishQueueState(this._resumePublishState);
+            this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
             this._setPublishProgress((cursor / ready.length) * 100, `ارسال ${cursor} از ${ready.length} استیکر...`);
             chunkOk = true;
-            if (cursor < ready.length) await new Promise((r) => setTimeout(r, 450));
+            if (cursor < ready.length) await new Promise((r) => setTimeout(r, adaptiveDelayMs));
             continue;
           }
           const errJson = await res.json().catch(() => null);
           if (errJson?.set_name) createdName = errJson.set_name;
           const addedPartial = Number(errJson?.added_before_error || 0);
           if (addedPartial > 0) {
+            for (let k = 0; k < addedPartial; k++) itemStates[cursor + k] = "done";
             cursor += addedPartial;
           }
-          this._resumePublishState = createdName ? { createdName, nextIndex: cursor, title, stickerType } : null;
           const retryAfterSec = Number(errJson?.retry_after || res.headers.get("Retry-After") || 0);
-          if (retryAfterSec > 0) lastRetryAfterSec = retryAfterSec;
+          if (retryAfterSec > 0) {
+            lastRetryAfterSec = retryAfterSec;
+            adaptiveChunk = Math.max(1, adaptiveChunk - 1);
+            adaptiveDelayMs = Math.min(1800, Number(errJson?.adaptive_delay_ms || adaptiveDelayMs + 450));
+            if (cursor < ready.length) itemStates[cursor] = "waiting";
+          } else if (cursor < ready.length) {
+            itemStates[cursor] = "error";
+          }
+          this._resumePublishState = createdName
+            ? {
+                createdName,
+                nextIndex: cursor,
+                title,
+                stickerType,
+                total: ready.length,
+                itemStates: [...itemStates],
+                adaptiveChunk,
+                adaptiveDelayMs,
+                retryAfterUntil: retryAfterSec > 0 ? Date.now() + (retryAfterSec + 2) * 1000 : 0,
+              }
+            : null;
+          this._savePublishQueueState(this._resumePublishState);
+          this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
+
           if ((res.status === 429 || retryAfterSec > 0) && retryAfterSec <= 18 && attempt < 3) {
             const waitSec = Math.max(2, Math.ceil(retryAfterSec));
             this._setPublishProgress((cursor / ready.length) * 100, `محدودیت موقت تلگرام — تلاش خودکار پس از ${waitSec} ثانیه...`);
@@ -14513,6 +15261,8 @@ class TelegramMiniAppBridge {
         }
       }
       this._resumePublishState = null;
+      this._savePublishQueueState(null);
+      this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: ready.length });
       NS.Haptics.notify("success");
       if (createdName) {
         const url = finalUrl || (stickerType === "custom_emoji" ? `https://t.me/addemoji/${createdName}` : `https://t.me/addstickers/${createdName}`);
@@ -14530,6 +15280,10 @@ class TelegramMiniAppBridge {
     } catch (err) {
       const canResume = Boolean(this._resumePublishState?.createdName && this._resumePublishState.nextIndex < ready.length);
       if (resumeBtn) resumeBtn.style.display = canResume ? "inline-flex" : "none";
+      const clearQBtn = $("btnClearSavedQueue");
+      if (clearQBtn) clearQBtn.style.display = canResume ? "inline-flex" : "none";
+      const retryBtn = $("btnRetryFailedPublish");
+      if (retryBtn) retryBtn.style.display = canResume && lastRetryAfterSec <= 0 ? "inline-flex" : "none";
       if (canResume && lastRetryAfterSec > 0) this._startResumeCountdown(lastRetryAfterSec + 2);
       const pct = canResume ? (this._resumePublishState.nextIndex / Math.max(1, ready.length)) * 100 : 0;
       this._setPublishProgress(pct, canResume ? (lastRetryAfterSec > 0 ? `محدودیت موقت تلگرام روی استیکر ${this._resumePublishState.nextIndex} از ${ready.length} — پس از اتمام شمارش معکوس روی «ادامه انتشار ↻» بزن` : `توقف موقت روی استیکر ${this._resumePublishState.nextIndex} از ${ready.length} — دکمه «ادامه انتشار ↻» رو بزن`) : `خطا در انتشار: ${err.message}`);
@@ -14575,6 +15329,364 @@ class TelegramMiniAppBridge {
   }
 }
 
+
+
+class CharacterRoleEngine {
+  constructor() {
+    this.ROLES = ["surface", "outline", "shadow", "highlight", "signature"];
+    this.LABELS = {
+      surface: "سطح / بدنه",
+      outline: "خط دور",
+      shadow: "سایه",
+      highlight: "هایلایت",
+      signature: "چشم / امضا",
+    };
+    this.STYLES = {
+      swiss_flat:     { name: "فلت سوئیسی", outlineL: -22, outlineS: 4,  shadowL: -14, shadowH: 8,   hiL: 13, hiS: -6 },
+      velvet_pastel:  { name: "پاستل مخملی", outlineL: -18, outlineS: 8,  shadowL: -11, shadowH: 12,  hiL: 16, hiS: -14 },
+      midnight_metal: { name: "متالیک شب",   outlineL: -30, outlineS: 10, shadowL: -20, shadowH: -12, hiL: 22, hiS: -10 },
+      cyber_neon:     { name: "نئون سایبری", outlineL: -24, outlineS: 14, shadowL: -16, shadowH: 22,  hiL: 18, hiS: 6 },
+      luxury_mono:    { name: "مونوکروم لوکس", outlineL: -26, outlineS: -8, shadowL: -15, shadowH: 0,   hiL: 15, hiS: -12 },
+      print_contrast: { name: "کنتراست چاپی", outlineL: -34, outlineS: 0,  shadowL: -18, shadowH: 6,   hiL: 14, hiS: -8 },
+    };
+    this.FAMILY_PRESETS = [
+      { id: "pearl",    name: "مروارید سفید", base: "#F4F6F8", style: "swiss_flat" },
+      { id: "obsidian", name: "آبسیدین شب",   base: "#242830", style: "midnight_metal" },
+      { id: "acid",     name: "لایم اسیدی",   base: "#C2E755", style: "swiss_flat" },
+      { id: "coral",    name: "مرجانی زنده",  base: "#FF6B5B", style: "swiss_flat" },
+      { id: "cobalt",   name: "کبالت الکتریک", base: "#3B82F6", style: "midnight_metal" },
+      { id: "roseq",    name: "رز کوارتز",    base: "#F598C4", style: "velvet_pastel" },
+      { id: "mint",     name: "نعنا سایبری",  base: "#2EE6B8", style: "cyber_neon" },
+      { id: "amber",    name: "طلایی کهربایی", base: "#F5B82E", style: "print_contrast" },
+      { id: "lavender", name: "یاسی ابری",    base: "#A78BFA", style: "velvet_pastel" },
+      { id: "crimson",  name: "یاقوتی تند",   base: "#E11D48", style: "print_contrast" },
+      { id: "frost",    name: "یخی قطبی",     base: "#7DD3FC", style: "velvet_pastel" },
+      { id: "sand",     name: "خاکی مینیمال", base: "#D6C5A9", style: "luxury_mono" },
+    ];
+    this.overrides = new Map();
+    this.selectedIds = new Set(["pearl", "obsidian", "acid", "coral", "cobalt", "roseq"]);
+    this._bound = false;
+  }
+  init() {
+    if (this._bound) return;
+    this._bound = true;
+    $("btnOpenIpFamily")?.addEventListener("click", () => this.openModal());
+    $("ipBaseColorPicker")?.addEventListener("input", () => this.renderSynthPreview());
+    $("ipStyleSelect")?.addEventListener("change", () => this.renderSynthPreview());
+    $("btnIpApplyCustom")?.addEventListener("click", () => {
+      const base = $("ipBaseColorPicker")?.value || "#C2E755";
+      const styleId = $("ipStyleSelect")?.value || "swiss_flat";
+      this.applyIdentityToStudio(base, styleId, "هویت ساختاری سفارشی");
+    });
+    $("btnIpSelectAll")?.addEventListener("click", () => {
+      this.FAMILY_PRESETS.forEach((p) => this.selectedIds.add(p.id));
+      this.renderFamilyGrid();
+    });
+    $("btnIpSelectTop6")?.addEventListener("click", () => {
+      this.selectedIds = new Set(this.FAMILY_PRESETS.slice(0, 6).map((p) => p.id));
+      this.renderFamilyGrid();
+    });
+    $("btnIpPushFamilyToBatch")?.addEventListener("click", () => this.pushFamilyToBatch());
+    $("btnIpSaveFamilyTemplates")?.addEventListener("click", () => this.saveFamilyAsTemplates());
+    $("ipFamilyGrid")?.addEventListener("click", (e) => {
+      const applyBtn = e.target.closest(".js-ip-apply-one");
+      if (applyBtn) {
+        const preset = this.FAMILY_PRESETS.find((p) => p.id === applyBtn.dataset.pid);
+        if (preset) this.applyIdentityToStudio(preset.base, preset.style, preset.name);
+        return;
+      }
+      const chk = e.target.closest(".js-ip-sel-one");
+      if (chk) {
+        const pid = chk.dataset.pid;
+        if (chk.checked) this.selectedIds.add(pid);
+        else this.selectedIds.delete(pid);
+        chk.closest(".ip-var-card")?.classList.toggle("selected", chk.checked);
+      }
+    });
+    document.addEventListener("click", (e) => {
+      const roleBtn = e.target.closest(".js-cycle-role");
+      if (!roleBtn) return;
+      e.stopPropagation();
+      const hex = roleBtn.dataset.src;
+      if (!hex) return;
+      const cur = roleBtn.dataset.role || "surface";
+      const next = this.ROLES[(this.ROLES.indexOf(cur) + 1) % this.ROLES.length];
+      this.overrides.set(hex, next);
+      roleBtn.dataset.role = next;
+      roleBtn.textContent = this.getRoleLabel(next);
+      NS.UI.toast(`نقش ${hex} ← ${this.getRoleLabel(next)}`, "info", 1400);
+    });
+  }
+  getRoleLabel(role) {
+    return this.LABELS[role] || this.LABELS.surface;
+  }
+  _clusterStats(cl) {
+    let fill = 0, stroke = 0, eyeHint = 0, beakHint = 0, bodyHint = 0, shadowHint = 0, hiHint = 0;
+    for (const n of (cl.nodes || [])) {
+      const k = String(n.kind || "").toLowerCase();
+      if (k.includes("stroke")) stroke++;
+      else fill++;
+      const lbl = `${n.layerName || ""} ${n.shapeName || ""} ${n.path || ""}`.toLowerCase();
+      if (/(eye|pupil|iris|lash|brow|glare)/.test(lbl)) eyeHint++;
+      if (/(beak|bill|mouth|tongue|lip|nose|cheek|blush)/.test(lbl)) beakHint++;
+      if (/(body|head|wing|hand|arm|leg|foot|duck|torso|skin|fur|face)/.test(lbl)) bodyHint++;
+      if (/(shadow|shade|dark|depth)/.test(lbl)) shadowHint++;
+      if (/(highlight|shine|gloss|light|specular)/.test(lbl)) hiHint++;
+    }
+    const rgb = CM.hexToRgb(cl.hex);
+    const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
+    return { fill, stroke, eyeHint, beakHint, bodyHint, shadowHint, hiHint, hsl };
+  }
+  getClusterRole(cl) {
+    if (!cl || !cl.hex) return "surface";
+    if (this.overrides.has(cl.hex)) return this.overrides.get(cl.hex);
+    const st = NS.Store.state;
+    const clusters = st.colorClusters || [];
+    const protectedSet = new Set((st.detectedPack?.protectedColors || []).map((h) => CM.normalizeHex(h)));
+    const hex = CM.normalizeHex(cl.hex);
+    if (protectedSet.has(hex)) return "signature";
+    const info = this._clusterStats(cl);
+    if (info.eyeHint > 0 || info.beakHint > 0) return "signature";
+    const isNearPureBW = info.hsl.s < 10 && (info.hsl.l < 11 || info.hsl.l > 95);
+    if (isNearPureBW && info.bodyHint === 0 && (cl.count || 0) <= 4) return "signature";
+    if (info.stroke > 0 && info.stroke >= info.fill) return "outline";
+    if (info.shadowHint > 0) return "shadow";
+    if (info.hiHint > 0) return "highlight";
+    // Compare against dominant body fill cluster
+    const bodyRef = clusters.find((c) => {
+      const s = this._clusterStats(c);
+      return s.fill > 0 && !protectedSet.has(CM.normalizeHex(c.hex)) && !(s.hsl.s < 10 && s.hsl.l < 11);
+    }) || clusters[0];
+    if (bodyRef && bodyRef.hex === cl.hex) return "surface";
+    if (bodyRef) {
+      const bRgb = CM.hexToRgb(bodyRef.hex);
+      const bHsl = CM.rgbToHsl(bRgb.r, bRgb.g, bRgb.b);
+      const rawHueDiff = Math.abs(info.hsl.h - bHsl.h);
+      const hueDiff = Math.min(rawHueDiff, 360 - rawHueDiff);
+      if (hueDiff < 46 || info.hsl.s < 16) {
+        if (info.hsl.l < bHsl.l - 12 && info.stroke > 0) return "outline";
+        if (info.hsl.l < bHsl.l - 8) return "shadow";
+        if (info.hsl.l > bHsl.l + 6) return "highlight";
+      }
+    }
+    return info.stroke > 0 ? "outline" : "surface";
+  }
+  deriveRolePalette(baseHex, styleId = "swiss_flat") {
+    const style = this.STYLES[styleId] || this.STYLES.swiss_flat;
+    const rgb = CM.hexToRgb(baseHex);
+    const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
+    const makeHex = (h, s, l) => {
+      const r = CM.hslToRgb(((h % 360) + 360) % 360, U.clamp(s, 0, 100), U.clamp(l, 5, 98));
+      return CM.rgbToHex(r.r, r.g, r.b);
+    };
+    const isVeryDark = hsl.l < 22;
+    const isVeryLight = hsl.l > 88;
+    const surface = CM.normalizeHex(baseHex);
+    const outline = isVeryDark
+      ? makeHex(hsl.h, hsl.s + 6, Math.max(8, hsl.l - 10))
+      : isVeryLight
+        ? makeHex(hsl.h, Math.min(22, hsl.s + 6), Math.max(62, hsl.l - 20))
+        : makeHex(hsl.h + 4, hsl.s + style.outlineS, hsl.l + style.outlineL);
+    const shadow = isVeryDark
+      ? makeHex(hsl.h, hsl.s, Math.max(6, hsl.l - 7))
+      : makeHex(hsl.h + style.shadowH, hsl.s + 5, hsl.l + style.shadowL);
+    const highlight = isVeryLight
+      ? "#FFFFFF"
+      : makeHex(hsl.h - 4, hsl.s + style.hiS, hsl.l + style.hiL);
+    return { surface, outline, shadow, highlight };
+  }
+  getLockedRoles() {
+    const locked = new Set();
+    if ($("ipLockSignature")?.checked !== false) locked.add("signature");
+    if ($("ipLockOutline")?.checked) locked.add("outline");
+    if ($("ipLockShadow")?.checked) locked.add("shadow");
+    if ($("ipLockHighlight")?.checked) locked.add("highlight");
+    return locked;
+  }
+  buildStructuralRules(baseHex, styleId = "swiss_flat", labelPrefix = "هم‌خانواده") {
+    const st = NS.Store.state;
+    const clusters = st.colorClusters || [];
+    const derived = this.deriveRolePalette(baseHex, styleId);
+    const lockedRoles = this.getLockedRoles();
+    const rules = [];
+    for (const cl of clusters) {
+      if (NS.UI.isColorLocked(cl.hex)) continue;
+      const role = this.getClusterRole(cl);
+      if (lockedRoles.has(role)) continue;
+      const target = derived[role] || derived.surface;
+      rules.push({
+        id: U.uid("rule"),
+        source: cl.hex,
+        target,
+        tolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
+        enabled: true,
+        label: `${labelPrefix} (${this.getRoleLabel(role)})`,
+      });
+    }
+    return { rules, derived };
+  }
+  applyIdentityToStudio(baseHex, styleId, name) {
+    const st = NS.Store.state;
+    if (!st.originalLottie || !st.colorClusters?.length) {
+      NS.UI.toast("اول یک استیکر باز کن تا هویت ساختاری بسازم", "warn");
+      return;
+    }
+    const { rules } = this.buildStructuralRules(baseHex, styleId, name);
+    if (!rules.length) {
+      NS.UI.toast("همه نقش‌ها قفل هستند؛ حداقل نقش «سطح» را آزاد بگذار", "warn");
+      return;
+    }
+    NS.Store.pushHistory(`IP Identity: ${name}`);
+    st.activeConceptId = null;
+    st.activePaletteRemap = null;
+    st.rules = rules;
+    NS.UI.recomputePipeline(false, { morph: true });
+    NS.UI.pulseStage();
+    NS.UI.toast(`هویت «${name}» با حفظ ساختار کاراکتر اعمال شد ✓`, "success", 2400);
+  }
+  openModal() {
+    const st = NS.Store.state;
+    if (!st.originalLottie || !st.colorClusters?.length) {
+      NS.UI.toast("ابتدا یک استیکر در استودیو باز کن 🧬", "warn", 2600);
+      return;
+    }
+    this.renderRoleSummary();
+    this.renderSynthPreview();
+    this.renderFamilyGrid();
+    NS.UI.openModal("modalIpFamily");
+  }
+  renderRoleSummary() {
+    const st = NS.Store.state;
+    const strip = $("ipRolesStrip");
+    const sum = $("ipDetectedSummary");
+    if (!strip) return;
+    const counts = { surface: 0, outline: 0, shadow: 0, highlight: 0, signature: 0 };
+    const sampleHex = {};
+    for (const cl of (st.colorClusters || [])) {
+      const r = this.getClusterRole(cl);
+      counts[r] = (counts[r] || 0) + 1;
+      if (!sampleHex[r]) sampleHex[r] = cl.hex;
+    }
+    if (sum) sum.textContent = `${st.colorClusters.length} رنگ در ۵ نقش ساختاری`;
+    strip.innerHTML = this.ROLES.map((r) => `
+      <span class="ip-synth-swatch">
+        <span class="ip-synth-dot" style="background:${sampleHex[r] || "transparent"}"></span>
+        <span>${this.getRoleLabel(r)}: <b>${counts[r]}</b></span>
+      </span>
+    `).join("");
+  }
+  renderSynthPreview() {
+    const box = $("ipSynthPreview");
+    if (!box) return;
+    const base = $("ipBaseColorPicker")?.value || "#C2E755";
+    const styleId = $("ipStyleSelect")?.value || "swiss_flat";
+    const d = this.deriveRolePalette(base, styleId);
+    box.innerHTML = [
+      ["سطح", d.surface],
+      ["خط دور", d.outline],
+      ["سایه", d.shadow],
+      ["هایلایت", d.highlight],
+    ].map(([lbl, hex]) => `
+      <span class="ip-synth-swatch">
+        <span class="ip-synth-dot" style="background:${hex}"></span>
+        <span>${lbl}</span>
+        <span class="mono" style="opacity:0.75">${hex}</span>
+      </span>
+    `).join("");
+  }
+  renderFamilyGrid() {
+    const grid = $("ipFamilyGrid");
+    if (!grid) return;
+    grid.innerHTML = this.FAMILY_PRESETS.map((p) => {
+      const d = this.deriveRolePalette(p.base, p.style);
+      const sel = this.selectedIds.has(p.id);
+      return `
+        <div class="ip-var-card ${sel ? "selected" : ""}">
+          <div class="ip-var-head">
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:11px; font-weight:800; min-width:0">
+              <input type="checkbox" class="diff-check-input js-ip-sel-one" data-pid="${p.id}" ${sel ? "checked" : ""} style="width:16px;height:16px" />
+              <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis">${U.escapeHtml(p.name)}</span>
+            </label>
+          </div>
+          <div class="ip-var-swatches">
+            <span style="background:${d.surface}"></span>
+            <span style="background:${d.outline}"></span>
+            <span style="background:${d.shadow}"></span>
+            <span style="background:${d.highlight}"></span>
+          </div>
+          <button type="button" class="lg-btn ghost xs js-ip-apply-one" data-pid="${p.id}" style="width:100%">پیش‌نمایش زنده</button>
+        </div>
+      `;
+    }).join("");
+  }
+  async pushFamilyToBatch() {
+    const st = NS.Store.state;
+    if (!st.originalLottie) return;
+    const chosen = this.FAMILY_PRESETS.filter((p) => this.selectedIds.has(p.id));
+    if (!chosen.length) {
+      NS.UI.toast("حداقل یک هویت از کالکشن انتخاب کن", "warn");
+      return;
+    }
+    const baseName = (st.fileName || "character").replace(/\.(tgs|json)$/i, "");
+    NS.UI.toast(`در حال تولید ${chosen.length} نسخه هم‌خانواده کلکسیونی...`, "info", 2600);
+    const createdItems = [];
+    for (const preset of chosen) {
+      const { rules } = this.buildStructuralRules(preset.base, preset.style, preset.name);
+      const result = NS.LottieAST.applyRecolorPipeline(st.originalLottie, {
+        mode: "exact",
+        rules,
+        layerOverrides: {},
+        opacityOverrides: {},
+        lockedColors: st.lockedColors || [],
+        adjustments: NS.defaultAdjustments(),
+      });
+      const fit = await NS.LottieAST.autoFitTelegram64KB(result.workingLottie);
+      createdItems.push({
+        id: U.uid("batch"),
+        name: `${baseName}_${preset.id}.tgs`,
+        emoji: "✨",
+        originalLottie: U.deepClone(st.originalLottie),
+        originalBytes: st.originalSizeBytes || fit.bytes,
+        outputLottie: fit.lottie,
+        outputGzip: fit.gzipBytes,
+        outputBytes: fit.bytes,
+        mutations: result.diffs.length,
+        optLevel: fit.level || "دقت 3",
+        status: "done",
+      });
+    }
+    st.batchItems.push(...createdItems);
+    NS.Bus.emit("batch:changed");
+    NS.UI.closeModal("modalIpFamily");
+    NS.UI.switchView("batch");
+    NS.UI.toast(`${createdItems.length} استیکر هم‌خانواده آماده انتشار به صف اضافه شد 🎉`, "success", 3600);
+  }
+  saveFamilyAsTemplates() {
+    const st = NS.Store.state;
+    const chosen = this.FAMILY_PRESETS.filter((p) => this.selectedIds.has(p.id));
+    if (!chosen.length) {
+      NS.UI.toast("حداقل یک هویت انتخاب کن", "warn");
+      return;
+    }
+    const baseName = (st.fileName || "کاراکتر").replace(/\.(tgs|json)$/i, "").slice(0, 18);
+    const groupName = `🧬 کالکشن ${baseName}`;
+    for (const preset of chosen) {
+      const { rules, derived } = this.buildStructuralRules(preset.base, preset.style, preset.name);
+      NS.Concepts.saveConcept({
+        id: U.uid("cpt_ip"),
+        name: `${preset.name} (${baseName})`,
+        group: groupName,
+        description: `هویت ساختاری هم‌خانواده — ${this.STYLES[preset.style]?.name || ""}`,
+        mode: "exact",
+        defaultTolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
+        mappings: rules,
+        palette: [derived.surface, derived.outline, derived.shadow, derived.highlight],
+        adjustments: NS.defaultAdjustments(),
+      });
+    }
+    NS.UI.toast(`${chosen.length} قالب هم‌خانواده در دسته «${groupName}» ذخیره شد ✓`, "success", 3400);
+  }
+}
 
 class MotionMicroEngine {
   constructor() {
@@ -14739,6 +15851,7 @@ class MotionMicroEngine {
   }
 }
 
+NS.RoleEngine = new CharacterRoleEngine();
 NS.Motion = new MotionMicroEngine();
 NS.Haptics = new HapticsController();
 NS.TMA = new TelegramMiniAppBridge();
@@ -14752,6 +15865,7 @@ NS.Guide = new GuideAssistant();
 NS.UI = new StudioUI();
 function bootApp() {
 NS.UI.init();
+if (NS.RoleEngine) NS.RoleEngine.init();
 if (NS.Motion) NS.Motion.init();
 }
 if (document.readyState === "loading") {

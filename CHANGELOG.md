@@ -4,6 +4,14 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.12.0] — 2026-12-29
+### Added
+- **User Profile Avatar in Header:** Replaced the black `.brand-dot` circle with a live circular user avatar (`#headerAvatarBtn`) displaying Telegram's `photo_url` or fetching `/api/me/avatar` directly from Bot API, complete with an online/admin crown indicator and interactive profile popover.
+- **IP Family Structural Engine (`NS.RoleEngine` & `#modalIpFamily`):** Structural role classification (`surface`, `outline`, `shadow`, `highlight`, `signature`) beyond raw Hex, 1-tap role badges on every color row, role lock matrix, 6 mathematical structural styles, and a 12-variant Collectible Family generator that pushes cohesive collections directly into the Batch queue or Template library.
+- **Bulletproof Publish Infrastructure (Scale & Reliability):** Persistent resumable publish queue (`tgs_publish_queue_v2`), per-item live status ledger (`#tmaPublishLedger`) with real-time telemetry/ETA, adaptive chunking & `chunk_delay_ms` flood pacing, optional hands-free **Auto-Resume** after FloodWait countdowns, 1-click **Preflight Validator**, and **WebM** loop video export alongside `.tgs`, `.json`, and `.png`.
+
+---
+
 ## [4.11.1] — 2026-12-29
 ### Refined
 - **Calmer, Legible Section Transitions:** Extended main view transitions to `440ms` (`±32px` directional glide + soft `viewCardSettle` stagger for top cards) and studio subpane switches to `360ms` (`±22px`) using `cubic-bezier(0.16, 1, 0.3, 1)` for a distinctly smooth, unhurried feel.
