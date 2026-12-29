@@ -6,7 +6,7 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ## [4.16.0] — 2026-12-29
 ### Added
-- **Vision Auto-Anatomy with Isolated Canvas Color Map (`buildIsolatedColorMapPng` + `runAdminVisionAutoLearn`):** Admin button (`👁 تحلیل خودکار AI`) renders a high-precision Isolated Color Map grid on Canvas (original frame + each extracted `#HEX` isolated cleanly so even near-white/black eye parts are unmistakable), sends it to `/api/admin/vision-analyze` (Gemini Flash Vision), automatically learns the pack's anatomy, generates 12 pack-exclusive specialized templates, and immediately syncs them live.
+- **Vision Auto-Anatomy (Isolated Canvas Color Map):** Admins in the Mini App now have a 1-click `👁 تحلیل هوشمند AI` button that renders a numbered Isolated Color Map PNG on an offscreen Canvas (showing the original sticker alongside isolated panels for each HEX color) and sends it to `POST /api/admin/vision-analyze` (Gemini Flash Vision) to automatically identify the character, lock eyes/cheeks/props, save the anatomy profile, and generate 12 specialized pack-exclusive templates.
 
 ---
 

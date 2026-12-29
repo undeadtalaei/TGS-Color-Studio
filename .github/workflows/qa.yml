@@ -114,7 +114,7 @@ jobs:
           assert "adj.saturation ?? adj.sat ?? 0" in js and "adj.lightness ?? adj.light ?? 0" in js, "v4.16.0 adjustment NaN-blackout guard missing"
           assert "syncPackProfiles(" in js and "pack-profiles.json" in js and "learnedProfile" in js, "v4.16.0 Pack Anatomy Brain sync missing"
           assert "const BUILTIN_THEME_SPECS = [];" in js and "getForActivePack(" in js and "getTemplatePackKey(" in js and "featuredPackTitle" in src, "v4.16.0 strict pack-exclusive templates check failed"
-          assert "buildIsolatedColorMapPng(" in js and "runAdminVisionAutoLearn(" in js and "btnAdminVisionLearn" in src and "/api/admin/vision-analyze" in js, "v4.16.0 Vision Auto-Anatomy Color Map check failed"
+          assert "buildIsolatedColorMapPng(" in js and "runAdminVisionAutoAnatomy(" in js and "btnAdminVisionLearn" in src and "/api/admin/vision-analyze" in js, "v4.16.0 Vision Auto-Anatomy Canvas Color Map check failed"
           assert 'property="og:title"' in src and "tmaStudioPackInput" in src and "tmaBatchPackInput" in src, "v4.16.0 OG metadata or direct pack inputs missing"
           assert 'el.classList.add("closing")' in js, "Smooth modal exit transition missing"
 
