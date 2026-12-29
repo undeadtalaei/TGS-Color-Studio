@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.9.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.10.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -83,7 +83,28 @@
   --blur-float: blur(10px) saturate(140%);
 }
 
-/* Mobile GPU 120Hz protection — ZERO live backdrop-filter blur over scrolling layers! */
+/* Unified Liquid Glass across Web & Telegram Mini App (scroll cards stay blur-free for 120Hz) */
+[data-glass="turbo"] {
+  --blur-card: none;
+  --blur-float: none;
+}
+[data-glass="turbo"] .modal-box,
+[data-glass="turbo"] .two-tab-track,
+[data-glass="turbo"] .coach-bar,
+[data-glass="turbo"] .floating-nav,
+[data-glass="turbo"] .eyedropper-dock,
+[data-glass="turbo"] .lg-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+[data-glass="liquid"] .floating-nav,
+[data-glass="liquid"] .two-tab-track,
+[data-glass="liquid"] .modal-box,
+[data-glass="liquid"] .eyedropper-dock,
+[data-glass="liquid"] .coach-bar {
+  -webkit-backdrop-filter: var(--blur-float);
+  backdrop-filter: var(--blur-float);
+}
 @media (max-width: 899px), (pointer: coarse) {
   :root {
     --shadow-card: 0 3px 10px rgba(16, 22, 16, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -91,8 +112,8 @@
     --shadow-float: 0 8px 20px rgba(14, 20, 14, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     --shadow-dock: 0 6px 18px rgba(14, 20, 14, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     --blur-card: none;
-    --blur-float: none;
-    --dock-bg: rgba(246, 248, 244, 0.95);
+    --blur-float: blur(10px) saturate(145%);
+    --dock-bg: rgba(246, 248, 244, 0.84);
   }
   [data-theme="dark"] {
     --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -100,26 +121,12 @@
     --shadow-float: 0 10px 24px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     --shadow-dock: 0 8px 20px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     --blur-card: none;
-    --blur-float: none;
-    --dock-bg: rgba(24, 29, 25, 0.96);
+    --blur-float: blur(10px) saturate(140%);
+    --dock-bg: rgba(24, 29, 25, 0.86);
   }
-  .modal-box,
-  .two-tab-track,
-  .coach-bar,
-  .floating-nav,
-  .eyedropper-dock,
   .lg-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-  }
-  .modal-box,
-  .two-tab-track,
-  .coach-bar,
-  .eyedropper-dock {
-    background: var(--glass-strong);
-  }
-  .floating-nav {
-    background: var(--dock-bg);
   }
 }
 
@@ -1471,6 +1478,14 @@ select option {
 <span class="duck-quick-dot" style="background:#DD0412; border-color:#B20B14"><span class="duck-quick-beak" style="background:#1DD6D6"></span></span>
 <span>قرمز</span>
 </button>
+</div>
+<div id="globalDuckGrid" class="featured-duck-grid" style="display:none"></div>
+<div id="globalAdminBar" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; padding-top:6px; border-top:1px solid var(--glass-hair)">
+<span style="font-size:10.5px; color:var(--ink-2)" id="globalSyncStatus">در حال همگام‌سازی قالب‌های جهانی...</span>
+<div style="display:flex; gap:5px; flex-wrap:wrap">
+<button type="button" class="lg-btn ghost xs" id="btnRefreshGlobalTemplates" title="به‌روزرسانی قالب‌های جهانی">↻ همگام</button>
+<button type="button" class="lg-btn lime xs" id="btnAdminPublishGlobal" style="display:none" title="انتشار قالب فعلی برای همه کاربران">👑 انتشار برای همه</button>
+</div>
 </div>
 </div>
 <div class="smart-recs-box" id="smartRecsBox">
@@ -6508,6 +6523,72 @@ NS.Store.state.activeConceptId = null;
 }
 this.save();
 }
+mergeGlobalTemplates(list) {
+if (!Array.isArray(list) || !list.length) return false;
+let changed = false;
+const incomingIds = new Set();
+for (const raw of list) {
+if (!raw || !raw.id || !raw.name) continue;
+incomingIds.add(raw.id);
+const tpl = {
+...raw,
+isGlobal: true,
+mappings: Array.isArray(raw.mappings) ? raw.mappings : [],
+palette: Array.isArray(raw.palette) ? raw.palette : [],
+adjustments: raw.adjustments || NS.defaultAdjustments(),
+};
+const idx = this.concepts.findIndex((c) => c.id === tpl.id);
+if (idx >= 0) {
+if ((tpl.updatedAt || 0) >= (this.concepts[idx].updatedAt || 0)) {
+this.concepts[idx] = tpl;
+changed = true;
+}
+} else {
+this.concepts.unshift(tpl);
+changed = true;
+}
+}
+const beforeLen = this.concepts.length;
+this.concepts = this.concepts.filter((c) => !c?.isGlobal || incomingIds.has(c.id));
+if (this.concepts.length !== beforeLen) changed = true;
+try { localStorage.setItem("tgs_global_templates_cache_v1", JSON.stringify(list)); } catch (_) {}
+if (changed) {
+NS.Bus.emit("concepts:changed");
+}
+return changed;
+}
+async syncGlobalTemplates(apiBase = "") {
+try {
+const rawCached = localStorage.getItem("tgs_global_templates_cache_v1");
+if (rawCached) {
+const parsed = JSON.parse(rawCached);
+if (Array.isArray(parsed) && parsed.length) this.mergeGlobalTemplates(parsed);
+}
+} catch (_) {}
+const urls = [];
+const cleanApi = String(apiBase || NS.TMA?.apiBase || NS.TMA?.defaultApiBase || "").replace(/\/+$/, "");
+if (cleanApi) urls.push(`${cleanApi}/api/public/templates?t=${Date.now()}`);
+urls.push(`./assets/global-templates.json?t=${Date.now()}`);
+let synced = false;
+for (const url of urls) {
+try {
+const res = await fetch(url, { cache: "no-store" });
+if (!res.ok) continue;
+const data = await res.json();
+if (Array.isArray(data?.templates)) {
+if (data.templates.length > 0) {
+this.mergeGlobalTemplates(data.templates);
+}
+synced = true;
+break;
+}
+} catch (_) {}
+}
+if (NS.UI && typeof NS.UI.renderGlobalTemplatesBar === "function") {
+NS.UI.renderGlobalTemplatesBar(synced);
+}
+return synced;
+}
 applyToStudio(conceptId, overrideMode = "auto") {
 const cpt = this.getById(conceptId);
 if (!cpt) return false;
@@ -8311,6 +8392,19 @@ if (NS.BatchCompare) NS.BatchCompare.init();
 if (NS.PackGrid) NS.PackGrid.init();
 if (NS.BundleShare) NS.BundleShare.init();
 if (NS.TMA) NS.TMA.init();
+$("globalDuckGrid")?.addEventListener("click", (e) => {
+const btn = e.target.closest(".duck-quick-btn");
+if (!btn) return;
+const id = btn.dataset.duckCpt;
+if (id && NS.Concepts) NS.Concepts.applyToStudio(id);
+});
+$("btnRefreshGlobalTemplates")?.addEventListener("click", () => {
+NS.Concepts?.syncGlobalTemplates(NS.TMA?.apiBase || "");
+this.toast("در حال همگام‌سازی قالب‌های جهانی...", "info", 1600);
+});
+$("btnAdminPublishGlobal")?.addEventListener("click", () => this.publishCurrentAsGlobalTemplate());
+NS.Bus.on("concepts:changed", () => this.renderGlobalTemplatesBar(true));
+NS.Concepts?.syncGlobalTemplates(NS.TMA?.apiBase || "");
 requestAnimationFrame(() => {
 this._syncNavLens(true);
 this._syncPillLens(true);
@@ -8514,10 +8608,12 @@ try {
 const g = localStorage.getItem("tgs_studio_glass_mode");
 if (g === "turbo" || g === "liquid") {
 this.glassMode = g;
-} else if (window.matchMedia && window.matchMedia("(max-width: 899px), (pointer: coarse)").matches) {
-this.glassMode = "turbo";
+} else {
+this.glassMode = "liquid";
 }
-} catch (_) {}
+} catch (_) {
+this.glassMode = "liquid";
+}
 }
 _applyThemeAndGlass() {
 const st = NS.Store.state;
@@ -9018,6 +9114,93 @@ this.recomputePipeline(false, { morph: true });
 this.pulseStage();
 if (NS.Haptics) NS.Haptics.notify("success");
 this.toast(`هارمونی «${mode.name}» روی ${changedCount} رنگ اعمال شد 🎲`, "success", 2400);
+}
+
+renderGlobalTemplatesBar(synced = true) {
+const all = NS.Concepts?.getAll ? NS.Concepts.getAll() : [];
+const globals = all.filter((c) => c && c.isGlobal);
+const duckGlobals = globals.filter((c) => c.previewType === "utya_duck" || /اردک|utya|duck/i.test(`${c.name} ${c.group || ""}`));
+const duckGrid = $("globalDuckGrid");
+const statusEl = $("globalSyncStatus");
+const cntBadge = $("pillConceptsCount");
+if (cntBadge) cntBadge.textContent = all.length;
+if (statusEl) {
+statusEl.textContent = globals.length
+? `🌐 ${globals.length} قالب جهانی فعال (وب + تلگرام)`
+: synced ? "قالب‌های جهانی همگام‌سازی شدند ✓" : "حالت آفلاین";
+}
+if (duckGrid) {
+if (!duckGlobals.length) {
+duckGrid.style.display = "none";
+duckGrid.innerHTML = "";
+} else {
+duckGrid.style.display = "grid";
+duckGrid.innerHTML = duckGlobals.map((c) => {
+const pc = c.previewColors || {};
+const body = pc.body || c.mappings?.[0]?.target || "#F5F7FA";
+const stroke = pc.stroke || c.mappings?.[1]?.target || "#A8B2BF";
+const beak = pc.beak || "#FF5D1F";
+const label = c.shortLabel || c.name.replace(/^اردک\s*/u, "").slice(0, 12) || c.name;
+const active = NS.Store.state.activeConceptId === c.id ? "active" : "";
+return `<button type="button" class="duck-quick-btn ${active}" data-duck-cpt="${U.escapeHtml(c.id)}" title="${U.escapeHtml(c.name)}">
+<span class="duck-quick-dot" style="background:${U.escapeHtml(body)}; border-color:${U.escapeHtml(stroke)}"><span class="duck-quick-beak" style="background:${U.escapeHtml(beak)}"></span></span>
+<span>${U.escapeHtml(label)}</span>
+</button>`;
+}).join("");
+}
+}
+}
+async publishCurrentAsGlobalTemplate() {
+const st = NS.Store.state;
+const tma = NS.TMA;
+const initData = tma ? await tma._waitForAuthIfNeeded() : "";
+if (!tma?.apiBase || !initData) {
+this.toast("برای انتشار قالب جهانی، مینی‌اپ را از داخل ربات تلگرام باز کن", "warn", 3200);
+return;
+}
+const rules = (st.rules || []).filter((r) => r.enabled !== false);
+const palette = (st.colorClusters || []).slice(0, 6).map((c) => c.hex);
+if (!rules.length && !palette.length) {
+this.toast("اول یک تغییر رنگ یا پالت روی استیکر اعمال کن", "warn", 2800);
+return;
+}
+const isDuck = st.detectedProfile?.id === "utya_duck" || rules.some((r) => ["#FFD527", "#FA9016", "#FCEE21"].includes(String(r.source || "").toUpperCase()));
+const defaultName = isDuck ? "اردک جدید" : (st.fileName || "قالب ادمین").replace(/\.tgs$/i, "");
+const name = (window.prompt("نام قالب جهانی برای همه کاربران:", defaultName) || "").trim();
+if (!name) return;
+const group = isDuck ? "🦆 اردک (Utya Duck)" : "⭐ منتخب ادمین";
+const body = {
+name: isDuck && !name.includes("اردک") ? `اردک ${name}` : name,
+shortLabel: name.replace(/^اردک\s*/u, "").slice(0, 14),
+group,
+description: isDuck ? `تبدیل اردک زرد اصلی به ${name}` : `قالب جهانی ${group}`,
+mode: rules.length ? "exact" : "palette",
+defaultTolerance: rules.length ? 3 : 12,
+previewType: isDuck ? "utya_duck" : undefined,
+previewColors: isDuck ? {
+body: rules.find((r) => r.source === "#FFD527")?.target || palette[0] || "#F5F7FA",
+stroke: rules.find((r) => r.source === "#FA9016")?.target || "#A8B2BF",
+highlight: rules.find((r) => r.source === "#FCEE21")?.target || "#FFFFFF",
+beak: "#FF5D1F", beakStroke: "#CF3502", beakHighlight: "#FFB484", mouth: "#7D0909",
+} : undefined,
+mappings: rules,
+palette: rules.length ? [] : palette,
+adjustments: st.adjustments || NS.defaultAdjustments(),
+};
+try {
+const res = await fetch(`${tma.apiBase}/api/admin/templates`, {
+method: "POST",
+headers: { "Content-Type": "application/json", Authorization: `tma ${initData}` },
+body: JSON.stringify(body),
+});
+const data = await res.json();
+if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+NS.Concepts.mergeGlobalTemplates([data.template]);
+this.renderGlobalTemplatesBar(true);
+this.toast(`قالب «${data.template.name}» برای همه کاربران منتشر شد ✓`, "success", 3600);
+} catch (err) {
+this.toast(`خطا در انتشار قالب: ${err.message}`, "error", 3600);
+}
 }
 
 pulseStage() {
@@ -11923,7 +12106,15 @@ this._updateUI();
 }
 _registerServiceWorker() {
 if ((location.protocol === "https:" || location.hostname === "localhost") && "serviceWorker" in navigator) {
-navigator.serviceWorker.register("./sw.js").catch(() => {});
+let refreshed = false;
+navigator.serviceWorker.addEventListener("controllerchange", () => {
+if (refreshed) return;
+refreshed = true;
+try { window.location.reload(); } catch (_) {}
+});
+navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+.then((reg) => { try { reg.update(); } catch (_) {} })
+.catch(() => {});
 }
 }
 _checkStandalone() {
@@ -12842,8 +13033,52 @@ class TelegramMiniAppBridge {
     this._syncInPageControls();
     this.syncMainButton();
     this.syncBackButton();
+    this._checkAdminStatus();
+    NS.Concepts?.syncGlobalTemplates(this.apiBase || "");
     const startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
     if (startParam) this._handleStartParam(startParam);
+  }
+  async _checkAdminStatus() {
+    const initData = this.getInitData();
+    if (!this.apiBase || !initData) return;
+    try {
+      const res = await fetch(`${this.apiBase}/api/admin/status`, {
+        headers: { Authorization: `tma ${initData}` },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const btn = $("btnAdminPublishGlobal");
+      if (btn) btn.style.display = data?.is_admin ? "inline-flex" : "none";
+    } catch (_) {}
+  }
+  _startResumeCountdown(seconds) {
+    const btn = $("btnResumeTmaPublish");
+    if (!btn) return;
+    if (this._resumeTimer) {
+      clearInterval(this._resumeTimer);
+      this._resumeTimer = null;
+    }
+    let left = Math.max(0, Math.ceil(Number(seconds) || 0));
+    if (left <= 0) {
+      btn.disabled = false;
+      btn.textContent = "ادامه انتشار ↻";
+      return;
+    }
+    btn.style.display = "inline-flex";
+    btn.disabled = true;
+    const render = () => {
+      if (left <= 0) {
+        clearInterval(this._resumeTimer);
+        this._resumeTimer = null;
+        btn.disabled = false;
+        btn.textContent = "ادامه انتشار ↻";
+        return;
+      }
+      btn.textContent = `صبر تا ادامه (${left}ث)...`;
+      left--;
+    };
+    render();
+    this._resumeTimer = setInterval(render, 1000);
   }
   _syncViewportVars() {
     if (!this.tg) return;
@@ -13475,7 +13710,8 @@ class TelegramMiniAppBridge {
       NS.UI.switchView("batch");
       this._setPublishProgress(Math.max(8, (startIdx / ready.length) * 100), startIdx > 0 ? `ادامه انتشار از استیکر ${startIdx + 1} از ${ready.length}...` : `در حال ارسال ${ready.length} استیکر به تلگرام...`);
       let finalUrl = "";
-      const CHUNK = 4;
+      const CHUNK = 3;
+      let lastRetryAfterSec = 0;
       let cursor = startIdx;
       while (cursor < ready.length) {
         const slice = ready.slice(cursor, cursor + CHUNK);
@@ -13507,6 +13743,7 @@ class TelegramMiniAppBridge {
             this._resumePublishState = createdName ? { createdName, nextIndex: cursor, title, stickerType } : null;
             this._setPublishProgress((cursor / ready.length) * 100, `ارسال ${cursor} از ${ready.length} استیکر...`);
             chunkOk = true;
+            if (cursor < ready.length) await new Promise((r) => setTimeout(r, 450));
             continue;
           }
           const errJson = await res.json().catch(() => null);
@@ -13517,6 +13754,7 @@ class TelegramMiniAppBridge {
           }
           this._resumePublishState = createdName ? { createdName, nextIndex: cursor, title, stickerType } : null;
           const retryAfterSec = Number(errJson?.retry_after || res.headers.get("Retry-After") || 0);
+          if (retryAfterSec > 0) lastRetryAfterSec = retryAfterSec;
           if ((res.status === 429 || retryAfterSec > 0) && retryAfterSec <= 18 && attempt < 3) {
             const waitSec = Math.max(2, Math.ceil(retryAfterSec));
             this._setPublishProgress((cursor / ready.length) * 100, `محدودیت موقت تلگرام — تلاش خودکار پس از ${waitSec} ثانیه...`);
@@ -13545,8 +13783,9 @@ class TelegramMiniAppBridge {
     } catch (err) {
       const canResume = Boolean(this._resumePublishState?.createdName && this._resumePublishState.nextIndex < ready.length);
       if (resumeBtn) resumeBtn.style.display = canResume ? "inline-flex" : "none";
+      if (canResume && lastRetryAfterSec > 0) this._startResumeCountdown(lastRetryAfterSec + 2);
       const pct = canResume ? (this._resumePublishState.nextIndex / Math.max(1, ready.length)) * 100 : 0;
-      this._setPublishProgress(pct, canResume ? `توقف موقت روی استیکر ${this._resumePublishState.nextIndex} از ${ready.length} — دکمه «ادامه انتشار ↻» رو بزن` : `خطا در انتشار: ${err.message}`);
+      this._setPublishProgress(pct, canResume ? (lastRetryAfterSec > 0 ? `محدودیت موقت تلگرام روی استیکر ${this._resumePublishState.nextIndex} از ${ready.length} — پس از اتمام شمارش معکوس روی «ادامه انتشار ↻» بزن` : `توقف موقت روی استیکر ${this._resumePublishState.nextIndex} از ${ready.length} — دکمه «ادامه انتشار ↻» رو بزن`) : `خطا در انتشار: ${err.message}`);
       NS.Haptics.notify("error");
       NS.UI.toast(`خطا در انتشار پک: ${err.message}`, "error", 4200);
     } finally {

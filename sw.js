@@ -1,5 +1,5 @@
-const CACHE_NAME = "tgs-color-studio-v4.9.0";
-const RUNTIME_CACHE = "tgs-runtime-v4.9.0";
+const CACHE_NAME = "tgs-color-studio-v4.10.0";
+const RUNTIME_CACHE = "tgs-runtime-v4.10.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -56,23 +56,28 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Network-First for HTML & App Shell -> Always delivers latest release on reload, with offline cache fallback
-  const isHtmlNav =
+  // Always fresh Network-First (bypass HTTP cache) for HTML shell & global-templates.json
+  const isFreshAsset =
     event.request.mode === "navigate" ||
     url.pathname.endsWith("/") ||
-    url.pathname.endsWith("/index.html");
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/global-templates.json");
 
-  if (isHtmlNav) {
+  if (isFreshAsset) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        fetch(event.request)
+        fetch(new Request(event.request.url, { cache: "no-store" }))
           .then((resp) => {
             if (resp && resp.status === 200) {
-              cache.put("./index.html", resp.clone());
+              const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : "./index.html";
+              cache.put(key, resp.clone());
             }
             return resp;
           })
-          .catch(() => cache.match("./index.html") || cache.match(event.request, { ignoreSearch: true }))
+          .catch(() => {
+            const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : "./index.html";
+            return cache.match(key) || cache.match(event.request, { ignoreSearch: true });
+          })
       )
     );
     return;

@@ -4,6 +4,15 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.10.0] — 2026-12-29
+### Added & Unified
+- **Web ↔ Telegram Mini App Full Parity:** Unified default `"liquid"` glass mode and GPU-friendly floating refraction across both Desktop/Mobile Web and Telegram Mini App (while keeping scroll cards blur-free for 120Hz), ensuring identical spring animations, transitions, and visual look everywhere.
+- **Zero-Desync Service Worker (`v4.10.0`):** Switched HTML shell and `assets/global-templates.json` to `cache: "no-store"` Network-First with `updateViaCache: "none"` and automatic `controllerchange` reload so Browser and Telegram WebView never drift onto mismatched builds.
+- **Live Global Templates Sync (`syncGlobalTemplates`):** Auto-fetches `/api/public/templates` and `./assets/global-templates.json` on startup across both Web and Telegram, rendering admin-added Duck variants (like White Duck) directly inside `#globalDuckGrid` alongside a manual `↻ همگام` refresh button and an admin-only `👑 انتشار برای همه` publisher.
+- **Flood-Wait Countdown & Gentler Chunking:** Added live `retry_after` countdown on the **«ادامه انتشار ↻»** button and paced batch publishing to 3 stickers/request with a 450ms breather.
+
+---
+
 ## [4.9.0] — 2026-12-28
 ### Added
 - **Direct In-App Telegram Pack Import:** Added pack link/shortname import fields (`t.me/addstickers/...`, `t.me/addemoji/...`, or shortname) directly inside the Studio empty state and Batch view so users can load packs back-to-back without leaving the Mini App.
