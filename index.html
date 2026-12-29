@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.15.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.16.0 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -2838,6 +2838,7 @@ select option {
 <div style="display:flex; gap:5px; flex-wrap:wrap">
 <button type="button" class="lg-btn ghost xs" id="btnToggleGlobalDuckExpand" title="باز یا جمع کردن کل لیست اردک‌ها">▾ همه</button>
 <button type="button" class="lg-btn ghost xs" id="btnRefreshGlobalTemplates" title="به‌روزرسانی قالب‌های جهانی">↻ همگام</button>
+<button type="button" class="lg-btn lime xs" id="btnAdminVisionLearn" style="display:none" title="دیدن تصویر استیکر با هوش مصنوعی و ساخت خودکار ۱۲ قالب تخصصی">👁 تحلیل خودکار AI</button>
 <button type="button" class="lg-btn lime xs" id="btnAdminPublishGlobal" style="display:none" title="انتشار قالب فعلی برای همه کاربران">👑 انتشار برای همه</button>
 </div>
 </div>
@@ -10221,6 +10222,7 @@ $("btnRefreshGlobalTemplates")?.addEventListener("click", () => {
 NS.Concepts?.syncGlobalTemplates(NS.TMA?.apiBase || "");
 this.toast("در حال همگام‌سازی قالب‌های جهانی...", "info", 1600);
 });
+$("btnAdminVisionLearn")?.addEventListener("click", () => this.runAdminVisionAutoLearn());
 $("btnAdminPublishGlobal")?.addEventListener("click", () => this.publishCurrentAsGlobalTemplate());
 NS.Bus.on("concepts:changed", () => this.renderGlobalTemplatesBar(true));
 NS.Concepts?.syncGlobalTemplates(NS.TMA?.apiBase || "");
@@ -11079,6 +11081,183 @@ this.toast(`خطا در انتشار قالب: ${err.message}`, "error", 3600);
 }
 }
 
+
+buildIsolatedColorMapPng(originalLottie, clusters) {
+const list = (clusters || []).slice(0, 11);
+const totalCells = list.length + 1;
+const cols = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(totalCells))));
+const rows = Math.ceil(totalCells / cols);
+const cellW = 240;
+const cellH = 264;
+const headerH = 26;
+const canvas = document.createElement("canvas");
+canvas.width = cols * cellW;
+canvas.height = rows * cellH;
+const ctx = canvas.getContext("2d");
+if (!ctx) throw new Error("Canvas context unavailable");
+
+ctx.fillStyle = "#11161F";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+const ip = Number(originalLottie.ip || 0);
+const op = Number(originalLottie.op || 60);
+const midFrame = ip + Math.floor((op - ip) * 0.25);
+
+const off = document.createElement("canvas");
+off.width = 220;
+off.height = 220;
+const octx = off.getContext("2d");
+
+const drawCell = (cellIdx, title, lottieDoc, swatchHex) => {
+const col = cellIdx % cols;
+const row = Math.floor(cellIdx / cols);
+const x = col * cellW;
+const y = row * cellH;
+
+ctx.fillStyle = "#1B2230";
+ctx.fillRect(x + 4, y + 4, cellW - 8, cellH - 8);
+ctx.fillStyle = "#2A3346";
+ctx.fillRect(x + 4, y + 4, cellW - 8, headerH);
+
+if (swatchHex) {
+ctx.fillStyle = swatchHex;
+ctx.fillRect(x + 10, y + 9, 14, 14);
+ctx.strokeStyle = "#FFFFFF";
+ctx.lineWidth = 1;
+ctx.strokeRect(x + 10, y + 9, 14, 14);
+}
+ctx.fillStyle = "#F8FAFC";
+ctx.font = "bold 12px monospace";
+ctx.textBaseline = "middle";
+ctx.fillText(title, x + (swatchHex ? 30 : 12), y + 4 + headerH / 2);
+
+// Neutral mid-gray backdrop inside cell so both white & black details are clearly visible
+ctx.fillStyle = "#94A3B8";
+ctx.fillRect(x + 10, y + headerH + 8, cellW - 20, cellH - headerH - 16);
+
+octx.clearRect(0, 0, off.width, off.height);
+NS.Renderer.native.renderFrame(octx, lottieDoc, midFrame, off.width, off.height);
+ctx.drawImage(off, x + 10, y + headerH + 8, cellW - 20, cellH - headerH - 16);
+};
+
+// Cell 0: Original unedited sticker
+drawCell(0, "ORIGINAL", originalLottie, null);
+
+// Cells 1..N: Isolate each exact HEX color (dim every other color to muted gray, highlight target clearly)
+const allHexes = Array.from(new Set((NS.Store.state.colorNodes || []).map((n) => n.hex)));
+list.forEach((cl, i) => {
+const targetHex = CM.normalizeHex(cl.hex);
+const rgb = CM.hexToRgb(targetHex);
+const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
+// For very light/dark/gray colors, tint with high-visibility neon magenta so Vision pinpoints exact location without ambiguity
+const highlightHex = (hsl.s < 18 || hsl.l < 16 || hsl.l > 90) ? "#FF00CC" : targetHex;
+const rules = allHexes.map((h) => ({
+source: h,
+target: CM.deltaEHex(h, targetHex) <= 3.5 ? highlightHex : "#64748B",
+tolerance: 2,
+enabled: true,
+}));
+const isolated = NS.LottieAST.applyRecolorPipeline(originalLottie, {
+preScanned: { colorNodes: NS.Store.state.colorNodes },
+rules,
+});
+drawCell(i + 1, `#${i + 1} ${targetHex}`, isolated.workingLottie || originalLottie, targetHex);
+});
+
+return canvas.toDataURL("image/png");
+}
+
+async runAdminVisionAutoLearn() {
+const st = NS.Store.state;
+const tma = NS.TMA;
+if (!st.originalLottie || !st.colorClusters?.length) {
+this.toast("اول یک استیکر متحرک (.tgs) یا پک باز کن", "warn", 2800);
+return;
+}
+const initData = tma ? await tma._waitForAuthIfNeeded() : "";
+if (!tma?.apiBase || !initData) {
+this.toast("برای تحلیل خودکار با هوش مصنوعی، مینی‌اپ را از داخل ربات تلگرام باز کن", "warn", 3200);
+return;
+}
+
+const vBtn = $("btnAdminVisionLearn");
+const origLabel = vBtn ? vBtn.textContent : "";
+if (vBtn) {
+vBtn.disabled = true;
+vBtn.textContent = "👁 در حال دیدن استیکر...";
+}
+
+try {
+const clusters = st.colorClusters.slice(0, 11);
+const dataUrl = this.buildIsolatedColorMapPng(st.originalLottie, clusters);
+
+// Count fill vs stroke per cluster hex from scanned nodes
+const parts = clusters.map((cl) => {
+const norm = CM.normalizeHex(cl.hex);
+let fillCount = 0;
+let strokeCount = 0;
+for (const n of (st.colorNodes || [])) {
+if (CM.deltaEHex(n.hex, norm) <= 3.5) {
+if (n.kind === "stroke" || n.kind === "gradient-stroke") strokeCount++;
+else fillCount++;
+}
+}
+return { hex: norm, fillCount: Math.max(fillCount, cl.count || 1), strokeCount, coverage: 1 };
+});
+
+const ctx = NS.Concepts.getActivePackContext ? NS.Concepts.getActivePackContext() : { setName: "", title: "", icon: "✨" };
+const defaultSet = ctx.setName || (st.fileName || "custom_pack").replace(/\.tgs$/i, "").replace(/[^A-Za-z0-9_]/g, "_");
+const res = await fetch(`${tma.apiBase}/api/admin/vision-analyze`, {
+method: "POST",
+headers: { "Content-Type": "application/json", Authorization: `tma ${initData}` },
+body: JSON.stringify({
+setName: defaultSet,
+title: ctx.title || defaultSet,
+icon: ctx.icon || "✨",
+imageBase64: dataUrl,
+mimeType: "image/png",
+isIsolatedColorMap: true,
+autoSaveAndGenerate: true,
+parts,
+}),
+});
+const data = await res.json();
+if (!res.ok || !data?.ok) {
+if (data?.reason === "missing_key") {
+this.toast("کلید GEMINI_API_KEY در Vercel ثبت نشده است — ثبتش کن تا بینایی AI روشن شود", "warn", 4600);
+return;
+}
+throw new Error(data?.error || `HTTP ${res.status}`);
+}
+
+const prof = data.profile;
+if (prof) {
+const list = Array.isArray(NS.PackProfiles) ? NS.PackProfiles.filter((p) => p && p.id !== prof.id && p.setName !== prof.setName) : [];
+NS.PackProfiles = [prof, ...list];
+try { localStorage.setItem("tgs_pack_profiles_cache_v1", JSON.stringify(NS.PackProfiles)); } catch (_) {}
+st.detectedPack = NS.LottieAST.detectStickerProfile(st.originalLottie, st.colorNodes, st.layerTree);
+}
+
+await NS.Concepts.syncGlobalTemplates(tma.apiBase);
+this.renderSmartDetections();
+this.renderGlobalTemplatesBar(true);
+this.renderQuickConcepts();
+this.renderBatchConceptDropdown();
+this.toast(
+`👁 «${prof?.title || defaultSet}» با AI Vision شناسایی شد و ${data.generated_count || 12} قالب تخصصی ساخته شد ✓`,
+"success",
+4600
+);
+} catch (err) {
+this.toast(`خطا در تحلیل بینایی AI: ${err.message}`, "error", 4200);
+} finally {
+if (vBtn) {
+vBtn.disabled = false;
+vBtn.textContent = origLabel || "👁 تحلیل خودکار AI";
+}
+}
+}
+
 pulseStage() {
 const vp = $("viewportArea");
 if (!vp) return;
@@ -11819,7 +11998,7 @@ const ctx = NS.Concepts.getActivePackContext ? NS.Concepts.getActivePackContext(
 container.innerHTML = st.originalLottie && !q
 ? `<div class="empty-sub" style="text-align:center; padding:18px 10px; margin:0 auto; display:flex; flex-direction:column; gap:10px; align-items:center">
 <div>هنوز قالب تخصصی برای <b>${U.escapeHtml(ctx.title || "این پک")}</b> ثبت نشده — قالب‌های پک‌های دیگر مخفی شدند تا استیکرت خراب نشود.</div>
-<button type="button" class="lg-btn lime sm" onclick="window.TGSStudio.RoleEngine && window.TGSStudio.RoleEngine.openModal()">🧬 ساخت قالب‌های تخصصی برای همین پک</button>
+<div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center">${NS.TMA?._isAdmin ? `<button type="button" class="lg-btn lime sm" onclick="window.TGSStudio.UI && window.TGSStudio.UI.runAdminVisionAutoLearn()">👁 تحلیل خودکار AI و ساخت ۱۲ قالب</button>` : ""}<button type="button" class="lg-btn ghost sm" onclick="window.TGSStudio.RoleEngine && window.TGSStudio.RoleEngine.openModal()">🧬 ساخت دستی هم‌خانواده</button></div>
 </div>`
 : `<div class="empty-sub" style="text-align:center; padding:18px; margin:0 auto">قالبی با این فیلتر پیدا نشد.</div>`;
 return;
@@ -15109,6 +15288,8 @@ class TelegramMiniAppBridge {
       this._isAdmin = Boolean(data?.is_admin);
       const btn = $("btnAdminPublishGlobal");
       if (btn) btn.style.display = this._isAdmin ? "inline-flex" : "none";
+      const vBtn = $("btnAdminVisionLearn");
+      if (vBtn) vBtn.style.display = this._isAdmin ? "inline-flex" : "none";
       this._syncProfileAvatar();
     } catch (_) {}
   }

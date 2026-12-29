@@ -4,6 +4,12 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.16.0] — 2026-12-29
+### Added
+- **Vision Auto-Anatomy with Isolated Canvas Color Map (`buildIsolatedColorMapPng` + `runAdminVisionAutoLearn`):** Admin button (`👁 تحلیل خودکار AI`) renders a high-precision Isolated Color Map grid on Canvas (original frame + each extracted `#HEX` isolated cleanly so even near-white/black eye parts are unmistakable), sends it to `/api/admin/vision-analyze` (Gemini Flash Vision), automatically learns the pack's anatomy, generates 12 pack-exclusive specialized templates, and immediately syncs them live.
+
+---
+
 ## [4.15.0] — 2026-12-29
 ### Changed — Strict Pack-Exclusive Templates (Zero Generic Clutter)
 - **Removed All 100 Generic Palette Themes (`BUILTIN_THEME_SPECS = []`):** Purged generic palette themes from the catalog and auto-cleaned legacy cached generic builtins so stickers are never ruined by unrelated color palettes.
