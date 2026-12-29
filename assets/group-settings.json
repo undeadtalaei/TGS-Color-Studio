@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798585126877,
+  "updatedAt": 1798586684123,
   "groups": {
     "-1003633305908": {
       "chatId": -1003633305908,
@@ -11,11 +11,12 @@
       "defaultTheme": {
         "mode": "template",
         "query": "نئون لایم",
-        "label": "اردک نئون لایم"
+        "label": "نئون لایم"
       },
       "groupPack": null,
       "updatedAt": 1798515606386,
-      "updatedBy": 8457819674
+      "updatedBy": 8457819674,
+      "aiAdminsOnly": true
     },
     "-1004389104857": {
       "chatId": -1004389104857,
@@ -26,7 +27,7 @@
       "defaultTheme": {
         "mode": "template",
         "query": "سایبرپانک",
-        "label": "اردک سایبرپانک"
+        "label": "سایبرپانک"
       },
       "groupPack": {
         "name": "u8457819674_evry_s_fea8b2_by_TGSColorStudioBot",
@@ -37,7 +38,8 @@
         "updatedAt": 1798585126779
       },
       "updatedAt": 1798585126877,
-      "updatedBy": 8457819674
+      "updatedBy": 8457819674,
+      "aiAdminsOnly": true
     },
     "-1005640045323": {
       "chatId": -1005640045323,
@@ -55,7 +57,8 @@
         "updatedAt": 1798525506677
       },
       "updatedAt": 1798525506779,
-      "updatedBy": 8457819674
+      "updatedBy": 8457819674,
+      "aiAdminsOnly": true
     }
   }
 }
