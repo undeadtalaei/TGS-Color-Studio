@@ -7,11 +7,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.16.0 — Telegram Animated Sticker Studio</title>
-  <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، مولد هارمونی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
+  <title>TGS Color Studio v4.17.0 — Telegram Animated Sticker Studio</title>
+  <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، تشخیص آناتومی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
-  <meta property="og:description" content="تغییر رنگ استیکرهای متحرک (.tgs)، مولد هارمونی هوشمند، پیش‌نمایش روز و شب چت تلگرام و ساخت خودکار پک جدید با یک کلیک." />
+  <meta property="og:description" content="تغییر رنگ استیکرهای متحرک (.tgs)، تشخیص آناتومی هوشمند، پیش‌نمایش روز و شب چت تلگرام و ساخت خودکار پک جدید با یک کلیک." />
   <meta property="og:url" content="https://undeadtalaei.github.io/TGS-Color-Studio/" />
   <meta property="og:image" content="https://undeadtalaei.github.io/TGS-Color-Studio/assets/icon.svg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -2688,7 +2688,7 @@ select option {
 <button class="lg-btn dark" id="btnEmptyOpen">انتخاب استیکر از گوشی</button>
 <div class="empty-pack-import" id="emptyPackImportWrap">
 <div class="tma-pack-import-row">
-<input type="text" class="lg-input" id="tmaStudioPackInput" placeholder="t.me/addstickers/UtyaDuck" aria-label="لینک یا نام پک استیکر تلگرام" />
+<input type="text" class="lg-input" id="tmaStudioPackInput" placeholder="لینک یا نام پک تلگرام (مثلاً HotCherry)" aria-label="لینک یا نام پک استیکر تلگرام" />
 <button type="button" class="lg-btn lime xs" id="btnTmaStudioLoadPack">دریافت پک</button>
 </div>
 </div>
@@ -2752,15 +2752,14 @@ select option {
 <div class="studio-col" id="studioControlsCol">
 <div class="smart-detect-banner" id="smartDetectBanner">
 <div style="display:flex; align-items:center; gap:9px; min-width:0">
-<span style="font-size:22px; flex-shrink:0" id="smartDetectIcon">🦆</span>
+<span style="font-size:22px; flex-shrink:0" id="smartDetectIcon">✨</span>
 <div style="min-width:0">
-<div style="font-size:13px; font-weight:800" id="smartDetectTitle">اردک زرد شناسایی شد!</div>
-<div style="font-size:11px; color:var(--ink-2)" id="smartDetectSub">قالب‌های اختصاصی آماده‌ان</div>
+<div style="font-size:13px; font-weight:800" id="smartDetectTitle">پک شناسایی شد</div>
+<div style="font-size:11px; color:var(--ink-2)" id="smartDetectSub">قالب‌های اختصاصی همین پک آماده است</div>
 </div>
 </div>
 <div style="display:flex; gap:6px; flex-wrap:wrap">
-<button class="lg-btn dark xs" id="btnSmartDetectOpen">رنگ‌های اردک</button>
-<button class="lg-btn lime xs" id="btnSmartDetectLock">🔒 قفل چشم و نوک</button>
+<button class="lg-btn dark xs" id="btnSmartDetectOpen">قالب‌های این پک</button>
 </div>
 </div>
 <div class="two-tab-track" id="studioTabTrack">
@@ -2771,33 +2770,32 @@ select option {
 </button>
 <button class="seg-tab" data-studio-tab="concepts">
 <span>تم آماده</span>
-<span class="seg-count" id="pillConceptsCount">100</span>
+<span class="seg-count" id="pillConceptsCount">0</span>
 </button>
 </div>
 <div class="lg-card">
 <div class="studio-subpane active" id="subpane-palette">
 <div class="palette-smart-bar" id="paletteSmartBar">
-<div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap">
-<button class="lg-btn ghost xs" id="btnSmartLockToggle">🔒 قفل چشم و نوک</button>
-<button type="button" class="lg-btn lime xs" id="btnSmartHarmony" title="تولید خودکار ترکیب رنگی هارمونیک با حفظ رنگ‌های قفل‌شده">🎲 تنوع رنگی</button>
-<button type="button" class="lg-btn dark xs" id="btnOpenIpFamily" title="جداسازی ساختاری سطح/خط‌دور/سایه/امضا و تولید کالکشن هم‌خانواده">🧬 هم‌خانواده IP</button>
+<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap">
+<button class="lg-btn ghost xs" id="btnSmartLockToggle">🔒 قفل اجزای ثابت</button>
+<button type="button" class="lg-btn dark xs" id="btnOpenIpFamily" title="ساخت کالکشن هم‌خانواده بر اساس آناتومی کاراکتر">🧬 هم‌خانواده</button>
 </div>
-<span class="contrast-pill ok" id="studioContrastBadge">✓ خوانا در روز و شب تلگرام</span>
+<span class="contrast-pill ok" id="studioContrastBadge">✓ خوانا در روز و شب</span>
 </div>
 <div id="paletteListContainer" style="display:flex; flex-direction:column; gap:4px">
-<div class="empty-sub" style="text-align:center; padding:20px 6px; margin:0 auto">
-وقتی فایل رو باز کنی، هر رنگی که داخل استیکر هست اینجا میاد تا با یک لمس عوضش کنی.
+<div class="empty-sub" style="text-align:center; padding:22px 8px; margin:0 auto">
+وقتی فایل یا پک را باز کنی، رنگ‌های استیکر اینجا می‌آیند تا با یک لمس تغییرشان دهی.
 </div>
 </div>
 <div class="card-foot-bar" id="paletteFootBar" style="display:none">
 <div style="display:flex; gap:6px; flex-wrap:wrap">
-<button class="lg-btn lime xs" id="btnSaveConceptQuick" style="display:none">ذخیره این رنگ‌ها</button>
-<button class="lg-btn ghost xs" id="btnShareRecipeLink" style="display:none" title="کپی لینک مستقیم اشتراک این قالب">لینک اشتراک 🔗</button>
-<button class="lg-btn dark xs" id="btnSendStickerToTg" style="display:none" title="ارسال مستقیم این فایل .tgs به چت ربات تلگرام">ارسال به چت ✈️</button>
-<button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">چی عوض شد؟</button>
+<button class="lg-btn lime xs" id="btnSaveConceptQuick" style="display:none">ذخیره تم</button>
+<button class="lg-btn ghost xs" id="btnShareRecipeLink" style="display:none" title="کپی لینک اشتراک این قالب">اشتراک 🔗</button>
+<button class="lg-btn dark xs" id="btnSendStickerToTg" style="display:none" title="ارسال مستقیم فایل .tgs به ربات">ارسال به چت ✈️</button>
+<button class="lg-btn ghost xs" id="btnOpenMatchReport" style="display:none">گزارش تغییر</button>
 <button class="lg-btn ghost xs" id="btnResetAllColors" style="display:none">حالت اول</button>
 </div>
-<button class="lg-btn ghost xs" id="btnOpenAdvanced">تنظیمات بیشتر</button>
+<button class="lg-btn ghost xs" id="btnOpenAdvanced">پیشرفته</button>
 </div>
 </div>
 <div class="studio-subpane" id="subpane-concepts">
@@ -2809,12 +2807,12 @@ select option {
 <button class="lg-btn ghost xs js-export-json-backup">فایل بکاپ</button>
 </div>
 </div>
-<div class="featured-duck-box" id="featuredDuckBox">
+<div class="featured-duck-box" id="featuredDuckBox" style="display:none">
 <div class="featured-duck-head">
-<span id="featuredPackTitle">🦆 رنگ‌های آماده اردک (یک‌کلیکی)</span>
+<span id="featuredPackTitle">🎨 قالب‌های تخصصی پک</span>
 <span class="soft-tag" id="featuredPackTag">فقط مخصوص همین پک</span>
 </div>
-<div class="featured-duck-grid" id="builtinDuckGrid">
+<div class="featured-duck-grid" id="builtinDuckGrid" style="display:none">
 <button class="duck-quick-btn" data-duck-cpt="cpt_builtin_utya_lime">
 <span class="duck-quick-dot" style="background:#C2E755; border-color:#5A8D3D"><span class="duck-quick-beak" style="background:#FF5D1F"></span></span>
 <span>لایم</span>
@@ -2834,45 +2832,22 @@ select option {
 </div>
 <div id="globalDuckGrid" class="featured-duck-grid" style="display:none"></div>
 <div id="globalAdminBar" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; padding-top:6px; border-top:1px solid var(--glass-hair)">
-<span style="font-size:10.5px; color:var(--ink-2)" id="globalSyncStatus">در حال همگام‌سازی قالب‌های جهانی...</span>
+<span style="font-size:10.5px; color:var(--ink-2)" id="globalSyncStatus">در حال همگام‌سازی...</span>
 <div style="display:flex; gap:5px; flex-wrap:wrap">
-<button type="button" class="lg-btn ghost xs" id="btnToggleGlobalDuckExpand" title="باز یا جمع کردن کل لیست اردک‌ها">▾ همه</button>
-<button type="button" class="lg-btn ghost xs" id="btnRefreshGlobalTemplates" title="به‌روزرسانی قالب‌های جهانی">↻ همگام</button>
-<button type="button" class="lg-btn lime xs" id="btnAdminVisionLearn" style="display:none" title="تحلیل بینایی خودکار با AI و ساخت ۱۲ قالب تخصصی همین پک">👁 تحلیل هوشمند AI</button>
-<button type="button" class="lg-btn lime xs" id="btnAdminPublishGlobal" style="display:none" title="انتشار قالب فعلی برای همه کاربران">👑 انتشار برای همه</button>
+<button type="button" class="lg-btn ghost xs" id="btnToggleGlobalDuckExpand" style="display:none" title="باز یا جمع کردن کل لیست">▾ همه</button>
+<button type="button" class="lg-btn ghost xs" id="btnRefreshGlobalTemplates" title="به‌روزرسانی قالب‌ها">↻ همگام</button>
+<button type="button" class="lg-btn lime xs" id="btnAdminVisionLearn" style="display:none" title="تحلیل بینایی خودکار با AI و ساخت ۱۲ قالب تخصصی همین پک">👁 تحلیل AI</button>
+<button type="button" class="lg-btn lime xs" id="btnAdminPublishGlobal" style="display:none" title="انتشار قالب فعلی برای همه کاربران">👑 انتشار</button>
 </div>
 </div>
 </div>
-<div class="smart-recs-box" id="smartRecsBox">
-<div style="display:flex; align-items:center; justify-content:space-between">
-<span style="font-size:12px; font-weight:800">✨ ۳ پیشنهاد ویژه برای این استیکر</span>
-<span class="soft-tag">یک‌کلیکی</span>
-</div>
-<div class="smart-recs-grid" id="smartRecsGrid"></div>
-</div>
-<button class="diff-launch-card" id="btnOpenDiffExtractor">
-<div style="display:flex; align-items:center; gap:10px; min-width:0">
-<div class="guide-goal-icon" style="width:36px;height:36px;font-size:15px">⇄</div>
-<div style="min-width:0">
-<div style="font-size:13px; font-weight:800">کپی رنگ از روی یه استیکر دیگه</div>
-<div style="font-size:11px; color:var(--ink-2)">اصلی و رنگ‌شده‌ش رو بده تا برات قالبش رو بسازم</div>
-</div>
-</div>
-<span class="soft-tag">ساده</span>
-</button>
 <div class="concept-toolbar">
-<input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در قالب‌های آماده (مثلاً اردک، قرمز، نئون)..." autocomplete="off"  aria-label="جستجو در قالب‌های آماده"/>
-<div class="preview-shape-seg" id="previewShapeSeg" title="تغییر شکل پیش‌نمایش نمونه">
-<button class="preview-shape-btn active" data-shape="prism" title="پیش‌نمایش کریستال">💎</button>
-<button class="preview-shape-btn" data-shape="ghost" title="پیش‌نمایش کاراکتر">👻</button>
-<button class="preview-shape-btn" data-shape="emblem" title="پیش‌نمایش لوگو">⚡</button>
-</div>
+<input type="search" class="concept-search-input" id="conceptSearchInput" placeholder="جستجو در قالب‌های این پک..." autocomplete="off" aria-label="جستجو در قالب‌های آماده" />
 </div>
 <div class="profile-pills-row" id="conceptGroupFilterBar"></div>
 <div class="concepts-scroll-box" id="quickConceptsContainer"></div>
 <div class="card-foot-bar">
 <button class="lg-btn dark sm" id="btnQuickNewConcept" style="flex:1">+ ساخت تم جدید</button>
-<button class="lg-btn ghost sm" id="btnQuickRandomHarmony">شانسی</button>
 <button class="lg-btn ghost sm" id="btnOpenBundleShare" title="اشتراک‌گذاری یا دریافت بسته قالب">بسته قالب</button>
 </div>
 </div>
@@ -5989,7 +5964,7 @@ protectedColors,
 }
 // Check learned Pack Anatomy Brain (synced from assets/pack-profiles.json & /api/public/profiles)
 const learnedList = Array.isArray(NS.PackProfiles) ? NS.PackProfiles : [];
-const activeSetName = String(NS.TMA?.activePackSession?.name || "").trim().toLowerCase();
+const activeSetName = String(NS.TMA?.activePackSession?.setName || NS.TMA?.activePackSession?.name || "").trim().toLowerCase();
 let matchedLearned = null;
 if (activeSetName) {
 matchedLearned = learnedList.find((p) => p && String(p.setName || "").trim().toLowerCase() === activeSetName) || null;
@@ -6056,7 +6031,7 @@ duckThemes.find((c) => c.id === "cpt_global_duck_v10_iridescent_chrome") || duck
 ].filter(Boolean).slice(0, 3);
 }
 }
-const learnedSet = String(detectedProfile?.learnedProfile?.setName || NS.TMA?.activePackSession?.name || "").trim().toLowerCase();
+const learnedSet = String(detectedProfile?.learnedProfile?.setName || NS.TMA?.activePackSession?.setName || NS.TMA?.activePackSession?.name || "").trim().toLowerCase();
 if (learnedSet) {
 const packOnly = allConcepts.filter((c) => String(c.targetPack || "").trim().toLowerCase() === learnedSet);
 return packOnly.slice(0, 3);
@@ -8112,7 +8087,7 @@ if (prof && prof.learnedProfile && prof.learnedProfile.setName) {
 const lp = prof.learnedProfile;
 return { key: String(lp.setName).trim().toLowerCase(), setName: lp.setName, title: lp.title || lp.setName, icon: lp.icon || "✨", isDuck: String(lp.setName).toLowerCase() === "utyaduck", learned: true };
 }
-const activeSessionName = String(NS.TMA?.activePackSession?.name || "").trim();
+const activeSessionName = String(NS.TMA?.activePackSession?.setName || NS.TMA?.activePackSession?.name || "").trim();
 if (activeSessionName) {
 const low = activeSessionName.toLowerCase();
 return { key: low, setName: activeSessionName, title: NS.TMA?.activePackSession?.title || activeSessionName, icon: low === "utyaduck" ? "🦆" : "📦", isDuck: low === "utyaduck", learned: false };
@@ -8124,8 +8099,12 @@ const all = this.getAll();
 const st = NS.Store.state;
 const ctx = this.getActivePackContext();
 if (!st.originalLottie) {
-// Before opening a sticker, show only global/pack-specific templates cleanly
-return all;
+return [...all].sort((a, b) => {
+const aDuck = this.getTemplatePackKey(a) === "utyaduck" ? 1 : 0;
+const bDuck = this.getTemplatePackKey(b) === "utyaduck" ? 1 : 0;
+if (aDuck !== bDuck) return aDuck - bDuck;
+return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0);
+});
 }
 if (ctx.key) {
 const exactPackMatches = all.filter((c) => this.getTemplatePackKey(c) === ctx.key);
@@ -8348,6 +8327,9 @@ const st = NS.Store.state;
 if (st.originalLottie && NS.LottieAST?.detectStickerProfile) {
 st.detectedPack = NS.LottieAST.detectStickerProfile(st.originalLottie, st.colorNodes, st.layerTree);
 NS.UI?.renderSmartDetections?.();
+NS.UI?.renderGlobalTemplatesBar?.(true);
+NS.UI?.renderQuickConcepts?.();
+NS.UI?.renderBatchConceptDropdown?.();
 }
 return true;
 }
@@ -10193,7 +10175,7 @@ this._bindDragAndDrop();
 this._bindKeyboardShortcuts();
 this._bindBusEvents();
 const cntBadge = $("pillConceptsCount");
-if (cntBadge) cntBadge.textContent = NS.Concepts.getAll().length;
+if (cntBadge) cntBadge.textContent = (NS.Concepts.getForActivePack ? NS.Concepts.getForActivePack() : NS.Concepts.getAll()).length;
 this.renderBatchConceptDropdown();
 this._updateBadges();
 this.updateStorageUI();
@@ -10902,70 +10884,15 @@ const heavyBanner = $("stageHeavyBanner");
 if (heavyBanner) heavyBanner.classList.toggle("visible", bytes > 64 * 1024);
 this.renderInspectorSpecs();
 }
-applySmartHarmony() {
-const st = NS.Store.state;
-if (!st.originalLottie || !st.colorClusters?.length) {
-this.toast("اول یک استیکر باز کن تا هارمونی رنگی بسازم 🎲", "info");
-return;
-}
-const MODES = [
-{ name: "مکمل زنده", fn: (h, s, l, idx) => [(h + 180 + (idx % 2) * 18) % 360, U.clamp(s + 10, 42, 96), U.clamp(l, 22, 78)] },
-{ name: "نئون سایبری", fn: (h, s, l, idx) => [(278 + idx * 46) % 360, U.clamp(Math.max(s, 84), 80, 100), U.clamp(l < 42 ? l + 12 : l, 38, 72)] },
-{ name: "پاستلی نرم", fn: (h, s, l, idx) => [(h + 52 + idx * 34) % 360, U.clamp(s * 0.68, 34, 62), U.clamp(l + 14, 62, 84)] },
-{ name: "مونوکروم لوکس", fn: (h, s, l, idx, seed) => [seed, U.clamp(38 + (idx % 3) * 16, 28, 78), U.clamp(l, 18, 82)] },
-{ name: "سینمایی گرم", fn: (h, s, l, idx) => [(idx % 2 === 0 ? 24 + (h % 26) : 192 + (h % 24)) % 360, U.clamp(s + 6, 48, 88), U.clamp(l, 20, 76)] },
-{ name: "سه‌گانه شاد", fn: (h, s, l, idx) => [(h + (idx % 3) * 120 + 25) % 360, U.clamp(s + 12, 54, 96), U.clamp(l, 26, 78)] },
-];
-this._harmonyIdx = ((this._harmonyIdx ?? -1) + 1) % MODES.length;
-const mode = MODES[this._harmonyIdx];
-const seedHue = Math.floor(Math.random() * 360);
-const nextRules = [];
-let changedCount = 0;
-st.colorClusters.forEach((cl, idx) => {
-if (this.isColorLocked(cl.hex)) return;
-const rgb = CM.hexToRgb(cl.hex);
-const hsl = CM.rgbToHsl(rgb.r, rgb.g, rgb.b);
-if (hsl.s < 8 && (hsl.l < 12 || hsl.l > 92)) return;
-const [nh, ns, nl] = mode.fn(hsl.h, hsl.s, hsl.l, idx, seedHue);
-const outRgb = CM.hslToRgb(nh, ns, nl);
-const outHex = CM.rgbToHex(outRgb.r, outRgb.g, outRgb.b);
-nextRules.push({
-id: U.uid("rule"),
-source: cl.hex,
-target: outHex,
-tolerance: Math.max(2, Math.round(st.clusterTolerance || 3)),
-enabled: true,
-label: mode.name,
-});
-changedCount++;
-});
-if (!changedCount) {
-this.toast("همه رنگ‌های این استیکر قفل شده‌اند یا تک‌رنگ خنثی هستند", "warn");
-return;
-}
-NS.Store.pushHistory(`Smart Harmony: ${mode.name}`);
-st.activeConceptId = null;
-st.activePaletteRemap = null;
-st.layerOverrides = {};
-st.rules = nextRules;
-this._openRowPickerHex = null;
-this.recomputePipeline(false, { morph: true });
-this.pulseStage();
-if (NS.Haptics) NS.Haptics.notify("success");
-this.toast(`هارمونی «${mode.name}» روی ${changedCount} رنگ اعمال شد 🎲`, "success", 2400);
-}
-
 renderGlobalTemplatesBar(synced = true) {
 const st = NS.Store.state;
 const all = NS.Concepts?.getAll ? NS.Concepts.getAll() : [];
 const scoped = NS.Concepts?.getForActivePack ? NS.Concepts.getForActivePack() : all;
 const ctx = NS.Concepts?.getActivePackContext ? NS.Concepts.getActivePackContext() : { key: null, isDuck: false, title: "", icon: "✨" };
 const hasFile = Boolean(st.originalLottie);
-const showDuckMode = !hasFile || ctx.isDuck;
+const isActiveDuck = hasFile && Boolean(ctx.isDuck);
 
-const globalsForPack = showDuckMode
-? all.filter((c) => c && c.isGlobal && NS.Concepts.getTemplatePackKey(c) === "utyaduck")
-: ctx.key
+const globalsForPack = hasFile && ctx.key
 ? all.filter((c) => c && c.isGlobal && NS.Concepts.getTemplatePackKey(c) === ctx.key)
 : [];
 
@@ -10974,35 +10901,42 @@ const titleEl = $("featuredPackTitle");
 const tagEl = $("featuredPackTag");
 const builtinGrid = $("builtinDuckGrid");
 const duckGrid = $("globalDuckGrid");
+const expandBtn = $("btnToggleGlobalDuckExpand");
 const statusEl = $("globalSyncStatus");
 const cntBadge = $("pillConceptsCount");
 if (cntBadge) cntBadge.textContent = scoped.length;
 
+const hasQuickTiles = isActiveDuck || globalsForPack.length > 0;
 if (box) {
-const shouldShowBox = showDuckMode || globalsForPack.length > 0 || Boolean(NS.TMA?._isAdmin);
+const shouldShowBox = hasQuickTiles || (hasFile && Boolean(NS.TMA?._isAdmin));
 box.style.display = shouldShowBox ? "flex" : "none";
 }
 if (builtinGrid) {
-builtinGrid.style.display = showDuckMode ? "grid" : "none";
+builtinGrid.style.display = isActiveDuck ? "grid" : "none";
+if (isActiveDuck) {
+builtinGrid.querySelectorAll(".duck-quick-btn").forEach((b) => {
+b.classList.toggle("active", b.dataset.duckCpt === st.activeConceptId);
+});
+}
+}
+if (expandBtn) {
+expandBtn.style.display = globalsForPack.length > 8 ? "inline-flex" : "none";
 }
 if (titleEl) {
-titleEl.textContent = showDuckMode
-? "🦆 رنگ‌های اختصاصی اردک (یک‌کلیکی)"
-: `${ctx.icon || "✨"} رنگ‌های تخصصی ${ctx.title || "این پک"}`;
+titleEl.textContent = isActiveDuck
+? "🦆 قالب‌های اختصاصی اردک"
+: `${ctx.icon || "✨"} قالب‌های تخصصی ${ctx.title || "این پک"}`;
 }
 if (tagEl) {
-tagEl.textContent = showDuckMode
-? "فقط مخصوص اردک"
-: globalsForPack.length
-? `${globalsForPack.length} قالب تخصصی`
-: "پک سفارشی";
+const totalQuick = globalsForPack.length + (isActiveDuck ? 4 : 0);
+tagEl.textContent = totalQuick > 0 ? `${totalQuick} قالب` : "بدون قالب ثبت‌شده";
 }
 if (statusEl) {
 statusEl.textContent = globalsForPack.length
-? `🌐 ${globalsForPack.length} قالب تخصصی برای این پک`
-: showDuckMode
-? (synced ? "همگام‌سازی شد ✓" : "حالت آفلاین")
-: "هنوز قالب جهانی برای این پک ثبت نشده";
+? `فقط مخصوص ${ctx.title || "همین پک"}`
+: isActiveDuck
+? (synced ? "همگام‌سازی شد ✓" : "آفلاین")
+: "با تحلیل AI قالب‌های این پک را بساز";
 }
 if (duckGrid) {
 if (!globalsForPack.length) {
@@ -11014,7 +10948,7 @@ duckGrid.innerHTML = globalsForPack.map((c) => {
 const pc = c.previewColors || {};
 const body = pc.body || c.mappings?.[0]?.target || "#F5F7FA";
 const stroke = pc.stroke || c.mappings?.[1]?.target || "#A8B2BF";
-const beak = pc.beak || "#FF5D1F";
+const beak = pc.beak || pc.body || "#FF5D1F";
 const label = c.shortLabel || c.name.replace(/^اردک\s*/u, "").slice(0, 14) || c.name;
 const active = NS.Store.state.activeConceptId === c.id ? "active" : "";
 return `<button type="button" class="duck-quick-btn ${active}" data-duck-cpt="${U.escapeHtml(c.id)}" title="${U.escapeHtml(c.name)}">
@@ -11371,21 +11305,23 @@ renderSmartDetections() {
 const st = NS.Store.state;
 const banner = $("smartDetectBanner");
 const smartBar = $("paletteSmartBar");
-const recsBox = $("smartRecsBox");
-const recsGrid = $("smartRecsGrid");
 if (!st.originalLottie) {
 if (banner) banner.classList.remove("visible");
 if (smartBar) smartBar.classList.remove("visible");
-if (recsBox) recsBox.classList.remove("visible");
 return;
 }
 const prof = st.detectedPack;
+const ctx = NS.Concepts?.getActivePackContext ? NS.Concepts.getActivePackContext() : { title: "" };
 if (banner) {
-if (prof && prof.id === "utya_duck") {
-$("smartDetectIcon").textContent = prof.icon;
-$("smartDetectTitle").textContent = prof.title;
-$("smartDetectSub").textContent = prof.subtitle;
-$("btnSmartDetectLock").textContent = st.lockedColors.length ? "🔓 باز کردن قفل" : prof.lockLabel;
+if (prof && (prof.id === "utya_duck" || prof.learnedProfile)) {
+const iconEl = $("smartDetectIcon");
+const titleEl = $("smartDetectTitle");
+const subEl = $("smartDetectSub");
+const openBtn = $("btnSmartDetectOpen");
+if (iconEl) iconEl.textContent = prof.icon || "✨";
+if (titleEl) titleEl.textContent = prof.title || "پک شناسایی شد";
+if (subEl) subEl.textContent = prof.subtitle || "قالب‌های اختصاصی همین پک آماده است";
+if (openBtn) openBtn.textContent = ctx.title ? `قالب‌های ${ctx.title}` : "قالب‌های این پک";
 banner.classList.add("visible");
 } else {
 banner.classList.remove("visible");
@@ -11397,8 +11333,8 @@ const lockBtn = $("btnSmartLockToggle");
 if (lockBtn) {
 const lockedCnt = (st.lockedColors || []).length;
 lockBtn.textContent = lockedCnt > 0
-? `🔒 ${lockedCnt} رنگ قفل‌شده (باز کردن)`
-: (prof?.lockLabel || "🔒 قفل سفید و مشکی");
+? `🔒 ${lockedCnt} رنگ قفل‌شده`
+: (prof?.lockLabel || "🔒 قفل اجزای ثابت");
 lockBtn.classList.toggle("lime", lockedCnt > 0);
 lockBtn.classList.toggle("ghost", lockedCnt === 0);
 }
@@ -11409,33 +11345,7 @@ cBadge.textContent = leg.label;
 cBadge.className = `contrast-pill ${leg.status === "ok" ? "ok" : "warn"}`;
 }
 }
-if (recsBox && recsGrid) {
-const top3 = NS.LottieAST.recommendTopThemes(st.originalLottie, st.colorNodes, NS.Concepts.getAll(), prof);
-if (top3.length > 0) {
-const shape = st.conceptPreviewShape || "prism";
-recsBox.classList.add("visible");
-recsGrid.innerHTML = top3
-.map((c) => {
-const act = st.activeConceptId === c.id;
-return `
-                <button class="smart-rec-card ${act ? "active" : ""}" data-rec-cpt="${c.id}">
-                  <div class="smart-rec-thumb">${this._renderThemeSampleSvg(c, shape)}</div>
-                  <span class="smart-rec-name">${U.escapeHtml(c.name.replace(/\s*\([^)]*\)/g, ""))}</span>
-                </button>
-              `;
-})
-.join("");
-recsGrid.querySelectorAll(".smart-rec-card").forEach((b) => {
-b.addEventListener("click", () => {
-NS.Concepts.applyToStudio(b.dataset.recCpt, $("selectApplyMode")?.value || "auto");
-});
-});
-} else {
-recsBox.classList.remove("visible");
 }
-}
-}
-
 _hexToHsv(hex) {
 const rgb = CM.hexToRgb(hex);
 const r = rgb.r / 255, g = rgb.g / 255, b = rgb.b / 255;
@@ -11943,10 +11853,20 @@ const all = NS.Concepts.getForActivePack ? NS.Concepts.getForActivePack() : NS.C
 const groups = Array.from(new Set(all.map((c) => (c.group || "سایر").trim()).filter(Boolean)));
 const cntBadge = $("pillConceptsCount");
 if (cntBadge) cntBadge.textContent = all.length;
+
+const q = (st.conceptSearch || "").trim().toLowerCase();
+const ctx = NS.Concepts.getActivePackContext ? NS.Concepts.getActivePackContext() : { key: null, isDuck: false, title: "" };
+const quickBoxVisible = Boolean(st.originalLottie) && Boolean(ctx.isDuck || (ctx.key && all.some((c) => c.isGlobal && NS.Concepts.getTemplatePackKey(c) === ctx.key)));
+
 if (filterBar) {
 if (st.conceptFilterGroup !== "ALL" && !groups.includes(st.conceptFilterGroup)) {
 st.conceptFilterGroup = "ALL";
 }
+if (groups.length <= 1) {
+filterBar.style.display = "none";
+filterBar.innerHTML = "";
+} else {
+filterBar.style.display = "flex";
 const pills = [{ key: "ALL", label: `همه (${all.length})` }].concat(
 groups.map((g) => ({ key: g, label: g }))
 );
@@ -11963,48 +11883,69 @@ this.renderQuickConcepts();
 });
 });
 }
-const q = (st.conceptSearch || "").trim().toLowerCase();
-const filtered = all.filter((c) => {
+}
+
+const listSource = quickBoxVisible && !q
+? all.filter((c) => c && !c.isGlobal && !String(c.id || "").startsWith("cpt_builtin_"))
+: all;
+
+const filtered = listSource.filter((c) => {
 if (st.conceptFilterGroup !== "ALL" && (c.group || "").trim() !== st.conceptFilterGroup) {
 return false;
 }
 if (q) {
-const hay = `${c.name || ""} ${c.group || ""} ${c.description || ""}`.toLowerCase();
+const hay = `${c.name || ""} ${c.shortLabel || ""} ${c.group || ""} ${c.description || ""}`.toLowerCase();
 if (!hay.includes(q)) return false;
 }
 return true;
 });
-if (!filtered.length) {
-const ctx = NS.Concepts.getActivePackContext ? NS.Concepts.getActivePackContext() : { title: "" };
-container.innerHTML = st.originalLottie && !q
-? `<div class="empty-sub" style="text-align:center; padding:18px 10px; margin:0 auto; display:flex; flex-direction:column; gap:10px; align-items:center">
-<div>هنوز قالب تخصصی برای <b>${U.escapeHtml(ctx.title || "این پک")}</b> ثبت نشده — قالب‌های پک‌های دیگر مخفی شدند تا استیکرت خراب نشود.</div>
-<button type="button" class="lg-btn lime sm" onclick="window.TGSStudio.RoleEngine && window.TGSStudio.RoleEngine.openModal()">🧬 ساخت قالب‌های تخصصی برای همین پک</button>
-</div>`
-: `<div class="empty-sub" style="text-align:center; padding:18px; margin:0 auto">قالبی با این فیلتر پیدا نشد.</div>`;
+
+if (quickBoxVisible && !q && filtered.length === 0) {
+container.style.display = "none";
+container.innerHTML = "";
 return;
 }
-const shape = st.conceptPreviewShape || "prism";
-const shouldSlice = !this._showAllConcepts && st.conceptFilterGroup === "ALL" && !q && filtered.length > 20;
-const visibleList = shouldSlice ? filtered.slice(0, 20) : filtered;
+container.style.display = "";
+
+if (!filtered.length) {
+container.innerHTML = st.originalLottie && !q
+? `<div class="empty-sub" style="text-align:center; padding:18px 10px; margin:0 auto; display:flex; flex-direction:column; gap:10px; align-items:center">
+<div>هنوز قالب تخصصی برای <b>${U.escapeHtml(ctx.title || "این پک")}</b> ثبت نشده.</div>
+<div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center">
+${NS.TMA?._isAdmin ? `<button type="button" class="lg-btn lime sm" onclick="window.TGSStudio.UI && window.TGSStudio.UI.runAdminVisionAutoAnatomy()">👁 تحلیل هوشمند AI و ساخت ۱۲ قالب</button>` : ""}
+<button type="button" class="lg-btn ghost sm" onclick="window.TGSStudio.RoleEngine && window.TGSStudio.RoleEngine.openModal()">🧬 ساخت هم‌خانواده</button>
+</div>
+</div>`
+: `<div class="empty-sub" style="text-align:center; padding:18px; margin:0 auto">قالبی پیدا نشد.</div>`;
+return;
+}
+
+const shouldSlice = !this._showAllConcepts && st.conceptFilterGroup === "ALL" && !q && filtered.length > 16;
+const visibleList = shouldSlice ? filtered.slice(0, 16) : filtered;
 container.innerHTML = visibleList
 .map((c) => {
 const active = st.activeConceptId === c.id;
 const isExact = c.mode === "exact" && c.mappings?.length > 0;
 const typeLabel = isExact
-? `فقط ${c.mappings.filter((m) => m.enabled !== false).length} رنگ`
-: "تم کامل";
+? `${c.mappings.filter((m) => m.enabled !== false).length} رنگ`
+: "پالت";
+const pc = c.previewColors || {};
+const dotBody = pc.body || c.mappings?.[0]?.target || c.palette?.[0] || "#CBD5E1";
+const dotStroke = pc.stroke || c.mappings?.[1]?.target || c.palette?.[1] || "#64748B";
+const dotAccent = pc.beak || dotBody;
 const visualStrip = isExact
 ? this._renderConceptVisual(c, true)
 : `<div class="theme-strip-sm">${(c.palette || []).map((h) => `<span style="background:${h}"></span>`).join("")}</div>`;
 return `
             <div class="theme-card-v39 ${active ? "active" : ""}" data-cpt-id="${c.id}" data-default-tag="${U.escapeHtml(typeLabel)}">
-              <div class="theme-sample-thumb">${this._renderThemeSampleSvg(c, shape)}</div>
+              <div class="theme-sample-thumb" style="display:flex;align-items:center;justify-content:center">
+                <span class="duck-quick-dot" style="width:30px;height:30px;background:${U.escapeHtml(dotBody)};border-color:${U.escapeHtml(dotStroke)}"><span class="duck-quick-beak" style="background:${U.escapeHtml(dotAccent)}"></span></span>
+              </div>
               <div class="theme-card-body">
                 <div class="theme-card-meta">
                   <div style="min-width:0; display:flex; flex-direction:column; line-height:1.25">
                     <span class="theme-card-title">${U.escapeHtml(c.name)}</span>
-                    <span class="theme-card-group">${U.escapeHtml(c.group || "عمومی")}</span>
+                    <span class="theme-card-group">${U.escapeHtml(c.group || "شخصی")}</span>
                   </div>
                   <span class="soft-tag">${active ? "فعال ✓" : typeLabel}</span>
                 </div>
@@ -12013,7 +11954,7 @@ return `
             </div>
           `;
 })
-.join("") + (shouldSlice ? `<button type="button" class="btn-soft js-show-all-concepts" style="width:100%;margin-top:6px;height:40px;font-weight:800">نمایش همه ${filtered.length} قالب آماده</button>` : "");
+.join("") + (shouldSlice ? `<button type="button" class="btn-soft js-show-all-concepts" style="width:100%;margin-top:6px;height:38px;font-weight:800">نمایش همه (${filtered.length})</button>` : "");
 if (shouldSlice) {
 const moreBtn = container.querySelector(".js-show-all-concepts");
 if (moreBtn) {
@@ -12552,15 +12493,22 @@ this._renderModalPaletteChips();
 }
 renderBatchConceptDropdown() {
 const sel = $("selectBatchConcept");
+if (!sel) return;
 const prev = sel.value;
+const st = NS.Store.state;
 const scoped = NS.Concepts.getForActivePack ? NS.Concepts.getForActivePack() : NS.Concepts.getAll();
-const concepts = scoped.length ? scoped : NS.Concepts.getAll();
+const concepts = st.originalLottie ? scoped : NS.Concepts.getAll();
 sel.innerHTML = [
 `<option value="__STUDIO_CURRENT__">دقیقاً رنگ‌های الانِ صفحه استودیو</option>`,
 ...concepts.map((c) => `<option value="${c.id}">تم: ${U.escapeHtml(c.name)}</option>`),
 ].join("");
-if (prev && Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
-else if (concepts.length) sel.value = concepts[0].id;
+if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+sel.value = prev;
+} else if (st.activeConceptId && Array.from(sel.options).some((o) => o.value === st.activeConceptId)) {
+sel.value = st.activeConceptId;
+} else {
+sel.value = "__STUDIO_CURRENT__";
+}
 }
 renderBatchView() {
 const st = NS.Store.state;
@@ -13124,23 +13072,13 @@ this.renderQuickConcepts();
 }, 90);
 searchInp.addEventListener("input", onSearch);
 }
-const shapeSeg = $("previewShapeSeg");
-if (shapeSeg) {
-shapeSeg.querySelectorAll(".preview-shape-btn").forEach((btn) => {
-btn.addEventListener("click", () => {
-NS.Store.state.conceptPreviewShape = btn.dataset.shape || "prism";
-shapeSeg.querySelectorAll(".preview-shape-btn").forEach((b) => b.classList.toggle("active", b === btn));
-this.renderQuickConcepts();
-});
-});
-}
-document.querySelectorAll(".duck-quick-btn").forEach((btn) => {
+document.querySelectorAll("#builtinDuckGrid .duck-quick-btn").forEach((btn) => {
 btn.addEventListener("click", () => {
 const cptId = btn.dataset.duckCpt;
 if (!cptId) return;
 if (!NS.Store.state.originalLottie) {
-this.toast("اول فایل اردک زردت رو انتخاب کن تا این رنگ روش بشینه 🦆", "info", 2800);
-$("fileInputSingle").click();
+this.toast("اول استیکر یا پک موردنظرت رو باز کن", "info", 2600);
+$("fileInputSingle")?.click();
 return;
 }
 NS.Concepts.applyToStudio(cptId, "auto");
@@ -13154,20 +13092,14 @@ if (!card) return;
 const cptId = card.getAttribute("data-cpt-id");
 if (!cptId) return;
 if (!NS.Store.state.originalLottie) {
-const shapeKey = NS.Store.state.conceptPreviewShape === "ghost"
-? "mascot"
-: NS.Store.state.conceptPreviewShape === "emblem"
-? "emblem"
-: "prism";
-const demo = NS.Demos.loadByKey(shapeKey);
-if (demo) this.loadLottieDocument(demo.name, demo.lottie);
+this.toast("اول فایل استیکر یا پک را باز کن تا این قالب رویش اعمال شود", "info", 2800);
+$("fileInputSingle")?.click();
+return;
 }
-NS.Concepts.applyToStudio(cptId, $("selectApplyMode").value);
+NS.Concepts.applyToStudio(cptId, $("selectApplyMode")?.value || "auto");
 });
 }
-$("btnSmartHarmony")?.addEventListener("click", () => this.applySmartHarmony());
 $("btnSmartLockToggle")?.addEventListener("click", () => this.toggleSmartLock());
-$("btnSmartDetectLock")?.addEventListener("click", () => this.toggleSmartLock());
 $("btnSmartDetectOpen")?.addEventListener("click", () => {
 const grp = NS.Store.state.detectedPack?.group;
 if (grp) NS.Store.state.conceptFilterGroup = grp;
@@ -13198,20 +13130,7 @@ this._openRowPickerHex = null;
 this.recomputePipeline(false, { morph: true });
 this.toast("همه رنگ‌ها به حالت اول برگشتند", "info");
 });
-$("btnQuickRandomHarmony").addEventListener("click", () => {
-const st = NS.Store.state;
-if (!st.originalLottie) {
-this.toast("اول یک استیکر باز کن", "warn");
-return;
-}
-NS.Store.pushHistory("Random Harmony");
-st.rules = [];
-st.layerOverrides = {};
-st.activePaletteRemap = CM.generateHarmonyPalette(Math.max(4, Math.min(7, st.colorClusters.length || 5)));
-this.recomputePipeline(false, { morph: true });
-this.pulseStage();
-this.toast("ترکیب رنگی جدید ساخته شد", "success");
-});
+
 document.querySelectorAll(".js-adv-tab").forEach((btn) => {
 btn.addEventListener("click", () => {
 const target = btn.dataset.adv;
@@ -13657,7 +13576,7 @@ text: "در صفحه استودیو، روی تب «تم آماده» بزن و 
 tip: "از داخل تب «گروهی» هم مستقیم دکمه «+ ساخت قالب از ۲ استیکر» رو داری.",
 view: "studio",
 subtab: "concepts",
-targetId: "btnOpenDiffExtractor",
+targetId: "btnBatchOpenDiff",
 check: () => Boolean(NS.DiffTemplate && NS.DiffTemplate.docA && NS.DiffTemplate.docB),
 },
 {
@@ -13665,7 +13584,7 @@ text: "استیکر اول (اصلی) و استیکر دوم (رنگ‌شده) �
 tip: "اگر می‌خوای الان تستش کنی، دکمه «تست با ۲ استیکر نمونه» بالای پنجره رو بزن.",
 view: "studio",
 subtab: "concepts",
-targetId: "btnOpenDiffExtractor",
+targetId: "btnBatchOpenDiff",
 check: () => Boolean(NS.DiffTemplate && NS.DiffTemplate.analysis && NS.DiffTemplate.analysis.isSameSticker),
 },
 {
@@ -13941,7 +13860,7 @@ const bindLauncher = (id) => {
 const el = $(id);
 if (el) el.addEventListener("click", () => this.open());
 };
-bindLauncher("btnOpenDiffExtractor");
+
 bindLauncher("btnBatchOpenDiff");
 bindLauncher("btnMoreOpenDiff");
 this._bindSlot("diffSlotA", "fileInputDiffA", "A");
@@ -15847,6 +15766,9 @@ class TelegramMiniAppBridge {
         emojis: animated.map((s) => (Array.isArray(s.emoji_list) && s.emoji_list[0]) || s.emoji || "✨"),
       };
       this._syncInPageControls();
+      NS.UI?.renderGlobalTemplatesBar?.(true);
+      NS.UI?.renderQuickConcepts?.();
+      NS.UI?.renderBatchConceptDropdown?.();
       this.showIncomingBanner({
         badge: "پک تلگرام 📦",
         title: meta.title || clean,
@@ -17446,13 +17368,7 @@ class MotionMicroEngine {
         refBtn.classList.add("is-spin-burst");
         setTimeout(() => refBtn.classList.remove("is-spin-burst"), 580);
       }
-      const harmBtn = e.target.closest("#btnSmartHarmony, #btnQuickRandomHarmony");
-      if (harmBtn) {
-        harmBtn.classList.remove("is-dice-pop");
-        void harmBtn.offsetWidth;
-        harmBtn.classList.add("is-dice-pop");
-        setTimeout(() => harmBtn.classList.remove("is-dice-pop"), 480);
-      }
+
       const sw = e.target.closest(".swatch-orb, .duck-quick-dot");
       if (sw) {
         sw.classList.remove("swatch-burst");

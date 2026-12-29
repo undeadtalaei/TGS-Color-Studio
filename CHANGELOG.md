@@ -4,6 +4,14 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.17.0] — 2026-12-29
+### Changed & Fixed — Minimalist Studio UI Overhaul & Zero Duck Default Bias
+- **Removed Harmony & Random Clutter:** Removed the Harmony color generator (`btnSmartHarmony`), random harmony button (`btnQuickRandomHarmony`), shape preview switcher (`previewShapeSeg`), redundant 3-card recommendations (`smartRecsBox`), duplicate lock button, and bloated Diff banner card from the Studio workspace.
+- **Fixed `activePackSession.setName` Detection Bug:** Fixed 3 lookups that read `.name` instead of `.setName`, so incoming Telegram packs (such as `HotCherry`) are instantly recognized across the Studio banner, quick templates bar, and Batch view.
+- **Eliminated Duck Priority Bias & Triple Template Duplication:** Duck templates are no longer forced on initial load or auto-selected in the Batch dropdown (`selectBatchConcept` now defaults to `__STUDIO_CURRENT__`). The Concepts tab now renders one clean, non-duplicated grid for the active pack and dynamically updates after `syncPackProfiles()`.
+
+---
+
 ## [4.16.0] — 2026-12-29
 ### Added
 - **Vision Auto-Anatomy (Isolated Canvas Color Map):** Admins in the Mini App now have a 1-click `👁 تحلیل هوشمند AI` button that renders a numbered Isolated Color Map PNG on an offscreen Canvas (showing the original sticker alongside isolated panels for each HEX color) and sends it to `POST /api/admin/vision-analyze` (Gemini Flash Vision) to automatically identify the character, lock eyes/cheeks/props, save the anatomy profile, and generate 12 specialized pack-exclusive templates.
