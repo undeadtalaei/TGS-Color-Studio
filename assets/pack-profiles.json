@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798595776816,
+  "updatedAt": 1798595925551,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -657,6 +657,124 @@
       "updatedAt": 1798595776815,
       "visionAnalyzed": true,
       "visionSummary": "این استیکر شامل یک قارچ بامزه با کلاه صورتی است که اجزای صورت و چشم‌های آن ثابت می‌مانند."
+    },
+    {
+      "id": "pack_shpooky",
+      "setName": "Shpooky",
+      "title": "روح بامزه شپوکی",
+      "icon": "👻",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#E8F9FF",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 14,
+          "strokeCount": 32,
+          "label": "بازتاب و هایلایت بدنه"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 13,
+          "strokeCount": 7,
+          "label": "بدنه اصلی روح"
+        },
+        {
+          "hex": "#4A9CC5",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 38,
+          "label": "خطوط دور بدنه"
+        },
+        {
+          "hex": "#B9E3F9",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 13,
+          "label": "سایه و عمق بدنه"
+        },
+        {
+          "hex": "#15082C",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 6,
+          "strokeCount": 2,
+          "label": "چشم‌ها و دهان"
+        },
+        {
+          "hex": "#66D220",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 14,
+          "strokeCount": 20,
+          "label": "بخش‌های متفرقه"
+        },
+        {
+          "hex": "#338100",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 4,
+          "strokeCount": 40,
+          "label": "خطوط دور بخش‌های متفرقه"
+        },
+        {
+          "hex": "#466172",
+          "role": "shadow",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 15,
+          "label": "سایه‌های فرعی"
+        },
+        {
+          "hex": "#4DAE0E",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 9,
+          "label": "خطوط تکمیلی"
+        },
+        {
+          "hex": "#85FFF4",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 6,
+          "strokeCount": 0,
+          "label": "حباب‌ها و قطرات"
+        },
+        {
+          "hex": "#82F935",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 8,
+          "label": "خطوط حباب‌ها"
+        },
+        {
+          "hex": "#48D3C8",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 6,
+          "label": "خطوط سایه قطرات"
+        }
+      ],
+      "fingerprint": [
+        "#E8F9FF",
+        "#FFFFFF",
+        "#4A9CC5",
+        "#66D220"
+      ],
+      "preserveProps": true,
+      "accentLabel": "بخش‌های اضافی و قطرات آب",
+      "sampleFileId": "CAACAgIAAxUAAWs0ZUDYzXhVrnJb8t1m4oUZ9aGYAALGAAMw1J0R6FaFQZPw53I9BA",
+      "learnedBy": "group",
+      "updatedAt": 1798595925551,
+      "visionAnalyzed": true,
+      "visionSummary": "یک روح ملوس و یخی سفیدرنگ که چشم‌ها و ابروهایش کاملاً محافظت شده‌اند."
     }
   ]
 }
