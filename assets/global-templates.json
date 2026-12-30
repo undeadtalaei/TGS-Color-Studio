@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798594188450,
+  "updatedAt": 1798594562644,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -1919,20 +1919,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_red_blue_0",
-          "source": "#FFFFFF",
-          "target": "#F5414D",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← قرمز • آبی"
-        },
-        {
           "id": "mp_utyaduckfull_red_blue_2",
           "source": "#FFD527",
           "target": "#DD0412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← قرمز • آبی"
+          "label": "بدن اردک ← قرمز • آبی"
         },
         {
           "id": "mp_utyaduckfull_red_blue_3",
@@ -1940,7 +1932,15 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← قرمز • آبی"
+          "label": "خط دور بدن ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_4",
+          "source": "#7D0909",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← قرمز • آبی"
         },
         {
           "id": "mp_utyaduckfull_red_blue_5",
@@ -1953,7 +1953,7 @@
         {
           "id": "mp_utyaduckfull_red_blue_6",
           "source": "#CF3502",
-          "target": "#9E0914",
+          "target": "#C50613",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← قرمز • آبی"
@@ -1965,38 +1965,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← قرمز • آبی"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_8",
-          "source": "#2766E6",
-          "target": "#9E0914",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← قرمز • آبی"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_9",
-          "source": "#0090FF",
-          "target": "#C00310",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← قرمز • آبی"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_10",
-          "source": "#0067A9",
-          "target": "#C50613",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← قرمز • آبی"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_11",
-          "source": "#003D52",
-          "target": "#C50613",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← قرمز • آبی"
         }
       ],
       "palette": [],
@@ -2010,7 +1978,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062412,
-      "updatedAt": 1798594188450,
+      "updatedAt": 1798594562642,
       "addedBy": "group"
     },
     {
@@ -2034,20 +2002,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_obsidian_gold_0",
-          "source": "#FFFFFF",
-          "target": "#9A7730",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← آبسیدین طلایی"
-        },
-        {
           "id": "mp_utyaduckfull_obsidian_gold_2",
           "source": "#FFD527",
           "target": "#171412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← آبسیدین طلایی"
+          "label": "بدن اردک ← آبسیدین طلایی"
         },
         {
           "id": "mp_utyaduckfull_obsidian_gold_3",
@@ -2055,7 +2015,15 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← آبسیدین طلایی"
+          "label": "خط دور بدن ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_4",
+          "source": "#7D0909",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← آبسیدین طلایی"
         },
         {
           "id": "mp_utyaduckfull_obsidian_gold_5",
@@ -2068,7 +2036,7 @@
         {
           "id": "mp_utyaduckfull_obsidian_gold_6",
           "source": "#CF3502",
-          "target": "#D4A138",
+          "target": "#141110",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← آبسیدین طلایی"
@@ -2080,38 +2048,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← آبسیدین طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_8",
-          "source": "#2766E6",
-          "target": "#D4A138",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← آبسیدین طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_9",
-          "source": "#0090FF",
-          "target": "#171412",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← آبسیدین طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_10",
-          "source": "#0067A9",
-          "target": "#141110",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← آبسیدین طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_11",
-          "source": "#003D52",
-          "target": "#141110",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← آبسیدین طلایی"
         }
       ],
       "palette": [],
@@ -2125,7 +2061,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062413,
-      "updatedAt": 1798594188451,
+      "updatedAt": 1798594562643,
       "addedBy": "group"
     },
     {
@@ -2149,20 +2085,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_iridescent_chrome_0",
-          "source": "#FFFFFF",
-          "target": "#E8FFFE",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← کروم یاسی"
-        },
-        {
           "id": "mp_utyaduckfull_iridescent_chrome_2",
           "source": "#FFD527",
           "target": "#CFD9E8",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← کروم یاسی"
+          "label": "بدن اردک ← کروم یاسی"
         },
         {
           "id": "mp_utyaduckfull_iridescent_chrome_3",
@@ -2170,7 +2098,15 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← کروم یاسی"
+          "label": "خط دور بدن ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_4",
+          "source": "#7D0909",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← کروم یاسی"
         },
         {
           "id": "mp_utyaduckfull_iridescent_chrome_5",
@@ -2183,7 +2119,7 @@
         {
           "id": "mp_utyaduckfull_iridescent_chrome_6",
           "source": "#CF3502",
-          "target": "#463E6B",
+          "target": "#9B9EB9",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← کروم یاسی"
@@ -2195,38 +2131,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← کروم یاسی"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_8",
-          "source": "#2766E6",
-          "target": "#463E6B",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← کروم یاسی"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_9",
-          "source": "#0090FF",
-          "target": "#BBC9DF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← کروم یاسی"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_10",
-          "source": "#0067A9",
-          "target": "#9B9EB9",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← کروم یاسی"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_11",
-          "source": "#003D52",
-          "target": "#9B9EB9",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← کروم یاسی"
         }
       ],
       "palette": [],
@@ -2240,7 +2144,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062414,
-      "updatedAt": 1798594188452,
+      "updatedAt": 1798594562644,
       "addedBy": "group"
     },
     {
@@ -2264,20 +2168,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_pearl_coral_0",
-          "source": "#FFFFFF",
-          "target": "#FFFFFF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← مرواریدی"
-        },
-        {
           "id": "mp_utyaduckfull_pearl_coral_2",
           "source": "#FFD527",
           "target": "#F4F7FA",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← مرواریدی"
+          "label": "بدن اردک ← مرواریدی"
         },
         {
           "id": "mp_utyaduckfull_pearl_coral_3",
@@ -2285,7 +2181,15 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← مرواریدی"
+          "label": "خط دور بدن ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_4",
+          "source": "#7D0909",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← مرواریدی"
         },
         {
           "id": "mp_utyaduckfull_pearl_coral_5",
@@ -2298,7 +2202,7 @@
         {
           "id": "mp_utyaduckfull_pearl_coral_6",
           "source": "#CF3502",
-          "target": "#94A3B8",
+          "target": "#D0D7E1",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← مرواریدی"
@@ -2310,38 +2214,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← مرواریدی"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_8",
-          "source": "#2766E6",
-          "target": "#94A3B8",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← مرواریدی"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_9",
-          "source": "#0090FF",
-          "target": "#E0E8F1",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← مرواریدی"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_10",
-          "source": "#0067A9",
-          "target": "#D0D7E1",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← مرواریدی"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_11",
-          "source": "#003D52",
-          "target": "#D0D7E1",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← مرواریدی"
         }
       ],
       "palette": [],
@@ -2355,7 +2227,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062415,
-      "updatedAt": 1798594188453,
+      "updatedAt": 1798594562645,
       "addedBy": "group"
     },
     {
@@ -2379,20 +2251,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_cyber_lime_0",
-          "source": "#FFFFFF",
-          "target": "#ECFCCB",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← نئون لایم"
-        },
-        {
           "id": "mp_utyaduckfull_cyber_lime_2",
           "source": "#FFD527",
           "target": "#A3E635",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← نئون لایم"
+          "label": "بدن اردک ← نئون لایم"
         },
         {
           "id": "mp_utyaduckfull_cyber_lime_3",
@@ -2400,7 +2264,15 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← نئون لایم"
+          "label": "خط دور بدن ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_4",
+          "source": "#7D0909",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← نئون لایم"
         },
         {
           "id": "mp_utyaduckfull_cyber_lime_5",
@@ -2413,7 +2285,7 @@
         {
           "id": "mp_utyaduckfull_cyber_lime_6",
           "source": "#CF3502",
-          "target": "#3F6212",
+          "target": "#7DB428",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← نئون لایم"
@@ -2425,38 +2297,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← نئون لایم"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_8",
-          "source": "#2766E6",
-          "target": "#3F6212",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← نئون لایم"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_9",
-          "source": "#0090FF",
-          "target": "#97E21C",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← نئون لایم"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_10",
-          "source": "#0067A9",
-          "target": "#7DB428",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← نئون لایم"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_11",
-          "source": "#003D52",
-          "target": "#7DB428",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← نئون لایم"
         }
       ],
       "palette": [],
@@ -2470,7 +2310,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062416,
-      "updatedAt": 1798594188454,
+      "updatedAt": 1798594562646,
       "addedBy": "group"
     },
     {
@@ -2494,20 +2334,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_sakura_mint_0",
-          "source": "#FFFFFF",
-          "target": "#FFD6F3",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← ساکورا نعنا"
-        },
-        {
           "id": "mp_utyaduckfull_sakura_mint_2",
           "source": "#FFD527",
           "target": "#FF94DE",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← ساکورا نعنا"
+          "label": "بدن اردک ← ساکورا نعنا"
         },
         {
           "id": "mp_utyaduckfull_sakura_mint_3",
@@ -2515,7 +2347,15 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← ساکورا نعنا"
+          "label": "خط دور بدن ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_4",
+          "source": "#7D0909",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← ساکورا نعنا"
         },
         {
           "id": "mp_utyaduckfull_sakura_mint_5",
@@ -2528,7 +2368,7 @@
         {
           "id": "mp_utyaduckfull_sakura_mint_6",
           "source": "#CF3502",
-          "target": "#B8329E",
+          "target": "#E46FC6",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← ساکورا نعنا"
@@ -2540,38 +2380,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← ساکورا نعنا"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_8",
-          "source": "#2766E6",
-          "target": "#B8329E",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← ساکورا نعنا"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_9",
-          "source": "#0090FF",
-          "target": "#FF77D5",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← ساکورا نعنا"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_10",
-          "source": "#0067A9",
-          "target": "#E46FC6",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← ساکورا نعنا"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_11",
-          "source": "#003D52",
-          "target": "#E46FC6",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← ساکورا نعنا"
         }
       ],
       "palette": [],
@@ -2585,7 +2393,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062417,
-      "updatedAt": 1798594188455,
+      "updatedAt": 1798594562647,
       "addedBy": "group"
     },
     {
@@ -2609,20 +2417,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_cobalt_gold_0",
-          "source": "#FFFFFF",
-          "target": "#93B8FF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← کبالت طلایی"
-        },
-        {
           "id": "mp_utyaduckfull_cobalt_gold_2",
           "source": "#FFD527",
           "target": "#2F6BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← کبالت طلایی"
+          "label": "بدن اردک ← کبالت طلایی"
         },
         {
           "id": "mp_utyaduckfull_cobalt_gold_3",
@@ -2630,7 +2430,15 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← کبالت طلایی"
+          "label": "خط دور بدن ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_4",
+          "source": "#7D0909",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← کبالت طلایی"
         },
         {
           "id": "mp_utyaduckfull_cobalt_gold_5",
@@ -2643,7 +2451,7 @@
         {
           "id": "mp_utyaduckfull_cobalt_gold_6",
           "source": "#CF3502",
-          "target": "#0E2A8A",
+          "target": "#2252D3",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← کبالت طلایی"
@@ -2655,38 +2463,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← کبالت طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_8",
-          "source": "#2766E6",
-          "target": "#0E2A8A",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← کبالت طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_9",
-          "source": "#0090FF",
-          "target": "#1256FF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← کبالت طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_10",
-          "source": "#0067A9",
-          "target": "#2252D3",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← کبالت طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_11",
-          "source": "#003D52",
-          "target": "#2252D3",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← کبالت طلایی"
         }
       ],
       "palette": [],
@@ -2700,7 +2476,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062418,
-      "updatedAt": 1798594188456,
+      "updatedAt": 1798594562648,
       "addedBy": "group"
     },
     {
@@ -2724,20 +2500,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_galaxy_cyan_0",
-          "source": "#FFFFFF",
-          "target": "#C4B5FD",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← کهکشانی سیان"
-        },
-        {
           "id": "mp_utyaduckfull_galaxy_cyan_2",
           "source": "#FFD527",
           "target": "#6D28D9",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← کهکشانی سیان"
+          "label": "بدن اردک ← کهکشانی سیان"
         },
         {
           "id": "mp_utyaduckfull_galaxy_cyan_3",
@@ -2745,7 +2513,15 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← کهکشانی سیان"
+          "label": "خط دور بدن ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_4",
+          "source": "#7D0909",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← کهکشانی سیان"
         },
         {
           "id": "mp_utyaduckfull_galaxy_cyan_5",
@@ -2758,7 +2534,7 @@
         {
           "id": "mp_utyaduckfull_galaxy_cyan_6",
           "source": "#CF3502",
-          "target": "#2E1065",
+          "target": "#551FAD",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← کهکشانی سیان"
@@ -2770,38 +2546,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← کهکشانی سیان"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_8",
-          "source": "#2766E6",
-          "target": "#2E1065",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← کهکشانی سیان"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_9",
-          "source": "#0090FF",
-          "target": "#6022C2",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← کهکشانی سیان"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_10",
-          "source": "#0067A9",
-          "target": "#551FAD",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← کهکشانی سیان"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_11",
-          "source": "#003D52",
-          "target": "#551FAD",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← کهکشانی سیان"
         }
       ],
       "palette": [],
@@ -2815,7 +2559,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062419,
-      "updatedAt": 1798594188457,
+      "updatedAt": 1798594562649,
       "addedBy": "group"
     },
     {
@@ -2839,20 +2583,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_gold_ruby_0",
-          "source": "#FFFFFF",
-          "target": "#FFF3B8",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← طلایی یاقوتی"
-        },
-        {
           "id": "mp_utyaduckfull_gold_ruby_2",
           "source": "#FFD527",
           "target": "#F2C14E",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← طلایی یاقوتی"
+          "label": "بدن اردک ← طلایی یاقوتی"
         },
         {
           "id": "mp_utyaduckfull_gold_ruby_3",
@@ -2860,7 +2596,15 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← طلایی یاقوتی"
+          "label": "خط دور بدن ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_4",
+          "source": "#7D0909",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← طلایی یاقوتی"
         },
         {
           "id": "mp_utyaduckfull_gold_ruby_5",
@@ -2873,7 +2617,7 @@
         {
           "id": "mp_utyaduckfull_gold_ruby_6",
           "source": "#CF3502",
-          "target": "#7A4B08",
+          "target": "#C49433",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← طلایی یاقوتی"
@@ -2885,38 +2629,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← طلایی یاقوتی"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_8",
-          "source": "#2766E6",
-          "target": "#7A4B08",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← طلایی یاقوتی"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_9",
-          "source": "#0090FF",
-          "target": "#F0B733",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← طلایی یاقوتی"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_10",
-          "source": "#0067A9",
-          "target": "#C49433",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← طلایی یاقوتی"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_11",
-          "source": "#003D52",
-          "target": "#C49433",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← طلایی یاقوتی"
         }
       ],
       "palette": [],
@@ -2930,7 +2642,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062420,
-      "updatedAt": 1798594188458,
+      "updatedAt": 1798594562650,
       "addedBy": "group"
     },
     {
@@ -2954,20 +2666,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_cyberpunk_pink_0",
-          "source": "#FFFFFF",
-          "target": "#FEF9C3",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← سایبرپانک"
-        },
-        {
           "id": "mp_utyaduckfull_cyberpunk_pink_2",
           "source": "#FFD527",
           "target": "#FCEE09",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← سایبرپانک"
+          "label": "بدن اردک ← سایبرپانک"
         },
         {
           "id": "mp_utyaduckfull_cyberpunk_pink_3",
@@ -2975,7 +2679,15 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← سایبرپانک"
+          "label": "خط دور بدن ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_4",
+          "source": "#7D0909",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← سایبرپانک"
         },
         {
           "id": "mp_utyaduckfull_cyberpunk_pink_5",
@@ -2988,7 +2700,7 @@
         {
           "id": "mp_utyaduckfull_cyberpunk_pink_6",
           "source": "#CF3502",
-          "target": "#581C87",
+          "target": "#BE9E39",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← سایبرپانک"
@@ -3000,38 +2712,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← سایبرپانک"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_8",
-          "source": "#2766E6",
-          "target": "#581C87",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← سایبرپانک"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_9",
-          "source": "#0090FF",
-          "target": "#E5D803",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← سایبرپانک"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_10",
-          "source": "#0067A9",
-          "target": "#BE9E39",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← سایبرپانک"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_11",
-          "source": "#003D52",
-          "target": "#BE9E39",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← سایبرپانک"
         }
       ],
       "palette": [],
@@ -3045,7 +2725,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062421,
-      "updatedAt": 1798594188459,
+      "updatedAt": 1798594562651,
       "addedBy": "group"
     },
     {
@@ -3069,20 +2749,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_matrix_green_0",
-          "source": "#FFFFFF",
-          "target": "#15803D",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← ماتریکس"
-        },
-        {
           "id": "mp_utyaduckfull_matrix_green_2",
           "source": "#FFD527",
           "target": "#0B120C",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← ماتریکس"
+          "label": "بدن اردک ← ماتریکس"
         },
         {
           "id": "mp_utyaduckfull_matrix_green_3",
@@ -3090,7 +2762,15 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← ماتریکس"
+          "label": "خط دور بدن ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_4",
+          "source": "#7D0909",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← ماتریکس"
         },
         {
           "id": "mp_utyaduckfull_matrix_green_5",
@@ -3103,7 +2783,7 @@
         {
           "id": "mp_utyaduckfull_matrix_green_6",
           "source": "#CF3502",
-          "target": "#22C55E",
+          "target": "#0E160F",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← ماتریکس"
@@ -3115,38 +2795,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← ماتریکس"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_8",
-          "source": "#2766E6",
-          "target": "#22C55E",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← ماتریکس"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_9",
-          "source": "#0090FF",
-          "target": "#0F1911",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← ماتریکس"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_10",
-          "source": "#0067A9",
-          "target": "#0E160F",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← ماتریکس"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_11",
-          "source": "#003D52",
-          "target": "#0E160F",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← ماتریکس"
         }
       ],
       "palette": [],
@@ -3160,7 +2808,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062422,
-      "updatedAt": 1798594188460,
+      "updatedAt": 1798594562652,
       "addedBy": "group"
     },
     {
@@ -3184,20 +2832,12 @@
       },
       "mappings": [
         {
-          "id": "mp_utyaduckfull_arctic_cobalt_0",
-          "source": "#FFFFFF",
-          "target": "#F0F9FF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "بازتاب نور و درخشندگی ← یخی قطبی"
-        },
-        {
           "id": "mp_utyaduckfull_arctic_cobalt_2",
           "source": "#FFD527",
           "target": "#BAE6FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه زرد رنگ اردک ← یخی قطبی"
+          "label": "بدن اردک ← یخی قطبی"
         },
         {
           "id": "mp_utyaduckfull_arctic_cobalt_3",
@@ -3205,7 +2845,15 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← یخی قطبی"
+          "label": "خط دور بدن ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_4",
+          "source": "#7D0909",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← یخی قطبی"
         },
         {
           "id": "mp_utyaduckfull_arctic_cobalt_5",
@@ -3218,7 +2866,7 @@
         {
           "id": "mp_utyaduckfull_arctic_cobalt_6",
           "source": "#CF3502",
-          "target": "#0284C7",
+          "target": "#74C1E8",
           "tolerance": 4,
           "enabled": true,
           "label": "خط دور نوک ← یخی قطبی"
@@ -3230,38 +2878,6 @@
           "tolerance": 4,
           "enabled": true,
           "label": "هایلایت بدنه ← یخی قطبی"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_8",
-          "source": "#2766E6",
-          "target": "#0284C7",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "خط دور بخش آبی ← یخی قطبی"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_9",
-          "source": "#0090FF",
-          "target": "#9EDCFC",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "پس‌زمینه و المان آبی ← یخی قطبی"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_10",
-          "source": "#0067A9",
-          "target": "#74C1E8",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "سایه بخش آبی ← یخی قطبی"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_11",
-          "source": "#003D52",
-          "target": "#74C1E8",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "تیرگی بخش آبی ← یخی قطبی"
         }
       ],
       "palette": [],
@@ -3275,7 +2891,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062423,
-      "updatedAt": 1798594188461,
+      "updatedAt": 1798594562653,
       "addedBy": "group"
     }
   ]
