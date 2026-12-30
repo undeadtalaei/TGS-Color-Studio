@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798595925551,
+  "updatedAt": 1798595928785,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -539,124 +539,6 @@
       "updatedAt": 1798595324909,
       "visionAnalyzed": true,
       "visionSummary": "تصویر دو استیکر از یک کاراکتر شعله آتش نارنجی با چهره‌ای شاد یا فریادزننده است که رنگ‌های بدنه و حاشیه‌ها قابل تغییر بوده و چشم‌ها و دهان محافظت می‌شوند."
-    },
-    {
-      "id": "pack_mushroom_stepa",
-      "setName": "mushroom_stepa",
-      "title": "قارچ استپا",
-      "icon": "🍄",
-      "sampleCount": 2,
-      "parts": [
-        {
-          "hex": "#FFFFFF",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 16,
-          "strokeCount": 0,
-          "label": "سفیدی چشم"
-        },
-        {
-          "hex": "#FDF0CB",
-          "role": "body",
-          "coverage": 1,
-          "fillCount": 8,
-          "strokeCount": 0,
-          "label": "بدن قارچ"
-        },
-        {
-          "hex": "#000000",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 8,
-          "strokeCount": 0,
-          "label": "مردمک چشم"
-        },
-        {
-          "hex": "#B40066",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 0,
-          "strokeCount": 8,
-          "label": "دورگیری کلاه"
-        },
-        {
-          "hex": "#FF88BF",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 4,
-          "strokeCount": 0,
-          "label": "کلاه قارچ"
-        },
-        {
-          "hex": "#FFD3EE",
-          "role": "highlight",
-          "coverage": 1,
-          "fillCount": 4,
-          "strokeCount": 0,
-          "label": "بازتاب نور کلاه"
-        },
-        {
-          "hex": "#C6DCFF",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 4,
-          "strokeCount": 0,
-          "label": "سایه چشم"
-        },
-        {
-          "hex": "#FFC1E4",
-          "role": "shadow",
-          "coverage": 1,
-          "fillCount": 4,
-          "strokeCount": 0,
-          "label": "سایه کلاه"
-        },
-        {
-          "hex": "#6A272F",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 0,
-          "strokeCount": 4,
-          "label": "دورگیری بدنه"
-        },
-        {
-          "hex": "#491D00",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 0,
-          "strokeCount": 4,
-          "label": "دورگیری آتش و جزئیات"
-        },
-        {
-          "hex": "#FF5C9E",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 2,
-          "strokeCount": 0,
-          "label": "جزئیات کلاه"
-        },
-        {
-          "hex": "#FFDA00",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 14,
-          "strokeCount": 0,
-          "label": "آتش"
-        }
-      ],
-      "fingerprint": [
-        "#FDF0CB",
-        "#B40066",
-        "#FF88BF",
-        "#FFD3EE"
-      ],
-      "preserveProps": true,
-      "accentLabel": "کلاه قارچ",
-      "sampleFileId": "CAACAgIAAxUAAWs0ZKyrTN6lTWOMPXH0Cs8TkIq8AAKgIwACWARxSTVowKnESi74PQQ",
-      "learnedBy": "group",
-      "updatedAt": 1798595776815,
-      "visionAnalyzed": true,
-      "visionSummary": "این استیکر شامل یک قارچ بامزه با کلاه صورتی است که اجزای صورت و چشم‌های آن ثابت می‌مانند."
     },
     {
       "id": "pack_shpooky",
