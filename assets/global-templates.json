@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798595926677,
+  "updatedAt": 1798597524209,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -7932,6 +7932,1386 @@
       "isGlobal": true,
       "createdAt": 1798595926558,
       "updatedAt": 1798595926685,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_red_blue",
+      "name": "گربه خنک • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (قرمز • آبی • لوتوس و پس‌زمینه: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_red_blue_0",
+          "source": "#BBF7F8",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_1",
+          "source": "#2D7EE2",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_4",
+          "source": "#FFE952",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_5",
+          "source": "#D5F8FC",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_6",
+          "source": "#A9ADFF",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_7",
+          "source": "#A08DB9",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_8",
+          "source": "#DCD0EC",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_9",
+          "source": "#B3DEF9",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_10",
+          "source": "#D1D3FD",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_11",
+          "source": "#FFF086",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← قرمز • آبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524074,
+      "updatedAt": 1798597524208,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_obsidian_gold",
+      "name": "گربه خنک • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (آبسیدین طلایی • لوتوس و پس‌زمینه: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_obsidian_gold_0",
+          "source": "#BBF7F8",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_1",
+          "source": "#2D7EE2",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_4",
+          "source": "#FFE952",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_5",
+          "source": "#D5F8FC",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_6",
+          "source": "#A9ADFF",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_7",
+          "source": "#A08DB9",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_8",
+          "source": "#DCD0EC",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_9",
+          "source": "#B3DEF9",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_10",
+          "source": "#D1D3FD",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_11",
+          "source": "#FFF086",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← آبسیدین طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524075,
+      "updatedAt": 1798597524209,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_iridescent_chrome",
+      "name": "گربه خنک • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (کروم یاسی • لوتوس و پس‌زمینه: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_iridescent_chrome_0",
+          "source": "#BBF7F8",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_1",
+          "source": "#2D7EE2",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_4",
+          "source": "#FFE952",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_5",
+          "source": "#D5F8FC",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_6",
+          "source": "#A9ADFF",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_7",
+          "source": "#A08DB9",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_8",
+          "source": "#DCD0EC",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_9",
+          "source": "#B3DEF9",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_10",
+          "source": "#D1D3FD",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_11",
+          "source": "#FFF086",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← کروم یاسی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524076,
+      "updatedAt": 1798597524210,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_pearl_coral",
+      "name": "گربه خنک • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (مرواریدی • لوتوس و پس‌زمینه: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_pearl_coral_0",
+          "source": "#BBF7F8",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_1",
+          "source": "#2D7EE2",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_4",
+          "source": "#FFE952",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← مرجانی زنده"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_5",
+          "source": "#D5F8FC",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_6",
+          "source": "#A9ADFF",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_7",
+          "source": "#A08DB9",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_8",
+          "source": "#DCD0EC",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_9",
+          "source": "#B3DEF9",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_10",
+          "source": "#D1D3FD",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_11",
+          "source": "#FFF086",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← مرواریدی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524077,
+      "updatedAt": 1798597524211,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_cyber_lime",
+      "name": "گربه خنک • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (نئون لایم • لوتوس و پس‌زمینه: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_cyber_lime_0",
+          "source": "#BBF7F8",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_1",
+          "source": "#2D7EE2",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_4",
+          "source": "#FFE952",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← لایم سایبری"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_5",
+          "source": "#D5F8FC",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_6",
+          "source": "#A9ADFF",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_7",
+          "source": "#A08DB9",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_8",
+          "source": "#DCD0EC",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_9",
+          "source": "#B3DEF9",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_10",
+          "source": "#D1D3FD",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_11",
+          "source": "#FFF086",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← نئون لایم"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524078,
+      "updatedAt": 1798597524212,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_sakura_mint",
+      "name": "گربه خنک • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (ساکورا نعنا • لوتوس و پس‌زمینه: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_sakura_mint_0",
+          "source": "#BBF7F8",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_1",
+          "source": "#2D7EE2",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_4",
+          "source": "#FFE952",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← نعنایی خنک"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_5",
+          "source": "#D5F8FC",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_6",
+          "source": "#A9ADFF",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_7",
+          "source": "#A08DB9",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_8",
+          "source": "#DCD0EC",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_9",
+          "source": "#B3DEF9",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_10",
+          "source": "#D1D3FD",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_11",
+          "source": "#FFF086",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← ساکورا نعنا"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524079,
+      "updatedAt": 1798597524213,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_cobalt_gold",
+      "name": "گربه خنک • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (کبالت طلایی • لوتوس و پس‌زمینه: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_cobalt_gold_0",
+          "source": "#BBF7F8",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_1",
+          "source": "#2D7EE2",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_4",
+          "source": "#FFE952",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← طلایی روشن"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_5",
+          "source": "#D5F8FC",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_6",
+          "source": "#A9ADFF",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_7",
+          "source": "#A08DB9",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_8",
+          "source": "#DCD0EC",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_9",
+          "source": "#B3DEF9",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_10",
+          "source": "#D1D3FD",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_11",
+          "source": "#FFF086",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← کبالت طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524080,
+      "updatedAt": 1798597524214,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_galaxy_cyan",
+      "name": "گربه خنک • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (کهکشانی سیان • لوتوس و پس‌زمینه: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_galaxy_cyan_0",
+          "source": "#BBF7F8",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_1",
+          "source": "#2D7EE2",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_4",
+          "source": "#FFE952",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← سیان برقی"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_5",
+          "source": "#D5F8FC",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_6",
+          "source": "#A9ADFF",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_7",
+          "source": "#A08DB9",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_8",
+          "source": "#DCD0EC",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_9",
+          "source": "#B3DEF9",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_10",
+          "source": "#D1D3FD",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_11",
+          "source": "#FFF086",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← کهکشانی سیان"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524081,
+      "updatedAt": 1798597524215,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_gold_ruby",
+      "name": "گربه خنک • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (طلایی یاقوتی • لوتوس و پس‌زمینه: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_gold_ruby_0",
+          "source": "#BBF7F8",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_1",
+          "source": "#2D7EE2",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_4",
+          "source": "#FFE952",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← یاقوتی تند"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_5",
+          "source": "#D5F8FC",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_6",
+          "source": "#A9ADFF",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_7",
+          "source": "#A08DB9",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_8",
+          "source": "#DCD0EC",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_9",
+          "source": "#B3DEF9",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_10",
+          "source": "#D1D3FD",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_11",
+          "source": "#FFF086",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← طلایی یاقوتی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524082,
+      "updatedAt": 1798597524216,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_cyberpunk_pink",
+      "name": "گربه خنک • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (سایبرپانک • لوتوس و پس‌زمینه: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_0",
+          "source": "#BBF7F8",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_1",
+          "source": "#2D7EE2",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_4",
+          "source": "#FFE952",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← سرخابی برقی"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_5",
+          "source": "#D5F8FC",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_6",
+          "source": "#A9ADFF",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_7",
+          "source": "#A08DB9",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_8",
+          "source": "#DCD0EC",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_9",
+          "source": "#B3DEF9",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_10",
+          "source": "#D1D3FD",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_11",
+          "source": "#FFF086",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← سایبرپانک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524083,
+      "updatedAt": 1798597524217,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_matrix_green",
+      "name": "گربه خنک • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (ماتریکس • لوتوس و پس‌زمینه: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_matrix_green_0",
+          "source": "#BBF7F8",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_1",
+          "source": "#2D7EE2",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_4",
+          "source": "#FFE952",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← سبز هکری"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_5",
+          "source": "#D5F8FC",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_6",
+          "source": "#A9ADFF",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_7",
+          "source": "#A08DB9",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_8",
+          "source": "#DCD0EC",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_9",
+          "source": "#B3DEF9",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_10",
+          "source": "#D1D3FD",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_11",
+          "source": "#FFF086",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← ماتریکس"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524084,
+      "updatedAt": 1798597524218,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_catcatcat_arctic_cobalt",
+      "name": "گربه خنک • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🐱 گربه خنک",
+      "targetPack": "CatCatCat",
+      "description": "قالب تخصصی گربه خنک (یخی قطبی • لوتوس و پس‌زمینه: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_catcatcat_arctic_cobalt_0",
+          "source": "#BBF7F8",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی گربه ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_1",
+          "source": "#2D7EE2",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدن ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_4",
+          "source": "#FFE952",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "لوتوس و پس‌زمینه ← کبالت سرد"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_5",
+          "source": "#D5F8FC",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنی ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_6",
+          "source": "#A9ADFF",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه روی گلبرگ ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_7",
+          "source": "#A08DB9",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط جزئیات صورت ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_8",
+          "source": "#DCD0EC",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه ملایم ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_9",
+          "source": "#B3DEF9",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_10",
+          "source": "#D1D3FD",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه گلبرگ ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_11",
+          "source": "#FFF086",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش زرد روشن ← یخی قطبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597524085,
+      "updatedAt": 1798597524219,
       "addedBy": "group"
     }
   ]
