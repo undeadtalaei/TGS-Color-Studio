@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798588062547,
+  "updatedAt": 1798593540066,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -1900,11 +1900,11 @@
     },
     {
       "id": "cpt_pack_utyaduckfull_red_blue",
-      "name": "Utya Duck 2 • قرمز • آبی",
+      "name": "اردک زرد یوتیای • قرمز • آبی",
       "shortLabel": "قرمز • آبی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (قرمز • آبی • نوک: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (قرمز • آبی • نوک اردک: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -1919,12 +1919,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_red_blue_0",
+          "source": "#FFFFFF",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← قرمز • آبی"
+        },
+        {
           "id": "mp_utyaduckfull_red_blue_2",
           "source": "#FFD527",
           "target": "#DD0412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← قرمز • آبی"
+          "label": "بدن زرد اردک ← قرمز • آبی"
         },
         {
           "id": "mp_utyaduckfull_red_blue_3",
@@ -1932,7 +1940,31 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← قرمز • آبی"
+          "label": "خط دور بدن اردک ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_4",
+          "source": "#7D0909",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← قرمز • آبی"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_5",
+          "source": "#FF5D1F",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_utyaduckfull_red_blue_6",
+          "source": "#CF3502",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← قرمز • آبی"
         },
         {
           "id": "mp_utyaduckfull_red_blue_7",
@@ -1940,31 +1972,7 @@
           "target": "#F5414D",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← قرمز • آبی"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_9",
-          "source": "#0090FF",
-          "target": "#1DD6D6",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← آبی فیروزه‌ای"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_10",
-          "source": "#0067A9",
-          "target": "#00726F",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← آبی فیروزه‌ای"
-        },
-        {
-          "id": "mp_utyaduckfull_red_blue_11",
-          "source": "#003D52",
-          "target": "#00726F",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← آبی فیروزه‌ای"
+          "label": "بازتاب نور بدنه ← قرمز • آبی"
         }
       ],
       "palette": [],
@@ -1978,16 +1986,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062412,
-      "updatedAt": 1798588062546,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540065,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_obsidian_gold",
-      "name": "Utya Duck 2 • آبسیدین طلایی",
+      "name": "اردک زرد یوتیای • آبسیدین طلایی",
       "shortLabel": "آبسیدین طلایی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (آبسیدین طلایی • نوک: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (آبسیدین طلایی • نوک اردک: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2002,12 +2010,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_obsidian_gold_0",
+          "source": "#FFFFFF",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← آبسیدین طلایی"
+        },
+        {
           "id": "mp_utyaduckfull_obsidian_gold_2",
           "source": "#FFD527",
           "target": "#171412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← آبسیدین طلایی"
+          "label": "بدن زرد اردک ← آبسیدین طلایی"
         },
         {
           "id": "mp_utyaduckfull_obsidian_gold_3",
@@ -2015,7 +2031,31 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← آبسیدین طلایی"
+          "label": "خط دور بدن اردک ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_4",
+          "source": "#7D0909",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_5",
+          "source": "#FF5D1F",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_utyaduckfull_obsidian_gold_6",
+          "source": "#CF3502",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← آبسیدین طلایی"
         },
         {
           "id": "mp_utyaduckfull_obsidian_gold_7",
@@ -2023,31 +2063,7 @@
           "target": "#9A7730",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← آبسیدین طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_9",
-          "source": "#0090FF",
-          "target": "#F5C443",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← طلای ۲۴ عیار"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_10",
-          "source": "#0067A9",
-          "target": "#9A6B11",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← طلای ۲۴ عیار"
-        },
-        {
-          "id": "mp_utyaduckfull_obsidian_gold_11",
-          "source": "#003D52",
-          "target": "#9A6B11",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← طلای ۲۴ عیار"
+          "label": "بازتاب نور بدنه ← آبسیدین طلایی"
         }
       ],
       "palette": [],
@@ -2061,16 +2077,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062413,
-      "updatedAt": 1798588062547,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540066,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_iridescent_chrome",
-      "name": "Utya Duck 2 • کروم یاسی",
+      "name": "اردک زرد یوتیای • کروم یاسی",
       "shortLabel": "کروم یاسی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (کروم یاسی • نوک: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (کروم یاسی • نوک اردک: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2085,12 +2101,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_iridescent_chrome_0",
+          "source": "#FFFFFF",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← کروم یاسی"
+        },
+        {
           "id": "mp_utyaduckfull_iridescent_chrome_2",
           "source": "#FFD527",
           "target": "#CFD9E8",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← کروم یاسی"
+          "label": "بدن زرد اردک ← کروم یاسی"
         },
         {
           "id": "mp_utyaduckfull_iridescent_chrome_3",
@@ -2098,7 +2122,31 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← کروم یاسی"
+          "label": "خط دور بدن اردک ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_4",
+          "source": "#7D0909",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← کروم یاسی"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_5",
+          "source": "#FF5D1F",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_utyaduckfull_iridescent_chrome_6",
+          "source": "#CF3502",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← کروم یاسی"
         },
         {
           "id": "mp_utyaduckfull_iridescent_chrome_7",
@@ -2106,31 +2154,7 @@
           "target": "#E8FFFE",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← کروم یاسی"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_9",
-          "source": "#0090FF",
-          "target": "#C89BFF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← یاسی هولوگرام"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_10",
-          "source": "#0067A9",
-          "target": "#5B3782",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← یاسی هولوگرام"
-        },
-        {
-          "id": "mp_utyaduckfull_iridescent_chrome_11",
-          "source": "#003D52",
-          "target": "#5B3782",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← یاسی هولوگرام"
+          "label": "بازتاب نور بدنه ← کروم یاسی"
         }
       ],
       "palette": [],
@@ -2144,16 +2168,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062414,
-      "updatedAt": 1798588062548,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540067,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_pearl_coral",
-      "name": "Utya Duck 2 • مرواریدی",
+      "name": "اردک زرد یوتیای • مرواریدی",
       "shortLabel": "مرواریدی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (مرواریدی • نوک: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (مرواریدی • نوک اردک: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2168,12 +2192,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_pearl_coral_0",
+          "source": "#FFFFFF",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← مرواریدی"
+        },
+        {
           "id": "mp_utyaduckfull_pearl_coral_2",
           "source": "#FFD527",
           "target": "#F4F7FA",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← مرواریدی"
+          "label": "بدن زرد اردک ← مرواریدی"
         },
         {
           "id": "mp_utyaduckfull_pearl_coral_3",
@@ -2181,7 +2213,31 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← مرواریدی"
+          "label": "خط دور بدن اردک ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_4",
+          "source": "#7D0909",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← مرواریدی"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_5",
+          "source": "#FF5D1F",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← مرجانی زنده"
+        },
+        {
+          "id": "mp_utyaduckfull_pearl_coral_6",
+          "source": "#CF3502",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← مرواریدی"
         },
         {
           "id": "mp_utyaduckfull_pearl_coral_7",
@@ -2189,31 +2245,7 @@
           "target": "#FFFFFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← مرواریدی"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_9",
-          "source": "#0090FF",
-          "target": "#FF5D1F",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← مرجانی زنده"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_10",
-          "source": "#0067A9",
-          "target": "#C23608",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← مرجانی زنده"
-        },
-        {
-          "id": "mp_utyaduckfull_pearl_coral_11",
-          "source": "#003D52",
-          "target": "#C23608",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← مرجانی زنده"
+          "label": "بازتاب نور بدنه ← مرواریدی"
         }
       ],
       "palette": [],
@@ -2227,16 +2259,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062415,
-      "updatedAt": 1798588062549,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540068,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_cyber_lime",
-      "name": "Utya Duck 2 • نئون لایم",
+      "name": "اردک زرد یوتیای • نئون لایم",
       "shortLabel": "نئون لایم",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (نئون لایم • نوک: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (نئون لایم • نوک اردک: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2251,12 +2283,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_cyber_lime_0",
+          "source": "#FFFFFF",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← نئون لایم"
+        },
+        {
           "id": "mp_utyaduckfull_cyber_lime_2",
           "source": "#FFD527",
           "target": "#A3E635",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← نئون لایم"
+          "label": "بدن زرد اردک ← نئون لایم"
         },
         {
           "id": "mp_utyaduckfull_cyber_lime_3",
@@ -2264,7 +2304,31 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← نئون لایم"
+          "label": "خط دور بدن اردک ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_4",
+          "source": "#7D0909",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← نئون لایم"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_5",
+          "source": "#FF5D1F",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← لایم سایبری"
+        },
+        {
+          "id": "mp_utyaduckfull_cyber_lime_6",
+          "source": "#CF3502",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← نئون لایم"
         },
         {
           "id": "mp_utyaduckfull_cyber_lime_7",
@@ -2272,31 +2336,7 @@
           "target": "#ECFCCB",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← نئون لایم"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_9",
-          "source": "#0090FF",
-          "target": "#22C55E",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← لایم سایبری"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_10",
-          "source": "#0067A9",
-          "target": "#14532D",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← لایم سایبری"
-        },
-        {
-          "id": "mp_utyaduckfull_cyber_lime_11",
-          "source": "#003D52",
-          "target": "#14532D",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← لایم سایبری"
+          "label": "بازتاب نور بدنه ← نئون لایم"
         }
       ],
       "palette": [],
@@ -2310,16 +2350,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062416,
-      "updatedAt": 1798588062550,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540069,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_sakura_mint",
-      "name": "Utya Duck 2 • ساکورا نعنا",
+      "name": "اردک زرد یوتیای • ساکورا نعنا",
       "shortLabel": "ساکورا نعنا",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (ساکورا نعنا • نوک: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (ساکورا نعنا • نوک اردک: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2334,12 +2374,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_sakura_mint_0",
+          "source": "#FFFFFF",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← ساکورا نعنا"
+        },
+        {
           "id": "mp_utyaduckfull_sakura_mint_2",
           "source": "#FFD527",
           "target": "#FF94DE",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← ساکورا نعنا"
+          "label": "بدن زرد اردک ← ساکورا نعنا"
         },
         {
           "id": "mp_utyaduckfull_sakura_mint_3",
@@ -2347,7 +2395,31 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← ساکورا نعنا"
+          "label": "خط دور بدن اردک ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_4",
+          "source": "#7D0909",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_5",
+          "source": "#FF5D1F",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← نعنایی خنک"
+        },
+        {
+          "id": "mp_utyaduckfull_sakura_mint_6",
+          "source": "#CF3502",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← ساکورا نعنا"
         },
         {
           "id": "mp_utyaduckfull_sakura_mint_7",
@@ -2355,31 +2427,7 @@
           "target": "#FFD6F3",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← ساکورا نعنا"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_9",
-          "source": "#0090FF",
-          "target": "#34D399",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← نعنایی خنک"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_10",
-          "source": "#0067A9",
-          "target": "#047857",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← نعنایی خنک"
-        },
-        {
-          "id": "mp_utyaduckfull_sakura_mint_11",
-          "source": "#003D52",
-          "target": "#047857",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← نعنایی خنک"
+          "label": "بازتاب نور بدنه ← ساکورا نعنا"
         }
       ],
       "palette": [],
@@ -2393,16 +2441,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062417,
-      "updatedAt": 1798588062551,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540070,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_cobalt_gold",
-      "name": "Utya Duck 2 • کبالت طلایی",
+      "name": "اردک زرد یوتیای • کبالت طلایی",
       "shortLabel": "کبالت طلایی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (کبالت طلایی • نوک: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (کبالت طلایی • نوک اردک: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2417,12 +2465,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_cobalt_gold_0",
+          "source": "#FFFFFF",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← کبالت طلایی"
+        },
+        {
           "id": "mp_utyaduckfull_cobalt_gold_2",
           "source": "#FFD527",
           "target": "#2F6BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← کبالت طلایی"
+          "label": "بدن زرد اردک ← کبالت طلایی"
         },
         {
           "id": "mp_utyaduckfull_cobalt_gold_3",
@@ -2430,7 +2486,31 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← کبالت طلایی"
+          "label": "خط دور بدن اردک ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_4",
+          "source": "#7D0909",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← کبالت طلایی"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_5",
+          "source": "#FF5D1F",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← طلایی روشن"
+        },
+        {
+          "id": "mp_utyaduckfull_cobalt_gold_6",
+          "source": "#CF3502",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← کبالت طلایی"
         },
         {
           "id": "mp_utyaduckfull_cobalt_gold_7",
@@ -2438,31 +2518,7 @@
           "target": "#93B8FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← کبالت طلایی"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_9",
-          "source": "#0090FF",
-          "target": "#FACC15",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← طلایی روشن"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_10",
-          "source": "#0067A9",
-          "target": "#A16207",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← طلایی روشن"
-        },
-        {
-          "id": "mp_utyaduckfull_cobalt_gold_11",
-          "source": "#003D52",
-          "target": "#A16207",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← طلایی روشن"
+          "label": "بازتاب نور بدنه ← کبالت طلایی"
         }
       ],
       "palette": [],
@@ -2476,16 +2532,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062418,
-      "updatedAt": 1798588062552,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540071,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_galaxy_cyan",
-      "name": "Utya Duck 2 • کهکشانی سیان",
+      "name": "اردک زرد یوتیای • کهکشانی سیان",
       "shortLabel": "کهکشانی سیان",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (کهکشانی سیان • نوک: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (کهکشانی سیان • نوک اردک: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2500,12 +2556,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_galaxy_cyan_0",
+          "source": "#FFFFFF",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← کهکشانی سیان"
+        },
+        {
           "id": "mp_utyaduckfull_galaxy_cyan_2",
           "source": "#FFD527",
           "target": "#6D28D9",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← کهکشانی سیان"
+          "label": "بدن زرد اردک ← کهکشانی سیان"
         },
         {
           "id": "mp_utyaduckfull_galaxy_cyan_3",
@@ -2513,7 +2577,31 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← کهکشانی سیان"
+          "label": "خط دور بدن اردک ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_4",
+          "source": "#7D0909",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_5",
+          "source": "#FF5D1F",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← سیان برقی"
+        },
+        {
+          "id": "mp_utyaduckfull_galaxy_cyan_6",
+          "source": "#CF3502",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← کهکشانی سیان"
         },
         {
           "id": "mp_utyaduckfull_galaxy_cyan_7",
@@ -2521,31 +2609,7 @@
           "target": "#C4B5FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← کهکشانی سیان"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_9",
-          "source": "#0090FF",
-          "target": "#00E5FF",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← سیان برقی"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_10",
-          "source": "#0067A9",
-          "target": "#0284C7",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← سیان برقی"
-        },
-        {
-          "id": "mp_utyaduckfull_galaxy_cyan_11",
-          "source": "#003D52",
-          "target": "#0284C7",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← سیان برقی"
+          "label": "بازتاب نور بدنه ← کهکشانی سیان"
         }
       ],
       "palette": [],
@@ -2559,16 +2623,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062419,
-      "updatedAt": 1798588062553,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540072,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_gold_ruby",
-      "name": "Utya Duck 2 • طلایی یاقوتی",
+      "name": "اردک زرد یوتیای • طلایی یاقوتی",
       "shortLabel": "طلایی یاقوتی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (طلایی یاقوتی • نوک: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (طلایی یاقوتی • نوک اردک: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2583,12 +2647,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_gold_ruby_0",
+          "source": "#FFFFFF",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← طلایی یاقوتی"
+        },
+        {
           "id": "mp_utyaduckfull_gold_ruby_2",
           "source": "#FFD527",
           "target": "#F2C14E",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← طلایی یاقوتی"
+          "label": "بدن زرد اردک ← طلایی یاقوتی"
         },
         {
           "id": "mp_utyaduckfull_gold_ruby_3",
@@ -2596,7 +2668,31 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← طلایی یاقوتی"
+          "label": "خط دور بدن اردک ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_4",
+          "source": "#7D0909",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_5",
+          "source": "#FF5D1F",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← یاقوتی تند"
+        },
+        {
+          "id": "mp_utyaduckfull_gold_ruby_6",
+          "source": "#CF3502",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← طلایی یاقوتی"
         },
         {
           "id": "mp_utyaduckfull_gold_ruby_7",
@@ -2604,31 +2700,7 @@
           "target": "#FFF3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← طلایی یاقوتی"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_9",
-          "source": "#0090FF",
-          "target": "#E11D48",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← یاقوتی تند"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_10",
-          "source": "#0067A9",
-          "target": "#881337",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← یاقوتی تند"
-        },
-        {
-          "id": "mp_utyaduckfull_gold_ruby_11",
-          "source": "#003D52",
-          "target": "#881337",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← یاقوتی تند"
+          "label": "بازتاب نور بدنه ← طلایی یاقوتی"
         }
       ],
       "palette": [],
@@ -2642,16 +2714,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062420,
-      "updatedAt": 1798588062554,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540073,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_cyberpunk_pink",
-      "name": "Utya Duck 2 • سایبرپانک",
+      "name": "اردک زرد یوتیای • سایبرپانک",
       "shortLabel": "سایبرپانک",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (سایبرپانک • نوک: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (سایبرپانک • نوک اردک: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2666,12 +2738,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_cyberpunk_pink_0",
+          "source": "#FFFFFF",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← سایبرپانک"
+        },
+        {
           "id": "mp_utyaduckfull_cyberpunk_pink_2",
           "source": "#FFD527",
           "target": "#FCEE09",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← سایبرپانک"
+          "label": "بدن زرد اردک ← سایبرپانک"
         },
         {
           "id": "mp_utyaduckfull_cyberpunk_pink_3",
@@ -2679,7 +2759,31 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← سایبرپانک"
+          "label": "خط دور بدن اردک ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_4",
+          "source": "#7D0909",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← سایبرپانک"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_5",
+          "source": "#FF5D1F",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← سرخابی برقی"
+        },
+        {
+          "id": "mp_utyaduckfull_cyberpunk_pink_6",
+          "source": "#CF3502",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← سایبرپانک"
         },
         {
           "id": "mp_utyaduckfull_cyberpunk_pink_7",
@@ -2687,31 +2791,7 @@
           "target": "#FEF9C3",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← سایبرپانک"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_9",
-          "source": "#0090FF",
-          "target": "#FF007F",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← سرخابی برقی"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_10",
-          "source": "#0067A9",
-          "target": "#831843",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← سرخابی برقی"
-        },
-        {
-          "id": "mp_utyaduckfull_cyberpunk_pink_11",
-          "source": "#003D52",
-          "target": "#831843",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← سرخابی برقی"
+          "label": "بازتاب نور بدنه ← سایبرپانک"
         }
       ],
       "palette": [],
@@ -2725,16 +2805,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062421,
-      "updatedAt": 1798588062555,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540074,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_matrix_green",
-      "name": "Utya Duck 2 • ماتریکس",
+      "name": "اردک زرد یوتیای • ماتریکس",
       "shortLabel": "ماتریکس",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (ماتریکس • نوک: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (ماتریکس • نوک اردک: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2749,12 +2829,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_matrix_green_0",
+          "source": "#FFFFFF",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← ماتریکس"
+        },
+        {
           "id": "mp_utyaduckfull_matrix_green_2",
           "source": "#FFD527",
           "target": "#0B120C",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← ماتریکس"
+          "label": "بدن زرد اردک ← ماتریکس"
         },
         {
           "id": "mp_utyaduckfull_matrix_green_3",
@@ -2762,7 +2850,31 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← ماتریکس"
+          "label": "خط دور بدن اردک ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_4",
+          "source": "#7D0909",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← ماتریکس"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_5",
+          "source": "#FF5D1F",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← سبز هکری"
+        },
+        {
+          "id": "mp_utyaduckfull_matrix_green_6",
+          "source": "#CF3502",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← ماتریکس"
         },
         {
           "id": "mp_utyaduckfull_matrix_green_7",
@@ -2770,31 +2882,7 @@
           "target": "#15803D",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← ماتریکس"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_9",
-          "source": "#0090FF",
-          "target": "#4ADE80",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← سبز هکری"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_10",
-          "source": "#0067A9",
-          "target": "#166534",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← سبز هکری"
-        },
-        {
-          "id": "mp_utyaduckfull_matrix_green_11",
-          "source": "#003D52",
-          "target": "#166534",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← سبز هکری"
+          "label": "بازتاب نور بدنه ← ماتریکس"
         }
       ],
       "palette": [],
@@ -2808,16 +2896,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062422,
-      "updatedAt": 1798588062556,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540075,
+      "addedBy": "group"
     },
     {
       "id": "cpt_pack_utyaduckfull_arctic_cobalt",
-      "name": "Utya Duck 2 • یخی قطبی",
+      "name": "اردک زرد یوتیای • یخی قطبی",
       "shortLabel": "یخی قطبی",
-      "group": "📰 Utya Duck 2",
+      "group": "🦆 اردک زرد یوتیای",
       "targetPack": "UtyaDuckFull",
-      "description": "قالب تخصصی Utya Duck 2 (یخی قطبی • نوک: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی اردک زرد یوتیای (یخی قطبی • نوک اردک: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -2832,12 +2920,20 @@
       },
       "mappings": [
         {
+          "id": "mp_utyaduckfull_arctic_cobalt_0",
+          "source": "#FFFFFF",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "حاشیه سفید دور اجزا ← یخی قطبی"
+        },
+        {
           "id": "mp_utyaduckfull_arctic_cobalt_2",
           "source": "#FFD527",
           "target": "#BAE6FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدنه اصلی ← یخی قطبی"
+          "label": "بدن زرد اردک ← یخی قطبی"
         },
         {
           "id": "mp_utyaduckfull_arctic_cobalt_3",
@@ -2845,7 +2941,31 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط بدنه ← یخی قطبی"
+          "label": "خط دور بدن اردک ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_4",
+          "source": "#7D0909",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه تیره نوک ← یخی قطبی"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_5",
+          "source": "#FF5D1F",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "نوک اردک ← کبالت سرد"
+        },
+        {
+          "id": "mp_utyaduckfull_arctic_cobalt_6",
+          "source": "#CF3502",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور نوک ← یخی قطبی"
         },
         {
           "id": "mp_utyaduckfull_arctic_cobalt_7",
@@ -2853,31 +2973,7 @@
           "target": "#F0F9FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← یخی قطبی"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_9",
-          "source": "#0090FF",
-          "target": "#2563EB",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "نوک ← کبالت سرد"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_10",
-          "source": "#0067A9",
-          "target": "#1E3A8A",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← کبالت سرد"
-        },
-        {
-          "id": "mp_utyaduckfull_arctic_cobalt_11",
-          "source": "#003D52",
-          "target": "#1E3A8A",
-          "tolerance": 4,
-          "enabled": true,
-          "label": "دورخط نوک ← کبالت سرد"
+          "label": "بازتاب نور بدنه ← یخی قطبی"
         }
       ],
       "palette": [],
@@ -2891,8 +2987,8 @@
       },
       "isGlobal": true,
       "createdAt": 1798588062423,
-      "updatedAt": 1798588062557,
-      "addedBy": "@UndeadTalaei"
+      "updatedAt": 1798593540076,
+      "addedBy": "group"
     }
   ]
 }
