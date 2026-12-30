@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798620767175,
+  "updatedAt": 1798621958171,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -11688,6 +11688,1386 @@
       "isGlobal": true,
       "createdAt": 1798620767032,
       "updatedAt": 1798620767185,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_red_blue",
+      "name": "دایناسور مدرن • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (قرمز • آبی • تیغ پشت: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_red_blue_0",
+          "source": "#E2FFFF",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← قرمز • آبی"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_1",
+          "source": "#8ACC4A",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← قرمز • آبی"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_3",
+          "source": "#EFFFFF",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_4",
+          "source": "#29CEB3",
+          "target": "#C60410",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_5",
+          "source": "#FFE36D",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_6",
+          "source": "#FCC10C",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_8",
+          "source": "#FFCC3E",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_9",
+          "source": "#4E9E2D",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← قرمز • آبی"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_10",
+          "source": "#005E6B",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_moderndinosaur_red_blue_11",
+          "source": "#85BC13",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← قرمز • آبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957964,
+      "updatedAt": 1798621958169,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_obsidian_gold",
+      "name": "دایناسور مدرن • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (آبسیدین طلایی • تیغ پشت: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_0",
+          "source": "#E2FFFF",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_1",
+          "source": "#8ACC4A",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_3",
+          "source": "#EFFFFF",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_4",
+          "source": "#29CEB3",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_5",
+          "source": "#FFE36D",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_6",
+          "source": "#FCC10C",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_8",
+          "source": "#FFCC3E",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_9",
+          "source": "#4E9E2D",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_10",
+          "source": "#005E6B",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_obsidian_gold_11",
+          "source": "#85BC13",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← آبسیدین طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957965,
+      "updatedAt": 1798621958170,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_iridescent_chrome",
+      "name": "دایناسور مدرن • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (کروم یاسی • تیغ پشت: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_0",
+          "source": "#E2FFFF",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← کروم یاسی"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_1",
+          "source": "#8ACC4A",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← کروم یاسی"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_3",
+          "source": "#EFFFFF",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_4",
+          "source": "#29CEB3",
+          "target": "#BFCDE0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← کروم یاسی"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_5",
+          "source": "#FFE36D",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_6",
+          "source": "#FCC10C",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_8",
+          "source": "#FFCC3E",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_9",
+          "source": "#4E9E2D",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← کروم یاسی"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_10",
+          "source": "#005E6B",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← کروم یاسی"
+        },
+        {
+          "id": "mp_moderndinosaur_iridescent_chrome_11",
+          "source": "#85BC13",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← کروم یاسی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957966,
+      "updatedAt": 1798621958171,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_pearl_coral",
+      "name": "دایناسور مدرن • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (مرواریدی • تیغ پشت: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_pearl_coral_0",
+          "source": "#E2FFFF",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← مرواریدی"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_1",
+          "source": "#8ACC4A",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← مرواریدی"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_3",
+          "source": "#EFFFFF",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_4",
+          "source": "#29CEB3",
+          "target": "#E4EBF3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← مرواریدی"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_5",
+          "source": "#FFE36D",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← مرجانی زنده"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_6",
+          "source": "#FCC10C",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← مرجانی زنده"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_8",
+          "source": "#FFCC3E",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← مرجانی زنده"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_9",
+          "source": "#4E9E2D",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← مرواریدی"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_10",
+          "source": "#005E6B",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← مرواریدی"
+        },
+        {
+          "id": "mp_moderndinosaur_pearl_coral_11",
+          "source": "#85BC13",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← مرواریدی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957967,
+      "updatedAt": 1798621958172,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_cyber_lime",
+      "name": "دایناسور مدرن • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (نئون لایم • تیغ پشت: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_cyber_lime_0",
+          "source": "#E2FFFF",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← نئون لایم"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_1",
+          "source": "#8ACC4A",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← نئون لایم"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_3",
+          "source": "#EFFFFF",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_4",
+          "source": "#29CEB3",
+          "target": "#9AE320",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← نئون لایم"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_5",
+          "source": "#FFE36D",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← لایم سایبری"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_6",
+          "source": "#FCC10C",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← لایم سایبری"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_8",
+          "source": "#FFCC3E",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← لایم سایبری"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_9",
+          "source": "#4E9E2D",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← نئون لایم"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_10",
+          "source": "#005E6B",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← نئون لایم"
+        },
+        {
+          "id": "mp_moderndinosaur_cyber_lime_11",
+          "source": "#85BC13",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← نئون لایم"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957968,
+      "updatedAt": 1798621958173,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_sakura_mint",
+      "name": "دایناسور مدرن • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (ساکورا نعنا • تیغ پشت: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_sakura_mint_0",
+          "source": "#E2FFFF",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_1",
+          "source": "#8ACC4A",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_3",
+          "source": "#EFFFFF",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_4",
+          "source": "#29CEB3",
+          "target": "#FF7DD7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_5",
+          "source": "#FFE36D",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← نعنایی خنک"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_6",
+          "source": "#FCC10C",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← نعنایی خنک"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_8",
+          "source": "#FFCC3E",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← نعنایی خنک"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_9",
+          "source": "#4E9E2D",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_10",
+          "source": "#005E6B",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_moderndinosaur_sakura_mint_11",
+          "source": "#85BC13",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← ساکورا نعنا"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957969,
+      "updatedAt": 1798621958174,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_cobalt_gold",
+      "name": "دایناسور مدرن • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (کبالت طلایی • تیغ پشت: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_0",
+          "source": "#E2FFFF",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← کبالت طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_1",
+          "source": "#8ACC4A",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← کبالت طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_3",
+          "source": "#EFFFFF",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_4",
+          "source": "#29CEB3",
+          "target": "#185AFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_5",
+          "source": "#FFE36D",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← طلایی روشن"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_6",
+          "source": "#FCC10C",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← طلایی روشن"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_8",
+          "source": "#FFCC3E",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← طلایی روشن"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_9",
+          "source": "#4E9E2D",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← کبالت طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_10",
+          "source": "#005E6B",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_moderndinosaur_cobalt_gold_11",
+          "source": "#85BC13",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← کبالت طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957970,
+      "updatedAt": 1798621958175,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_galaxy_cyan",
+      "name": "دایناسور مدرن • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (کهکشانی سیان • تیغ پشت: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_0",
+          "source": "#E2FFFF",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_1",
+          "source": "#8ACC4A",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_3",
+          "source": "#EFFFFF",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_4",
+          "source": "#29CEB3",
+          "target": "#6323C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_5",
+          "source": "#FFE36D",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سیان برقی"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_6",
+          "source": "#FCC10C",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سیان برقی"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_8",
+          "source": "#FFCC3E",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سیان برقی"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_9",
+          "source": "#4E9E2D",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_10",
+          "source": "#005E6B",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_moderndinosaur_galaxy_cyan_11",
+          "source": "#85BC13",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← کهکشانی سیان"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957971,
+      "updatedAt": 1798621958176,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_gold_ruby",
+      "name": "دایناسور مدرن • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (طلایی یاقوتی • تیغ پشت: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_gold_ruby_0",
+          "source": "#E2FFFF",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_1",
+          "source": "#8ACC4A",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_3",
+          "source": "#EFFFFF",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_4",
+          "source": "#29CEB3",
+          "target": "#F0B938",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_5",
+          "source": "#FFE36D",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← یاقوتی تند"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_6",
+          "source": "#FCC10C",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← یاقوتی تند"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_8",
+          "source": "#FFCC3E",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← یاقوتی تند"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_9",
+          "source": "#4E9E2D",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_10",
+          "source": "#005E6B",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_moderndinosaur_gold_ruby_11",
+          "source": "#85BC13",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← طلایی یاقوتی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957972,
+      "updatedAt": 1798621958177,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_cyberpunk_pink",
+      "name": "دایناسور مدرن • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (سایبرپانک • تیغ پشت: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_0",
+          "source": "#E2FFFF",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← سایبرپانک"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_1",
+          "source": "#8ACC4A",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← سایبرپانک"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_3",
+          "source": "#EFFFFF",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_4",
+          "source": "#29CEB3",
+          "target": "#EBDE03",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← سایبرپانک"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_5",
+          "source": "#FFE36D",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سرخابی برقی"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_6",
+          "source": "#FCC10C",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سرخابی برقی"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_8",
+          "source": "#FFCC3E",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سرخابی برقی"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_9",
+          "source": "#4E9E2D",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← سایبرپانک"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_10",
+          "source": "#005E6B",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← سایبرپانک"
+        },
+        {
+          "id": "mp_moderndinosaur_cyberpunk_pink_11",
+          "source": "#85BC13",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← سایبرپانک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957973,
+      "updatedAt": 1798621958178,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_matrix_green",
+      "name": "دایناسور مدرن • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (ماتریکس • تیغ پشت: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_matrix_green_0",
+          "source": "#E2FFFF",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← ماتریکس"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_1",
+          "source": "#8ACC4A",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← ماتریکس"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_3",
+          "source": "#EFFFFF",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_4",
+          "source": "#29CEB3",
+          "target": "#0F1911",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← ماتریکس"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_5",
+          "source": "#FFE36D",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سبز هکری"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_6",
+          "source": "#FCC10C",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سبز هکری"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_8",
+          "source": "#FFCC3E",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← سبز هکری"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_9",
+          "source": "#4E9E2D",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← ماتریکس"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_10",
+          "source": "#005E6B",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← ماتریکس"
+        },
+        {
+          "id": "mp_moderndinosaur_matrix_green_11",
+          "source": "#85BC13",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← ماتریکس"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957974,
+      "updatedAt": 1798621958179,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_moderndinosaur_arctic_cobalt",
+      "name": "دایناسور مدرن • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🦖 دایناسور مدرن",
+      "targetPack": "ModernDinosaur",
+      "description": "قالب تخصصی دایناسور مدرن (یخی قطبی • تیغ پشت: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_0",
+          "source": "#E2FFFF",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← یخی قطبی"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_1",
+          "source": "#8ACC4A",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور سبز ← یخی قطبی"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_3",
+          "source": "#EFFFFF",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_4",
+          "source": "#29CEB3",
+          "target": "#A3DEFC",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن دایناسور آبی ← یخی قطبی"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_5",
+          "source": "#FFE36D",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← کبالت سرد"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_6",
+          "source": "#FCC10C",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← کبالت سرد"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_8",
+          "source": "#FFCC3E",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "تیغ پشت ← کبالت سرد"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_9",
+          "source": "#4E9E2D",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری سبز ← یخی قطبی"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_10",
+          "source": "#005E6B",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دورگیری آبی ← یخی قطبی"
+        },
+        {
+          "id": "mp_moderndinosaur_arctic_cobalt_11",
+          "source": "#85BC13",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدن ← یخی قطبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798621957975,
+      "updatedAt": 1798621958180,
       "addedBy": "group"
     }
   ]
