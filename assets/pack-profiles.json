@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798621971940,
+  "updatedAt": 1798622746693,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -799,6 +799,124 @@
       "updatedAt": 1798621956937,
       "visionAnalyzed": true,
       "visionSummary": "تصویر دو دایناسور کارتونی شاد و خندان با خطوط دورگیری مشخص که دندان‌ها، چشم‌ها و اشک‌ها ثابت می‌مانند."
+    },
+    {
+      "id": "pack_boysclub",
+      "setName": "BoysClub",
+      "title": "سگ زرد پپ",
+      "icon": "🐶",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#F7E10F",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 31,
+          "strokeCount": 0,
+          "label": "بدن اصلی"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 22,
+          "strokeCount": 0,
+          "label": "دندان‌ها و سفیدی چشم"
+        },
+        {
+          "hex": "#CF7000",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 47,
+          "label": "خط دور بدن"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "مردمک چشم"
+        },
+        {
+          "hex": "#FF5736",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "لباس قرمز"
+        },
+        {
+          "hex": "#F6BC00",
+          "role": "shadow",
+          "coverage": 0.5,
+          "fillCount": 16,
+          "strokeCount": 0,
+          "label": "سایه بدن"
+        },
+        {
+          "hex": "#646351",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 8,
+          "label": "خطوط ظرف پاپ‌کورن"
+        },
+        {
+          "hex": "#7AEBFF",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 5,
+          "strokeCount": 0,
+          "label": "اشک"
+        },
+        {
+          "hex": "#D2A108",
+          "role": "shadow",
+          "coverage": 0.5,
+          "fillCount": 3,
+          "strokeCount": 2,
+          "label": "سایه عمیق"
+        },
+        {
+          "hex": "#FFD2D2",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "زبان"
+        },
+        {
+          "hex": "#E63D1B",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "فضای داخل دهان"
+        },
+        {
+          "hex": "#4D79F7",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 5,
+          "label": "خطوط محیطی"
+        }
+      ],
+      "fingerprint": [
+        "#F7E10F",
+        "#CF7000",
+        "#FF5736",
+        "#646351"
+      ],
+      "preserveProps": true,
+      "accentLabel": "لباس قرمز",
+      "sampleFileId": "CAACAgIAAxUAAWs0zfgYrw4tLvFYDlLGnhUzeU_iAAJGAwACbbBCAw-g9tXs_zMOPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798622746693,
+      "visionAnalyzed": true,
+      "visionSummary": "این استیکرها سگی زرد با لباسی قرمز را نشان می‌دهند که در حال خندیدن یا پاپ‌کورن خوردن است، در حالی که اجزای صورت و دهان دست‌نخورده باقی می‌مانند."
     }
   ]
 }
