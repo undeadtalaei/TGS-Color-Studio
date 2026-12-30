@@ -16033,7 +16033,12 @@ class TelegramMiniAppBridge {
     let stickerType = "regular";
     let ready = [];
     try {
-      const queueCandidates = (st.batchItems || [])
+      const batchItems = Array.isArray(st.batchItems) ? st.batchItems : [];
+      ready = batchItems.filter((b) => b.status === "done" && b.outputGzip);
+
+      // Only use the server-side source-file queue when no locally processed output exists.
+      // A recolored batch must always publish its outputGzip files, never the original Telegram file IDs.
+      const queueCandidates = batchItems
         .map((b, i) => ({
           sourceFileId: String(b?.sourceFileId || b?.file_id || b?.tgFileId || "").trim(),
           emoji: b?.emoji || "✨",
@@ -16042,9 +16047,9 @@ class TelegramMiniAppBridge {
         }))
         .filter((x) => /^[A-Za-z0-9_-]{12,180}$/.test(x.sourceFileId));
 
-      if (!resume && queueCandidates.length > 0 && queueCandidates.length === (st.batchItems || []).length) {
-        title = ($("inputPackTitle")?.value || st.packTitle || st.fileName || "TGS Studio Pack").trim().slice(0, 64);
-        stickerType = $("selectStickerType")?.value === "custom_emoji" ? "custom_emoji" : "regular";
+      if (!resume && ready.length === 0 && queueCandidates.length > 0 && queueCandidates.length === batchItems.length) {
+        title = ($("tmaPackTitleInput")?.value || st.packTitle || st.fileName || "TGS Studio Pack").trim().slice(0, 64);
+        stickerType = $("tmaPackTypeSelect")?.value === "custom_emoji" ? "custom_emoji" : "regular";
         const idemKey = `pub_${st.userId || "u"}_${title}_${queueCandidates.length}`;
         this._setPublishProgress(8, "ثبت پک در صف پس‌زمینه...");
         const queued = await this.enqueueBackgroundPublishJob(title, stickerType, queueCandidates, idemKey);
@@ -16056,21 +16061,27 @@ class TelegramMiniAppBridge {
             const pct = job.total ? Math.min(99, Math.round((job.cursor / job.total) * 100)) : 15;
             this._setPublishProgress(pct, `وضعیت صف: ${job.status} (${job.cursor}/${job.total})`);
             if (job.status === "done" && job.packUrl) {
-              this._setPublishProgress(100, "پک آماده شد!");
+              this._setPublishProgress(100, "پک آماده شد!", job.packUrl);
+            } else if (job.status === "failed" || job.status === "cancelled") {
+              this._setPublishProgress(pct, `انتشار متوقف شد: ${job.lastError || job.status}`);
             }
-          }).catch(() => {});
+          }).catch((err) => {
+            this._setPublishProgress(15, `پیگیری صف ناموفق بود: ${err?.message || "خطای شبکه"}`);
+          });
           return;
         }
       }
 
-      ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
-
-      if (!ready.length && (st.batchItems || []).length > 0) {
+      // If a partial/old result exists, rerun the whole batch so the pack is internally consistent.
+      if (batchItems.length > 0 && ready.length !== batchItems.length) {
         NS.UI.switchView("batch");
-        this._setPublishProgress(2, `ابتدا در حال رنگ‌آمیزی ${st.batchItems.length} استیکر...`);
-        const selVal = $("selectBatchConcept")?.value || "__STUDIO__";
+        this._setPublishProgress(2, `ابتدا در حال رنگ‌آمیزی ${batchItems.length} استیکر...`);
+        const selVal = $("selectBatchConcept")?.value || "__STUDIO_CURRENT__";
         await NS.Batch.processAll(selVal, true);
-        ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
+        ready = batchItems.filter((b) => b.status === "done" && b.outputGzip);
+        if (ready.length !== batchItems.length) {
+          throw new Error(`پردازش کامل نشد؛ فقط ${ready.length} از ${batchItems.length} استیکر آماده است. فایل‌های خطادار را بررسی و دوباره تلاش کن.`);
+        }
       }
 
       if (!ready.length && st.workingLottie) {
