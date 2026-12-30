@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798622746693,
+  "updatedAt": 1798645988856,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -917,6 +917,124 @@
       "updatedAt": 1798622746693,
       "visionAnalyzed": true,
       "visionSummary": "این استیکرها سگی زرد با لباسی قرمز را نشان می‌دهند که در حال خندیدن یا پاپ‌کورن خوردن است، در حالی که اجزای صورت و دهان دست‌نخورده باقی می‌مانند."
+    },
+    {
+      "id": "pack_mushroom_stepa",
+      "setName": "mushroom_stepa",
+      "title": "قارچ کوچولوی استپا",
+      "icon": "🍄",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFFFFF",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 16,
+          "strokeCount": 0,
+          "label": "بازتاب و سفیدی روی کلاه قارچ"
+        },
+        {
+          "hex": "#FDF0CB",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 8,
+          "strokeCount": 0,
+          "label": "بدنه و صورت قارچ"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 8,
+          "strokeCount": 0,
+          "label": "مردمک چشم‌ها"
+        },
+        {
+          "hex": "#B40066",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 8,
+          "label": "خط دور کلاه قارچ"
+        },
+        {
+          "hex": "#FF88BF",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "کلاه صورتی قارچ"
+        },
+        {
+          "hex": "#FFD3EE",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "سایه‌روشن روی کلاه"
+        },
+        {
+          "hex": "#C6DCFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "بازتاب آبی در چشم"
+        },
+        {
+          "hex": "#FFC1E4",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "سایه زیر کلاه"
+        },
+        {
+          "hex": "#6A272F",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 4,
+          "label": "خطوط دور بدن و جزئیات"
+        },
+        {
+          "hex": "#491D00",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 4,
+          "label": "خط دور آتش و محیط"
+        },
+        {
+          "hex": "#FF5C9E",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "رنگ مکمل کلاه"
+        },
+        {
+          "hex": "#FFDA00",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 14,
+          "strokeCount": 0,
+          "label": "آتش و جزئیات محیطی"
+        }
+      ],
+      "fingerprint": [
+        "#FFFFFF",
+        "#FDF0CB",
+        "#B40066",
+        "#FF88BF"
+      ],
+      "preserveProps": true,
+      "accentLabel": "کلاه قارچ",
+      "sampleFileId": "CAACAgIAAxUAAWs0ZKyrTN6lTWOMPXH0Cs8TkIq8AAKgIwACWARxSTVowKnESi74PQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798645988856,
+      "visionAnalyzed": true,
+      "visionSummary": "یک شخصیت کارتونی قارچ‌مانند با کلاه صورتی خال‌خالی که چشم‌ها، ابروها و دهانش کاملاً محافظت شده‌اند."
     }
   ]
 }
