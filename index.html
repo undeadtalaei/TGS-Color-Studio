@@ -15318,11 +15318,14 @@ class TelegramMiniAppBridge {
       if (total > 0) {
         const done = Number(meta.done || 0);
         const left = Math.max(0, total - done);
-        const chunk = Number(meta.chunk || 3);
-        const delayMs = Number(meta.delayMs || 450);
-        const etaSec = Math.ceil((left * (delayMs + 380)) / 1000);
+        const chunk = Number(meta.chunk || 5);
+        const delayMs = Number(meta.delayMs || 350);
+        const isFirstShot = Boolean(meta.singleShot) && done === 0;
+        const etaSec = isFirstShot ? Math.max(3, Math.ceil(left * 0.14)) : Math.ceil((left * (delayMs + 360)) / 1000);
         tele.style.display = "block";
-        tele.textContent = `ثبت‌شده: ${done}/${total} • بسته: ${chunk}تایی • تأخیر تطبیقی: ${delayMs}ms • ETA: ~${etaSec}ث`;
+        tele.textContent = isFirstShot
+          ? `ثبت‌شده: ${done}/${total} • ارسال یک‌ضرب ${Math.min(left, chunk)}تایی • ETA: ~${etaSec}ث`
+          : `ثبت‌شده: ${done}/${total} • بسته: ${chunk}تایی • تأخیر تطبیقی: ${delayMs}ms • ETA: ~${etaSec}ث`;
       } else {
         tele.style.display = "none";
       }
@@ -16047,26 +16050,73 @@ class TelegramMiniAppBridge {
       NS.UI.switchView("batch");
       this._setPublishProgress(Math.max(8, (startIdx / ready.length) * 100), startIdx > 0 ? `ادامه انتشار از استیکر ${startIdx + 1} از ${ready.length}...` : `در حال ارسال ${ready.length} استیکر به تلگرام...`);
       let finalUrl = "";
-      let adaptiveChunk = this._resumePublishState?.adaptiveChunk || 3;
-      let adaptiveDelayMs = this._resumePublishState?.adaptiveDelayMs || 450;
+      const MAX_CREATE_COUNT = 50;
+      const MAX_PAYLOAD_BYTES = Math.floor(3.4 * 1024 * 1024);
+      let adaptiveChunk = Math.min(8, Math.max(1, this._resumePublishState?.adaptiveChunk || 5));
+      let adaptiveDelayMs = this._resumePublishState?.adaptiveDelayMs || 350;
       const itemStates = Array.from({ length: ready.length }, (_, idx) => (idx < startIdx ? "done" : "pending"));
       let lastRetryAfterSec = 0;
+      let floodWaitsUsed = 0;
+      let transientErrorsUsed = 0;
       let cursor = startIdx;
       const clearBtn = $("btnClearSavedQueue");
       if (clearBtn) clearBtn.style.display = "none";
       const retryFailBtn = $("btnRetryFailedPublish");
       if (retryFailBtn) retryFailBtn.style.display = "none";
-      this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
+
+      const pickPublishSlice = (startAt, isCreateCall) => {
+        const capCount = isCreateCall ? MAX_CREATE_COUNT : adaptiveChunk;
+        const picked = [];
+        let totalBytes = 0;
+        for (let i = startAt; i < ready.length && picked.length < capCount; i++) {
+          const itemSize = (ready[i].outputGzip?.byteLength || 0) + 512;
+          if (picked.length > 0 && totalBytes + itemSize > MAX_PAYLOAD_BYTES) break;
+          picked.push(ready[i]);
+          totalBytes += itemSize;
+        }
+        return picked;
+      };
+
+      const sleepWithCountdown = async (totalSec, labelPrefix) => {
+        const endAt = Date.now() + totalSec * 1000;
+        while (true) {
+          const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+          this._setPublishProgress((cursor / ready.length) * 100, `${labelPrefix} (${rem} ثانیه)...`);
+          if (rem <= 0) break;
+          await new Promise((r) => setTimeout(r, Math.min(1000, Math.max(150, endAt - Date.now()))));
+        }
+      };
+
+      const initialCount = !createdName ? pickPublishSlice(cursor, true).length : adaptiveChunk;
+      this._renderPublishLedger(itemStates, ready.length, {
+        chunk: initialCount,
+        delayMs: adaptiveDelayMs,
+        done: cursor,
+        singleShot: !createdName,
+      });
 
       while (cursor < ready.length) {
-        const slice = ready.slice(cursor, cursor + adaptiveChunk);
-        const isLast = cursor + slice.length >= ready.length;
-        for (let k = 0; k < slice.length; k++) itemStates[cursor + k] = "sending";
-        this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
+        const isCreateCall = !createdName;
+        const slice = pickPublishSlice(cursor, isCreateCall);
+        const sliceStart = cursor;
+        const isLast = sliceStart + slice.length >= ready.length;
+        for (let k = 0; k < slice.length; k++) itemStates[sliceStart + k] = "sending";
+        this._renderPublishLedger(itemStates, ready.length, {
+          chunk: slice.length,
+          delayMs: adaptiveDelayMs,
+          done: cursor,
+          singleShot: isCreateCall,
+        });
+        if (isCreateCall) {
+          this._setPublishProgress(
+            Math.max(10, (cursor / ready.length) * 100),
+            `در حال ساخت یک‌ضرب پک با ${slice.length} استیکر...`
+          );
+        }
 
         let attempt = 0;
-        let chunkOk = false;
-        while (!chunkOk && attempt < 3) {
+        let chunkDone = false;
+        while (!chunkDone && attempt < 3) {
           attempt++;
           const fd = new FormData();
           fd.append("title", title);
@@ -16076,42 +16126,80 @@ class TelegramMiniAppBridge {
           if (isLast) fd.append("notify", "1");
           slice.forEach((item, idx) => {
             const blob = new Blob([item.outputGzip], { type: "application/x-tgsticker" });
-            fd.append("files", blob, item.name || `sticker_${cursor + idx + 1}.tgs`);
-            fd.append("emojis", (item.emoji || sessionEmojis[cursor + idx] || "✨").trim() || "✨");
+            fd.append("files", blob, item.name || `sticker_${sliceStart + idx + 1}.tgs`);
+            fd.append("emojis", (item.emoji || sessionEmojis[sliceStart + idx] || "✨").trim() || "✨");
           });
-          const res = await fetch(`${this.apiBase}/api/publish`, {
-            method: "POST",
-            headers: { Authorization: `tma ${initData}` },
-            body: fd,
-          });
+
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const reqTimer = ctrl ? setTimeout(() => ctrl.abort(), isCreateCall ? 50000 : 35000) : null;
+          let res;
+          try {
+            res = await fetch(`${this.apiBase}/api/publish`, {
+              method: "POST",
+              headers: { Authorization: `tma ${initData}` },
+              body: fd,
+              signal: ctrl ? ctrl.signal : undefined,
+            });
+          } catch (netErr) {
+            if (reqTimer) clearTimeout(reqTimer);
+            for (let k = 0; k < slice.length; k++) {
+              if (itemStates[sliceStart + k] === "sending") itemStates[sliceStart + k] = "waiting";
+            }
+            if (!isCreateCall) adaptiveChunk = Math.max(1, Math.floor(adaptiveChunk / 2));
+            this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
+            if (attempt < 3 && transientErrorsUsed < 6) {
+              transientErrorsUsed++;
+              await sleepWithCountdown(attempt * 2, "اختلال موقت شبکه — تلاش خودکار");
+              if (!isCreateCall) break;
+              continue;
+            }
+            throw new Error(netErr?.name === "AbortError" ? "زمان انتظار سرور به پایان رسید؛ دوباره امتحان کن" : (netErr?.message || "خطای اتصال به سرور"));
+          }
+          if (reqTimer) clearTimeout(reqTimer);
+
           if (res.ok) {
             const data = await res.json();
             if (data.set_name) createdName = data.set_name;
             if (data.url) finalUrl = data.url;
-            for (let k = 0; k < slice.length; k++) itemStates[cursor + k] = "done";
-            cursor += slice.length;
+            const addedNow = Math.min(slice.length, Math.max(1, Number(data.added || slice.length)));
+            for (let k = 0; k < slice.length; k++) {
+              itemStates[sliceStart + k] = k < addedNow ? "done" : "pending";
+            }
+            cursor = sliceStart + addedNow;
+            lastRetryAfterSec = 0;
             this._resumePublishState = createdName
               ? { createdName, nextIndex: cursor, title, stickerType, total: ready.length, itemStates: [...itemStates], adaptiveChunk, adaptiveDelayMs }
               : null;
             this._savePublishQueueState(this._resumePublishState);
             this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
             this._setPublishProgress((cursor / ready.length) * 100, `ارسال ${cursor} از ${ready.length} استیکر...`);
-            chunkOk = true;
-            if (cursor < ready.length) await new Promise((r) => setTimeout(r, adaptiveDelayMs));
+            chunkDone = true;
+            if (cursor < ready.length) {
+              await new Promise((r) => setTimeout(r, data.partial ? 220 : adaptiveDelayMs));
+            }
             continue;
           }
+
           const errJson = await res.json().catch(() => null);
           if (errJson?.set_name) createdName = errJson.set_name;
-          const addedPartial = Number(errJson?.added_before_error || 0);
-          if (addedPartial > 0) {
-            for (let k = 0; k < addedPartial; k++) itemStates[cursor + k] = "done";
-            cursor += addedPartial;
+          const addedPartial = Math.min(slice.length, Math.max(0, Number(errJson?.added_before_error || 0)));
+          for (let k = 0; k < slice.length; k++) {
+            if (k < addedPartial) itemStates[sliceStart + k] = "done";
+            else if (itemStates[sliceStart + k] === "sending") itemStates[sliceStart + k] = "pending";
           }
+          if (addedPartial > 0) {
+            cursor = sliceStart + addedPartial;
+          }
+
           const retryAfterSec = Number(errJson?.retry_after || res.headers.get("Retry-After") || 0);
+          const isTransientGateway = res.status === 502 || res.status === 503 || res.status === 504;
           if (retryAfterSec > 0) {
             lastRetryAfterSec = retryAfterSec;
-            adaptiveChunk = Math.max(1, adaptiveChunk - 1);
-            adaptiveDelayMs = Math.min(1800, Number(errJson?.adaptive_delay_ms || adaptiveDelayMs + 450));
+            adaptiveChunk = Math.max(1, Math.min(2, adaptiveChunk - 1));
+            adaptiveDelayMs = Math.min(1800, Math.max(adaptiveDelayMs + 350, Number(errJson?.adaptive_delay_ms || 900)));
+            if (cursor < ready.length) itemStates[cursor] = "waiting";
+          } else if (isTransientGateway) {
+            if (!isCreateCall) adaptiveChunk = Math.max(1, Math.floor(adaptiveChunk / 2));
             if (cursor < ready.length) itemStates[cursor] = "waiting";
           } else if (cursor < ready.length) {
             itemStates[cursor] = "error";
@@ -16132,11 +16220,17 @@ class TelegramMiniAppBridge {
           this._savePublishQueueState(this._resumePublishState);
           this._renderPublishLedger(itemStates, ready.length, { chunk: adaptiveChunk, delayMs: adaptiveDelayMs, done: cursor });
 
-          if ((res.status === 429 || retryAfterSec > 0) && retryAfterSec <= 18 && attempt < 3) {
-            const waitSec = Math.max(2, Math.ceil(retryAfterSec));
-            this._setPublishProgress((cursor / ready.length) * 100, `محدودیت موقت تلگرام — تلاش خودکار پس از ${waitSec} ثانیه...`);
-            await new Promise((r) => setTimeout(r, waitSec * 1000));
-            if (addedPartial > 0) break;
+          if ((res.status === 429 || retryAfterSec > 0) && retryAfterSec <= 90 && floodWaitsUsed < 8) {
+            floodWaitsUsed++;
+            const waitSec = Math.max(2, Math.ceil(retryAfterSec)) + 1;
+            await sleepWithCountdown(waitSec, "محدودیت موقت تلگرام — ادامه خودکار");
+            if (addedPartial > 0 || !isCreateCall) break;
+            continue;
+          }
+          if (isTransientGateway && attempt < 3 && transientErrorsUsed < 6) {
+            transientErrorsUsed++;
+            await sleepWithCountdown(attempt * 2, "پاسخ موقت سرور — تلاش مجدد");
+            if (addedPartial > 0 || !isCreateCall) break;
             continue;
           }
           throw new Error(errJson?.error || `HTTP ${res.status}`);
