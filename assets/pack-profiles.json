@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798620806177,
+  "updatedAt": 1798621956937,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -775,6 +775,124 @@
       "updatedAt": 1798597988057,
       "visionAnalyzed": true,
       "visionSummary": "این استیکر کروکودیل سبزی است که با جزئیات زنده و دهان باز یا در حال استراحت نمایش داده شده و چشم‌ها و دندان‌ها محافظت می‌شوند."
+    },
+    {
+      "id": "pack_moderndinosaur",
+      "setName": "ModernDinosaur",
+      "title": "دایناسور مدرن",
+      "icon": "🦖",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#E2FFFF",
+          "role": "highlight",
+          "coverage": 0.5,
+          "fillCount": 117,
+          "strokeCount": 0,
+          "label": "بازتاب نور"
+        },
+        {
+          "hex": "#8ACC4A",
+          "role": "body",
+          "coverage": 0.5,
+          "fillCount": 50,
+          "strokeCount": 0,
+          "label": "بدن دایناسور سبز"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 5,
+          "strokeCount": 6,
+          "label": "دندان‌ها و سفیدی چشم"
+        },
+        {
+          "hex": "#EFFFFF",
+          "role": "highlight",
+          "coverage": 0.5,
+          "fillCount": 29,
+          "strokeCount": 0,
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#29CEB3",
+          "role": "body",
+          "coverage": 0.5,
+          "fillCount": 24,
+          "strokeCount": 0,
+          "label": "بدن دایناسور آبی"
+        },
+        {
+          "hex": "#FFE36D",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 3,
+          "label": "تیغ‌های پشت"
+        },
+        {
+          "hex": "#FCC10C",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 20,
+          "strokeCount": 0,
+          "label": "تاج آتش"
+        },
+        {
+          "hex": "#E4231F",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 20,
+          "strokeCount": 0,
+          "label": "شعله آتش"
+        },
+        {
+          "hex": "#FFCC3E",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 2,
+          "label": "جزئیات آتش"
+        },
+        {
+          "hex": "#4E9E2D",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 50,
+          "label": "خط دورگیری سبز"
+        },
+        {
+          "hex": "#005E6B",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 48,
+          "label": "خط دورگیری آبی"
+        },
+        {
+          "hex": "#85BC13",
+          "role": "shadow",
+          "coverage": 0.5,
+          "fillCount": 9,
+          "strokeCount": 0,
+          "label": "سایه بدن"
+        }
+      ],
+      "fingerprint": [
+        "#E2FFFF",
+        "#8ACC4A",
+        "#EFFFFF",
+        "#29CEB3"
+      ],
+      "preserveProps": true,
+      "accentLabel": "تیغ پشت",
+      "sampleFileId": "CAACAgIAAxUAAWs0yugBTE9UGo2_sbuAEcunmokvAAI_NgACriD4Sw8ZSBdPf0qyPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798621956937,
+      "visionAnalyzed": true,
+      "visionSummary": "تصویر دو دایناسور کارتونی شاد و خندان با خطوط دورگیری مشخص که دندان‌ها، چشم‌ها و اشک‌ها ثابت می‌مانند."
     }
   ]
 }
