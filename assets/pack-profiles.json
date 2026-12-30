@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798620766041,
+  "updatedAt": 1798620806177,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -775,122 +775,6 @@
       "updatedAt": 1798597988057,
       "visionAnalyzed": true,
       "visionSummary": "این استیکر کروکودیل سبزی است که با جزئیات زنده و دهان باز یا در حال استراحت نمایش داده شده و چشم‌ها و دندان‌ها محافظت می‌شوند."
-    },
-    {
-      "id": "pack_fromg",
-      "setName": "Fromg",
-      "title": "Fromg",
-      "icon": "😂",
-      "sampleCount": 2,
-      "parts": [
-        {
-          "hex": "#FCF7FA",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 27,
-          "strokeCount": 0,
-          "label": "چشم"
-        },
-        {
-          "hex": "#282425",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 10,
-          "strokeCount": 16,
-          "label": "چشم / خطوط مشکی"
-        },
-        {
-          "hex": "#ADED00",
-          "role": "body",
-          "coverage": 1,
-          "fillCount": 15,
-          "strokeCount": 0,
-          "label": "بدنه اصلی"
-        },
-        {
-          "hex": "#4F7C00",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 4,
-          "strokeCount": 20,
-          "label": "دهان / نوک / گونه"
-        },
-        {
-          "hex": "#FFFF12",
-          "role": "highlight",
-          "coverage": 1,
-          "fillCount": 6,
-          "strokeCount": 0,
-          "label": "هایلایت بدنه"
-        },
-        {
-          "hex": "#EEFFFF",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 1,
-          "strokeCount": 1,
-          "label": "جزئیات ثابت"
-        },
-        {
-          "hex": "#374F60",
-          "role": "stroke",
-          "coverage": 0.5,
-          "fillCount": 4,
-          "strokeCount": 14,
-          "label": "دورخط"
-        },
-        {
-          "hex": "#A1B6C4",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 8,
-          "strokeCount": 0,
-          "label": "اکسنت / لباس"
-        },
-        {
-          "hex": "#54E0F7",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 6,
-          "strokeCount": 0,
-          "label": "اکسنت / لباس"
-        },
-        {
-          "hex": "#F953F5",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 6,
-          "strokeCount": 0,
-          "label": "اکسنت / لباس"
-        },
-        {
-          "hex": "#2D2438",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 6,
-          "strokeCount": 0,
-          "label": "اکسنت / لباس"
-        },
-        {
-          "hex": "#1A72FF",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 5,
-          "strokeCount": 0,
-          "label": "اکسنت / لباس"
-        }
-      ],
-      "fingerprint": [
-        "#ADED00",
-        "#FFFF12",
-        "#374F60",
-        "#A1B6C4"
-      ],
-      "preserveProps": true,
-      "accentLabel": "جزئیات فرعی",
-      "sampleFileId": "CAACAgIAAxUAAWs0xj4d9vLX45bqqAQt_mErVtHfAAIEMwACqjXxSVtqyLt7_YoqPQQ",
-      "learnedBy": "group",
-      "updatedAt": 1798620766041
     }
   ]
 }
