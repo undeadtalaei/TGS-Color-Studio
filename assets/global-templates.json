@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798594960625,
+  "updatedAt": 1798595326004,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -3888,6 +3888,1290 @@
       "isGlobal": true,
       "createdAt": 1798594960520,
       "updatedAt": 1798594960636,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_red_blue",
+      "name": "کوچولو شعله • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (قرمز • آبی • بلندگوی آبی: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_red_blue_0",
+          "source": "#FFB017",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← قرمز • آبی"
+        },
+        {
+          "id": "mp_flame_red_blue_1",
+          "source": "#FF1200",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_flame_red_blue_4",
+          "source": "#FFD78B",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← قرمز • آبی"
+        },
+        {
+          "id": "mp_flame_red_blue_5",
+          "source": "#FFBB36",
+          "target": "#F40414",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_flame_red_blue_7",
+          "source": "#FF7E00",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_flame_red_blue_8",
+          "source": "#E5771C",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_flame_red_blue_9",
+          "source": "#C93400",
+          "target": "#00726F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_flame_red_blue_10",
+          "source": "#FFDE78",
+          "target": "#CCFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_flame_red_blue_11",
+          "source": "#FFE817",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← آبی فیروزه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325874,
+      "updatedAt": 1798595326004,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_obsidian_gold",
+      "name": "کوچولو شعله • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (آبسیدین طلایی • بلندگوی آبی: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_obsidian_gold_0",
+          "source": "#FFB017",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_1",
+          "source": "#FF1200",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_4",
+          "source": "#FFD78B",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_5",
+          "source": "#FFBB36",
+          "target": "#241F1C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_7",
+          "source": "#FF7E00",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_8",
+          "source": "#E5771C",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_9",
+          "source": "#C93400",
+          "target": "#9A6B11",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_10",
+          "source": "#FFDE78",
+          "target": "#FFF6C4",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_flame_obsidian_gold_11",
+          "source": "#FFE817",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← طلای ۲۴ عیار"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325875,
+      "updatedAt": 1798595326005,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_iridescent_chrome",
+      "name": "کوچولو شعله • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (کروم یاسی • بلندگوی آبی: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_iridescent_chrome_0",
+          "source": "#FFB017",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← کروم یاسی"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_1",
+          "source": "#FF1200",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_4",
+          "source": "#FFD78B",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← کروم یاسی"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_5",
+          "source": "#FFBB36",
+          "target": "#DFE5F0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_7",
+          "source": "#FF7E00",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_8",
+          "source": "#E5771C",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_9",
+          "source": "#C93400",
+          "target": "#5B3782",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_10",
+          "source": "#FFDE78",
+          "target": "#FFF0FB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_flame_iridescent_chrome_11",
+          "source": "#FFE817",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← یاسی هولوگرام"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325876,
+      "updatedAt": 1798595326006,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_pearl_coral",
+      "name": "کوچولو شعله • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (مرواریدی • بلندگوی آبی: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_pearl_coral_0",
+          "source": "#FFB017",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← مرواریدی"
+        },
+        {
+          "id": "mp_flame_pearl_coral_1",
+          "source": "#FF1200",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_flame_pearl_coral_4",
+          "source": "#FFD78B",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← مرواریدی"
+        },
+        {
+          "id": "mp_flame_pearl_coral_5",
+          "source": "#FFBB36",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_flame_pearl_coral_7",
+          "source": "#FF7E00",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_flame_pearl_coral_8",
+          "source": "#E5771C",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_flame_pearl_coral_9",
+          "source": "#C93400",
+          "target": "#C23608",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_flame_pearl_coral_10",
+          "source": "#FFDE78",
+          "target": "#FFB484",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_flame_pearl_coral_11",
+          "source": "#FFE817",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← مرجانی زنده"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325877,
+      "updatedAt": 1798595326007,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_cyber_lime",
+      "name": "کوچولو شعله • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (نئون لایم • بلندگوی آبی: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_cyber_lime_0",
+          "source": "#FFB017",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← نئون لایم"
+        },
+        {
+          "id": "mp_flame_cyber_lime_1",
+          "source": "#FF1200",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_flame_cyber_lime_4",
+          "source": "#FFD78B",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← نئون لایم"
+        },
+        {
+          "id": "mp_flame_cyber_lime_5",
+          "source": "#FFBB36",
+          "target": "#ACE94A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_flame_cyber_lime_7",
+          "source": "#FF7E00",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← لایم سایبری"
+        },
+        {
+          "id": "mp_flame_cyber_lime_8",
+          "source": "#E5771C",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← لایم سایبری"
+        },
+        {
+          "id": "mp_flame_cyber_lime_9",
+          "source": "#C93400",
+          "target": "#14532D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← لایم سایبری"
+        },
+        {
+          "id": "mp_flame_cyber_lime_10",
+          "source": "#FFDE78",
+          "target": "#BBF7D0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← لایم سایبری"
+        },
+        {
+          "id": "mp_flame_cyber_lime_11",
+          "source": "#FFE817",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← لایم سایبری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325878,
+      "updatedAt": 1798595326008,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_sakura_mint",
+      "name": "کوچولو شعله • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (ساکورا نعنا • بلندگوی آبی: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_sakura_mint_0",
+          "source": "#FFB017",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_flame_sakura_mint_1",
+          "source": "#FF1200",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_flame_sakura_mint_4",
+          "source": "#FFD78B",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_flame_sakura_mint_5",
+          "source": "#FFBB36",
+          "target": "#FFABE5",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_flame_sakura_mint_7",
+          "source": "#FF7E00",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_flame_sakura_mint_8",
+          "source": "#E5771C",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_flame_sakura_mint_9",
+          "source": "#C93400",
+          "target": "#047857",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_flame_sakura_mint_10",
+          "source": "#FFDE78",
+          "target": "#D1FAE5",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_flame_sakura_mint_11",
+          "source": "#FFE817",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← نعنایی خنک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325879,
+      "updatedAt": 1798595326009,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_cobalt_gold",
+      "name": "کوچولو شعله • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (کبالت طلایی • بلندگوی آبی: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_cobalt_gold_0",
+          "source": "#FFB017",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← کبالت طلایی"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_1",
+          "source": "#FF1200",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_4",
+          "source": "#FFD78B",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← کبالت طلایی"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_5",
+          "source": "#FFBB36",
+          "target": "#467CFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_7",
+          "source": "#FF7E00",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← طلایی روشن"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_8",
+          "source": "#E5771C",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← طلایی روشن"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_9",
+          "source": "#C93400",
+          "target": "#A16207",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← طلایی روشن"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_10",
+          "source": "#FFDE78",
+          "target": "#FEF08A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← طلایی روشن"
+        },
+        {
+          "id": "mp_flame_cobalt_gold_11",
+          "source": "#FFE817",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← طلایی روشن"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325880,
+      "updatedAt": 1798595326010,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_galaxy_cyan",
+      "name": "کوچولو شعله • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (کهکشانی سیان • بلندگوی آبی: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_galaxy_cyan_0",
+          "source": "#FFB017",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_1",
+          "source": "#FF1200",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_4",
+          "source": "#FFD78B",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_5",
+          "source": "#FFBB36",
+          "target": "#7A3CDC",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_7",
+          "source": "#FF7E00",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سیان برقی"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_8",
+          "source": "#E5771C",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سیان برقی"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_9",
+          "source": "#C93400",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← سیان برقی"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_10",
+          "source": "#FFDE78",
+          "target": "#CFFAFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← سیان برقی"
+        },
+        {
+          "id": "mp_flame_galaxy_cyan_11",
+          "source": "#FFE817",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سیان برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325881,
+      "updatedAt": 1798595326011,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_gold_ruby",
+      "name": "کوچولو شعله • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (طلایی یاقوتی • بلندگوی آبی: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_gold_ruby_0",
+          "source": "#FFB017",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_flame_gold_ruby_1",
+          "source": "#FF1200",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_flame_gold_ruby_4",
+          "source": "#FFD78B",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_flame_gold_ruby_5",
+          "source": "#FFBB36",
+          "target": "#F4C964",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_flame_gold_ruby_7",
+          "source": "#FF7E00",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_flame_gold_ruby_8",
+          "source": "#E5771C",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_flame_gold_ruby_9",
+          "source": "#C93400",
+          "target": "#881337",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_flame_gold_ruby_10",
+          "source": "#FFDE78",
+          "target": "#FDA4AF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_flame_gold_ruby_11",
+          "source": "#FFE817",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← یاقوتی تند"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325882,
+      "updatedAt": 1798595326012,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_cyberpunk_pink",
+      "name": "کوچولو شعله • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (سایبرپانک • بلندگوی آبی: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_cyberpunk_pink_0",
+          "source": "#FFB017",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← سایبرپانک"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_1",
+          "source": "#FF1200",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_4",
+          "source": "#FFD78B",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← سایبرپانک"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_5",
+          "source": "#FFBB36",
+          "target": "#FCF020",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_7",
+          "source": "#FF7E00",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_8",
+          "source": "#E5771C",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_9",
+          "source": "#C93400",
+          "target": "#831843",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_10",
+          "source": "#FFDE78",
+          "target": "#FBCFE8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_flame_cyberpunk_pink_11",
+          "source": "#FFE817",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سرخابی برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325883,
+      "updatedAt": 1798595326013,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_matrix_green",
+      "name": "کوچولو شعله • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (ماتریکس • بلندگوی آبی: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_matrix_green_0",
+          "source": "#FFB017",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← ماتریکس"
+        },
+        {
+          "id": "mp_flame_matrix_green_1",
+          "source": "#FF1200",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_flame_matrix_green_4",
+          "source": "#FFD78B",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← ماتریکس"
+        },
+        {
+          "id": "mp_flame_matrix_green_5",
+          "source": "#FFBB36",
+          "target": "#142016",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_flame_matrix_green_7",
+          "source": "#FF7E00",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سبز هکری"
+        },
+        {
+          "id": "mp_flame_matrix_green_8",
+          "source": "#E5771C",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سبز هکری"
+        },
+        {
+          "id": "mp_flame_matrix_green_9",
+          "source": "#C93400",
+          "target": "#166534",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← سبز هکری"
+        },
+        {
+          "id": "mp_flame_matrix_green_10",
+          "source": "#FFDE78",
+          "target": "#BBF7D0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← سبز هکری"
+        },
+        {
+          "id": "mp_flame_matrix_green_11",
+          "source": "#FFE817",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← سبز هکری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325884,
+      "updatedAt": 1798595326014,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_flame_arctic_cobalt",
+      "name": "کوچولو شعله • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🔥 کوچولو شعله",
+      "targetPack": "Flame",
+      "description": "قالب تخصصی کوچولو شعله (یخی قطبی • بلندگوی آبی: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_flame_arctic_cobalt_0",
+          "source": "#FFB017",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی شعله ← یخی قطبی"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_1",
+          "source": "#FF1200",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_4",
+          "source": "#FFD78B",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش شعله ← یخی قطبی"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_5",
+          "source": "#FFBB36",
+          "target": "#D1EEFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_7",
+          "source": "#FF7E00",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← کبالت سرد"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_8",
+          "source": "#E5771C",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← کبالت سرد"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_9",
+          "source": "#C93400",
+          "target": "#1E3A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بلندگوی آبی ← کبالت سرد"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_10",
+          "source": "#FFDE78",
+          "target": "#DBEAFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بلندگوی آبی ← کبالت سرد"
+        },
+        {
+          "id": "mp_flame_arctic_cobalt_11",
+          "source": "#FFE817",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بلندگوی آبی ← کبالت سرد"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595325885,
+      "updatedAt": 1798595326015,
       "addedBy": "group"
     }
   ]
