@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597989246,
+  "updatedAt": 1798620767175,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -10500,6 +10500,1194 @@
       "isGlobal": true,
       "createdAt": 1798597989079,
       "updatedAt": 1798597989256,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_red_blue",
+      "name": "Fromg • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (قرمز • آبی • جزئیات فرعی: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_red_blue_2",
+          "source": "#ADED00",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_fromg_red_blue_4",
+          "source": "#FFFF12",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_fromg_red_blue_6",
+          "source": "#374F60",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← قرمز • آبی"
+        },
+        {
+          "id": "mp_fromg_red_blue_7",
+          "source": "#A1B6C4",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_fromg_red_blue_8",
+          "source": "#54E0F7",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_fromg_red_blue_9",
+          "source": "#F953F5",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_fromg_red_blue_10",
+          "source": "#2D2438",
+          "target": "#00726F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_fromg_red_blue_11",
+          "source": "#1A72FF",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← آبی فیروزه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767021,
+      "updatedAt": 1798620767174,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_obsidian_gold",
+      "name": "Fromg • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (آبسیدین طلایی • جزئیات فرعی: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_obsidian_gold_2",
+          "source": "#ADED00",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_4",
+          "source": "#FFFF12",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_6",
+          "source": "#374F60",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_7",
+          "source": "#A1B6C4",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_8",
+          "source": "#54E0F7",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_9",
+          "source": "#F953F5",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_10",
+          "source": "#2D2438",
+          "target": "#9A6B11",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_fromg_obsidian_gold_11",
+          "source": "#1A72FF",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلای ۲۴ عیار"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767022,
+      "updatedAt": 1798620767175,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_iridescent_chrome",
+      "name": "Fromg • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (کروم یاسی • جزئیات فرعی: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_iridescent_chrome_2",
+          "source": "#ADED00",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_4",
+          "source": "#FFFF12",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_6",
+          "source": "#374F60",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← کروم یاسی"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_7",
+          "source": "#A1B6C4",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_8",
+          "source": "#54E0F7",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_9",
+          "source": "#F953F5",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_10",
+          "source": "#2D2438",
+          "target": "#5B3782",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_fromg_iridescent_chrome_11",
+          "source": "#1A72FF",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاسی هولوگرام"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767023,
+      "updatedAt": 1798620767176,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_pearl_coral",
+      "name": "Fromg • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (مرواریدی • جزئیات فرعی: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_pearl_coral_2",
+          "source": "#ADED00",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← مرواریدی"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_4",
+          "source": "#FFFF12",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_6",
+          "source": "#374F60",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← مرواریدی"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_7",
+          "source": "#A1B6C4",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_8",
+          "source": "#54E0F7",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_9",
+          "source": "#F953F5",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_10",
+          "source": "#2D2438",
+          "target": "#C23608",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← مرجانی زنده"
+        },
+        {
+          "id": "mp_fromg_pearl_coral_11",
+          "source": "#1A72FF",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← مرجانی زنده"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767024,
+      "updatedAt": 1798620767177,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_cyber_lime",
+      "name": "Fromg • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (نئون لایم • جزئیات فرعی: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_cyber_lime_2",
+          "source": "#ADED00",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← نئون لایم"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_4",
+          "source": "#FFFF12",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_6",
+          "source": "#374F60",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← نئون لایم"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_7",
+          "source": "#A1B6C4",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← لایم سایبری"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_8",
+          "source": "#54E0F7",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← لایم سایبری"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_9",
+          "source": "#F953F5",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← لایم سایبری"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_10",
+          "source": "#2D2438",
+          "target": "#14532D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← لایم سایبری"
+        },
+        {
+          "id": "mp_fromg_cyber_lime_11",
+          "source": "#1A72FF",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← لایم سایبری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767025,
+      "updatedAt": 1798620767178,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_sakura_mint",
+      "name": "Fromg • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (ساکورا نعنا • جزئیات فرعی: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_sakura_mint_2",
+          "source": "#ADED00",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_4",
+          "source": "#FFFF12",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_6",
+          "source": "#374F60",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_7",
+          "source": "#A1B6C4",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_8",
+          "source": "#54E0F7",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_9",
+          "source": "#F953F5",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_10",
+          "source": "#2D2438",
+          "target": "#047857",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← نعنایی خنک"
+        },
+        {
+          "id": "mp_fromg_sakura_mint_11",
+          "source": "#1A72FF",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← نعنایی خنک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767026,
+      "updatedAt": 1798620767179,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_cobalt_gold",
+      "name": "Fromg • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (کبالت طلایی • جزئیات فرعی: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_cobalt_gold_2",
+          "source": "#ADED00",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_4",
+          "source": "#FFFF12",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_6",
+          "source": "#374F60",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← کبالت طلایی"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_7",
+          "source": "#A1B6C4",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلایی روشن"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_8",
+          "source": "#54E0F7",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلایی روشن"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_9",
+          "source": "#F953F5",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلایی روشن"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_10",
+          "source": "#2D2438",
+          "target": "#A16207",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← طلایی روشن"
+        },
+        {
+          "id": "mp_fromg_cobalt_gold_11",
+          "source": "#1A72FF",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← طلایی روشن"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767027,
+      "updatedAt": 1798620767180,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_galaxy_cyan",
+      "name": "Fromg • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (کهکشانی سیان • جزئیات فرعی: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_galaxy_cyan_2",
+          "source": "#ADED00",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_4",
+          "source": "#FFFF12",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_6",
+          "source": "#374F60",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_7",
+          "source": "#A1B6C4",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سیان برقی"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_8",
+          "source": "#54E0F7",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سیان برقی"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_9",
+          "source": "#F953F5",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سیان برقی"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_10",
+          "source": "#2D2438",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← سیان برقی"
+        },
+        {
+          "id": "mp_fromg_galaxy_cyan_11",
+          "source": "#1A72FF",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سیان برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767028,
+      "updatedAt": 1798620767181,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_gold_ruby",
+      "name": "Fromg • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (طلایی یاقوتی • جزئیات فرعی: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_gold_ruby_2",
+          "source": "#ADED00",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_4",
+          "source": "#FFFF12",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_6",
+          "source": "#374F60",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_7",
+          "source": "#A1B6C4",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_8",
+          "source": "#54E0F7",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_9",
+          "source": "#F953F5",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_10",
+          "source": "#2D2438",
+          "target": "#881337",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← یاقوتی تند"
+        },
+        {
+          "id": "mp_fromg_gold_ruby_11",
+          "source": "#1A72FF",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← یاقوتی تند"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767029,
+      "updatedAt": 1798620767182,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_cyberpunk_pink",
+      "name": "Fromg • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (سایبرپانک • جزئیات فرعی: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_cyberpunk_pink_2",
+          "source": "#ADED00",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_4",
+          "source": "#FFFF12",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_6",
+          "source": "#374F60",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← سایبرپانک"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_7",
+          "source": "#A1B6C4",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_8",
+          "source": "#54E0F7",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_9",
+          "source": "#F953F5",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_10",
+          "source": "#2D2438",
+          "target": "#831843",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← سرخابی برقی"
+        },
+        {
+          "id": "mp_fromg_cyberpunk_pink_11",
+          "source": "#1A72FF",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سرخابی برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767030,
+      "updatedAt": 1798620767183,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_matrix_green",
+      "name": "Fromg • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (ماتریکس • جزئیات فرعی: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_matrix_green_2",
+          "source": "#ADED00",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← ماتریکس"
+        },
+        {
+          "id": "mp_fromg_matrix_green_4",
+          "source": "#FFFF12",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_fromg_matrix_green_6",
+          "source": "#374F60",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← ماتریکس"
+        },
+        {
+          "id": "mp_fromg_matrix_green_7",
+          "source": "#A1B6C4",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سبز هکری"
+        },
+        {
+          "id": "mp_fromg_matrix_green_8",
+          "source": "#54E0F7",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سبز هکری"
+        },
+        {
+          "id": "mp_fromg_matrix_green_9",
+          "source": "#F953F5",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سبز هکری"
+        },
+        {
+          "id": "mp_fromg_matrix_green_10",
+          "source": "#2D2438",
+          "target": "#166534",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← سبز هکری"
+        },
+        {
+          "id": "mp_fromg_matrix_green_11",
+          "source": "#1A72FF",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← سبز هکری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767031,
+      "updatedAt": 1798620767184,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_fromg_arctic_cobalt",
+      "name": "Fromg • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "😂 Fromg",
+      "targetPack": "Fromg",
+      "description": "قالب تخصصی Fromg (یخی قطبی • جزئیات فرعی: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_fromg_arctic_cobalt_2",
+          "source": "#ADED00",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_4",
+          "source": "#FFFF12",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_6",
+          "source": "#374F60",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط ← یخی قطبی"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_7",
+          "source": "#A1B6C4",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← کبالت سرد"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_8",
+          "source": "#54E0F7",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← کبالت سرد"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_9",
+          "source": "#F953F5",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← کبالت سرد"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_10",
+          "source": "#2D2438",
+          "target": "#1E3A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط جزئیات فرعی ← کبالت سرد"
+        },
+        {
+          "id": "mp_fromg_arctic_cobalt_11",
+          "source": "#1A72FF",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "جزئیات فرعی ← کبالت سرد"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798620767032,
+      "updatedAt": 1798620767185,
       "addedBy": "group"
     }
   ]
