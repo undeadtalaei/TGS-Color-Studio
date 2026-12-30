@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798593502740,
+  "updatedAt": 1798593539078,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -186,6 +186,124 @@
       "updatedAt": 1798523314302,
       "visionAnalyzed": true,
       "visionSummary": "بدنه صورتی گیلاس همراه با ساقه فیروزه‌ای قابل رنگ‌آمیزی است، در حالی که چشم‌ها، دهان و اشک‌ها ثابت می‌مانند."
+    },
+    {
+      "id": "pack_utyaduckfull",
+      "setName": "UtyaDuckFull",
+      "title": "اردک زرد یوتیای",
+      "icon": "🦆",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFFFFF",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 30,
+          "strokeCount": 57,
+          "label": "حاشیه سفید دور اجزا"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 27,
+          "strokeCount": 4,
+          "label": "چشم‌ها و خطوط مشکی"
+        },
+        {
+          "hex": "#FFD527",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 11,
+          "strokeCount": 0,
+          "label": "بدن زرد اردک"
+        },
+        {
+          "hex": "#FA9016",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 11,
+          "label": "خط دور بدن اردک"
+        },
+        {
+          "hex": "#7D0909",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 1,
+          "strokeCount": 3,
+          "label": "سایه تیره نوک"
+        },
+        {
+          "hex": "#FF5D1F",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "نوک نارنجی اردک"
+        },
+        {
+          "hex": "#CF3502",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "خط دور نوک"
+        },
+        {
+          "hex": "#FCEE21",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "بازتاب نور بدنه"
+        },
+        {
+          "hex": "#2766E6",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 36,
+          "label": "خطوط حاشیه عناصر آبی"
+        },
+        {
+          "hex": "#0090FF",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "پس‌زمینه آبی روشن"
+        },
+        {
+          "hex": "#0067A9",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "سایه متوسط عناصر آبی"
+        },
+        {
+          "hex": "#003D52",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "سایه تیره عناصر آبی"
+        }
+      ],
+      "fingerprint": [
+        "#FFFFFF",
+        "#FFD527",
+        "#FA9016",
+        "#FF5D1F"
+      ],
+      "preserveProps": true,
+      "accentLabel": "نوک اردک",
+      "sampleFileId": "CAACAgIAAxUAAWs0W-3ziU85cYX4I-XjUPeZltbWAAJNFQAC8laoSQk2TJK0yqSOPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798593539078,
+      "visionAnalyzed": true,
+      "visionSummary": "این استیکر یک اردک زرد ملوس را نشان می‌دهد که در حال خواندن روزنامه یا ورق زدن عکس‌هاست؛ چشم‌ها، اجزای داخلی صورت و برخی عناصر مستقل پبش‌فرض همیشه محافظت شده باقی می‌مانند."
     }
   ]
 }
