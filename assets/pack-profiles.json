@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597590355,
+  "updatedAt": 1798597649574,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -661,7 +661,7 @@
     {
       "id": "pack_catcatcat",
       "setName": "CatCatCat",
-      "title": "گربه خنک",
+      "title": "گربه خنک آبی",
       "icon": "🐱",
       "sampleCount": 2,
       "parts": [
@@ -671,7 +671,7 @@
           "coverage": 1,
           "fillCount": 44,
           "strokeCount": 0,
-          "label": "بدن"
+          "label": "بدن و خز گربه"
         },
         {
           "hex": "#2D7EE2",
@@ -679,23 +679,23 @@
           "coverage": 1,
           "fillCount": 8,
           "strokeCount": 56,
-          "label": "خط دور بدنه"
+          "label": "خط دور اصلی"
         },
         {
           "hex": "#FFFFFF",
-          "role": "protected",
+          "role": "highlight",
           "coverage": 1,
           "fillCount": 14,
           "strokeCount": 8,
-          "label": "تیرگی یا سفیدی چشم"
+          "label": "درخشش و سایه روشن"
         },
         {
           "hex": "#5E72C5",
-          "role": "protected",
+          "role": "stroke",
           "coverage": 1,
           "fillCount": 0,
           "strokeCount": 12,
-          "label": "ابروها و جزئیات صورت"
+          "label": "خط دور جزئیات صورت"
         },
         {
           "hex": "#FFE952",
@@ -703,23 +703,23 @@
           "coverage": 0.5,
           "fillCount": 0,
           "strokeCount": 108,
-          "label": "هاله نورانی پشت سر"
+          "label": "پس‌زمینه و درخشش زرد"
         },
         {
           "hex": "#D5F8FC",
-          "role": "highlight",
+          "role": "body",
           "coverage": 1,
           "fillCount": 5,
           "strokeCount": 0,
-          "label": "هایلایت بدنه"
+          "label": "سایه روشن بدن"
         },
         {
           "hex": "#A9ADFF",
-          "role": "shadow",
+          "role": "accent",
           "coverage": 1,
           "fillCount": 4,
           "strokeCount": 0,
-          "label": "سایه ملایم"
+          "label": "گلبرگ صورتی/بنفش"
         },
         {
           "hex": "#A08DB9",
@@ -727,31 +727,31 @@
           "coverage": 1,
           "fillCount": 0,
           "strokeCount": 4,
-          "label": "خطوط چهره و جزئیات"
+          "label": "خط دور جزئیات"
         },
         {
           "hex": "#DCD0EC",
-          "role": "shadow",
+          "role": "accent",
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه صورت"
+          "label": "گلبرگ صورتی روشن"
         },
         {
           "hex": "#B3DEF9",
-          "role": "highlight",
+          "role": "body",
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "بازتاب نور"
+          "label": "سایه بدن گربه"
         },
         {
           "hex": "#D1D3FD",
-          "role": "shadow",
+          "role": "accent",
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه روشن"
+          "label": "سایه گلبرگ"
         },
         {
           "hex": "#FFF086",
@@ -759,22 +759,22 @@
           "coverage": 0.5,
           "fillCount": 0,
           "strokeCount": 28,
-          "label": "درخشش هاله"
+          "label": "خط دور درخشش زرد"
         }
       ],
       "fingerprint": [
         "#BBF7F8",
         "#2D7EE2",
-        "#FFE952",
-        "#D5F8FC"
+        "#FFFFFF",
+        "#5E72C5"
       ],
       "preserveProps": true,
-      "accentLabel": "هاله و نیلوفر",
+      "accentLabel": "گل نیلوفر",
       "sampleFileId": "CAACAgIAAyEFAATYj9k0AAICeWs0a3NBZeYmL6DikQM4VzJiq5dDAAKyDAACR23RS2nUppD4j44rPQQ",
       "learnedBy": "group",
-      "updatedAt": 1798597590355,
+      "updatedAt": 1798597649574,
       "visionAnalyzed": true,
-      "visionSummary": "گربه‌ای آبی‌رنگ با خطوط و سایه‌های هماهنگ که در برخی حالت‌ها روی نیلوفر نشسته است و اجزای صورت شامل ابروها و چشم‌ها ثابت و محافظت‌شده باقی می‌مانند."
+      "visionSummary": "گربه آبی‌رنگ بازیگوش در حالت‌های مختلف با خط دور آبی و اجزای صورت محافظت‌شده."
     }
   ]
 }
