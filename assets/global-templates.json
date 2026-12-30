@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798595777979,
+  "updatedAt": 1798595926677,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -6456,6 +6456,1482 @@
       "isGlobal": true,
       "createdAt": 1798595777864,
       "updatedAt": 1798595777989,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_red_blue",
+      "name": "روح بامزه شپوکی • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (قرمز • آبی • بخش‌های اضافی و قطرات آب: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_red_blue_0",
+          "source": "#E8F9FF",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_1",
+          "source": "#FFFFFF",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_2",
+          "source": "#4A9CC5",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_3",
+          "source": "#B9E3F9",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_5",
+          "source": "#66D220",
+          "target": "#00726F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_shpooky_red_blue_6",
+          "source": "#338100",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_7",
+          "source": "#466172",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_8",
+          "source": "#4DAE0E",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_9",
+          "source": "#85FFF4",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_shpooky_red_blue_10",
+          "source": "#82F935",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← قرمز • آبی"
+        },
+        {
+          "id": "mp_shpooky_red_blue_11",
+          "source": "#48D3C8",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← قرمز • آبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926547,
+      "updatedAt": 1798595926674,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_obsidian_gold",
+      "name": "روح بامزه شپوکی • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (آبسیدین طلایی • بخش‌های اضافی و قطرات آب: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_obsidian_gold_0",
+          "source": "#E8F9FF",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_1",
+          "source": "#FFFFFF",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_2",
+          "source": "#4A9CC5",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_3",
+          "source": "#B9E3F9",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_5",
+          "source": "#66D220",
+          "target": "#9A6B11",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_6",
+          "source": "#338100",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_7",
+          "source": "#466172",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_8",
+          "source": "#4DAE0E",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_9",
+          "source": "#85FFF4",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_10",
+          "source": "#82F935",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_shpooky_obsidian_gold_11",
+          "source": "#48D3C8",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← آبسیدین طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926548,
+      "updatedAt": 1798595926675,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_iridescent_chrome",
+      "name": "روح بامزه شپوکی • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (کروم یاسی • بخش‌های اضافی و قطرات آب: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_iridescent_chrome_0",
+          "source": "#E8F9FF",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_1",
+          "source": "#FFFFFF",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_2",
+          "source": "#4A9CC5",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_3",
+          "source": "#B9E3F9",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_5",
+          "source": "#66D220",
+          "target": "#5B3782",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_6",
+          "source": "#338100",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_7",
+          "source": "#466172",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_8",
+          "source": "#4DAE0E",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_9",
+          "source": "#85FFF4",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_10",
+          "source": "#82F935",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← کروم یاسی"
+        },
+        {
+          "id": "mp_shpooky_iridescent_chrome_11",
+          "source": "#48D3C8",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← کروم یاسی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926549,
+      "updatedAt": 1798595926676,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_pearl_coral",
+      "name": "روح بامزه شپوکی • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (مرواریدی • بخش‌های اضافی و قطرات آب: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_pearl_coral_0",
+          "source": "#E8F9FF",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_1",
+          "source": "#FFFFFF",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_2",
+          "source": "#4A9CC5",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_3",
+          "source": "#B9E3F9",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_5",
+          "source": "#66D220",
+          "target": "#C23608",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← مرجانی زنده"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_6",
+          "source": "#338100",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_7",
+          "source": "#466172",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_8",
+          "source": "#4DAE0E",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_9",
+          "source": "#85FFF4",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← مرجانی زنده"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_10",
+          "source": "#82F935",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← مرواریدی"
+        },
+        {
+          "id": "mp_shpooky_pearl_coral_11",
+          "source": "#48D3C8",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← مرواریدی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926550,
+      "updatedAt": 1798595926677,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_cyber_lime",
+      "name": "روح بامزه شپوکی • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (نئون لایم • بخش‌های اضافی و قطرات آب: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_cyber_lime_0",
+          "source": "#E8F9FF",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_1",
+          "source": "#FFFFFF",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_2",
+          "source": "#4A9CC5",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_3",
+          "source": "#B9E3F9",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_5",
+          "source": "#66D220",
+          "target": "#14532D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← لایم سایبری"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_6",
+          "source": "#338100",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_7",
+          "source": "#466172",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_8",
+          "source": "#4DAE0E",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_9",
+          "source": "#85FFF4",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← لایم سایبری"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_10",
+          "source": "#82F935",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← نئون لایم"
+        },
+        {
+          "id": "mp_shpooky_cyber_lime_11",
+          "source": "#48D3C8",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← نئون لایم"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926551,
+      "updatedAt": 1798595926678,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_sakura_mint",
+      "name": "روح بامزه شپوکی • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (ساکورا نعنا • بخش‌های اضافی و قطرات آب: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_sakura_mint_0",
+          "source": "#E8F9FF",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_1",
+          "source": "#FFFFFF",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_2",
+          "source": "#4A9CC5",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_3",
+          "source": "#B9E3F9",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_5",
+          "source": "#66D220",
+          "target": "#047857",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← نعنایی خنک"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_6",
+          "source": "#338100",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_7",
+          "source": "#466172",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_8",
+          "source": "#4DAE0E",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_9",
+          "source": "#85FFF4",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← نعنایی خنک"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_10",
+          "source": "#82F935",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_shpooky_sakura_mint_11",
+          "source": "#48D3C8",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← ساکورا نعنا"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926552,
+      "updatedAt": 1798595926679,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_cobalt_gold",
+      "name": "روح بامزه شپوکی • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (کبالت طلایی • بخش‌های اضافی و قطرات آب: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_cobalt_gold_0",
+          "source": "#E8F9FF",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_1",
+          "source": "#FFFFFF",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_2",
+          "source": "#4A9CC5",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_3",
+          "source": "#B9E3F9",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_5",
+          "source": "#66D220",
+          "target": "#A16207",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← طلایی روشن"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_6",
+          "source": "#338100",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_7",
+          "source": "#466172",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_8",
+          "source": "#4DAE0E",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_9",
+          "source": "#85FFF4",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← طلایی روشن"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_10",
+          "source": "#82F935",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← کبالت طلایی"
+        },
+        {
+          "id": "mp_shpooky_cobalt_gold_11",
+          "source": "#48D3C8",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← کبالت طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926553,
+      "updatedAt": 1798595926680,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_galaxy_cyan",
+      "name": "روح بامزه شپوکی • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (کهکشانی سیان • بخش‌های اضافی و قطرات آب: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_galaxy_cyan_0",
+          "source": "#E8F9FF",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_1",
+          "source": "#FFFFFF",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_2",
+          "source": "#4A9CC5",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_3",
+          "source": "#B9E3F9",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_5",
+          "source": "#66D220",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← سیان برقی"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_6",
+          "source": "#338100",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_7",
+          "source": "#466172",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_8",
+          "source": "#4DAE0E",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_9",
+          "source": "#85FFF4",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← سیان برقی"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_10",
+          "source": "#82F935",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_shpooky_galaxy_cyan_11",
+          "source": "#48D3C8",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← کهکشانی سیان"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926554,
+      "updatedAt": 1798595926681,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_gold_ruby",
+      "name": "روح بامزه شپوکی • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (طلایی یاقوتی • بخش‌های اضافی و قطرات آب: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_gold_ruby_0",
+          "source": "#E8F9FF",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_1",
+          "source": "#FFFFFF",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_2",
+          "source": "#4A9CC5",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_3",
+          "source": "#B9E3F9",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_5",
+          "source": "#66D220",
+          "target": "#881337",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← یاقوتی تند"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_6",
+          "source": "#338100",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_7",
+          "source": "#466172",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_8",
+          "source": "#4DAE0E",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_9",
+          "source": "#85FFF4",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← یاقوتی تند"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_10",
+          "source": "#82F935",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_shpooky_gold_ruby_11",
+          "source": "#48D3C8",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← طلایی یاقوتی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926555,
+      "updatedAt": 1798595926682,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_cyberpunk_pink",
+      "name": "روح بامزه شپوکی • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (سایبرپانک • بخش‌های اضافی و قطرات آب: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_cyberpunk_pink_0",
+          "source": "#E8F9FF",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_1",
+          "source": "#FFFFFF",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_2",
+          "source": "#4A9CC5",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_3",
+          "source": "#B9E3F9",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_5",
+          "source": "#66D220",
+          "target": "#831843",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← سرخابی برقی"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_6",
+          "source": "#338100",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_7",
+          "source": "#466172",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_8",
+          "source": "#4DAE0E",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_9",
+          "source": "#85FFF4",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← سرخابی برقی"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_10",
+          "source": "#82F935",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← سایبرپانک"
+        },
+        {
+          "id": "mp_shpooky_cyberpunk_pink_11",
+          "source": "#48D3C8",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← سایبرپانک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926556,
+      "updatedAt": 1798595926683,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_matrix_green",
+      "name": "روح بامزه شپوکی • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (ماتریکس • بخش‌های اضافی و قطرات آب: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_matrix_green_0",
+          "source": "#E8F9FF",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_1",
+          "source": "#FFFFFF",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_2",
+          "source": "#4A9CC5",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_3",
+          "source": "#B9E3F9",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_5",
+          "source": "#66D220",
+          "target": "#166534",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← سبز هکری"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_6",
+          "source": "#338100",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_7",
+          "source": "#466172",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_8",
+          "source": "#4DAE0E",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_9",
+          "source": "#85FFF4",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← سبز هکری"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_10",
+          "source": "#82F935",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← ماتریکس"
+        },
+        {
+          "id": "mp_shpooky_matrix_green_11",
+          "source": "#48D3C8",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← ماتریکس"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926557,
+      "updatedAt": 1798595926684,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_shpooky_arctic_cobalt",
+      "name": "روح بامزه شپوکی • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "👻 روح بامزه شپوکی",
+      "targetPack": "Shpooky",
+      "description": "قالب تخصصی روح بامزه شپوکی (یخی قطبی • بخش‌های اضافی و قطرات آب: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_shpooky_arctic_cobalt_0",
+          "source": "#E8F9FF",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_1",
+          "source": "#FFFFFF",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی روح ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_2",
+          "source": "#4A9CC5",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_3",
+          "source": "#B9E3F9",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و عمق بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_5",
+          "source": "#66D220",
+          "target": "#1E3A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش‌های اضافی و قطرات آب ← کبالت سرد"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_6",
+          "source": "#338100",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور بخش‌های متفرقه ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_7",
+          "source": "#466172",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های فرعی ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_8",
+          "source": "#4DAE0E",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تکمیلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_9",
+          "source": "#85FFF4",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش‌های اضافی و قطرات آب ← کبالت سرد"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_10",
+          "source": "#82F935",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط حباب‌ها ← یخی قطبی"
+        },
+        {
+          "id": "mp_shpooky_arctic_cobalt_11",
+          "source": "#48D3C8",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط سایه قطرات ← یخی قطبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798595926558,
+      "updatedAt": 1798595926685,
       "addedBy": "group"
     }
   ]
