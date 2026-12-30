@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798594527497,
+  "updatedAt": 1798594561502,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -186,6 +186,124 @@
       "updatedAt": 1798523314302,
       "visionAnalyzed": true,
       "visionSummary": "بدنه صورتی گیلاس همراه با ساقه فیروزه‌ای قابل رنگ‌آمیزی است، در حالی که چشم‌ها، دهان و اشک‌ها ثابت می‌مانند."
+    },
+    {
+      "id": "pack_utyaduckfull",
+      "setName": "UtyaDuckFull",
+      "title": "اردک اوتیا",
+      "icon": "🦆",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 30,
+          "strokeCount": 57,
+          "label": "سفیدی چشم و بازتاب‌ها"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 27,
+          "strokeCount": 4,
+          "label": "مردمک و خطوط تیره"
+        },
+        {
+          "hex": "#FFD527",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 11,
+          "strokeCount": 0,
+          "label": "بدن اردک"
+        },
+        {
+          "hex": "#FA9016",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 11,
+          "label": "خط دور بدن"
+        },
+        {
+          "hex": "#7D0909",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 1,
+          "strokeCount": 3,
+          "label": "سایه تیره نوک"
+        },
+        {
+          "hex": "#FF5D1F",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "نوک اردک"
+        },
+        {
+          "hex": "#CF3502",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "خط دور نوک"
+        },
+        {
+          "hex": "#FCEE21",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#2766E6",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 36,
+          "label": "خطوط آبی روزنامه/تصویر"
+        },
+        {
+          "hex": "#0090FF",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "بخش آبی روشن روزنامه"
+        },
+        {
+          "hex": "#0067A9",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "بخش آبی متوسط روزنامه"
+        },
+        {
+          "hex": "#003D52",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "سایه آبی روزنامه"
+        }
+      ],
+      "fingerprint": [
+        "#FFD527",
+        "#FA9016",
+        "#FF5D1F",
+        "#FCEE21"
+      ],
+      "preserveProps": true,
+      "accentLabel": "نوک",
+      "sampleFileId": "CAACAgIAAxUAAWs0W-3ziU85cYX4I-XjUPeZltbWAAJNFQAC8laoSQk2TJK0yqSOPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798594561502,
+      "visionAnalyzed": true,
+      "visionSummary": "تصویر دو استیکر متحرک از یک اردک زرد ملوس با نوک نارنجی که روزنامه یا عکس‌ها را بررسی می‌کند. عنبیه چشم‌ها، سیاهی چشم‌ها و جزئیات گرافیکی کاملاً محافظت شده‌اند."
     }
   ]
 }
