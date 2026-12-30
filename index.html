@@ -15976,6 +15976,45 @@ class TelegramMiniAppBridge {
       }
     }
   }
+  async enqueueBackgroundPublishJob(title, stickerType, items, idempotencyKey = "") {
+    const initData = await this._waitForAuthIfNeeded();
+    if (!this.apiBase || !initData) return null;
+    const headers = {
+      Authorization: `tma ${initData}`,
+      "Content-Type": "application/json",
+    };
+    if (idempotencyKey) headers["Idempotency-Key"] = String(idempotencyKey).slice(0, 80);
+    const res = await fetch(`${this.apiBase}/api/publish-jobs`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ title, stickerType, items }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.ok || !data?.jobId) {
+      throw new Error(data?.error || `Queue enqueue failed (HTTP ${res.status})`);
+    }
+    return data;
+  }
+
+  async pollPublishJobStatus(jobId, onTick = null, intervalMs = 6000, maxPolls = 20) {
+    const initData = await this._waitForAuthIfNeeded();
+    if (!this.apiBase || !initData || !jobId) return null;
+    let lastJob = null;
+    for (let i = 0; i < maxPolls; i++) {
+      const res = await fetch(`${this.apiBase}/api/publish-jobs/${encodeURIComponent(jobId)}`, {
+        headers: { Authorization: `tma ${initData}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok && data?.job) {
+        lastJob = data.job;
+        if (typeof onTick === "function") onTick(lastJob);
+        if (["done", "failed", "cancelled"].includes(lastJob.status)) return lastJob;
+      }
+      await new Promise((r) => setTimeout(r, intervalMs));
+    }
+    return lastJob;
+  }
+
   async publishPackToBot(resume = false) {
     if (this._isPublishing) return;
     const initData = await this._waitForAuthIfNeeded();
@@ -15994,6 +16033,36 @@ class TelegramMiniAppBridge {
     let stickerType = "regular";
     let ready = [];
     try {
+      const queueCandidates = (st.batchItems || [])
+        .map((b, i) => ({
+          sourceFileId: String(b?.sourceFileId || b?.file_id || b?.tgFileId || "").trim(),
+          emoji: b?.emoji || "✨",
+          recolor: { mode: b?.recolorMode || "random", query: b?.recolorQuery || undefined },
+          index: i,
+        }))
+        .filter((x) => /^[A-Za-z0-9_-]{12,180}$/.test(x.sourceFileId));
+
+      if (!resume && queueCandidates.length > 0 && queueCandidates.length === (st.batchItems || []).length) {
+        title = ($("inputPackTitle")?.value || st.packTitle || st.fileName || "TGS Studio Pack").trim().slice(0, 64);
+        stickerType = $("selectStickerType")?.value === "custom_emoji" ? "custom_emoji" : "regular";
+        const idemKey = `pub_${st.userId || "u"}_${title}_${queueCandidates.length}`;
+        this._setPublishProgress(8, "ثبت پک در صف پس‌زمینه...");
+        const queued = await this.enqueueBackgroundPublishJob(title, stickerType, queueCandidates, idemKey);
+        if (queued?.jobId) {
+          this._activePublishJobId = queued.jobId;
+          this._setPublishProgress(15, `در صف پس‌زمینه (${queued.cursor || 0}/${queued.total}) — می‌توانید مینی‌اپ را ببندید`);
+          NS.UI.toast("در صف پس‌زمینه ثبت شد؛ نتیجه در پی‌وی می‌آید", "info", 4000);
+          this.pollPublishJobStatus(queued.jobId, (job) => {
+            const pct = job.total ? Math.min(99, Math.round((job.cursor / job.total) * 100)) : 15;
+            this._setPublishProgress(pct, `وضعیت صف: ${job.status} (${job.cursor}/${job.total})`);
+            if (job.status === "done" && job.packUrl) {
+              this._setPublishProgress(100, "پک آماده شد!");
+            }
+          }).catch(() => {});
+          return;
+        }
+      }
+
       ready = (st.batchItems || []).filter((b) => b.status === "done" && b.outputGzip);
 
       if (!ready.length && (st.batchItems || []).length > 0) {
