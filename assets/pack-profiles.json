@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597739984,
+  "updatedAt": 1798597819615,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -671,7 +671,7 @@
           "coverage": 1,
           "fillCount": 44,
           "strokeCount": 0,
-          "label": "بدن و صورت گربه"
+          "label": "بدن"
         },
         {
           "hex": "#2D7EE2",
@@ -679,15 +679,15 @@
           "coverage": 1,
           "fillCount": 8,
           "strokeCount": 56,
-          "label": "خط دور اصلی"
+          "label": "خط دور بدنه"
         },
         {
           "hex": "#FFFFFF",
-          "role": "protected",
+          "role": "highlight",
           "coverage": 1,
           "fillCount": 14,
           "strokeCount": 8,
-          "label": "سفیدی چشم و سبیل‌ها"
+          "label": "بخش سفید"
         },
         {
           "hex": "#5E72C5",
@@ -695,31 +695,31 @@
           "coverage": 1,
           "fillCount": 0,
           "strokeCount": 12,
-          "label": "خط دور ابروها"
+          "label": "ابروها و جزئیات صورت"
         },
         {
           "hex": "#FFE952",
-          "role": "protected",
+          "role": "accent",
           "coverage": 0.5,
           "fillCount": 0,
           "strokeCount": 108,
-          "label": "هاله زرد پس‌زمینه"
+          "label": "نور پس‌زمینه"
         },
         {
           "hex": "#D5F8FC",
-          "role": "highlight",
+          "role": "shadow",
           "coverage": 1,
           "fillCount": 5,
           "strokeCount": 0,
-          "label": "روشنایی پوزه و سینه"
+          "label": "سایه بدن"
         },
         {
           "hex": "#A9ADFF",
-          "role": "protected",
+          "role": "accent",
           "coverage": 1,
           "fillCount": 4,
           "strokeCount": 0,
-          "label": "ابروها"
+          "label": "گل صورتی"
         },
         {
           "hex": "#A08DB9",
@@ -727,7 +727,7 @@
           "coverage": 1,
           "fillCount": 0,
           "strokeCount": 4,
-          "label": "حاشیه دور بینی"
+          "label": "خطوط جزئیات"
         },
         {
           "hex": "#DCD0EC",
@@ -735,46 +735,46 @@
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "بینی"
+          "label": "سایه گلبرگ"
         },
         {
           "hex": "#B3DEF9",
-          "role": "shadow",
+          "role": "highlight",
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه تیغه بینی و سینه"
+          "label": "برق بدنه"
         },
         {
           "hex": "#D1D3FD",
-          "role": "shadow",
+          "role": "accent",
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه خز سینه"
+          "label": "سایه گل"
         },
         {
           "hex": "#FFF086",
-          "role": "protected",
+          "role": "accent",
           "coverage": 0.5,
           "fillCount": 0,
           "strokeCount": 28,
-          "label": "درخشش زرد پس‌زمینه"
+          "label": "پرتو نور"
         }
       ],
       "fingerprint": [
         "#BBF7F8",
         "#2D7EE2",
-        "#D5F8FC",
-        "#A08DB9"
+        "#FFFFFF",
+        "#FFE952"
       ],
       "preserveProps": true,
-      "accentLabel": "بینی",
+      "accentLabel": "گل نیلوفر",
       "sampleFileId": "CAACAgIAAyEFAATYj9k0AAICeWs0a3NBZeYmL6DikQM4VzJiq5dDAAKyDAACR23RS2nUppD4j44rPQQ",
       "learnedBy": "group",
-      "updatedAt": 1798597739984,
+      "updatedAt": 1798597819615,
       "visionAnalyzed": true,
-      "visionSummary": "گربه آبی کارتونی با پوزه روشن، بینی صورتی و ابروهای بنفش که چشم‌ها، ابروها، سبیل‌ها و هاله زرد پس‌زمینه آن ثابت می‌مانند."
+      "visionSummary": "گربه آبی رنگ بازیگوش با خطوط محیطی آبی و اجزای صورت محافظت شده."
     }
   ]
 }
