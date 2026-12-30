@@ -16064,6 +16064,8 @@ class TelegramMiniAppBridge {
       const itemStates = Array.from({ length: ready.length }, (_, idx) => (idx < startIdx ? "done" : "pending"));
       let lastRetryAfterSec = 0;
       let floodWaitsUsed = 0;
+      let stagedFallbackUsed = false;
+      let firstShotCount = 0;
       let transientErrorsUsed = 0;
       let cleanChunksStreak = 0;
       let cursor = startIdx;
