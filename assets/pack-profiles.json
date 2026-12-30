@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798594959501,
+  "updatedAt": 1798595324909,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -421,6 +421,124 @@
       "updatedAt": 1798594959501,
       "visionAnalyzed": true,
       "visionSummary": "شخصیت‌های دست‌مانند فانتزی و خندان با دست‌های زرد، خطوط محیطی نارنجی و اجزای صورت محافظت‌شده."
+    },
+    {
+      "id": "pack_flame",
+      "setName": "Flame",
+      "title": "کوچولو شعله",
+      "icon": "🔥",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFB017",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 18,
+          "strokeCount": 0,
+          "label": "بدنه اصلی شعله"
+        },
+        {
+          "hex": "#FF1200",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 37,
+          "label": "خط دور بدنه"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 11,
+          "strokeCount": 0,
+          "label": "سفیدی چشم و صورت"
+        },
+        {
+          "hex": "#8B0200",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 6,
+          "label": "رنگ تیره داخل دهان"
+        },
+        {
+          "hex": "#FFD78B",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 6,
+          "strokeCount": 0,
+          "label": "درخشش شعله"
+        },
+        {
+          "hex": "#FFBB36",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "سایه بدنه"
+        },
+        {
+          "hex": "#7D0000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 3,
+          "label": "خط دور دهان"
+        },
+        {
+          "hex": "#FF7E00",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 13,
+          "strokeCount": 0,
+          "label": "بلندگو"
+        },
+        {
+          "hex": "#E5771C",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 10,
+          "strokeCount": 0,
+          "label": "جزئیات بلندگو"
+        },
+        {
+          "hex": "#C93400",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 14,
+          "label": "خط دور بلندگو"
+        },
+        {
+          "hex": "#FFDE78",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 8,
+          "strokeCount": 0,
+          "label": "حروف الفبا"
+        },
+        {
+          "hex": "#FFE817",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 8,
+          "strokeCount": 0,
+          "label": "برجسته حروف"
+        }
+      ],
+      "fingerprint": [
+        "#FFB017",
+        "#FF1200",
+        "#FFD78B",
+        "#FFBB36"
+      ],
+      "preserveProps": true,
+      "accentLabel": "بلندگوی آبی",
+      "sampleFileId": "CAACAgIAAxUAAWs0YuaibjyJt3-Rgc_MK0tfuSxQAAKQEAACa16oSBwaTsyegEWYPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798595324909,
+      "visionAnalyzed": true,
+      "visionSummary": "تصویر دو استیکر از یک کاراکتر شعله آتش نارنجی با چهره‌ای شاد یا فریادزننده است که رنگ‌های بدنه و حاشیه‌ها قابل تغییر بوده و چشم‌ها و دهان محافظت می‌شوند."
     }
   ]
 }
