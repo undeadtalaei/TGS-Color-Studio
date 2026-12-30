@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597820804,
+  "updatedAt": 1798597989246,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -9408,6 +9408,1098 @@
       "isGlobal": true,
       "createdAt": 1798597524085,
       "updatedAt": 1798597820814,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_red_blue",
+      "name": "کروکودیل سبز بازیگوش • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (قرمز • آبی • بخش شکم: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_red_blue_1",
+          "source": "#65BF06",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← قرمز • آبی"
+        },
+        {
+          "id": "mp_crocosaurus_red_blue_2",
+          "source": "#8BE600",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_crocosaurus_red_blue_3",
+          "source": "#005414",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_crocosaurus_red_blue_5",
+          "source": "#006D61",
+          "target": "#00726F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_crocosaurus_red_blue_7",
+          "source": "#FFED00",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_crocosaurus_red_blue_10",
+          "source": "#FFB600",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_crocosaurus_red_blue_11",
+          "source": "#FFDA00",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← قرمز • آبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989068,
+      "updatedAt": 1798597989245,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_obsidian_gold",
+      "name": "کروکودیل سبز بازیگوش • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (آبسیدین طلایی • بخش شکم: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_obsidian_gold_1",
+          "source": "#65BF06",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_crocosaurus_obsidian_gold_2",
+          "source": "#8BE600",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_crocosaurus_obsidian_gold_3",
+          "source": "#005414",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_crocosaurus_obsidian_gold_5",
+          "source": "#006D61",
+          "target": "#9A6B11",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_crocosaurus_obsidian_gold_7",
+          "source": "#FFED00",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_crocosaurus_obsidian_gold_10",
+          "source": "#FFB600",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_crocosaurus_obsidian_gold_11",
+          "source": "#FFDA00",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← آبسیدین طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989069,
+      "updatedAt": 1798597989246,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_iridescent_chrome",
+      "name": "کروکودیل سبز بازیگوش • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (کروم یاسی • بخش شکم: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_1",
+          "source": "#65BF06",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← کروم یاسی"
+        },
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_2",
+          "source": "#8BE600",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_3",
+          "source": "#005414",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_5",
+          "source": "#006D61",
+          "target": "#5B3782",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_7",
+          "source": "#FFED00",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_10",
+          "source": "#FFB600",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_crocosaurus_iridescent_chrome_11",
+          "source": "#FFDA00",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← کروم یاسی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989070,
+      "updatedAt": 1798597989247,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_pearl_coral",
+      "name": "کروکودیل سبز بازیگوش • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (مرواریدی • بخش شکم: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_pearl_coral_1",
+          "source": "#65BF06",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← مرواریدی"
+        },
+        {
+          "id": "mp_crocosaurus_pearl_coral_2",
+          "source": "#8BE600",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_crocosaurus_pearl_coral_3",
+          "source": "#005414",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← مرواریدی"
+        },
+        {
+          "id": "mp_crocosaurus_pearl_coral_5",
+          "source": "#006D61",
+          "target": "#C23608",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← مرجانی زنده"
+        },
+        {
+          "id": "mp_crocosaurus_pearl_coral_7",
+          "source": "#FFED00",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← مرجانی زنده"
+        },
+        {
+          "id": "mp_crocosaurus_pearl_coral_10",
+          "source": "#FFB600",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← مرجانی زنده"
+        },
+        {
+          "id": "mp_crocosaurus_pearl_coral_11",
+          "source": "#FFDA00",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← مرواریدی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989071,
+      "updatedAt": 1798597989248,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_cyber_lime",
+      "name": "کروکودیل سبز بازیگوش • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (نئون لایم • بخش شکم: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_cyber_lime_1",
+          "source": "#65BF06",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← نئون لایم"
+        },
+        {
+          "id": "mp_crocosaurus_cyber_lime_2",
+          "source": "#8BE600",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_crocosaurus_cyber_lime_3",
+          "source": "#005414",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← نئون لایم"
+        },
+        {
+          "id": "mp_crocosaurus_cyber_lime_5",
+          "source": "#006D61",
+          "target": "#14532D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← لایم سایبری"
+        },
+        {
+          "id": "mp_crocosaurus_cyber_lime_7",
+          "source": "#FFED00",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← لایم سایبری"
+        },
+        {
+          "id": "mp_crocosaurus_cyber_lime_10",
+          "source": "#FFB600",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← لایم سایبری"
+        },
+        {
+          "id": "mp_crocosaurus_cyber_lime_11",
+          "source": "#FFDA00",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← نئون لایم"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989072,
+      "updatedAt": 1798597989249,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_sakura_mint",
+      "name": "کروکودیل سبز بازیگوش • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (ساکورا نعنا • بخش شکم: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_sakura_mint_1",
+          "source": "#65BF06",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_crocosaurus_sakura_mint_2",
+          "source": "#8BE600",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_crocosaurus_sakura_mint_3",
+          "source": "#005414",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_crocosaurus_sakura_mint_5",
+          "source": "#006D61",
+          "target": "#047857",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← نعنایی خنک"
+        },
+        {
+          "id": "mp_crocosaurus_sakura_mint_7",
+          "source": "#FFED00",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← نعنایی خنک"
+        },
+        {
+          "id": "mp_crocosaurus_sakura_mint_10",
+          "source": "#FFB600",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← نعنایی خنک"
+        },
+        {
+          "id": "mp_crocosaurus_sakura_mint_11",
+          "source": "#FFDA00",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← ساکورا نعنا"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989073,
+      "updatedAt": 1798597989250,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_cobalt_gold",
+      "name": "کروکودیل سبز بازیگوش • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (کبالت طلایی • بخش شکم: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_cobalt_gold_1",
+          "source": "#65BF06",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← کبالت طلایی"
+        },
+        {
+          "id": "mp_crocosaurus_cobalt_gold_2",
+          "source": "#8BE600",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_crocosaurus_cobalt_gold_3",
+          "source": "#005414",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_crocosaurus_cobalt_gold_5",
+          "source": "#006D61",
+          "target": "#A16207",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← طلایی روشن"
+        },
+        {
+          "id": "mp_crocosaurus_cobalt_gold_7",
+          "source": "#FFED00",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← طلایی روشن"
+        },
+        {
+          "id": "mp_crocosaurus_cobalt_gold_10",
+          "source": "#FFB600",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← طلایی روشن"
+        },
+        {
+          "id": "mp_crocosaurus_cobalt_gold_11",
+          "source": "#FFDA00",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← کبالت طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989074,
+      "updatedAt": 1798597989251,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_galaxy_cyan",
+      "name": "کروکودیل سبز بازیگوش • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (کهکشانی سیان • بخش شکم: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_1",
+          "source": "#65BF06",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_2",
+          "source": "#8BE600",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_3",
+          "source": "#005414",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_5",
+          "source": "#006D61",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← سیان برقی"
+        },
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_7",
+          "source": "#FFED00",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← سیان برقی"
+        },
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_10",
+          "source": "#FFB600",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← سیان برقی"
+        },
+        {
+          "id": "mp_crocosaurus_galaxy_cyan_11",
+          "source": "#FFDA00",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← کهکشانی سیان"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989075,
+      "updatedAt": 1798597989252,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_gold_ruby",
+      "name": "کروکودیل سبز بازیگوش • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (طلایی یاقوتی • بخش شکم: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_gold_ruby_1",
+          "source": "#65BF06",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_crocosaurus_gold_ruby_2",
+          "source": "#8BE600",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_crocosaurus_gold_ruby_3",
+          "source": "#005414",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_crocosaurus_gold_ruby_5",
+          "source": "#006D61",
+          "target": "#881337",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← یاقوتی تند"
+        },
+        {
+          "id": "mp_crocosaurus_gold_ruby_7",
+          "source": "#FFED00",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← یاقوتی تند"
+        },
+        {
+          "id": "mp_crocosaurus_gold_ruby_10",
+          "source": "#FFB600",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← یاقوتی تند"
+        },
+        {
+          "id": "mp_crocosaurus_gold_ruby_11",
+          "source": "#FFDA00",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← طلایی یاقوتی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989076,
+      "updatedAt": 1798597989253,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_cyberpunk_pink",
+      "name": "کروکودیل سبز بازیگوش • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (سایبرپانک • بخش شکم: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_1",
+          "source": "#65BF06",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← سایبرپانک"
+        },
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_2",
+          "source": "#8BE600",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_3",
+          "source": "#005414",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_5",
+          "source": "#006D61",
+          "target": "#831843",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← سرخابی برقی"
+        },
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_7",
+          "source": "#FFED00",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← سرخابی برقی"
+        },
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_10",
+          "source": "#FFB600",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← سرخابی برقی"
+        },
+        {
+          "id": "mp_crocosaurus_cyberpunk_pink_11",
+          "source": "#FFDA00",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← سایبرپانک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989077,
+      "updatedAt": 1798597989254,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_matrix_green",
+      "name": "کروکودیل سبز بازیگوش • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (ماتریکس • بخش شکم: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_matrix_green_1",
+          "source": "#65BF06",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← ماتریکس"
+        },
+        {
+          "id": "mp_crocosaurus_matrix_green_2",
+          "source": "#8BE600",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_crocosaurus_matrix_green_3",
+          "source": "#005414",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← ماتریکس"
+        },
+        {
+          "id": "mp_crocosaurus_matrix_green_5",
+          "source": "#006D61",
+          "target": "#166534",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← سبز هکری"
+        },
+        {
+          "id": "mp_crocosaurus_matrix_green_7",
+          "source": "#FFED00",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← سبز هکری"
+        },
+        {
+          "id": "mp_crocosaurus_matrix_green_10",
+          "source": "#FFB600",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← سبز هکری"
+        },
+        {
+          "id": "mp_crocosaurus_matrix_green_11",
+          "source": "#FFDA00",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← ماتریکس"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989078,
+      "updatedAt": 1798597989255,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_crocosaurus_arctic_cobalt",
+      "name": "کروکودیل سبز بازیگوش • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🐊 کروکودیل سبز بازیگوش",
+      "targetPack": "Crocosaurus",
+      "description": "قالب تخصصی کروکودیل سبز بازیگوش (یخی قطبی • بخش شکم: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_1",
+          "source": "#65BF06",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدن اصلی کروکودیل ← یخی قطبی"
+        },
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_2",
+          "source": "#8BE600",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_3",
+          "source": "#005414",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور و استروک اصلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_5",
+          "source": "#006D61",
+          "target": "#1E3A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بخش شکم ← کبالت سرد"
+        },
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_7",
+          "source": "#FFED00",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← کبالت سرد"
+        },
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_10",
+          "source": "#FFB600",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش شکم ← کبالت سرد"
+        },
+        {
+          "id": "mp_crocosaurus_arctic_cobalt_11",
+          "source": "#FFDA00",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب نور ← یخی قطبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798597989079,
+      "updatedAt": 1798597989256,
       "addedBy": "group"
     }
   ]
