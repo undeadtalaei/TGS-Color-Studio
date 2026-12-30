@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597591607,
+  "updatedAt": 1798597650657,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -7936,11 +7936,11 @@
     },
     {
       "id": "cpt_pack_catcatcat_red_blue",
-      "name": "گربه خنک • قرمز • آبی",
+      "name": "گربه خنک آبی • قرمز • آبی",
       "shortLabel": "قرمز • آبی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (قرمز • آبی • هاله و نیلوفر: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (قرمز • آبی • گل نیلوفر: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -7960,7 +7960,7 @@
           "target": "#DD0412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← قرمز • آبی"
+          "label": "بدن و خز گربه ← قرمز • آبی"
         },
         {
           "id": "mp_catcatcat_red_blue_1",
@@ -7968,7 +7968,23 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← قرمز • آبی"
+          "label": "خط دور اصلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_2",
+          "source": "#FFFFFF",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← قرمز • آبی"
+        },
+        {
+          "id": "mp_catcatcat_red_blue_3",
+          "source": "#5E72C5",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← قرمز • آبی"
         },
         {
           "id": "mp_catcatcat_red_blue_4",
@@ -7976,23 +7992,23 @@
           "target": "#00726F",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← آبی فیروزه‌ای"
+          "label": "دورخط گل نیلوفر ← آبی فیروزه‌ای"
         },
         {
           "id": "mp_catcatcat_red_blue_5",
           "source": "#D5F8FC",
-          "target": "#F5414D",
+          "target": "#F30414",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← قرمز • آبی"
+          "label": "سایه روشن بدن ← قرمز • آبی"
         },
         {
           "id": "mp_catcatcat_red_blue_6",
           "source": "#A9ADFF",
-          "target": "#C50613",
+          "target": "#1DD6D6",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← قرمز • آبی"
+          "label": "گل نیلوفر ← آبی فیروزه‌ای"
         },
         {
           "id": "mp_catcatcat_red_blue_7",
@@ -8000,39 +8016,39 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← قرمز • آبی"
+          "label": "خط دور جزئیات ← قرمز • آبی"
         },
         {
           "id": "mp_catcatcat_red_blue_8",
           "source": "#DCD0EC",
-          "target": "#C50613",
+          "target": "#1DD6D6",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← قرمز • آبی"
+          "label": "گل نیلوفر ← آبی فیروزه‌ای"
         },
         {
           "id": "mp_catcatcat_red_blue_9",
           "source": "#B3DEF9",
-          "target": "#F5414D",
+          "target": "#DD0412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← قرمز • آبی"
+          "label": "سایه بدن گربه ← قرمز • آبی"
         },
         {
           "id": "mp_catcatcat_red_blue_10",
           "source": "#D1D3FD",
-          "target": "#C50613",
+          "target": "#1DD6D6",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← قرمز • آبی"
+          "label": "گل نیلوفر ← آبی فیروزه‌ای"
         },
         {
           "id": "mp_catcatcat_red_blue_11",
           "source": "#FFF086",
-          "target": "#1DD6D6",
+          "target": "#00726F",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← آبی فیروزه‌ای"
+          "label": "دورخط گل نیلوفر ← آبی فیروزه‌ای"
         }
       ],
       "palette": [],
@@ -8046,16 +8062,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524074,
-      "updatedAt": 1798597591605,
+      "updatedAt": 1798597650656,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_obsidian_gold",
-      "name": "گربه خنک • آبسیدین طلایی",
+      "name": "گربه خنک آبی • آبسیدین طلایی",
       "shortLabel": "آبسیدین طلایی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (آبسیدین طلایی • هاله و نیلوفر: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (آبسیدین طلایی • گل نیلوفر: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8075,7 +8091,7 @@
           "target": "#171412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← آبسیدین طلایی"
+          "label": "بدن و خز گربه ← آبسیدین طلایی"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_1",
@@ -8083,7 +8099,23 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← آبسیدین طلایی"
+          "label": "خط دور اصلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_2",
+          "source": "#FFFFFF",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_catcatcat_obsidian_gold_3",
+          "source": "#5E72C5",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← آبسیدین طلایی"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_4",
@@ -8091,23 +8123,23 @@
           "target": "#9A6B11",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← طلای ۲۴ عیار"
+          "label": "دورخط گل نیلوفر ← طلای ۲۴ عیار"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_5",
           "source": "#D5F8FC",
-          "target": "#9A7730",
+          "target": "#241F1C",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← آبسیدین طلایی"
+          "label": "سایه روشن بدن ← آبسیدین طلایی"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_6",
           "source": "#A9ADFF",
-          "target": "#141110",
+          "target": "#F5C443",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← آبسیدین طلایی"
+          "label": "گل نیلوفر ← طلای ۲۴ عیار"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_7",
@@ -8115,39 +8147,39 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← آبسیدین طلایی"
+          "label": "خط دور جزئیات ← آبسیدین طلایی"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_8",
           "source": "#DCD0EC",
-          "target": "#141110",
+          "target": "#F5C443",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← آبسیدین طلایی"
+          "label": "گل نیلوفر ← طلای ۲۴ عیار"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_9",
           "source": "#B3DEF9",
-          "target": "#9A7730",
+          "target": "#171412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← آبسیدین طلایی"
+          "label": "سایه بدن گربه ← آبسیدین طلایی"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_10",
           "source": "#D1D3FD",
-          "target": "#141110",
+          "target": "#F5C443",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← آبسیدین طلایی"
+          "label": "گل نیلوفر ← طلای ۲۴ عیار"
         },
         {
           "id": "mp_catcatcat_obsidian_gold_11",
           "source": "#FFF086",
-          "target": "#F5C443",
+          "target": "#9A6B11",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← طلای ۲۴ عیار"
+          "label": "دورخط گل نیلوفر ← طلای ۲۴ عیار"
         }
       ],
       "palette": [],
@@ -8161,16 +8193,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524075,
-      "updatedAt": 1798597591606,
+      "updatedAt": 1798597650657,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_iridescent_chrome",
-      "name": "گربه خنک • کروم یاسی",
+      "name": "گربه خنک آبی • کروم یاسی",
       "shortLabel": "کروم یاسی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (کروم یاسی • هاله و نیلوفر: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (کروم یاسی • گل نیلوفر: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8190,7 +8222,7 @@
           "target": "#CFD9E8",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← کروم یاسی"
+          "label": "بدن و خز گربه ← کروم یاسی"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_1",
@@ -8198,7 +8230,23 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← کروم یاسی"
+          "label": "خط دور اصلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_2",
+          "source": "#FFFFFF",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← کروم یاسی"
+        },
+        {
+          "id": "mp_catcatcat_iridescent_chrome_3",
+          "source": "#5E72C5",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← کروم یاسی"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_4",
@@ -8206,23 +8254,23 @@
           "target": "#5B3782",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← یاسی هولوگرام"
+          "label": "دورخط گل نیلوفر ← یاسی هولوگرام"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_5",
           "source": "#D5F8FC",
-          "target": "#E8FFFE",
+          "target": "#DEE5EF",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← کروم یاسی"
+          "label": "سایه روشن بدن ← کروم یاسی"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_6",
           "source": "#A9ADFF",
-          "target": "#9B9EB9",
+          "target": "#C89BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← کروم یاسی"
+          "label": "گل نیلوفر ← یاسی هولوگرام"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_7",
@@ -8230,39 +8278,39 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← کروم یاسی"
+          "label": "خط دور جزئیات ← کروم یاسی"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_8",
           "source": "#DCD0EC",
-          "target": "#9B9EB9",
+          "target": "#C89BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← کروم یاسی"
+          "label": "گل نیلوفر ← یاسی هولوگرام"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_9",
           "source": "#B3DEF9",
-          "target": "#E8FFFE",
+          "target": "#CFD9E8",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← کروم یاسی"
+          "label": "سایه بدن گربه ← کروم یاسی"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_10",
           "source": "#D1D3FD",
-          "target": "#9B9EB9",
+          "target": "#C89BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← کروم یاسی"
+          "label": "گل نیلوفر ← یاسی هولوگرام"
         },
         {
           "id": "mp_catcatcat_iridescent_chrome_11",
           "source": "#FFF086",
-          "target": "#C89BFF",
+          "target": "#5B3782",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← یاسی هولوگرام"
+          "label": "دورخط گل نیلوفر ← یاسی هولوگرام"
         }
       ],
       "palette": [],
@@ -8276,16 +8324,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524076,
-      "updatedAt": 1798597591607,
+      "updatedAt": 1798597650658,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_pearl_coral",
-      "name": "گربه خنک • مرواریدی",
+      "name": "گربه خنک آبی • مرواریدی",
       "shortLabel": "مرواریدی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (مرواریدی • هاله و نیلوفر: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (مرواریدی • گل نیلوفر: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8305,7 +8353,7 @@
           "target": "#F4F7FA",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← مرواریدی"
+          "label": "بدن و خز گربه ← مرواریدی"
         },
         {
           "id": "mp_catcatcat_pearl_coral_1",
@@ -8313,7 +8361,23 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← مرواریدی"
+          "label": "خط دور اصلی ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_2",
+          "source": "#FFFFFF",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← مرواریدی"
+        },
+        {
+          "id": "mp_catcatcat_pearl_coral_3",
+          "source": "#5E72C5",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← مرواریدی"
         },
         {
           "id": "mp_catcatcat_pearl_coral_4",
@@ -8321,23 +8385,23 @@
           "target": "#C23608",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← مرجانی زنده"
+          "label": "دورخط گل نیلوفر ← مرجانی زنده"
         },
         {
           "id": "mp_catcatcat_pearl_coral_5",
           "source": "#D5F8FC",
-          "target": "#FFFFFF",
+          "target": "#F4F7FA",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← مرواریدی"
+          "label": "سایه روشن بدن ← مرواریدی"
         },
         {
           "id": "mp_catcatcat_pearl_coral_6",
           "source": "#A9ADFF",
-          "target": "#D0D7E1",
+          "target": "#FF5D1F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← مرواریدی"
+          "label": "گل نیلوفر ← مرجانی زنده"
         },
         {
           "id": "mp_catcatcat_pearl_coral_7",
@@ -8345,39 +8409,39 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← مرواریدی"
+          "label": "خط دور جزئیات ← مرواریدی"
         },
         {
           "id": "mp_catcatcat_pearl_coral_8",
           "source": "#DCD0EC",
-          "target": "#D0D7E1",
+          "target": "#FF5D1F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← مرواریدی"
+          "label": "گل نیلوفر ← مرجانی زنده"
         },
         {
           "id": "mp_catcatcat_pearl_coral_9",
           "source": "#B3DEF9",
-          "target": "#FFFFFF",
+          "target": "#F4F7FA",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← مرواریدی"
+          "label": "سایه بدن گربه ← مرواریدی"
         },
         {
           "id": "mp_catcatcat_pearl_coral_10",
           "source": "#D1D3FD",
-          "target": "#D0D7E1",
+          "target": "#FF5D1F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← مرواریدی"
+          "label": "گل نیلوفر ← مرجانی زنده"
         },
         {
           "id": "mp_catcatcat_pearl_coral_11",
           "source": "#FFF086",
-          "target": "#FF5D1F",
+          "target": "#C23608",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← مرجانی زنده"
+          "label": "دورخط گل نیلوفر ← مرجانی زنده"
         }
       ],
       "palette": [],
@@ -8391,16 +8455,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524077,
-      "updatedAt": 1798597591608,
+      "updatedAt": 1798597650659,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_cyber_lime",
-      "name": "گربه خنک • نئون لایم",
+      "name": "گربه خنک آبی • نئون لایم",
       "shortLabel": "نئون لایم",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (نئون لایم • هاله و نیلوفر: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (نئون لایم • گل نیلوفر: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8420,7 +8484,7 @@
           "target": "#A3E635",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← نئون لایم"
+          "label": "بدن و خز گربه ← نئون لایم"
         },
         {
           "id": "mp_catcatcat_cyber_lime_1",
@@ -8428,7 +8492,23 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← نئون لایم"
+          "label": "خط دور اصلی ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_2",
+          "source": "#FFFFFF",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← نئون لایم"
+        },
+        {
+          "id": "mp_catcatcat_cyber_lime_3",
+          "source": "#5E72C5",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← نئون لایم"
         },
         {
           "id": "mp_catcatcat_cyber_lime_4",
@@ -8436,23 +8516,23 @@
           "target": "#14532D",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← لایم سایبری"
+          "label": "دورخط گل نیلوفر ← لایم سایبری"
         },
         {
           "id": "mp_catcatcat_cyber_lime_5",
           "source": "#D5F8FC",
-          "target": "#ECFCCB",
+          "target": "#ACE849",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← نئون لایم"
+          "label": "سایه روشن بدن ← نئون لایم"
         },
         {
           "id": "mp_catcatcat_cyber_lime_6",
           "source": "#A9ADFF",
-          "target": "#7DB428",
+          "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← نئون لایم"
+          "label": "گل نیلوفر ← لایم سایبری"
         },
         {
           "id": "mp_catcatcat_cyber_lime_7",
@@ -8460,39 +8540,39 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← نئون لایم"
+          "label": "خط دور جزئیات ← نئون لایم"
         },
         {
           "id": "mp_catcatcat_cyber_lime_8",
           "source": "#DCD0EC",
-          "target": "#7DB428",
+          "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← نئون لایم"
+          "label": "گل نیلوفر ← لایم سایبری"
         },
         {
           "id": "mp_catcatcat_cyber_lime_9",
           "source": "#B3DEF9",
-          "target": "#ECFCCB",
+          "target": "#A3E635",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← نئون لایم"
+          "label": "سایه بدن گربه ← نئون لایم"
         },
         {
           "id": "mp_catcatcat_cyber_lime_10",
           "source": "#D1D3FD",
-          "target": "#7DB428",
+          "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← نئون لایم"
+          "label": "گل نیلوفر ← لایم سایبری"
         },
         {
           "id": "mp_catcatcat_cyber_lime_11",
           "source": "#FFF086",
-          "target": "#22C55E",
+          "target": "#14532D",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← لایم سایبری"
+          "label": "دورخط گل نیلوفر ← لایم سایبری"
         }
       ],
       "palette": [],
@@ -8506,16 +8586,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524078,
-      "updatedAt": 1798597591609,
+      "updatedAt": 1798597650660,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_sakura_mint",
-      "name": "گربه خنک • ساکورا نعنا",
+      "name": "گربه خنک آبی • ساکورا نعنا",
       "shortLabel": "ساکورا نعنا",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (ساکورا نعنا • هاله و نیلوفر: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (ساکورا نعنا • گل نیلوفر: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8535,7 +8615,7 @@
           "target": "#FF94DE",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← ساکورا نعنا"
+          "label": "بدن و خز گربه ← ساکورا نعنا"
         },
         {
           "id": "mp_catcatcat_sakura_mint_1",
@@ -8543,7 +8623,23 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← ساکورا نعنا"
+          "label": "خط دور اصلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_2",
+          "source": "#FFFFFF",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_catcatcat_sakura_mint_3",
+          "source": "#5E72C5",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← ساکورا نعنا"
         },
         {
           "id": "mp_catcatcat_sakura_mint_4",
@@ -8551,23 +8647,23 @@
           "target": "#047857",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← نعنایی خنک"
+          "label": "دورخط گل نیلوفر ← نعنایی خنک"
         },
         {
           "id": "mp_catcatcat_sakura_mint_5",
           "source": "#D5F8FC",
-          "target": "#FFD6F3",
+          "target": "#FFABE5",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← ساکورا نعنا"
+          "label": "سایه روشن بدن ← ساکورا نعنا"
         },
         {
           "id": "mp_catcatcat_sakura_mint_6",
           "source": "#A9ADFF",
-          "target": "#E46FC6",
+          "target": "#34D399",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← ساکورا نعنا"
+          "label": "گل نیلوفر ← نعنایی خنک"
         },
         {
           "id": "mp_catcatcat_sakura_mint_7",
@@ -8575,39 +8671,39 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← ساکورا نعنا"
+          "label": "خط دور جزئیات ← ساکورا نعنا"
         },
         {
           "id": "mp_catcatcat_sakura_mint_8",
           "source": "#DCD0EC",
-          "target": "#E46FC6",
+          "target": "#34D399",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← ساکورا نعنا"
+          "label": "گل نیلوفر ← نعنایی خنک"
         },
         {
           "id": "mp_catcatcat_sakura_mint_9",
           "source": "#B3DEF9",
-          "target": "#FFD6F3",
+          "target": "#FF94DE",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← ساکورا نعنا"
+          "label": "سایه بدن گربه ← ساکورا نعنا"
         },
         {
           "id": "mp_catcatcat_sakura_mint_10",
           "source": "#D1D3FD",
-          "target": "#E46FC6",
+          "target": "#34D399",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← ساکورا نعنا"
+          "label": "گل نیلوفر ← نعنایی خنک"
         },
         {
           "id": "mp_catcatcat_sakura_mint_11",
           "source": "#FFF086",
-          "target": "#34D399",
+          "target": "#047857",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← نعنایی خنک"
+          "label": "دورخط گل نیلوفر ← نعنایی خنک"
         }
       ],
       "palette": [],
@@ -8621,16 +8717,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524079,
-      "updatedAt": 1798597591610,
+      "updatedAt": 1798597650661,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_cobalt_gold",
-      "name": "گربه خنک • کبالت طلایی",
+      "name": "گربه خنک آبی • کبالت طلایی",
       "shortLabel": "کبالت طلایی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (کبالت طلایی • هاله و نیلوفر: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (کبالت طلایی • گل نیلوفر: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8650,7 +8746,7 @@
           "target": "#2F6BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← کبالت طلایی"
+          "label": "بدن و خز گربه ← کبالت طلایی"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_1",
@@ -8658,7 +8754,23 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← کبالت طلایی"
+          "label": "خط دور اصلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_2",
+          "source": "#FFFFFF",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← کبالت طلایی"
+        },
+        {
+          "id": "mp_catcatcat_cobalt_gold_3",
+          "source": "#5E72C5",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← کبالت طلایی"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_4",
@@ -8666,23 +8778,23 @@
           "target": "#A16207",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← طلایی روشن"
+          "label": "دورخط گل نیلوفر ← طلایی روشن"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_5",
           "source": "#D5F8FC",
-          "target": "#93B8FF",
+          "target": "#467BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← کبالت طلایی"
+          "label": "سایه روشن بدن ← کبالت طلایی"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_6",
           "source": "#A9ADFF",
-          "target": "#2252D3",
+          "target": "#FACC15",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← کبالت طلایی"
+          "label": "گل نیلوفر ← طلایی روشن"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_7",
@@ -8690,39 +8802,39 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← کبالت طلایی"
+          "label": "خط دور جزئیات ← کبالت طلایی"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_8",
           "source": "#DCD0EC",
-          "target": "#2252D3",
+          "target": "#FACC15",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← کبالت طلایی"
+          "label": "گل نیلوفر ← طلایی روشن"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_9",
           "source": "#B3DEF9",
-          "target": "#93B8FF",
+          "target": "#2F6BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← کبالت طلایی"
+          "label": "سایه بدن گربه ← کبالت طلایی"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_10",
           "source": "#D1D3FD",
-          "target": "#2252D3",
+          "target": "#FACC15",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← کبالت طلایی"
+          "label": "گل نیلوفر ← طلایی روشن"
         },
         {
           "id": "mp_catcatcat_cobalt_gold_11",
           "source": "#FFF086",
-          "target": "#FACC15",
+          "target": "#A16207",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← طلایی روشن"
+          "label": "دورخط گل نیلوفر ← طلایی روشن"
         }
       ],
       "palette": [],
@@ -8736,16 +8848,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524080,
-      "updatedAt": 1798597591611,
+      "updatedAt": 1798597650662,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_galaxy_cyan",
-      "name": "گربه خنک • کهکشانی سیان",
+      "name": "گربه خنک آبی • کهکشانی سیان",
       "shortLabel": "کهکشانی سیان",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (کهکشانی سیان • هاله و نیلوفر: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (کهکشانی سیان • گل نیلوفر: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8765,7 +8877,7 @@
           "target": "#6D28D9",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← کهکشانی سیان"
+          "label": "بدن و خز گربه ← کهکشانی سیان"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_1",
@@ -8773,7 +8885,23 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← کهکشانی سیان"
+          "label": "خط دور اصلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_2",
+          "source": "#FFFFFF",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_catcatcat_galaxy_cyan_3",
+          "source": "#5E72C5",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← کهکشانی سیان"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_4",
@@ -8781,23 +8909,23 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← سیان برقی"
+          "label": "دورخط گل نیلوفر ← سیان برقی"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_5",
           "source": "#D5F8FC",
-          "target": "#C4B5FD",
+          "target": "#7A3BDC",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← کهکشانی سیان"
+          "label": "سایه روشن بدن ← کهکشانی سیان"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_6",
           "source": "#A9ADFF",
-          "target": "#551FAD",
+          "target": "#00E5FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← کهکشانی سیان"
+          "label": "گل نیلوفر ← سیان برقی"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_7",
@@ -8805,39 +8933,39 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← کهکشانی سیان"
+          "label": "خط دور جزئیات ← کهکشانی سیان"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_8",
           "source": "#DCD0EC",
-          "target": "#551FAD",
+          "target": "#00E5FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← کهکشانی سیان"
+          "label": "گل نیلوفر ← سیان برقی"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_9",
           "source": "#B3DEF9",
-          "target": "#C4B5FD",
+          "target": "#6D28D9",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← کهکشانی سیان"
+          "label": "سایه بدن گربه ← کهکشانی سیان"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_10",
           "source": "#D1D3FD",
-          "target": "#551FAD",
+          "target": "#00E5FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← کهکشانی سیان"
+          "label": "گل نیلوفر ← سیان برقی"
         },
         {
           "id": "mp_catcatcat_galaxy_cyan_11",
           "source": "#FFF086",
-          "target": "#00E5FF",
+          "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← سیان برقی"
+          "label": "دورخط گل نیلوفر ← سیان برقی"
         }
       ],
       "palette": [],
@@ -8851,16 +8979,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524081,
-      "updatedAt": 1798597591612,
+      "updatedAt": 1798597650663,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_gold_ruby",
-      "name": "گربه خنک • طلایی یاقوتی",
+      "name": "گربه خنک آبی • طلایی یاقوتی",
       "shortLabel": "طلایی یاقوتی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (طلایی یاقوتی • هاله و نیلوفر: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (طلایی یاقوتی • گل نیلوفر: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8880,7 +9008,7 @@
           "target": "#F2C14E",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← طلایی یاقوتی"
+          "label": "بدن و خز گربه ← طلایی یاقوتی"
         },
         {
           "id": "mp_catcatcat_gold_ruby_1",
@@ -8888,7 +9016,23 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← طلایی یاقوتی"
+          "label": "خط دور اصلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_2",
+          "source": "#FFFFFF",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_catcatcat_gold_ruby_3",
+          "source": "#5E72C5",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← طلایی یاقوتی"
         },
         {
           "id": "mp_catcatcat_gold_ruby_4",
@@ -8896,23 +9040,23 @@
           "target": "#881337",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← یاقوتی تند"
+          "label": "دورخط گل نیلوفر ← یاقوتی تند"
         },
         {
           "id": "mp_catcatcat_gold_ruby_5",
           "source": "#D5F8FC",
-          "target": "#FFF3B8",
+          "target": "#F4C863",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← طلایی یاقوتی"
+          "label": "سایه روشن بدن ← طلایی یاقوتی"
         },
         {
           "id": "mp_catcatcat_gold_ruby_6",
           "source": "#A9ADFF",
-          "target": "#C49433",
+          "target": "#E11D48",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← طلایی یاقوتی"
+          "label": "گل نیلوفر ← یاقوتی تند"
         },
         {
           "id": "mp_catcatcat_gold_ruby_7",
@@ -8920,39 +9064,39 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← طلایی یاقوتی"
+          "label": "خط دور جزئیات ← طلایی یاقوتی"
         },
         {
           "id": "mp_catcatcat_gold_ruby_8",
           "source": "#DCD0EC",
-          "target": "#C49433",
+          "target": "#E11D48",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← طلایی یاقوتی"
+          "label": "گل نیلوفر ← یاقوتی تند"
         },
         {
           "id": "mp_catcatcat_gold_ruby_9",
           "source": "#B3DEF9",
-          "target": "#FFF3B8",
+          "target": "#F2C14E",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← طلایی یاقوتی"
+          "label": "سایه بدن گربه ← طلایی یاقوتی"
         },
         {
           "id": "mp_catcatcat_gold_ruby_10",
           "source": "#D1D3FD",
-          "target": "#C49433",
+          "target": "#E11D48",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← طلایی یاقوتی"
+          "label": "گل نیلوفر ← یاقوتی تند"
         },
         {
           "id": "mp_catcatcat_gold_ruby_11",
           "source": "#FFF086",
-          "target": "#E11D48",
+          "target": "#881337",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← یاقوتی تند"
+          "label": "دورخط گل نیلوفر ← یاقوتی تند"
         }
       ],
       "palette": [],
@@ -8966,16 +9110,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524082,
-      "updatedAt": 1798597591613,
+      "updatedAt": 1798597650664,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_cyberpunk_pink",
-      "name": "گربه خنک • سایبرپانک",
+      "name": "گربه خنک آبی • سایبرپانک",
       "shortLabel": "سایبرپانک",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (سایبرپانک • هاله و نیلوفر: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (سایبرپانک • گل نیلوفر: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -8995,7 +9139,7 @@
           "target": "#FCEE09",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← سایبرپانک"
+          "label": "بدن و خز گربه ← سایبرپانک"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_1",
@@ -9003,7 +9147,23 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← سایبرپانک"
+          "label": "خط دور اصلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_2",
+          "source": "#FFFFFF",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← سایبرپانک"
+        },
+        {
+          "id": "mp_catcatcat_cyberpunk_pink_3",
+          "source": "#5E72C5",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← سایبرپانک"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_4",
@@ -9011,23 +9171,23 @@
           "target": "#831843",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← سرخابی برقی"
+          "label": "دورخط گل نیلوفر ← سرخابی برقی"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_5",
           "source": "#D5F8FC",
-          "target": "#FEF9C3",
+          "target": "#FCF01F",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← سایبرپانک"
+          "label": "سایه روشن بدن ← سایبرپانک"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_6",
           "source": "#A9ADFF",
-          "target": "#BE9E39",
+          "target": "#FF007F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← سایبرپانک"
+          "label": "گل نیلوفر ← سرخابی برقی"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_7",
@@ -9035,39 +9195,39 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← سایبرپانک"
+          "label": "خط دور جزئیات ← سایبرپانک"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_8",
           "source": "#DCD0EC",
-          "target": "#BE9E39",
+          "target": "#FF007F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← سایبرپانک"
+          "label": "گل نیلوفر ← سرخابی برقی"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_9",
           "source": "#B3DEF9",
-          "target": "#FEF9C3",
+          "target": "#FCEE09",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← سایبرپانک"
+          "label": "سایه بدن گربه ← سایبرپانک"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_10",
           "source": "#D1D3FD",
-          "target": "#BE9E39",
+          "target": "#FF007F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← سایبرپانک"
+          "label": "گل نیلوفر ← سرخابی برقی"
         },
         {
           "id": "mp_catcatcat_cyberpunk_pink_11",
           "source": "#FFF086",
-          "target": "#FF007F",
+          "target": "#831843",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← سرخابی برقی"
+          "label": "دورخط گل نیلوفر ← سرخابی برقی"
         }
       ],
       "palette": [],
@@ -9081,16 +9241,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524083,
-      "updatedAt": 1798597591614,
+      "updatedAt": 1798597650665,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_matrix_green",
-      "name": "گربه خنک • ماتریکس",
+      "name": "گربه خنک آبی • ماتریکس",
       "shortLabel": "ماتریکس",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (ماتریکس • هاله و نیلوفر: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (ماتریکس • گل نیلوفر: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -9110,7 +9270,7 @@
           "target": "#0B120C",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← ماتریکس"
+          "label": "بدن و خز گربه ← ماتریکس"
         },
         {
           "id": "mp_catcatcat_matrix_green_1",
@@ -9118,7 +9278,23 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← ماتریکس"
+          "label": "خط دور اصلی ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_2",
+          "source": "#FFFFFF",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← ماتریکس"
+        },
+        {
+          "id": "mp_catcatcat_matrix_green_3",
+          "source": "#5E72C5",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← ماتریکس"
         },
         {
           "id": "mp_catcatcat_matrix_green_4",
@@ -9126,23 +9302,23 @@
           "target": "#166534",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← سبز هکری"
+          "label": "دورخط گل نیلوفر ← سبز هکری"
         },
         {
           "id": "mp_catcatcat_matrix_green_5",
           "source": "#D5F8FC",
-          "target": "#15803D",
+          "target": "#142015",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← ماتریکس"
+          "label": "سایه روشن بدن ← ماتریکس"
         },
         {
           "id": "mp_catcatcat_matrix_green_6",
           "source": "#A9ADFF",
-          "target": "#0E160F",
+          "target": "#4ADE80",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← ماتریکس"
+          "label": "گل نیلوفر ← سبز هکری"
         },
         {
           "id": "mp_catcatcat_matrix_green_7",
@@ -9150,39 +9326,39 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← ماتریکس"
+          "label": "خط دور جزئیات ← ماتریکس"
         },
         {
           "id": "mp_catcatcat_matrix_green_8",
           "source": "#DCD0EC",
-          "target": "#0E160F",
+          "target": "#4ADE80",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← ماتریکس"
+          "label": "گل نیلوفر ← سبز هکری"
         },
         {
           "id": "mp_catcatcat_matrix_green_9",
           "source": "#B3DEF9",
-          "target": "#15803D",
+          "target": "#0B120C",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← ماتریکس"
+          "label": "سایه بدن گربه ← ماتریکس"
         },
         {
           "id": "mp_catcatcat_matrix_green_10",
           "source": "#D1D3FD",
-          "target": "#0E160F",
+          "target": "#4ADE80",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← ماتریکس"
+          "label": "گل نیلوفر ← سبز هکری"
         },
         {
           "id": "mp_catcatcat_matrix_green_11",
           "source": "#FFF086",
-          "target": "#4ADE80",
+          "target": "#166534",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← سبز هکری"
+          "label": "دورخط گل نیلوفر ← سبز هکری"
         }
       ],
       "palette": [],
@@ -9196,16 +9372,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524084,
-      "updatedAt": 1798597591615,
+      "updatedAt": 1798597650666,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_catcatcat_arctic_cobalt",
-      "name": "گربه خنک • یخی قطبی",
+      "name": "گربه خنک آبی • یخی قطبی",
       "shortLabel": "یخی قطبی",
-      "group": "🐱 گربه خنک",
+      "group": "🐱 گربه خنک آبی",
       "targetPack": "CatCatCat",
-      "description": "قالب تخصصی گربه خنک (یخی قطبی • هاله و نیلوفر: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی گربه خنک آبی (یخی قطبی • گل نیلوفر: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -9225,7 +9401,7 @@
           "target": "#BAE6FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن ← یخی قطبی"
+          "label": "بدن و خز گربه ← یخی قطبی"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_1",
@@ -9233,7 +9409,23 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "خط دور بدنه ← یخی قطبی"
+          "label": "خط دور اصلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_2",
+          "source": "#FFFFFF",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "درخشش و سایه روشن ← یخی قطبی"
+        },
+        {
+          "id": "mp_catcatcat_arctic_cobalt_3",
+          "source": "#5E72C5",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات صورت ← یخی قطبی"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_4",
@@ -9241,23 +9433,23 @@
           "target": "#1E3A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورخط هاله و نیلوفر ← کبالت سرد"
+          "label": "دورخط گل نیلوفر ← کبالت سرد"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_5",
           "source": "#D5F8FC",
-          "target": "#F0F9FF",
+          "target": "#D0EEFE",
           "tolerance": 4,
           "enabled": true,
-          "label": "هایلایت بدنه ← یخی قطبی"
+          "label": "سایه روشن بدن ← یخی قطبی"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_6",
           "source": "#A9ADFF",
-          "target": "#74C1E8",
+          "target": "#2563EB",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه ملایم ← یخی قطبی"
+          "label": "گل نیلوفر ← کبالت سرد"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_7",
@@ -9265,39 +9457,39 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "خطوط چهره و جزئیات ← یخی قطبی"
+          "label": "خط دور جزئیات ← یخی قطبی"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_8",
           "source": "#DCD0EC",
-          "target": "#74C1E8",
+          "target": "#2563EB",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه صورت ← یخی قطبی"
+          "label": "گل نیلوفر ← کبالت سرد"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_9",
           "source": "#B3DEF9",
-          "target": "#F0F9FF",
+          "target": "#BAE6FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور ← یخی قطبی"
+          "label": "سایه بدن گربه ← یخی قطبی"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_10",
           "source": "#D1D3FD",
-          "target": "#74C1E8",
+          "target": "#2563EB",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه روشن ← یخی قطبی"
+          "label": "گل نیلوفر ← کبالت سرد"
         },
         {
           "id": "mp_catcatcat_arctic_cobalt_11",
           "source": "#FFF086",
-          "target": "#2563EB",
+          "target": "#1E3A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "هاله و نیلوفر ← کبالت سرد"
+          "label": "دورخط گل نیلوفر ← کبالت سرد"
         }
       ],
       "palette": [],
@@ -9311,7 +9503,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798597524085,
-      "updatedAt": 1798597591616,
+      "updatedAt": 1798597650667,
       "addedBy": "group"
     }
   ]
