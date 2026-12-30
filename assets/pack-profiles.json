@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798594561502,
+  "updatedAt": 1798594959501,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -304,6 +304,123 @@
       "updatedAt": 1798594561502,
       "visionAnalyzed": true,
       "visionSummary": "تصویر دو استیکر متحرک از یک اردک زرد ملوس با نوک نارنجی که روزنامه یا عکس‌ها را بررسی می‌کند. عنبیه چشم‌ها، سیاهی چشم‌ها و جزئیات گرافیکی کاملاً محافظت شده‌اند."
+    },
+    {
+      "id": "pack_hands4friends",
+      "setName": "Hands4Friends",
+      "title": "دست‌های دوستان",
+      "icon": "👏",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFE673",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 16,
+          "strokeCount": 29,
+          "label": "رنگ اصلی بدنه دست"
+        },
+        {
+          "hex": "#F27644",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 57,
+          "label": "خط دور بیرونی"
+        },
+        {
+          "hex": "#202021",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 12,
+          "strokeCount": 0,
+          "label": "مردمک چشم و ابرو"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 11,
+          "strokeCount": 0,
+          "label": "سفیدی چشم و دندان"
+        },
+        {
+          "hex": "#FFFBE6",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 16,
+          "label": "هایلایت درخشان انگشت"
+        },
+        {
+          "hex": "#29292B",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 13,
+          "label": "خطوط تیره صورت"
+        },
+        {
+          "hex": "#FFC255",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 13,
+          "label": "سایه داخلی دست"
+        },
+        {
+          "hex": "#F8A959",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "سایه نارنجی دست"
+        },
+        {
+          "hex": "#FFC200",
+          "role": "shadow",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 6,
+          "label": "خط سایه نارنجی تیره"
+        },
+        {
+          "hex": "#71D4FF",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "اشک یا جزئیات آبی"
+        },
+        {
+          "hex": "#C0EFFF",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "هایلایت اشک"
+        },
+        {
+          "hex": "#379BED",
+          "role": "protected",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 4,
+          "label": "خط دور اشک"
+        }
+      ],
+      "fingerprint": [
+        "#FFE673",
+        "#F27644",
+        "#FFFBE6"
+      ],
+      "preserveProps": true,
+      "accentLabel": "سایه و بافت دست‌ها",
+      "sampleFileId": "CAACAgIAAxUAAWs0YXMpyFuFY0HEfgKGwf55Kmj3AALCAQACFkJrCto9HQh14GzXPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798594959501,
+      "visionAnalyzed": true,
+      "visionSummary": "شخصیت‌های دست‌مانند فانتزی و خندان با دست‌های زرد، خطوط محیطی نارنجی و اجزای صورت محافظت‌شده."
     }
   ]
 }
