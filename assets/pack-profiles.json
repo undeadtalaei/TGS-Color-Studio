@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597523046,
+  "updatedAt": 1798597590355,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -671,7 +671,7 @@
           "coverage": 1,
           "fillCount": 44,
           "strokeCount": 0,
-          "label": "بدن اصلی گربه"
+          "label": "بدن"
         },
         {
           "hex": "#2D7EE2",
@@ -679,7 +679,7 @@
           "coverage": 1,
           "fillCount": 8,
           "strokeCount": 56,
-          "label": "خط دور بدن"
+          "label": "خط دور بدنه"
         },
         {
           "hex": "#FFFFFF",
@@ -687,7 +687,7 @@
           "coverage": 1,
           "fillCount": 14,
           "strokeCount": 8,
-          "label": "سفیدی چشم و دندان"
+          "label": "تیرگی یا سفیدی چشم"
         },
         {
           "hex": "#5E72C5",
@@ -695,7 +695,7 @@
           "coverage": 1,
           "fillCount": 0,
           "strokeCount": 12,
-          "label": "خطوط ابرو و دهان"
+          "label": "ابروها و جزئیات صورت"
         },
         {
           "hex": "#FFE952",
@@ -703,7 +703,7 @@
           "coverage": 0.5,
           "fillCount": 0,
           "strokeCount": 108,
-          "label": "درخشش زرد پس‌زمینه"
+          "label": "هاله نورانی پشت سر"
         },
         {
           "hex": "#D5F8FC",
@@ -711,7 +711,7 @@
           "coverage": 1,
           "fillCount": 5,
           "strokeCount": 0,
-          "label": "هایلایت بدنی"
+          "label": "هایلایت بدنه"
         },
         {
           "hex": "#A9ADFF",
@@ -719,7 +719,7 @@
           "coverage": 1,
           "fillCount": 4,
           "strokeCount": 0,
-          "label": "سایه روی گلبرگ"
+          "label": "سایه ملایم"
         },
         {
           "hex": "#A08DB9",
@@ -727,7 +727,7 @@
           "coverage": 1,
           "fillCount": 0,
           "strokeCount": 4,
-          "label": "خطوط جزئیات صورت"
+          "label": "خطوط چهره و جزئیات"
         },
         {
           "hex": "#DCD0EC",
@@ -735,15 +735,15 @@
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه ملایم"
+          "label": "سایه صورت"
         },
         {
           "hex": "#B3DEF9",
-          "role": "shadow",
+          "role": "highlight",
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه بدن"
+          "label": "بازتاب نور"
         },
         {
           "hex": "#D1D3FD",
@@ -751,15 +751,15 @@
           "coverage": 1,
           "fillCount": 2,
           "strokeCount": 0,
-          "label": "سایه گلبرگ"
+          "label": "سایه روشن"
         },
         {
           "hex": "#FFF086",
-          "role": "highlight",
+          "role": "accent",
           "coverage": 0.5,
           "fillCount": 0,
           "strokeCount": 28,
-          "label": "درخشش زرد روشن"
+          "label": "درخشش هاله"
         }
       ],
       "fingerprint": [
@@ -769,12 +769,12 @@
         "#D5F8FC"
       ],
       "preserveProps": true,
-      "accentLabel": "لوتوس و پس‌زمینه",
+      "accentLabel": "هاله و نیلوفر",
       "sampleFileId": "CAACAgIAAyEFAATYj9k0AAICeWs0a3NBZeYmL6DikQM4VzJiq5dDAAKyDAACR23RS2nUppD4j44rPQQ",
       "learnedBy": "group",
-      "updatedAt": 1798597523045,
+      "updatedAt": 1798597590355,
       "visionAnalyzed": true,
-      "visionSummary": "این استیکر شامل یک گربه آبی رنگ با خط دور آبی تیره است که چشم‌ها و جزئیات صورتش ثابت می‌مانند."
+      "visionSummary": "گربه‌ای آبی‌رنگ با خطوط و سایه‌های هماهنگ که در برخی حالت‌ها روی نیلوفر نشسته است و اجزای صورت شامل ابروها و چشم‌ها ثابت و محافظت‌شده باقی می‌مانند."
     }
   ]
 }
