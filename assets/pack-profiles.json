@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597819615,
+  "updatedAt": 1798597909896,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -657,124 +657,6 @@
       "updatedAt": 1798595925551,
       "visionAnalyzed": true,
       "visionSummary": "یک روح ملوس و یخی سفیدرنگ که چشم‌ها و ابروهایش کاملاً محافظت شده‌اند."
-    },
-    {
-      "id": "pack_catcatcat",
-      "setName": "CatCatCat",
-      "title": "گربه خنک آبی",
-      "icon": "🐱",
-      "sampleCount": 2,
-      "parts": [
-        {
-          "hex": "#BBF7F8",
-          "role": "body",
-          "coverage": 1,
-          "fillCount": 44,
-          "strokeCount": 0,
-          "label": "بدن"
-        },
-        {
-          "hex": "#2D7EE2",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 8,
-          "strokeCount": 56,
-          "label": "خط دور بدنه"
-        },
-        {
-          "hex": "#FFFFFF",
-          "role": "highlight",
-          "coverage": 1,
-          "fillCount": 14,
-          "strokeCount": 8,
-          "label": "بخش سفید"
-        },
-        {
-          "hex": "#5E72C5",
-          "role": "protected",
-          "coverage": 1,
-          "fillCount": 0,
-          "strokeCount": 12,
-          "label": "ابروها و جزئیات صورت"
-        },
-        {
-          "hex": "#FFE952",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 0,
-          "strokeCount": 108,
-          "label": "نور پس‌زمینه"
-        },
-        {
-          "hex": "#D5F8FC",
-          "role": "shadow",
-          "coverage": 1,
-          "fillCount": 5,
-          "strokeCount": 0,
-          "label": "سایه بدن"
-        },
-        {
-          "hex": "#A9ADFF",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 4,
-          "strokeCount": 0,
-          "label": "گل صورتی"
-        },
-        {
-          "hex": "#A08DB9",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 0,
-          "strokeCount": 4,
-          "label": "خطوط جزئیات"
-        },
-        {
-          "hex": "#DCD0EC",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 2,
-          "strokeCount": 0,
-          "label": "سایه گلبرگ"
-        },
-        {
-          "hex": "#B3DEF9",
-          "role": "highlight",
-          "coverage": 1,
-          "fillCount": 2,
-          "strokeCount": 0,
-          "label": "برق بدنه"
-        },
-        {
-          "hex": "#D1D3FD",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 2,
-          "strokeCount": 0,
-          "label": "سایه گل"
-        },
-        {
-          "hex": "#FFF086",
-          "role": "accent",
-          "coverage": 0.5,
-          "fillCount": 0,
-          "strokeCount": 28,
-          "label": "پرتو نور"
-        }
-      ],
-      "fingerprint": [
-        "#BBF7F8",
-        "#2D7EE2",
-        "#FFFFFF",
-        "#FFE952"
-      ],
-      "preserveProps": true,
-      "accentLabel": "گل نیلوفر",
-      "sampleFileId": "CAACAgIAAyEFAATYj9k0AAICeWs0a3NBZeYmL6DikQM4VzJiq5dDAAKyDAACR23RS2nUppD4j44rPQQ",
-      "learnedBy": "group",
-      "updatedAt": 1798597819615,
-      "visionAnalyzed": true,
-      "visionSummary": "گربه آبی رنگ بازیگوش با خطوط محیطی آبی و اجزای صورت محافظت شده."
     }
   ]
 }
