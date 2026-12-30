@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798597909896,
+  "updatedAt": 1798597988057,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -657,6 +657,124 @@
       "updatedAt": 1798595925551,
       "visionAnalyzed": true,
       "visionSummary": "یک روح ملوس و یخی سفیدرنگ که چشم‌ها و ابروهایش کاملاً محافظت شده‌اند."
+    },
+    {
+      "id": "pack_crocosaurus",
+      "setName": "Crocosaurus",
+      "title": "کروکودیل سبز بازیگوش",
+      "icon": "🐊",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 79,
+          "strokeCount": 4,
+          "label": "سفیدی چشم و دندان‌ها"
+        },
+        {
+          "hex": "#65BF06",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 25,
+          "strokeCount": 0,
+          "label": "بدن اصلی کروکودیل"
+        },
+        {
+          "hex": "#8BE600",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 17,
+          "strokeCount": 0,
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#005414",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 1,
+          "strokeCount": 27,
+          "label": "خط دور و استروک اصلی"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 8,
+          "strokeCount": 4,
+          "label": "مردمک چشم"
+        },
+        {
+          "hex": "#006D61",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 7,
+          "label": "سایه و جزئیات محیطی"
+        },
+        {
+          "hex": "#682F00",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "سایه دهان و دندان"
+        },
+        {
+          "hex": "#FFED00",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "زردی شکم"
+        },
+        {
+          "hex": "#FF440B",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "داخل دهان و زبان"
+        },
+        {
+          "hex": "#870010",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 5,
+          "label": "خط دور دهان"
+        },
+        {
+          "hex": "#FFB600",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 5,
+          "label": "جزئیات زرد"
+        },
+        {
+          "hex": "#FFDA00",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "بازتاب نور"
+        }
+      ],
+      "fingerprint": [
+        "#65BF06",
+        "#8BE600",
+        "#005414",
+        "#006D61"
+      ],
+      "preserveProps": true,
+      "accentLabel": "بخش شکم",
+      "sampleFileId": "CAACAgIAAxUAAWs0bU8BDTBXmGxZxvDJT4IPh_H2AAKzDgACWfyZS00x_1ZWooIOPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798597988057,
+      "visionAnalyzed": true,
+      "visionSummary": "این استیکر کروکودیل سبزی است که با جزئیات زنده و دهان باز یا در حال استراحت نمایش داده شده و چشم‌ها و دندان‌ها محافظت می‌شوند."
     }
   ]
 }
