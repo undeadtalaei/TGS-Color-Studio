@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798645990106,
+  "updatedAt": 1798653860320,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -14256,6 +14256,1386 @@
       "isGlobal": true,
       "createdAt": 1798622747678,
       "updatedAt": 1798622747819,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_red_blue",
+      "name": "آتشک ملوس • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (قرمز • آبی • بخش پایینی شکم سفید: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_red_blue_0",
+          "source": "#FFFFFF",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_1",
+          "source": "#FF1200",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_2",
+          "source": "#FFBB36",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_3",
+          "source": "#FFB017",
+          "target": "#C60410",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_4",
+          "source": "#FFD78B",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_5",
+          "source": "#7D0000",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_6",
+          "source": "#FFBE41",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_7",
+          "source": "#FF7E00",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_8",
+          "source": "#FFC925",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← قرمز • آبی"
+        },
+        {
+          "id": "mp_sksownskxisis_red_blue_11",
+          "source": "#FF6325",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← قرمز • آبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860111,
+      "updatedAt": 1798653860319,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_obsidian_gold",
+      "name": "آتشک ملوس • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (آبسیدین طلایی • بخش پایینی شکم سفید: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_0",
+          "source": "#FFFFFF",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_1",
+          "source": "#FF1200",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_2",
+          "source": "#FFBB36",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_3",
+          "source": "#FFB017",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_4",
+          "source": "#FFD78B",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_5",
+          "source": "#7D0000",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_6",
+          "source": "#FFBE41",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_7",
+          "source": "#FF7E00",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_8",
+          "source": "#FFC925",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_obsidian_gold_11",
+          "source": "#FF6325",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← آبسیدین طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860112,
+      "updatedAt": 1798653860320,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_iridescent_chrome",
+      "name": "آتشک ملوس • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (کروم یاسی • بخش پایینی شکم سفید: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_0",
+          "source": "#FFFFFF",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_1",
+          "source": "#FF1200",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_2",
+          "source": "#FFBB36",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_3",
+          "source": "#FFB017",
+          "target": "#BFCDE0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_4",
+          "source": "#FFD78B",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_5",
+          "source": "#7D0000",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_6",
+          "source": "#FFBE41",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_7",
+          "source": "#FF7E00",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_8",
+          "source": "#FFC925",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← کروم یاسی"
+        },
+        {
+          "id": "mp_sksownskxisis_iridescent_chrome_11",
+          "source": "#FF6325",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← کروم یاسی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860113,
+      "updatedAt": 1798653860321,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_pearl_coral",
+      "name": "آتشک ملوس • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (مرواریدی • بخش پایینی شکم سفید: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_pearl_coral_0",
+          "source": "#FFFFFF",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← مرجانی زنده"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_1",
+          "source": "#FF1200",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_2",
+          "source": "#FFBB36",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_3",
+          "source": "#FFB017",
+          "target": "#E4EBF3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_4",
+          "source": "#FFD78B",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_5",
+          "source": "#7D0000",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_6",
+          "source": "#FFBE41",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_7",
+          "source": "#FF7E00",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_8",
+          "source": "#FFC925",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← مرواریدی"
+        },
+        {
+          "id": "mp_sksownskxisis_pearl_coral_11",
+          "source": "#FF6325",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← مرواریدی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860114,
+      "updatedAt": 1798653860322,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_cyber_lime",
+      "name": "آتشک ملوس • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (نئون لایم • بخش پایینی شکم سفید: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_cyber_lime_0",
+          "source": "#FFFFFF",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← لایم سایبری"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_1",
+          "source": "#FF1200",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_2",
+          "source": "#FFBB36",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_3",
+          "source": "#FFB017",
+          "target": "#9AE320",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_4",
+          "source": "#FFD78B",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_5",
+          "source": "#7D0000",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_6",
+          "source": "#FFBE41",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_7",
+          "source": "#FF7E00",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_8",
+          "source": "#FFC925",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← نئون لایم"
+        },
+        {
+          "id": "mp_sksownskxisis_cyber_lime_11",
+          "source": "#FF6325",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← نئون لایم"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860115,
+      "updatedAt": 1798653860323,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_sakura_mint",
+      "name": "آتشک ملوس • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (ساکورا نعنا • بخش پایینی شکم سفید: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_sakura_mint_0",
+          "source": "#FFFFFF",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← نعنایی خنک"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_1",
+          "source": "#FF1200",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_2",
+          "source": "#FFBB36",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_3",
+          "source": "#FFB017",
+          "target": "#FF7DD7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_4",
+          "source": "#FFD78B",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_5",
+          "source": "#7D0000",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_6",
+          "source": "#FFBE41",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_7",
+          "source": "#FF7E00",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_8",
+          "source": "#FFC925",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_sksownskxisis_sakura_mint_11",
+          "source": "#FF6325",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← ساکورا نعنا"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860116,
+      "updatedAt": 1798653860324,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_cobalt_gold",
+      "name": "آتشک ملوس • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (کبالت طلایی • بخش پایینی شکم سفید: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_0",
+          "source": "#FFFFFF",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← طلایی روشن"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_1",
+          "source": "#FF1200",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_2",
+          "source": "#FFBB36",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_3",
+          "source": "#FFB017",
+          "target": "#185AFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_4",
+          "source": "#FFD78B",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_5",
+          "source": "#7D0000",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_6",
+          "source": "#FFBE41",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_7",
+          "source": "#FF7E00",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_8",
+          "source": "#FFC925",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← کبالت طلایی"
+        },
+        {
+          "id": "mp_sksownskxisis_cobalt_gold_11",
+          "source": "#FF6325",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← کبالت طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860117,
+      "updatedAt": 1798653860325,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_galaxy_cyan",
+      "name": "آتشک ملوس • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (کهکشانی سیان • بخش پایینی شکم سفید: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_0",
+          "source": "#FFFFFF",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← سیان برقی"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_1",
+          "source": "#FF1200",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_2",
+          "source": "#FFBB36",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_3",
+          "source": "#FFB017",
+          "target": "#6323C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_4",
+          "source": "#FFD78B",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_5",
+          "source": "#7D0000",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_6",
+          "source": "#FFBE41",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_7",
+          "source": "#FF7E00",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_8",
+          "source": "#FFC925",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_sksownskxisis_galaxy_cyan_11",
+          "source": "#FF6325",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← کهکشانی سیان"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860118,
+      "updatedAt": 1798653860326,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_gold_ruby",
+      "name": "آتشک ملوس • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (طلایی یاقوتی • بخش پایینی شکم سفید: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_gold_ruby_0",
+          "source": "#FFFFFF",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← یاقوتی تند"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_1",
+          "source": "#FF1200",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_2",
+          "source": "#FFBB36",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_3",
+          "source": "#FFB017",
+          "target": "#F0B938",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_4",
+          "source": "#FFD78B",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_5",
+          "source": "#7D0000",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_6",
+          "source": "#FFBE41",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_7",
+          "source": "#FF7E00",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_8",
+          "source": "#FFC925",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_sksownskxisis_gold_ruby_11",
+          "source": "#FF6325",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← طلایی یاقوتی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860119,
+      "updatedAt": 1798653860327,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_cyberpunk_pink",
+      "name": "آتشک ملوس • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (سایبرپانک • بخش پایینی شکم سفید: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_0",
+          "source": "#FFFFFF",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← سرخابی برقی"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_1",
+          "source": "#FF1200",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_2",
+          "source": "#FFBB36",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_3",
+          "source": "#FFB017",
+          "target": "#EBDE03",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_4",
+          "source": "#FFD78B",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_5",
+          "source": "#7D0000",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_6",
+          "source": "#FFBE41",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_7",
+          "source": "#FF7E00",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_8",
+          "source": "#FFC925",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← سایبرپانک"
+        },
+        {
+          "id": "mp_sksownskxisis_cyberpunk_pink_11",
+          "source": "#FF6325",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← سایبرپانک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860120,
+      "updatedAt": 1798653860328,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_matrix_green",
+      "name": "آتشک ملوس • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (ماتریکس • بخش پایینی شکم سفید: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_matrix_green_0",
+          "source": "#FFFFFF",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← سبز هکری"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_1",
+          "source": "#FF1200",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_2",
+          "source": "#FFBB36",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_3",
+          "source": "#FFB017",
+          "target": "#0F1911",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_4",
+          "source": "#FFD78B",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_5",
+          "source": "#7D0000",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_6",
+          "source": "#FFBE41",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_7",
+          "source": "#FF7E00",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_8",
+          "source": "#FFC925",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← ماتریکس"
+        },
+        {
+          "id": "mp_sksownskxisis_matrix_green_11",
+          "source": "#FF6325",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← ماتریکس"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860121,
+      "updatedAt": 1798653860329,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_sksownskxisis_arctic_cobalt",
+      "name": "آتشک ملوس • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🔥 آتشک ملوس",
+      "targetPack": "Sksownskxisis",
+      "description": "قالب تخصصی آتشک ملوس (یخی قطبی • بخش پایینی شکم سفید: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_0",
+          "source": "#FFFFFF",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بخش پایینی شکم سفید ← کبالت سرد"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_1",
+          "source": "#FF1200",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور بدنه آتشین ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_2",
+          "source": "#FFBB36",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آتش ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_3",
+          "source": "#FFB017",
+          "target": "#A3DEFC",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "پایه رنگ نارنجی بدن ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_4",
+          "source": "#FFD78B",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت روی پیشانی ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_5",
+          "source": "#7D0000",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره داخلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_6",
+          "source": "#FFBE41",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور جزئیات زرد ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_7",
+          "source": "#FF7E00",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه‌های نارنجی تیره‌تر ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_8",
+          "source": "#FFC925",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط دور زرد ← یخی قطبی"
+        },
+        {
+          "id": "mp_sksownskxisis_arctic_cobalt_11",
+          "source": "#FF6325",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط تیره‌تر شعله ← یخی قطبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798653860122,
+      "updatedAt": 1798653860330,
       "addedBy": "group"
     }
   ]
