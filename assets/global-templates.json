@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798622747809,
+  "updatedAt": 1798645990106,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -5176,11 +5176,11 @@
     },
     {
       "id": "cpt_pack_mushroom_stepa_red_blue",
-      "name": "قارچ استپا • قرمز • آبی",
+      "name": "قارچ کوچولوی استپا • قرمز • آبی",
       "shortLabel": "قرمز • آبی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (قرمز • آبی • کلاه قارچ: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (قرمز • آبی • کلاه قارچ: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5195,12 +5195,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_red_blue_0",
+          "source": "#FFFFFF",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← قرمز • آبی"
+        },
+        {
           "id": "mp_mushroom_stepa_red_blue_1",
           "source": "#FDF0CB",
           "target": "#DD0412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← قرمز • آبی"
+          "label": "بدنه و صورت قارچ ← قرمز • آبی"
         },
         {
           "id": "mp_mushroom_stepa_red_blue_3",
@@ -5208,7 +5216,7 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← قرمز • آبی"
+          "label": "خط دور کلاه قارچ ← قرمز • آبی"
         },
         {
           "id": "mp_mushroom_stepa_red_blue_4",
@@ -5224,7 +5232,7 @@
           "target": "#F5414D",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← قرمز • آبی"
+          "label": "سایه‌روشن روی کلاه ← قرمز • آبی"
         },
         {
           "id": "mp_mushroom_stepa_red_blue_7",
@@ -5232,7 +5240,7 @@
           "target": "#C50613",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← قرمز • آبی"
+          "label": "سایه زیر کلاه ← قرمز • آبی"
         },
         {
           "id": "mp_mushroom_stepa_red_blue_8",
@@ -5240,7 +5248,7 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← قرمز • آبی"
+          "label": "خطوط دور بدن و جزئیات ← قرمز • آبی"
         },
         {
           "id": "mp_mushroom_stepa_red_blue_9",
@@ -5248,7 +5256,7 @@
           "target": "#9E0914",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← قرمز • آبی"
+          "label": "خط دور آتش و محیط ← قرمز • آبی"
         },
         {
           "id": "mp_mushroom_stepa_red_blue_10",
@@ -5278,16 +5286,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777853,
-      "updatedAt": 1798595777978,
+      "updatedAt": 1798645990105,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_obsidian_gold",
-      "name": "قارچ استپا • آبسیدین طلایی",
+      "name": "قارچ کوچولوی استپا • آبسیدین طلایی",
       "shortLabel": "آبسیدین طلایی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (آبسیدین طلایی • کلاه قارچ: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (آبسیدین طلایی • کلاه قارچ: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5302,12 +5310,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_obsidian_gold_0",
+          "source": "#FFFFFF",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← آبسیدین طلایی"
+        },
+        {
           "id": "mp_mushroom_stepa_obsidian_gold_1",
           "source": "#FDF0CB",
           "target": "#171412",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← آبسیدین طلایی"
+          "label": "بدنه و صورت قارچ ← آبسیدین طلایی"
         },
         {
           "id": "mp_mushroom_stepa_obsidian_gold_3",
@@ -5315,7 +5331,7 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← آبسیدین طلایی"
+          "label": "خط دور کلاه قارچ ← آبسیدین طلایی"
         },
         {
           "id": "mp_mushroom_stepa_obsidian_gold_4",
@@ -5331,7 +5347,7 @@
           "target": "#9A7730",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← آبسیدین طلایی"
+          "label": "سایه‌روشن روی کلاه ← آبسیدین طلایی"
         },
         {
           "id": "mp_mushroom_stepa_obsidian_gold_7",
@@ -5339,7 +5355,7 @@
           "target": "#141110",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← آبسیدین طلایی"
+          "label": "سایه زیر کلاه ← آبسیدین طلایی"
         },
         {
           "id": "mp_mushroom_stepa_obsidian_gold_8",
@@ -5347,7 +5363,7 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← آبسیدین طلایی"
+          "label": "خطوط دور بدن و جزئیات ← آبسیدین طلایی"
         },
         {
           "id": "mp_mushroom_stepa_obsidian_gold_9",
@@ -5355,7 +5371,7 @@
           "target": "#D4A138",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← آبسیدین طلایی"
+          "label": "خط دور آتش و محیط ← آبسیدین طلایی"
         },
         {
           "id": "mp_mushroom_stepa_obsidian_gold_10",
@@ -5385,16 +5401,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777854,
-      "updatedAt": 1798595777979,
+      "updatedAt": 1798645990106,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_iridescent_chrome",
-      "name": "قارچ استپا • کروم یاسی",
+      "name": "قارچ کوچولوی استپا • کروم یاسی",
       "shortLabel": "کروم یاسی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (کروم یاسی • کلاه قارچ: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (کروم یاسی • کلاه قارچ: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5409,12 +5425,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_iridescent_chrome_0",
+          "source": "#FFFFFF",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← کروم یاسی"
+        },
+        {
           "id": "mp_mushroom_stepa_iridescent_chrome_1",
           "source": "#FDF0CB",
           "target": "#CFD9E8",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← کروم یاسی"
+          "label": "بدنه و صورت قارچ ← کروم یاسی"
         },
         {
           "id": "mp_mushroom_stepa_iridescent_chrome_3",
@@ -5422,7 +5446,7 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← کروم یاسی"
+          "label": "خط دور کلاه قارچ ← کروم یاسی"
         },
         {
           "id": "mp_mushroom_stepa_iridescent_chrome_4",
@@ -5438,7 +5462,7 @@
           "target": "#E8FFFE",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← کروم یاسی"
+          "label": "سایه‌روشن روی کلاه ← کروم یاسی"
         },
         {
           "id": "mp_mushroom_stepa_iridescent_chrome_7",
@@ -5446,7 +5470,7 @@
           "target": "#9B9EB9",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← کروم یاسی"
+          "label": "سایه زیر کلاه ← کروم یاسی"
         },
         {
           "id": "mp_mushroom_stepa_iridescent_chrome_8",
@@ -5454,7 +5478,7 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← کروم یاسی"
+          "label": "خطوط دور بدن و جزئیات ← کروم یاسی"
         },
         {
           "id": "mp_mushroom_stepa_iridescent_chrome_9",
@@ -5462,7 +5486,7 @@
           "target": "#463E6B",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← کروم یاسی"
+          "label": "خط دور آتش و محیط ← کروم یاسی"
         },
         {
           "id": "mp_mushroom_stepa_iridescent_chrome_10",
@@ -5492,16 +5516,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777855,
-      "updatedAt": 1798595777980,
+      "updatedAt": 1798645990107,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_pearl_coral",
-      "name": "قارچ استپا • مرواریدی",
+      "name": "قارچ کوچولوی استپا • مرواریدی",
       "shortLabel": "مرواریدی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (مرواریدی • کلاه قارچ: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (مرواریدی • کلاه قارچ: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5516,12 +5540,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_pearl_coral_0",
+          "source": "#FFFFFF",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← مرواریدی"
+        },
+        {
           "id": "mp_mushroom_stepa_pearl_coral_1",
           "source": "#FDF0CB",
           "target": "#F4F7FA",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← مرواریدی"
+          "label": "بدنه و صورت قارچ ← مرواریدی"
         },
         {
           "id": "mp_mushroom_stepa_pearl_coral_3",
@@ -5529,7 +5561,7 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← مرواریدی"
+          "label": "خط دور کلاه قارچ ← مرواریدی"
         },
         {
           "id": "mp_mushroom_stepa_pearl_coral_4",
@@ -5545,7 +5577,7 @@
           "target": "#FFFFFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← مرواریدی"
+          "label": "سایه‌روشن روی کلاه ← مرواریدی"
         },
         {
           "id": "mp_mushroom_stepa_pearl_coral_7",
@@ -5553,7 +5585,7 @@
           "target": "#D0D7E1",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← مرواریدی"
+          "label": "سایه زیر کلاه ← مرواریدی"
         },
         {
           "id": "mp_mushroom_stepa_pearl_coral_8",
@@ -5561,7 +5593,7 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← مرواریدی"
+          "label": "خطوط دور بدن و جزئیات ← مرواریدی"
         },
         {
           "id": "mp_mushroom_stepa_pearl_coral_9",
@@ -5569,7 +5601,7 @@
           "target": "#94A3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← مرواریدی"
+          "label": "خط دور آتش و محیط ← مرواریدی"
         },
         {
           "id": "mp_mushroom_stepa_pearl_coral_10",
@@ -5599,16 +5631,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777856,
-      "updatedAt": 1798595777981,
+      "updatedAt": 1798645990108,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_cyber_lime",
-      "name": "قارچ استپا • نئون لایم",
+      "name": "قارچ کوچولوی استپا • نئون لایم",
       "shortLabel": "نئون لایم",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (نئون لایم • کلاه قارچ: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (نئون لایم • کلاه قارچ: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5623,12 +5655,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_cyber_lime_0",
+          "source": "#FFFFFF",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← نئون لایم"
+        },
+        {
           "id": "mp_mushroom_stepa_cyber_lime_1",
           "source": "#FDF0CB",
           "target": "#A3E635",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← نئون لایم"
+          "label": "بدنه و صورت قارچ ← نئون لایم"
         },
         {
           "id": "mp_mushroom_stepa_cyber_lime_3",
@@ -5636,7 +5676,7 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← نئون لایم"
+          "label": "خط دور کلاه قارچ ← نئون لایم"
         },
         {
           "id": "mp_mushroom_stepa_cyber_lime_4",
@@ -5652,7 +5692,7 @@
           "target": "#ECFCCB",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← نئون لایم"
+          "label": "سایه‌روشن روی کلاه ← نئون لایم"
         },
         {
           "id": "mp_mushroom_stepa_cyber_lime_7",
@@ -5660,7 +5700,7 @@
           "target": "#7DB428",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← نئون لایم"
+          "label": "سایه زیر کلاه ← نئون لایم"
         },
         {
           "id": "mp_mushroom_stepa_cyber_lime_8",
@@ -5668,7 +5708,7 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← نئون لایم"
+          "label": "خطوط دور بدن و جزئیات ← نئون لایم"
         },
         {
           "id": "mp_mushroom_stepa_cyber_lime_9",
@@ -5676,7 +5716,7 @@
           "target": "#3F6212",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← نئون لایم"
+          "label": "خط دور آتش و محیط ← نئون لایم"
         },
         {
           "id": "mp_mushroom_stepa_cyber_lime_10",
@@ -5706,16 +5746,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777857,
-      "updatedAt": 1798595777982,
+      "updatedAt": 1798645990109,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_sakura_mint",
-      "name": "قارچ استپا • ساکورا نعنا",
+      "name": "قارچ کوچولوی استپا • ساکورا نعنا",
       "shortLabel": "ساکورا نعنا",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (ساکورا نعنا • کلاه قارچ: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (ساکورا نعنا • کلاه قارچ: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5730,12 +5770,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_sakura_mint_0",
+          "source": "#FFFFFF",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← ساکورا نعنا"
+        },
+        {
           "id": "mp_mushroom_stepa_sakura_mint_1",
           "source": "#FDF0CB",
           "target": "#FF94DE",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← ساکورا نعنا"
+          "label": "بدنه و صورت قارچ ← ساکورا نعنا"
         },
         {
           "id": "mp_mushroom_stepa_sakura_mint_3",
@@ -5743,7 +5791,7 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← ساکورا نعنا"
+          "label": "خط دور کلاه قارچ ← ساکورا نعنا"
         },
         {
           "id": "mp_mushroom_stepa_sakura_mint_4",
@@ -5759,7 +5807,7 @@
           "target": "#FFD6F3",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← ساکورا نعنا"
+          "label": "سایه‌روشن روی کلاه ← ساکورا نعنا"
         },
         {
           "id": "mp_mushroom_stepa_sakura_mint_7",
@@ -5767,7 +5815,7 @@
           "target": "#E46FC6",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← ساکورا نعنا"
+          "label": "سایه زیر کلاه ← ساکورا نعنا"
         },
         {
           "id": "mp_mushroom_stepa_sakura_mint_8",
@@ -5775,7 +5823,7 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← ساکورا نعنا"
+          "label": "خطوط دور بدن و جزئیات ← ساکورا نعنا"
         },
         {
           "id": "mp_mushroom_stepa_sakura_mint_9",
@@ -5783,7 +5831,7 @@
           "target": "#B8329E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← ساکورا نعنا"
+          "label": "خط دور آتش و محیط ← ساکورا نعنا"
         },
         {
           "id": "mp_mushroom_stepa_sakura_mint_10",
@@ -5813,16 +5861,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777858,
-      "updatedAt": 1798595777983,
+      "updatedAt": 1798645990110,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_cobalt_gold",
-      "name": "قارچ استپا • کبالت طلایی",
+      "name": "قارچ کوچولوی استپا • کبالت طلایی",
       "shortLabel": "کبالت طلایی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (کبالت طلایی • کلاه قارچ: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (کبالت طلایی • کلاه قارچ: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5837,12 +5885,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_cobalt_gold_0",
+          "source": "#FFFFFF",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← کبالت طلایی"
+        },
+        {
           "id": "mp_mushroom_stepa_cobalt_gold_1",
           "source": "#FDF0CB",
           "target": "#2F6BFF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← کبالت طلایی"
+          "label": "بدنه و صورت قارچ ← کبالت طلایی"
         },
         {
           "id": "mp_mushroom_stepa_cobalt_gold_3",
@@ -5850,7 +5906,7 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← کبالت طلایی"
+          "label": "خط دور کلاه قارچ ← کبالت طلایی"
         },
         {
           "id": "mp_mushroom_stepa_cobalt_gold_4",
@@ -5866,7 +5922,7 @@
           "target": "#93B8FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← کبالت طلایی"
+          "label": "سایه‌روشن روی کلاه ← کبالت طلایی"
         },
         {
           "id": "mp_mushroom_stepa_cobalt_gold_7",
@@ -5874,7 +5930,7 @@
           "target": "#2252D3",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← کبالت طلایی"
+          "label": "سایه زیر کلاه ← کبالت طلایی"
         },
         {
           "id": "mp_mushroom_stepa_cobalt_gold_8",
@@ -5882,7 +5938,7 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← کبالت طلایی"
+          "label": "خطوط دور بدن و جزئیات ← کبالت طلایی"
         },
         {
           "id": "mp_mushroom_stepa_cobalt_gold_9",
@@ -5890,7 +5946,7 @@
           "target": "#0E2A8A",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← کبالت طلایی"
+          "label": "خط دور آتش و محیط ← کبالت طلایی"
         },
         {
           "id": "mp_mushroom_stepa_cobalt_gold_10",
@@ -5920,16 +5976,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777859,
-      "updatedAt": 1798595777984,
+      "updatedAt": 1798645990111,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_galaxy_cyan",
-      "name": "قارچ استپا • کهکشانی سیان",
+      "name": "قارچ کوچولوی استپا • کهکشانی سیان",
       "shortLabel": "کهکشانی سیان",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (کهکشانی سیان • کلاه قارچ: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (کهکشانی سیان • کلاه قارچ: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -5944,12 +6000,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_galaxy_cyan_0",
+          "source": "#FFFFFF",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← کهکشانی سیان"
+        },
+        {
           "id": "mp_mushroom_stepa_galaxy_cyan_1",
           "source": "#FDF0CB",
           "target": "#6D28D9",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← کهکشانی سیان"
+          "label": "بدنه و صورت قارچ ← کهکشانی سیان"
         },
         {
           "id": "mp_mushroom_stepa_galaxy_cyan_3",
@@ -5957,7 +6021,7 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← کهکشانی سیان"
+          "label": "خط دور کلاه قارچ ← کهکشانی سیان"
         },
         {
           "id": "mp_mushroom_stepa_galaxy_cyan_4",
@@ -5973,7 +6037,7 @@
           "target": "#C4B5FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← کهکشانی سیان"
+          "label": "سایه‌روشن روی کلاه ← کهکشانی سیان"
         },
         {
           "id": "mp_mushroom_stepa_galaxy_cyan_7",
@@ -5981,7 +6045,7 @@
           "target": "#551FAD",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← کهکشانی سیان"
+          "label": "سایه زیر کلاه ← کهکشانی سیان"
         },
         {
           "id": "mp_mushroom_stepa_galaxy_cyan_8",
@@ -5989,7 +6053,7 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← کهکشانی سیان"
+          "label": "خطوط دور بدن و جزئیات ← کهکشانی سیان"
         },
         {
           "id": "mp_mushroom_stepa_galaxy_cyan_9",
@@ -5997,7 +6061,7 @@
           "target": "#2E1065",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← کهکشانی سیان"
+          "label": "خط دور آتش و محیط ← کهکشانی سیان"
         },
         {
           "id": "mp_mushroom_stepa_galaxy_cyan_10",
@@ -6027,16 +6091,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777860,
-      "updatedAt": 1798595777985,
+      "updatedAt": 1798645990112,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_gold_ruby",
-      "name": "قارچ استپا • طلایی یاقوتی",
+      "name": "قارچ کوچولوی استپا • طلایی یاقوتی",
       "shortLabel": "طلایی یاقوتی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (طلایی یاقوتی • کلاه قارچ: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (طلایی یاقوتی • کلاه قارچ: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -6051,12 +6115,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_gold_ruby_0",
+          "source": "#FFFFFF",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← طلایی یاقوتی"
+        },
+        {
           "id": "mp_mushroom_stepa_gold_ruby_1",
           "source": "#FDF0CB",
           "target": "#F2C14E",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← طلایی یاقوتی"
+          "label": "بدنه و صورت قارچ ← طلایی یاقوتی"
         },
         {
           "id": "mp_mushroom_stepa_gold_ruby_3",
@@ -6064,7 +6136,7 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← طلایی یاقوتی"
+          "label": "خط دور کلاه قارچ ← طلایی یاقوتی"
         },
         {
           "id": "mp_mushroom_stepa_gold_ruby_4",
@@ -6080,7 +6152,7 @@
           "target": "#FFF3B8",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← طلایی یاقوتی"
+          "label": "سایه‌روشن روی کلاه ← طلایی یاقوتی"
         },
         {
           "id": "mp_mushroom_stepa_gold_ruby_7",
@@ -6088,7 +6160,7 @@
           "target": "#C49433",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← طلایی یاقوتی"
+          "label": "سایه زیر کلاه ← طلایی یاقوتی"
         },
         {
           "id": "mp_mushroom_stepa_gold_ruby_8",
@@ -6096,7 +6168,7 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← طلایی یاقوتی"
+          "label": "خطوط دور بدن و جزئیات ← طلایی یاقوتی"
         },
         {
           "id": "mp_mushroom_stepa_gold_ruby_9",
@@ -6104,7 +6176,7 @@
           "target": "#7A4B08",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← طلایی یاقوتی"
+          "label": "خط دور آتش و محیط ← طلایی یاقوتی"
         },
         {
           "id": "mp_mushroom_stepa_gold_ruby_10",
@@ -6134,16 +6206,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777861,
-      "updatedAt": 1798595777986,
+      "updatedAt": 1798645990113,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_cyberpunk_pink",
-      "name": "قارچ استپا • سایبرپانک",
+      "name": "قارچ کوچولوی استپا • سایبرپانک",
       "shortLabel": "سایبرپانک",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (سایبرپانک • کلاه قارچ: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (سایبرپانک • کلاه قارچ: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -6158,12 +6230,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_cyberpunk_pink_0",
+          "source": "#FFFFFF",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← سایبرپانک"
+        },
+        {
           "id": "mp_mushroom_stepa_cyberpunk_pink_1",
           "source": "#FDF0CB",
           "target": "#FCEE09",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← سایبرپانک"
+          "label": "بدنه و صورت قارچ ← سایبرپانک"
         },
         {
           "id": "mp_mushroom_stepa_cyberpunk_pink_3",
@@ -6171,7 +6251,7 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← سایبرپانک"
+          "label": "خط دور کلاه قارچ ← سایبرپانک"
         },
         {
           "id": "mp_mushroom_stepa_cyberpunk_pink_4",
@@ -6187,7 +6267,7 @@
           "target": "#FEF9C3",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← سایبرپانک"
+          "label": "سایه‌روشن روی کلاه ← سایبرپانک"
         },
         {
           "id": "mp_mushroom_stepa_cyberpunk_pink_7",
@@ -6195,7 +6275,7 @@
           "target": "#BE9E39",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← سایبرپانک"
+          "label": "سایه زیر کلاه ← سایبرپانک"
         },
         {
           "id": "mp_mushroom_stepa_cyberpunk_pink_8",
@@ -6203,7 +6283,7 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← سایبرپانک"
+          "label": "خطوط دور بدن و جزئیات ← سایبرپانک"
         },
         {
           "id": "mp_mushroom_stepa_cyberpunk_pink_9",
@@ -6211,7 +6291,7 @@
           "target": "#581C87",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← سایبرپانک"
+          "label": "خط دور آتش و محیط ← سایبرپانک"
         },
         {
           "id": "mp_mushroom_stepa_cyberpunk_pink_10",
@@ -6241,16 +6321,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777862,
-      "updatedAt": 1798595777987,
+      "updatedAt": 1798645990114,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_matrix_green",
-      "name": "قارچ استپا • ماتریکس",
+      "name": "قارچ کوچولوی استپا • ماتریکس",
       "shortLabel": "ماتریکس",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (ماتریکس • کلاه قارچ: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (ماتریکس • کلاه قارچ: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -6265,12 +6345,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_matrix_green_0",
+          "source": "#FFFFFF",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← ماتریکس"
+        },
+        {
           "id": "mp_mushroom_stepa_matrix_green_1",
           "source": "#FDF0CB",
           "target": "#0B120C",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← ماتریکس"
+          "label": "بدنه و صورت قارچ ← ماتریکس"
         },
         {
           "id": "mp_mushroom_stepa_matrix_green_3",
@@ -6278,7 +6366,7 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← ماتریکس"
+          "label": "خط دور کلاه قارچ ← ماتریکس"
         },
         {
           "id": "mp_mushroom_stepa_matrix_green_4",
@@ -6294,7 +6382,7 @@
           "target": "#15803D",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← ماتریکس"
+          "label": "سایه‌روشن روی کلاه ← ماتریکس"
         },
         {
           "id": "mp_mushroom_stepa_matrix_green_7",
@@ -6302,7 +6390,7 @@
           "target": "#0E160F",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← ماتریکس"
+          "label": "سایه زیر کلاه ← ماتریکس"
         },
         {
           "id": "mp_mushroom_stepa_matrix_green_8",
@@ -6310,7 +6398,7 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← ماتریکس"
+          "label": "خطوط دور بدن و جزئیات ← ماتریکس"
         },
         {
           "id": "mp_mushroom_stepa_matrix_green_9",
@@ -6318,7 +6406,7 @@
           "target": "#22C55E",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← ماتریکس"
+          "label": "خط دور آتش و محیط ← ماتریکس"
         },
         {
           "id": "mp_mushroom_stepa_matrix_green_10",
@@ -6348,16 +6436,16 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777863,
-      "updatedAt": 1798595777988,
+      "updatedAt": 1798645990115,
       "addedBy": "group"
     },
     {
       "id": "cpt_pack_mushroom_stepa_arctic_cobalt",
-      "name": "قارچ استپا • یخی قطبی",
+      "name": "قارچ کوچولوی استپا • یخی قطبی",
       "shortLabel": "یخی قطبی",
-      "group": "🍄 قارچ استپا",
+      "group": "🍄 قارچ کوچولوی استپا",
       "targetPack": "mushroom_stepa",
-      "description": "قالب تخصصی قارچ استپا (یخی قطبی • کلاه قارچ: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "description": "قالب تخصصی قارچ کوچولوی استپا (یخی قطبی • کلاه قارچ: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
       "mode": "exact",
       "defaultTolerance": 4,
       "previewType": "pack_custom",
@@ -6372,12 +6460,20 @@
       },
       "mappings": [
         {
+          "id": "mp_mushroom_stepa_arctic_cobalt_0",
+          "source": "#FFFFFF",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بازتاب و سفیدی روی کلاه قارچ ← یخی قطبی"
+        },
+        {
           "id": "mp_mushroom_stepa_arctic_cobalt_1",
           "source": "#FDF0CB",
           "target": "#BAE6FD",
           "tolerance": 4,
           "enabled": true,
-          "label": "بدن قارچ ← یخی قطبی"
+          "label": "بدنه و صورت قارچ ← یخی قطبی"
         },
         {
           "id": "mp_mushroom_stepa_arctic_cobalt_3",
@@ -6385,7 +6481,7 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری کلاه ← یخی قطبی"
+          "label": "خط دور کلاه قارچ ← یخی قطبی"
         },
         {
           "id": "mp_mushroom_stepa_arctic_cobalt_4",
@@ -6401,7 +6497,7 @@
           "target": "#F0F9FF",
           "tolerance": 4,
           "enabled": true,
-          "label": "بازتاب نور کلاه ← یخی قطبی"
+          "label": "سایه‌روشن روی کلاه ← یخی قطبی"
         },
         {
           "id": "mp_mushroom_stepa_arctic_cobalt_7",
@@ -6409,7 +6505,7 @@
           "target": "#74C1E8",
           "tolerance": 4,
           "enabled": true,
-          "label": "سایه کلاه ← یخی قطبی"
+          "label": "سایه زیر کلاه ← یخی قطبی"
         },
         {
           "id": "mp_mushroom_stepa_arctic_cobalt_8",
@@ -6417,7 +6513,7 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری بدنه ← یخی قطبی"
+          "label": "خطوط دور بدن و جزئیات ← یخی قطبی"
         },
         {
           "id": "mp_mushroom_stepa_arctic_cobalt_9",
@@ -6425,7 +6521,7 @@
           "target": "#0284C7",
           "tolerance": 4,
           "enabled": true,
-          "label": "دورگیری آتش و جزئیات ← یخی قطبی"
+          "label": "خط دور آتش و محیط ← یخی قطبی"
         },
         {
           "id": "mp_mushroom_stepa_arctic_cobalt_10",
@@ -6455,7 +6551,7 @@
       },
       "isGlobal": true,
       "createdAt": 1798595777864,
-      "updatedAt": 1798595777989,
+      "updatedAt": 1798645990116,
       "addedBy": "group"
     },
     {
