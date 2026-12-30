@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798595928785,
+  "updatedAt": 1798597523046,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -657,6 +657,124 @@
       "updatedAt": 1798595925551,
       "visionAnalyzed": true,
       "visionSummary": "یک روح ملوس و یخی سفیدرنگ که چشم‌ها و ابروهایش کاملاً محافظت شده‌اند."
+    },
+    {
+      "id": "pack_catcatcat",
+      "setName": "CatCatCat",
+      "title": "گربه خنک",
+      "icon": "🐱",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#BBF7F8",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 44,
+          "strokeCount": 0,
+          "label": "بدن اصلی گربه"
+        },
+        {
+          "hex": "#2D7EE2",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 8,
+          "strokeCount": 56,
+          "label": "خط دور بدن"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 14,
+          "strokeCount": 8,
+          "label": "سفیدی چشم و دندان"
+        },
+        {
+          "hex": "#5E72C5",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 12,
+          "label": "خطوط ابرو و دهان"
+        },
+        {
+          "hex": "#FFE952",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 108,
+          "label": "درخشش زرد پس‌زمینه"
+        },
+        {
+          "hex": "#D5F8FC",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 5,
+          "strokeCount": 0,
+          "label": "هایلایت بدنی"
+        },
+        {
+          "hex": "#A9ADFF",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 4,
+          "strokeCount": 0,
+          "label": "سایه روی گلبرگ"
+        },
+        {
+          "hex": "#A08DB9",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 4,
+          "label": "خطوط جزئیات صورت"
+        },
+        {
+          "hex": "#DCD0EC",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "سایه ملایم"
+        },
+        {
+          "hex": "#B3DEF9",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "سایه بدن"
+        },
+        {
+          "hex": "#D1D3FD",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "سایه گلبرگ"
+        },
+        {
+          "hex": "#FFF086",
+          "role": "highlight",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 28,
+          "label": "درخشش زرد روشن"
+        }
+      ],
+      "fingerprint": [
+        "#BBF7F8",
+        "#2D7EE2",
+        "#FFE952",
+        "#D5F8FC"
+      ],
+      "preserveProps": true,
+      "accentLabel": "لوتوس و پس‌زمینه",
+      "sampleFileId": "CAACAgIAAyEFAATYj9k0AAICeWs0a3NBZeYmL6DikQM4VzJiq5dDAAKyDAACR23RS2nUppD4j44rPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798597523045,
+      "visionAnalyzed": true,
+      "visionSummary": "این استیکر شامل یک گربه آبی رنگ با خط دور آبی تیره است که چشم‌ها و جزئیات صورتش ثابت می‌مانند."
     }
   ]
 }
