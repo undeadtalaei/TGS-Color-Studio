@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798653860320,
+  "updatedAt": 1798705058164,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -15636,6 +15636,1098 @@
       "isGlobal": true,
       "createdAt": 1798653860122,
       "updatedAt": 1798653860330,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_red_blue",
+      "name": "R2-DOG2 • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (قرمز • آبی • گوش و جزئیات: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_red_blue_0",
+          "source": "#9CEAFF",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_r2dog2_red_blue_2",
+          "source": "#55A8E5",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_r2dog2_red_blue_3",
+          "source": "#355175",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_r2dog2_red_blue_6",
+          "source": "#6D8CB6",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_r2dog2_red_blue_7",
+          "source": "#70F35E",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_r2dog2_red_blue_9",
+          "source": "#CEE7F4",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_r2dog2_red_blue_11",
+          "source": "#FFFF8D",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← آبی فیروزه‌ای"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058023,
+      "updatedAt": 1798705058162,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_obsidian_gold",
+      "name": "R2-DOG2 • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (آبسیدین طلایی • گوش و جزئیات: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_obsidian_gold_0",
+          "source": "#9CEAFF",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_r2dog2_obsidian_gold_2",
+          "source": "#55A8E5",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_r2dog2_obsidian_gold_3",
+          "source": "#355175",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_r2dog2_obsidian_gold_6",
+          "source": "#6D8CB6",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_r2dog2_obsidian_gold_7",
+          "source": "#70F35E",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_r2dog2_obsidian_gold_9",
+          "source": "#CEE7F4",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_r2dog2_obsidian_gold_11",
+          "source": "#FFFF8D",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← طلای ۲۴ عیار"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058024,
+      "updatedAt": 1798705058163,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_iridescent_chrome",
+      "name": "R2-DOG2 • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (کروم یاسی • گوش و جزئیات: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_iridescent_chrome_0",
+          "source": "#9CEAFF",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_r2dog2_iridescent_chrome_2",
+          "source": "#55A8E5",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_r2dog2_iridescent_chrome_3",
+          "source": "#355175",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_r2dog2_iridescent_chrome_6",
+          "source": "#6D8CB6",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_r2dog2_iridescent_chrome_7",
+          "source": "#70F35E",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_r2dog2_iridescent_chrome_9",
+          "source": "#CEE7F4",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_r2dog2_iridescent_chrome_11",
+          "source": "#FFFF8D",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← یاسی هولوگرام"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058025,
+      "updatedAt": 1798705058164,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_pearl_coral",
+      "name": "R2-DOG2 • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (مرواریدی • گوش و جزئیات: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_pearl_coral_0",
+          "source": "#9CEAFF",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← مرواریدی"
+        },
+        {
+          "id": "mp_r2dog2_pearl_coral_2",
+          "source": "#55A8E5",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_r2dog2_pearl_coral_3",
+          "source": "#355175",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_r2dog2_pearl_coral_6",
+          "source": "#6D8CB6",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_r2dog2_pearl_coral_7",
+          "source": "#70F35E",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← مرجانی زنده"
+        },
+        {
+          "id": "mp_r2dog2_pearl_coral_9",
+          "source": "#CEE7F4",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_r2dog2_pearl_coral_11",
+          "source": "#FFFF8D",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← مرجانی زنده"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058026,
+      "updatedAt": 1798705058165,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_cyber_lime",
+      "name": "R2-DOG2 • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (نئون لایم • گوش و جزئیات: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_cyber_lime_0",
+          "source": "#9CEAFF",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← نئون لایم"
+        },
+        {
+          "id": "mp_r2dog2_cyber_lime_2",
+          "source": "#55A8E5",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_r2dog2_cyber_lime_3",
+          "source": "#355175",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_r2dog2_cyber_lime_6",
+          "source": "#6D8CB6",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_r2dog2_cyber_lime_7",
+          "source": "#70F35E",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← لایم سایبری"
+        },
+        {
+          "id": "mp_r2dog2_cyber_lime_9",
+          "source": "#CEE7F4",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_r2dog2_cyber_lime_11",
+          "source": "#FFFF8D",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← لایم سایبری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058027,
+      "updatedAt": 1798705058166,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_sakura_mint",
+      "name": "R2-DOG2 • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (ساکورا نعنا • گوش و جزئیات: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_sakura_mint_0",
+          "source": "#9CEAFF",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_r2dog2_sakura_mint_2",
+          "source": "#55A8E5",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_r2dog2_sakura_mint_3",
+          "source": "#355175",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_r2dog2_sakura_mint_6",
+          "source": "#6D8CB6",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_r2dog2_sakura_mint_7",
+          "source": "#70F35E",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← نعنایی خنک"
+        },
+        {
+          "id": "mp_r2dog2_sakura_mint_9",
+          "source": "#CEE7F4",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_r2dog2_sakura_mint_11",
+          "source": "#FFFF8D",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← نعنایی خنک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058028,
+      "updatedAt": 1798705058167,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_cobalt_gold",
+      "name": "R2-DOG2 • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (کبالت طلایی • گوش و جزئیات: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_cobalt_gold_0",
+          "source": "#9CEAFF",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_r2dog2_cobalt_gold_2",
+          "source": "#55A8E5",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_r2dog2_cobalt_gold_3",
+          "source": "#355175",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_r2dog2_cobalt_gold_6",
+          "source": "#6D8CB6",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_r2dog2_cobalt_gold_7",
+          "source": "#70F35E",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← طلایی روشن"
+        },
+        {
+          "id": "mp_r2dog2_cobalt_gold_9",
+          "source": "#CEE7F4",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_r2dog2_cobalt_gold_11",
+          "source": "#FFFF8D",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← طلایی روشن"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058029,
+      "updatedAt": 1798705058168,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_galaxy_cyan",
+      "name": "R2-DOG2 • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (کهکشانی سیان • گوش و جزئیات: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_galaxy_cyan_0",
+          "source": "#9CEAFF",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_r2dog2_galaxy_cyan_2",
+          "source": "#55A8E5",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_r2dog2_galaxy_cyan_3",
+          "source": "#355175",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_r2dog2_galaxy_cyan_6",
+          "source": "#6D8CB6",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_r2dog2_galaxy_cyan_7",
+          "source": "#70F35E",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← سیان برقی"
+        },
+        {
+          "id": "mp_r2dog2_galaxy_cyan_9",
+          "source": "#CEE7F4",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_r2dog2_galaxy_cyan_11",
+          "source": "#FFFF8D",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← سیان برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058030,
+      "updatedAt": 1798705058169,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_gold_ruby",
+      "name": "R2-DOG2 • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (طلایی یاقوتی • گوش و جزئیات: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_gold_ruby_0",
+          "source": "#9CEAFF",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_r2dog2_gold_ruby_2",
+          "source": "#55A8E5",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_r2dog2_gold_ruby_3",
+          "source": "#355175",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_r2dog2_gold_ruby_6",
+          "source": "#6D8CB6",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_r2dog2_gold_ruby_7",
+          "source": "#70F35E",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← یاقوتی تند"
+        },
+        {
+          "id": "mp_r2dog2_gold_ruby_9",
+          "source": "#CEE7F4",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_r2dog2_gold_ruby_11",
+          "source": "#FFFF8D",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← یاقوتی تند"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058031,
+      "updatedAt": 1798705058170,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_cyberpunk_pink",
+      "name": "R2-DOG2 • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (سایبرپانک • گوش و جزئیات: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_0",
+          "source": "#9CEAFF",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_2",
+          "source": "#55A8E5",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_3",
+          "source": "#355175",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_6",
+          "source": "#6D8CB6",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_7",
+          "source": "#70F35E",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← سرخابی برقی"
+        },
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_9",
+          "source": "#CEE7F4",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_r2dog2_cyberpunk_pink_11",
+          "source": "#FFFF8D",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← سرخابی برقی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058032,
+      "updatedAt": 1798705058171,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_matrix_green",
+      "name": "R2-DOG2 • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (ماتریکس • گوش و جزئیات: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_matrix_green_0",
+          "source": "#9CEAFF",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← ماتریکس"
+        },
+        {
+          "id": "mp_r2dog2_matrix_green_2",
+          "source": "#55A8E5",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_r2dog2_matrix_green_3",
+          "source": "#355175",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_r2dog2_matrix_green_6",
+          "source": "#6D8CB6",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_r2dog2_matrix_green_7",
+          "source": "#70F35E",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← سبز هکری"
+        },
+        {
+          "id": "mp_r2dog2_matrix_green_9",
+          "source": "#CEE7F4",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_r2dog2_matrix_green_11",
+          "source": "#FFFF8D",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← سبز هکری"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058033,
+      "updatedAt": 1798705058172,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_r2dog2_arctic_cobalt",
+      "name": "R2-DOG2 • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "😎 R2-DOG2",
+      "targetPack": "r2dog2",
+      "description": "قالب تخصصی R2-DOG2 (یخی قطبی • گوش و جزئیات: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_r2dog2_arctic_cobalt_0",
+          "source": "#9CEAFF",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_r2dog2_arctic_cobalt_2",
+          "source": "#55A8E5",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_r2dog2_arctic_cobalt_3",
+          "source": "#355175",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_r2dog2_arctic_cobalt_6",
+          "source": "#6D8CB6",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دورخط بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_r2dog2_arctic_cobalt_7",
+          "source": "#70F35E",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← کبالت سرد"
+        },
+        {
+          "id": "mp_r2dog2_arctic_cobalt_9",
+          "source": "#CEE7F4",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_r2dog2_arctic_cobalt_11",
+          "source": "#FFFF8D",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "گوش و جزئیات ← کبالت سرد"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798705058034,
+      "updatedAt": 1798705058173,
       "addedBy": "group"
     }
   ]
