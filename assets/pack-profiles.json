@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798653858998,
+  "updatedAt": 1798705057017,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -1153,6 +1153,122 @@
       "updatedAt": 1798653858998,
       "visionAnalyzed": true,
       "visionSummary": "یک شخصیت آتشین بامزه که بدنش نارنجی و لبه‌های آن با خطوط قرمز مشخص شده است، در حالی که چشم‌ها و دهان محافظت شده‌اند."
+    },
+    {
+      "id": "pack_r2dog2",
+      "setName": "r2dog2",
+      "title": "R2-DOG2",
+      "icon": "😎",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#9CEAFF",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 172,
+          "strokeCount": 9,
+          "label": "بدنه اصلی"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 33,
+          "strokeCount": 5,
+          "label": "سفیدی چشم / برق"
+        },
+        {
+          "hex": "#55A8E5",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 22,
+          "strokeCount": 0,
+          "label": "دورخط بدنه"
+        },
+        {
+          "hex": "#355175",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 32,
+          "label": "دورخط بدنه"
+        },
+        {
+          "hex": "#EFFAFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 15,
+          "strokeCount": 0,
+          "label": "دهان / نوک / گونه"
+        },
+        {
+          "hex": "#8FA8CC",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 21,
+          "label": "دهان / نوک / گونه"
+        },
+        {
+          "hex": "#6D8CB6",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 6,
+          "label": "دورخط بدنه"
+        },
+        {
+          "hex": "#70F35E",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 18,
+          "strokeCount": 0,
+          "label": "اکسنت / لباس"
+        },
+        {
+          "hex": "#041328",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "دهان / نوک / گونه"
+        },
+        {
+          "hex": "#CEE7F4",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "هایلایت بدنه"
+        },
+        {
+          "hex": "#000000",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 0,
+          "strokeCount": 2,
+          "label": "چشم / خطوط مشکی"
+        },
+        {
+          "hex": "#FFFF8D",
+          "role": "accent",
+          "coverage": 0.5,
+          "fillCount": 12,
+          "strokeCount": 0,
+          "label": "اکسنت / لباس"
+        }
+      ],
+      "fingerprint": [
+        "#9CEAFF",
+        "#55A8E5",
+        "#355175",
+        "#6D8CB6"
+      ],
+      "preserveProps": true,
+      "accentLabel": "گوش و جزئیات",
+      "sampleFileId": "CAACAgIAAxUAAWs2D37MFdFpV_kobMfdlRjiE_kKAAI2PwAC_DdISX7VvMn4r6uGPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798705057017
     }
   ]
 }
