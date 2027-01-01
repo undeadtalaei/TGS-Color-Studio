@@ -4,10 +4,10 @@ Updated: 2027-01-02 (live GitHub recheck)
 
 ## Repository state
 - Repository: undeadtalaei/TGS-Color-Studio
-- Base branch: `main` at `7889e70ebfabad7d4ef86a62e3ae2cf2e2df10e8`
+- Base branch: `main` currently at `9d92cf1204d779a3e86865d3366ce7c3c540243f` (live recheck 2027-01-02).
 - Audit branch: `audit/hardening-2027-01-01`
 - Latest audit commit: `52dd5a95ddaf5c005cbd1df7c07e2589ddfff0ea`
-- Existing PR #5: https://github.com/undeadtalaei/TGS-Color-Studio/pull/5
+- Existing PR #5: https://github.com/undeadtalaei/TGS-Color-Studio/pull/5 (open, unmerged; its recorded base SHA is `b2a672f7de4c4ad2cc638caf196bc1896a4bf7cc`).
 - No merge or production deployment has been performed.
 
 ## Implemented audit work
@@ -31,3 +31,11 @@ Updated: 2027-01-02 (live GitHub recheck)
 
 ## Continuation instruction
 Continue the TGS Color Studio audit from this exact state. Fetch current branch tips and PR/check status first, preserve main, avoid repeating completed work, and update this HANDOFF.md at the end of each completed phase.
+
+
+## Live GitHub recheck — 2027-01-02
+
+- Audit branch head and PR #5 head: `61d26aa7c7456b4252601e0bb8cb5eaf06d6a17e`.
+- GitHub Actions QA run #328 (PR event) for that exact head completed successfully.
+- Main has independently advanced to `9d92cf1204d779a3e86865d3366ce7c3c540243f`, 15 commits ahead of PR #5's recorded base `b2a672f7de4c4ad2cc638caf196bc1896a4bf7cc`. Comparing those refs shows only encrypted data files changed on main: `assets/challenge.json`, `assets/game.json`, and `assets/user-workspaces.json`.
+- Do not overwrite or casually rebase these encrypted data changes. Before any eventual merge, inspect the current asset state and reconcile the branch with the new main base deliberately. PR #5 remains open and unmerged; no production deployment was performed by this audit.
