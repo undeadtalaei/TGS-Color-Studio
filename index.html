@@ -17786,23 +17786,69 @@ bootApp();
 <script id="tgs-level-gate-sync">
 (function () {
   const MIN_FREE_COLOR_LEVEL = 5;
-  const state = { level: null, isAdmin: false, unlockedCount: null, totalThemes: 200 };
-  async function syncPlayerStatus() {
-    try {
-      const apiBase = (window.TGS_API_BASE || window.__API_BASE__ || "").replace(/\/+$/, "");
-      const initData = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initData : "";
-      if (!apiBase || !initData) return;
-      const res = await fetch(apiBase + "/api/me", { headers: { Authorization: "tma " + initData } });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && data.ok) {
-        state.level = Number(data.level ?? data.user?.level ?? 1);
-        state.isAdmin = Boolean(data.isAdmin ?? data.admin ?? false);
-        state.unlockedCount = Array.isArray(data.unlockedThemes) ? data.unlockedThemes.length : null;
-      }
-    } catch (_) {}
-    renderGateHint();
+  const state = { level: null, isAdmin: false, lockedByLevel: false };
+
+  function isAllowedControl(el) {
+    if (!el || !(el instanceof Element)) return false;
+    if (el.id === "tgsLevelGateBanner" || el.closest("#tgsLevelGateBanner")) return true;
+    const text = ((el.textContent || "") + " " + (el.getAttribute("data-mode") || "") + " " + (el.id || "")).toLowerCase();
+    if (text.includes("تم هوشمند") || text.includes("ai-pack") || text.includes("free-theme") || text.includes("رایگان")) {
+      return true;
+    }
+    return false;
   }
+
+  function applyFreeColorLock() {
+    const locked = !state.isAdmin && state.level !== null && state.level < MIN_FREE_COLOR_LEVEL;
+    state.lockedByLevel = locked;
+
+    const selectors = [
+      'input[type="color"]',
+      'input[id*="hex" i]',
+      'input[name*="hex" i]',
+      'input[placeholder*="hex" i]',
+      'button[id*="hex" i]',
+      'button[id*="vibe" i]',
+      'button[id*="photo" i]',
+      'button[data-action*="free-color" i]',
+      'button[data-action*="hex" i]'
+    ];
+
+    document.querySelectorAll(selectors.join(",")).forEach((el) => {
+      if (isAllowedControl(el)) return;
+      if (locked) {
+        el.setAttribute("data-tgs-level-locked", "1");
+        if ("disabled" in el) el.disabled = true;
+        el.style.opacity = "0.45";
+        el.style.pointerEvents = "none";
+      } else if (el.getAttribute("data-tgs-level-locked") === "1") {
+        el.removeAttribute("data-tgs-level-locked");
+        if ("disabled" in el) el.disabled = false;
+        el.style.opacity = "";
+        el.style.pointerEvents = "";
+      }
+    });
+  }
+
+  function bindCaptureGuard() {
+    if (window.__tgsFreeColorGuardBound) return;
+    window.__tgsFreeColorGuardBound = true;
+    const guard = (ev) => {
+      if (!state.lockedByLevel) return;
+      const target = ev.target instanceof Element ? ev.target : null;
+      if (!target || isAllowedControl(target)) return;
+      const hit = target.closest('input[type="color"], input[id*="hex" i], button[id*="hex" i], button[id*="vibe" i], button[id*="photo" i]');
+      if (hit && !isAllowedControl(hit)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        renderGateHint();
+      }
+    };
+    document.addEventListener("click", guard, true);
+    document.addEventListener("change", guard, true);
+    document.addEventListener("input", guard, true);
+  }
+
   function renderGateHint() {
     const canFreeColor = state.isAdmin || state.level === null || state.level >= MIN_FREE_COLOR_LEVEL;
     let el = document.getElementById("tgsLevelGateBanner");
@@ -17814,18 +17860,41 @@ bootApp();
       if (target && target.parentNode) target.parentNode.insertBefore(el, target.nextSibling);
     }
     if (state.level !== null && !canFreeColor) {
-      el.textContent = "سطح فعلی شما: " + state.level + " — رنگ‌آمیزی آزاد (HEX/عکس) از سطح ۵ باز می‌شود؛ تم‌های هوشمند پک و ۴ تم رایگان باز هستند.";
+      el.textContent = "سطح فعلی شما: " + state.level + " — رنگ‌آمیزی آزاد (HEX/عکس) تا سطح ۵ قفل است؛ ۴ تم رایگان و تم‌های هوشمند پک باز هستند.";
     } else if (state.level !== null) {
       el.textContent = "سطح " + state.level + " • ۲۰۰ تم (۴ رایگان + بازشونده با /spin و ارتقا) • رنگ‌آمیزی آزاد فعال";
     } else {
-      el.textContent = "۲۰۰ تم (۴ رایگان + /spin و ارتقا) • رنگ‌آمیزی آزاد در ربات از سطح ۵ فعال می‌شود";
+      el.textContent = "۲۰۰ تم (۴ رایگان + /spin و ارتقا) • رنگ‌آمیزی آزاد در ربات و استودیو از سطح ۵ فعال می‌شود";
     }
   }
+
+  async function syncPlayerStatus() {
+    bindCaptureGuard();
+    try {
+      const apiBase = (window.TGS_API_BASE || window.__API_BASE__ || "").replace(/\/+$/, "");
+      const initData = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initData : "";
+      if (!apiBase || !initData) return;
+      const res = await fetch(apiBase + "/api/me", { headers: { Authorization: "tma " + initData } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok) {
+        state.level = Number(data.level ?? data.user?.level ?? 1);
+        state.isAdmin = Boolean(data.isAdmin ?? data.admin ?? false);
+      }
+    } catch (_) {}
+    renderGateHint();
+    applyFreeColorLock();
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", syncPlayerStatus);
   } else {
     syncPlayerStatus();
   }
+  const obs = new MutationObserver(() => {
+    if (state.lockedByLevel) applyFreeColorLock();
+  });
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 
