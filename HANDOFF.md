@@ -1,6 +1,6 @@
 # TGS Color Studio Mini App — Audit Handoff
 
-Updated: 2027-01-02
+Updated: 2027-01-02 (live GitHub recheck)
 
 ## Repository state
 - Repository: undeadtalaei/TGS-Color-Studio
@@ -18,8 +18,10 @@ Updated: 2027-01-02
 - Accessibility/interaction and QA assertions are present in the existing QA workflow.
 
 ## Verification
-- GitHub Actions QA run #312 for commit `52dd5a95ddaf5c005cbd1df7c07e2589ddfff0ea` completed successfully.
-- PR #5 remains open and unmerged.
+- Live GitHub branch head rechecked: `aba9bbdf269252d85c5f1eddef64a46c7aa5ae48`.
+- GitHub Actions QA run #326 (run ID `53197817733`) for that exact head completed successfully; its `verify` job and all QA steps passed.
+- PR #5 is OPEN and UNMERGED, targeting `main`; no merge or production deployment has been performed.
+- Manual mobile/desktop browser checks and end-to-end bot-to-Mini-App checks remain outstanding.
 
 ## Next steps
 1. Review the full diff in PR #5 and run manual browser checks on mobile and desktop.
