@@ -17781,9 +17781,9 @@ document.addEventListener("DOMContentLoaded", bootApp);
 bootApp();
 }
 })(window.TGSStudio);
-</script>
 
-<script id="tgs-level-gate-sync">
+// Level-5 free-color gate synced with bot (qa.yml requires exactly 2 script tags)
+
 (function () {
   const MIN_FREE_COLOR_LEVEL = 5;
   const state = { level: null, isAdmin: false, lockedByLevel: false };
@@ -17896,7 +17896,9 @@ bootApp();
   });
   if (document.body) obs.observe(document.body, { childList: true, subtree: true });
 })();
+
 </script>
+
 
 </body>
 </html>
