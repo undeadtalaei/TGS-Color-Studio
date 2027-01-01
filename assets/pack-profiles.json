@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798705057017,
+  "updatedAt": 1798800877884,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -1035,124 +1035,6 @@
       "updatedAt": 1798645988856,
       "visionAnalyzed": true,
       "visionSummary": "یک شخصیت کارتونی قارچ‌مانند با کلاه صورتی خال‌خالی که چشم‌ها، ابروها و دهانش کاملاً محافظت شده‌اند."
-    },
-    {
-      "id": "pack_sksownskxisis",
-      "setName": "Sksownskxisis",
-      "title": "آتشک ملوس",
-      "icon": "🔥",
-      "sampleCount": 2,
-      "parts": [
-        {
-          "hex": "#FFFFFF",
-          "role": "accent",
-          "coverage": 1,
-          "fillCount": 59,
-          "strokeCount": 0,
-          "label": "بخش سفید شکم و صورت"
-        },
-        {
-          "hex": "#FF1200",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 0,
-          "strokeCount": 117,
-          "label": "خط دور بدنه آتشین"
-        },
-        {
-          "hex": "#FFBB36",
-          "role": "body",
-          "coverage": 0.5,
-          "fillCount": 50,
-          "strokeCount": 0,
-          "label": "بدنه اصلی آتش"
-        },
-        {
-          "hex": "#FFB017",
-          "role": "body",
-          "coverage": 1,
-          "fillCount": 6,
-          "strokeCount": 0,
-          "label": "پایه رنگ نارنجی بدن"
-        },
-        {
-          "hex": "#FFD78B",
-          "role": "highlight",
-          "coverage": 1,
-          "fillCount": 6,
-          "strokeCount": 0,
-          "label": "هایلایت روی پیشانی"
-        },
-        {
-          "hex": "#7D0000",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 2,
-          "strokeCount": 5,
-          "label": "خطوط تیره داخلی"
-        },
-        {
-          "hex": "#FFBE41",
-          "role": "stroke",
-          "coverage": 1,
-          "fillCount": 1,
-          "strokeCount": 4,
-          "label": "خط دور جزئیات زرد"
-        },
-        {
-          "hex": "#FF7E00",
-          "role": "shadow",
-          "coverage": 0.5,
-          "fillCount": 7,
-          "strokeCount": 0,
-          "label": "سایه‌های نارنجی تیره‌تر"
-        },
-        {
-          "hex": "#FFC925",
-          "role": "stroke",
-          "coverage": 0.5,
-          "fillCount": 0,
-          "strokeCount": 7,
-          "label": "خطوط دور زرد"
-        },
-        {
-          "hex": "#FF2525",
-          "role": "protected",
-          "coverage": 0.5,
-          "fillCount": 0,
-          "strokeCount": 7,
-          "label": "دهان و زبان"
-        },
-        {
-          "hex": "#FF2400",
-          "role": "protected",
-          "coverage": 0.5,
-          "fillCount": 0,
-          "strokeCount": 6,
-          "label": "خطوط داخلی دهان"
-        },
-        {
-          "hex": "#FF6325",
-          "role": "stroke",
-          "coverage": 0.5,
-          "fillCount": 0,
-          "strokeCount": 5,
-          "label": "خطوط تیره‌تر شعله"
-        }
-      ],
-      "fingerprint": [
-        "#FFFFFF",
-        "#FF1200",
-        "#FFBB36",
-        "#FFB017"
-      ],
-      "preserveProps": true,
-      "accentLabel": "بخش پایینی شکم سفید",
-      "sampleFileId": "CAACAgQAAxkBAAIBRms1R3ys3EUPXXtsYoVhO7VYoYIRAAL1IQACu9KxUZJPIjms9fITPQQ",
-      "learnedBy": "group",
-      "updatedAt": 1798653858998,
-      "visionAnalyzed": true,
-      "visionSummary": "یک شخصیت آتشین بامزه که بدنش نارنجی و لبه‌های آن با خطوط قرمز مشخص شده است، در حالی که چشم‌ها و دهان محافظت شده‌اند."
     },
     {
       "id": "pack_r2dog2",
