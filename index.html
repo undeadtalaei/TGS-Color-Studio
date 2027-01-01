@@ -16422,7 +16422,14 @@ class TelegramMiniAppBridge {
     if (strip) {
       if (colors && colors.length) {
         strip.style.display = "flex";
-        strip.innerHTML = colors.map((c) => `<span style="background:${c}"></span>`).join("");
+        strip.textContent = "";
+        colors.forEach((c) => {
+          const hex = String(c || "").trim();
+          if (!/^#[0-9a-fA-F]{3,8}$/.test(hex)) return;
+          const dot = document.createElement("span");
+          dot.style.background = hex;
+          strip.appendChild(dot);
+        });
       } else {
         strip.style.display = "none";
         strip.innerHTML = "";

@@ -49,3 +49,10 @@ Continue the TGS Color Studio audit from this exact state. Fetch current branch 
 
 - Branch `audit/hardening-2027-01-01` at `39058ae19315ff9df796f502fb75cac06a01a0b6`, QA Run #331 success.
 - PR #5 remains open/unmerged; no production deploy performed.
+
+## Audit update — 2027-01-02 (Web App XSS, Service Worker & driver hardening)
+
+- Fixed DOM XSS in `index.html` (`tmaIncomingStrip` now creates DOM `<span>` nodes and validates HEX color format `/^#[0-9a-fA-F]{3,8}$/` instead of interpolating into `innerHTML`).
+- Hardened `sw.js`: replaced substring hostname checks with exact CDN hostnames (`fonts.googleapis.com`, `fonts.gstatic.com`, `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`), fixed broken Promise-truthiness offline cache fallback (`cache.match(key).then(...)`), and returned `Response.error()` instead of `null` on offline SWR miss.
+- Updated `.github/workflows/recolor-driver.yml` to send `X-Cron-Secret: ${{ secrets.PUBLISH_CRON_SECRET }}` to match the authenticated `/api/recolor/tick` endpoint.
+- Verified JavaScript syntax locally with `node --check`; PR #5 remains unmerged and no production deployment was performed.

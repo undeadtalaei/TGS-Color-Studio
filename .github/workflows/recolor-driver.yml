@@ -20,10 +20,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Tick until the queue is empty
+        env:
+          PUBLISH_CRON_SECRET: ${{ secrets.PUBLISH_CRON_SECRET }}
         run: |
           failures=0
           for i in $(seq 1 240); do
-            reply=$(curl -sS -m 70 -X POST https://tgs-color-studio-bot.vercel.app/api/recolor/tick) || reply=""
+            reply=$(curl -sS -m 70 -X POST -H "X-Cron-Secret: ${PUBLISH_CRON_SECRET}" https://tgs-color-studio-bot.vercel.app/api/recolor/tick) || reply=""
             echo "$reply"
             case "$reply" in
               *'"pending":false'*) exit 0 ;;
