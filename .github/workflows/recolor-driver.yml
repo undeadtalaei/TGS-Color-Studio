@@ -23,6 +23,10 @@ jobs:
         env:
           PUBLISH_CRON_SECRET: ${{ secrets.PUBLISH_CRON_SECRET }}
         run: |
+          if [ -z "${PUBLISH_CRON_SECRET}" ]; then
+            echo "::warning::PUBLISH_CRON_SECRET is not configured in TGS-Color-Studio secrets; skipping external driver tick."
+            exit 0
+          fi
           failures=0
           for i in $(seq 1 240); do
             reply=$(curl -sS -m 70 -X POST -H "X-Cron-Secret: ${PUBLISH_CRON_SECRET}" https://tgs-color-studio-bot.vercel.app/api/recolor/tick) || reply=""
