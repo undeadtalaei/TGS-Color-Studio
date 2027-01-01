@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - assets/recolor-jobs.json
+      - assets/challenge.json
       - .github/workflows/recolor-driver.yml
   schedule:
     - cron: "*/15 * * * *"
