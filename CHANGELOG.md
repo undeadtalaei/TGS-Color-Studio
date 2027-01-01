@@ -4,6 +4,13 @@ All notable changes to **TGS Color Studio** are documented in this file.
 
 ---
 
+## [4.18.1] — 2027-01-01
+### Fixed — TGS Safety & Publish Queue Reliability
+- Added an 8 MB cap for decompressed Lottie/TGS payloads before JSON parsing.
+- Added bounded upload parsing and per-file size checks before reading sticker bytes.
+- Mini App now reports publish-queue persistence failures instead of treating an unpersisted job as accepted.
+- Added regression checks for bounded decompression and queue persistence handling.
+
 ## [4.18.0] — 2026-12-29
 ### Fixed — Full End-to-End Bug Audit & Mobile UI Polish
 - **Fixed Critical Duck Hijack in `getActivePackContext()`:** Removed an erroneous `|| prof.learnedProfile` condition that caused every AI-learned pack (like `HotCherry`) to resolve as `UtyaDuck` and display 71 Duck templates instead of its own 12 specialized templates.

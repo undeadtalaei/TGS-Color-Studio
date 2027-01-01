@@ -1,5 +1,5 @@
-const CACHE_NAME = "tgs-color-studio-v4.18.0";
-const RUNTIME_CACHE = "tgs-runtime-v4.18.0";
+const CACHE_NAME = "tgs-color-studio-v4.18.1";
+const RUNTIME_CACHE = "tgs-runtime-v4.18.1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -31,9 +31,10 @@ self.addEventListener("fetch", (event) => {
 
   // Cache-First for immutable external Fonts & Lottie-Web CDN
   const isRuntimeCdn =
-    url.hostname.includes("fonts.googleapis.com") ||
-    url.hostname.includes("fonts.gstatic.com") ||
-    url.pathname.includes("lottie.min.js");
+    url.hostname === "fonts.googleapis.com" ||
+    url.hostname === "fonts.gstatic.com" ||
+    (url.hostname === "cdnjs.cloudflare.com" && url.pathname.endsWith("/lottie.min.js")) ||
+    (url.hostname === "cdn.jsdelivr.net" && url.pathname.endsWith("/lottie.min.js"));
 
   if (isRuntimeCdn) {
     event.respondWith(
@@ -77,7 +78,7 @@ self.addEventListener("fetch", (event) => {
           })
           .catch(() => {
             const key = url.pathname.endsWith("/global-templates.json") ? "./assets/global-templates.json" : url.pathname.endsWith("/pack-profiles.json") ? "./assets/pack-profiles.json" : "./index.html";
-            return cache.match(key) || cache.match(event.request, { ignoreSearch: true });
+            return cache.match(key).then((hit) => hit || cache.match(event.request, { ignoreSearch: true }));
           })
       )
     );
@@ -100,7 +101,7 @@ self.addEventListener("fetch", (event) => {
           event.waitUntil(networkPromise);
           return cached;
         }
-        return networkPromise;
+        return networkPromise.then((resp) => resp || Response.error());
       })
     )
   );

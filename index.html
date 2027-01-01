@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>TGS Color Studio v4.18.0 — Telegram Animated Sticker Studio</title>
+  <title>TGS Color Studio v4.18.1 — Telegram Animated Sticker Studio</title>
   <meta name="description" content="استودیوی سریع تغییر رنگ استیکرها و ایموجی‌های متحرک تلگرام (.tgs) با پیش‌نمایش زنده چت، تشخیص آناتومی هوشمند، صف گروهی و انتشار خودکار پک در تلگرام." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TGS Color Studio — استودیوی رنگ‌آمیزی استیکر متحرک تلگرام" />
@@ -2562,7 +2562,7 @@ select option {
 }
 
 
-/* === v4.18.0 UI/UX Polish: Neutral Liquid Glass, Zero Dock Overlap, Crisp Pack Grid === */
+/* === v4.18.1 UI/UX Polish: Neutral Liquid Glass, Zero Dock Overlap, Crisp Pack Grid === */
 .main-scroll {
   padding-bottom: calc(146px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom, 0px)) !important;
 }
@@ -4660,6 +4660,9 @@ isGzip(bytes) {
 return bytes && bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
 },
 async decodeFile(file) {
+if (file.size > 8 * 1024 * 1024) {
+throw new Error("حجم فایل ورودی از سقف ایمن ۸ مگابایت بیشتر است.");
+}
 const buffer = await file.arrayBuffer();
 const bytes = new Uint8Array(buffer);
 const jsonObj = await this.decodeBytes(bytes);
@@ -4669,7 +4672,37 @@ originalBytes: bytes.byteLength,
 lottie: jsonObj,
 };
 },
+async readStreamTextLimited(stream, maxBytes) {
+const reader = stream.getReader();
+const chunks = [];
+let total = 0;
+try {
+while (true) {
+const { done, value } = await reader.read();
+if (done) break;
+total += value.byteLength;
+if (total > maxBytes) {
+await reader.cancel().catch(() => {});
+throw new Error("فایل TGS پس از بازشدن از حد ایمن ۸ مگابایت بیشتر است.");
+}
+chunks.push(value);
+}
+} finally {
+reader.releaseLock();
+}
+const bytes = new Uint8Array(total);
+let offset = 0;
+for (const chunk of chunks) {
+bytes.set(chunk, offset);
+offset += chunk.byteLength;
+}
+return new TextDecoder("utf-8").decode(bytes);
+},
 async decodeBytes(bytes) {
+const maxBytes = 8 * 1024 * 1024;
+if (bytes.byteLength > maxBytes) {
+throw new Error("حجم فایل ورودی از سقف ایمن ۸ مگابایت بیشتر است.");
+}
 let text;
 if (this.isGzip(bytes)) {
 if (typeof DecompressionStream === "undefined") {
@@ -4677,7 +4710,7 @@ throw new Error("مرورگر شما از DecompressionStream پشتیبانی �
 }
 const ds = new DecompressionStream("gzip");
 const stream = new Blob([bytes]).stream().pipeThrough(ds);
-text = await new Response(stream).text();
+text = await this.readStreamTextLimited(stream, maxBytes);
 } else {
 text = new TextDecoder("utf-8").decode(bytes);
 }
@@ -15990,6 +16023,9 @@ class TelegramMiniAppBridge {
       body: JSON.stringify({ title, stickerType, items }),
     });
     const data = await res.json().catch(() => ({}));
+    if (data?.persisted === false) {
+      throw new Error("سرور نتوانست کار را در صف دائمی ذخیره کند؛ چیزی به‌عنوان موفقیت ثبت نشده است. کمی بعد دوباره تلاش کن.");
+    }
     if (!res.ok || !data?.ok || !data?.jobId) {
       throw new Error(data?.error || `Queue enqueue failed (HTTP ${res.status})`);
     }
@@ -16386,7 +16422,14 @@ class TelegramMiniAppBridge {
     if (strip) {
       if (colors && colors.length) {
         strip.style.display = "flex";
-        strip.innerHTML = colors.map((c) => `<span style="background:${c}"></span>`).join("");
+        strip.textContent = "";
+        colors.forEach((c) => {
+          const hex = String(c || "").trim();
+          if (!/^#[0-9a-fA-F]{3,8}$/.test(hex)) return;
+          const dot = document.createElement("span");
+          dot.style.background = hex;
+          strip.appendChild(dot);
+        });
       } else {
         strip.style.display = "none";
         strip.innerHTML = "";
