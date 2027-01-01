@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798705058164,
+  "updatedAt": 1798801339416,
   "templates": [
     {
       "id": "cpt_pack_utyaduck_red_blue",
@@ -16728,6 +16728,1482 @@
       "isGlobal": true,
       "createdAt": 1798705058034,
       "updatedAt": 1798705058173,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_red_blue",
+      "name": "آلبالوی سیاه • قرمز • آبی",
+      "shortLabel": "قرمز • آبی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (قرمز • آبی • دم آلبالو: آبی فیروزه‌ای) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#DD0412",
+        "stroke": "#9E0914",
+        "highlight": "#F5414D",
+        "beak": "#1DD6D6",
+        "beakStroke": "#00726F",
+        "beakHighlight": "#CCFFFF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_red_blue_0",
+          "source": "#000000",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_1",
+          "source": "#303030",
+          "target": "#DD0412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_3",
+          "source": "#222121",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_4",
+          "source": "#F5F5F5",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_5",
+          "source": "#654321",
+          "target": "#1DD6D6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_6",
+          "source": "#391C00",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_7",
+          "source": "#956E4A",
+          "target": "#CCFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← آبی فیروزه‌ای"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_8",
+          "source": "#101010",
+          "target": "#9E0914",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_9",
+          "source": "#484848",
+          "target": "#FB0A1A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_10",
+          "source": "#868686",
+          "target": "#F5414D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← قرمز • آبی"
+        },
+        {
+          "id": "mp_cherryblack_red_blue_11",
+          "source": "#595959",
+          "target": "#C50613",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← قرمز • آبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339212,
+      "updatedAt": 1798801339415,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_obsidian_gold",
+      "name": "آلبالوی سیاه • آبسیدین طلایی",
+      "shortLabel": "آبسیدین طلایی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (آبسیدین طلایی • دم آلبالو: طلای ۲۴ عیار) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#171412",
+        "stroke": "#D4A138",
+        "highlight": "#9A7730",
+        "beak": "#F5C443",
+        "beakStroke": "#9A6B11",
+        "beakHighlight": "#FFF6C4",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_obsidian_gold_0",
+          "source": "#000000",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_1",
+          "source": "#303030",
+          "target": "#171412",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_3",
+          "source": "#222121",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_4",
+          "source": "#F5F5F5",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_5",
+          "source": "#654321",
+          "target": "#F5C443",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_6",
+          "source": "#391C00",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_7",
+          "source": "#956E4A",
+          "target": "#FFF6C4",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← طلای ۲۴ عیار"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_8",
+          "source": "#101010",
+          "target": "#D4A138",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_9",
+          "source": "#484848",
+          "target": "#2B2622",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_10",
+          "source": "#868686",
+          "target": "#9A7730",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← آبسیدین طلایی"
+        },
+        {
+          "id": "mp_cherryblack_obsidian_gold_11",
+          "source": "#595959",
+          "target": "#141110",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← آبسیدین طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339213,
+      "updatedAt": 1798801339416,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_iridescent_chrome",
+      "name": "آلبالوی سیاه • کروم یاسی",
+      "shortLabel": "کروم یاسی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (کروم یاسی • دم آلبالو: یاسی هولوگرام) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#CFD9E8",
+        "stroke": "#463E6B",
+        "highlight": "#E8FFFE",
+        "beak": "#C89BFF",
+        "beakStroke": "#5B3782",
+        "beakHighlight": "#FFF0FB",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_iridescent_chrome_0",
+          "source": "#000000",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_1",
+          "source": "#303030",
+          "target": "#CFD9E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_3",
+          "source": "#222121",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_4",
+          "source": "#F5F5F5",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_5",
+          "source": "#654321",
+          "target": "#C89BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_6",
+          "source": "#391C00",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_7",
+          "source": "#956E4A",
+          "target": "#FFF0FB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← یاسی هولوگرام"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_8",
+          "source": "#101010",
+          "target": "#463E6B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_9",
+          "source": "#484848",
+          "target": "#E7ECF4",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_10",
+          "source": "#868686",
+          "target": "#E8FFFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← کروم یاسی"
+        },
+        {
+          "id": "mp_cherryblack_iridescent_chrome_11",
+          "source": "#595959",
+          "target": "#9B9EB9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← کروم یاسی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339214,
+      "updatedAt": 1798801339417,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_pearl_coral",
+      "name": "آلبالوی سیاه • مرواریدی",
+      "shortLabel": "مرواریدی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (مرواریدی • دم آلبالو: مرجانی زنده) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F4F7FA",
+        "stroke": "#94A3B8",
+        "highlight": "#FFFFFF",
+        "beak": "#FF5D1F",
+        "beakStroke": "#C23608",
+        "beakHighlight": "#FFB484",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_pearl_coral_0",
+          "source": "#000000",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_1",
+          "source": "#303030",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_3",
+          "source": "#222121",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_4",
+          "source": "#F5F5F5",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_5",
+          "source": "#654321",
+          "target": "#FF5D1F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← مرجانی زنده"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_6",
+          "source": "#391C00",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_7",
+          "source": "#956E4A",
+          "target": "#FFB484",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← مرجانی زنده"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_8",
+          "source": "#101010",
+          "target": "#94A3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_9",
+          "source": "#484848",
+          "target": "#F4F7FA",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_10",
+          "source": "#868686",
+          "target": "#FFFFFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← مرواریدی"
+        },
+        {
+          "id": "mp_cherryblack_pearl_coral_11",
+          "source": "#595959",
+          "target": "#D0D7E1",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← مرواریدی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339215,
+      "updatedAt": 1798801339418,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_cyber_lime",
+      "name": "آلبالوی سیاه • نئون لایم",
+      "shortLabel": "نئون لایم",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (نئون لایم • دم آلبالو: لایم سایبری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#A3E635",
+        "stroke": "#3F6212",
+        "highlight": "#ECFCCB",
+        "beak": "#22C55E",
+        "beakStroke": "#14532D",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_cyber_lime_0",
+          "source": "#000000",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_1",
+          "source": "#303030",
+          "target": "#A3E635",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_3",
+          "source": "#222121",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_4",
+          "source": "#F5F5F5",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_5",
+          "source": "#654321",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← لایم سایبری"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_6",
+          "source": "#391C00",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_7",
+          "source": "#956E4A",
+          "target": "#BBF7D0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← لایم سایبری"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_8",
+          "source": "#101010",
+          "target": "#3F6212",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_9",
+          "source": "#484848",
+          "target": "#B2EA55",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_10",
+          "source": "#868686",
+          "target": "#ECFCCB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← نئون لایم"
+        },
+        {
+          "id": "mp_cherryblack_cyber_lime_11",
+          "source": "#595959",
+          "target": "#7DB428",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← نئون لایم"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339216,
+      "updatedAt": 1798801339419,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_sakura_mint",
+      "name": "آلبالوی سیاه • ساکورا نعنا",
+      "shortLabel": "ساکورا نعنا",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (ساکورا نعنا • دم آلبالو: نعنایی خنک) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FF94DE",
+        "stroke": "#B8329E",
+        "highlight": "#FFD6F3",
+        "beak": "#34D399",
+        "beakStroke": "#047857",
+        "beakHighlight": "#D1FAE5",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_sakura_mint_0",
+          "source": "#000000",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_1",
+          "source": "#303030",
+          "target": "#FF94DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_3",
+          "source": "#222121",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_4",
+          "source": "#F5F5F5",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_5",
+          "source": "#654321",
+          "target": "#34D399",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← نعنایی خنک"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_6",
+          "source": "#391C00",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_7",
+          "source": "#956E4A",
+          "target": "#D1FAE5",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← نعنایی خنک"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_8",
+          "source": "#101010",
+          "target": "#B8329E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_9",
+          "source": "#484848",
+          "target": "#FFB8E9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_10",
+          "source": "#868686",
+          "target": "#FFD6F3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← ساکورا نعنا"
+        },
+        {
+          "id": "mp_cherryblack_sakura_mint_11",
+          "source": "#595959",
+          "target": "#E46FC6",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← ساکورا نعنا"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339217,
+      "updatedAt": 1798801339420,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_cobalt_gold",
+      "name": "آلبالوی سیاه • کبالت طلایی",
+      "shortLabel": "کبالت طلایی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (کبالت طلایی • دم آلبالو: طلایی روشن) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#2F6BFF",
+        "stroke": "#0E2A8A",
+        "highlight": "#93B8FF",
+        "beak": "#FACC15",
+        "beakStroke": "#A16207",
+        "beakHighlight": "#FEF08A",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_cobalt_gold_0",
+          "source": "#000000",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_1",
+          "source": "#303030",
+          "target": "#2F6BFF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_3",
+          "source": "#222121",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_4",
+          "source": "#F5F5F5",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_5",
+          "source": "#654321",
+          "target": "#FACC15",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← طلایی روشن"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_6",
+          "source": "#391C00",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_7",
+          "source": "#956E4A",
+          "target": "#FEF08A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← طلایی روشن"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_8",
+          "source": "#101010",
+          "target": "#0E2A8A",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_9",
+          "source": "#484848",
+          "target": "#5385FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_10",
+          "source": "#868686",
+          "target": "#93B8FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← کبالت طلایی"
+        },
+        {
+          "id": "mp_cherryblack_cobalt_gold_11",
+          "source": "#595959",
+          "target": "#2252D3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← کبالت طلایی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339218,
+      "updatedAt": 1798801339421,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_galaxy_cyan",
+      "name": "آلبالوی سیاه • کهکشانی سیان",
+      "shortLabel": "کهکشانی سیان",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (کهکشانی سیان • دم آلبالو: سیان برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#6D28D9",
+        "stroke": "#2E1065",
+        "highlight": "#C4B5FD",
+        "beak": "#00E5FF",
+        "beakStroke": "#0284C7",
+        "beakHighlight": "#CFFAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_galaxy_cyan_0",
+          "source": "#000000",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_1",
+          "source": "#303030",
+          "target": "#6D28D9",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_3",
+          "source": "#222121",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_4",
+          "source": "#F5F5F5",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_5",
+          "source": "#654321",
+          "target": "#00E5FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← سیان برقی"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_6",
+          "source": "#391C00",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_7",
+          "source": "#956E4A",
+          "target": "#CFFAFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← سیان برقی"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_8",
+          "source": "#101010",
+          "target": "#2E1065",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_9",
+          "source": "#484848",
+          "target": "#8247DE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_10",
+          "source": "#868686",
+          "target": "#C4B5FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← کهکشانی سیان"
+        },
+        {
+          "id": "mp_cherryblack_galaxy_cyan_11",
+          "source": "#595959",
+          "target": "#551FAD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← کهکشانی سیان"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339219,
+      "updatedAt": 1798801339422,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_gold_ruby",
+      "name": "آلبالوی سیاه • طلایی یاقوتی",
+      "shortLabel": "طلایی یاقوتی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (طلایی یاقوتی • دم آلبالو: یاقوتی تند) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#F2C14E",
+        "stroke": "#7A4B08",
+        "highlight": "#FFF3B8",
+        "beak": "#E11D48",
+        "beakStroke": "#881337",
+        "beakHighlight": "#FDA4AF",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_gold_ruby_0",
+          "source": "#000000",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_1",
+          "source": "#303030",
+          "target": "#F2C14E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_3",
+          "source": "#222121",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_4",
+          "source": "#F5F5F5",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_5",
+          "source": "#654321",
+          "target": "#E11D48",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← یاقوتی تند"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_6",
+          "source": "#391C00",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_7",
+          "source": "#956E4A",
+          "target": "#FDA4AF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← یاقوتی تند"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_8",
+          "source": "#101010",
+          "target": "#7A4B08",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_9",
+          "source": "#484848",
+          "target": "#F4CD70",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_10",
+          "source": "#868686",
+          "target": "#FFF3B8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← طلایی یاقوتی"
+        },
+        {
+          "id": "mp_cherryblack_gold_ruby_11",
+          "source": "#595959",
+          "target": "#C49433",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← طلایی یاقوتی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339220,
+      "updatedAt": 1798801339423,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_cyberpunk_pink",
+      "name": "آلبالوی سیاه • سایبرپانک",
+      "shortLabel": "سایبرپانک",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (سایبرپانک • دم آلبالو: سرخابی برقی) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#FCEE09",
+        "stroke": "#581C87",
+        "highlight": "#FEF9C3",
+        "beak": "#FF007F",
+        "beakStroke": "#831843",
+        "beakHighlight": "#FBCFE8",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_0",
+          "source": "#000000",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_1",
+          "source": "#303030",
+          "target": "#FCEE09",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_3",
+          "source": "#222121",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_4",
+          "source": "#F5F5F5",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_5",
+          "source": "#654321",
+          "target": "#FF007F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← سرخابی برقی"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_6",
+          "source": "#391C00",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_7",
+          "source": "#956E4A",
+          "target": "#FBCFE8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← سرخابی برقی"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_8",
+          "source": "#101010",
+          "target": "#581C87",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_9",
+          "source": "#484848",
+          "target": "#FCF02D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_10",
+          "source": "#868686",
+          "target": "#FEF9C3",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← سایبرپانک"
+        },
+        {
+          "id": "mp_cherryblack_cyberpunk_pink_11",
+          "source": "#595959",
+          "target": "#BE9E39",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← سایبرپانک"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339221,
+      "updatedAt": 1798801339424,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_matrix_green",
+      "name": "آلبالوی سیاه • ماتریکس",
+      "shortLabel": "ماتریکس",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (ماتریکس • دم آلبالو: سبز هکری) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#0B120C",
+        "stroke": "#22C55E",
+        "highlight": "#15803D",
+        "beak": "#4ADE80",
+        "beakStroke": "#166534",
+        "beakHighlight": "#BBF7D0",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_matrix_green_0",
+          "source": "#000000",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_1",
+          "source": "#303030",
+          "target": "#0B120C",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_3",
+          "source": "#222121",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_4",
+          "source": "#F5F5F5",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_5",
+          "source": "#654321",
+          "target": "#4ADE80",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← سبز هکری"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_6",
+          "source": "#391C00",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_7",
+          "source": "#956E4A",
+          "target": "#BBF7D0",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← سبز هکری"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_8",
+          "source": "#101010",
+          "target": "#22C55E",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_9",
+          "source": "#484848",
+          "target": "#19281B",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_10",
+          "source": "#868686",
+          "target": "#15803D",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← ماتریکس"
+        },
+        {
+          "id": "mp_cherryblack_matrix_green_11",
+          "source": "#595959",
+          "target": "#0E160F",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← ماتریکس"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339222,
+      "updatedAt": 1798801339425,
+      "addedBy": "group"
+    },
+    {
+      "id": "cpt_pack_cherryblack_arctic_cobalt",
+      "name": "آلبالوی سیاه • یخی قطبی",
+      "shortLabel": "یخی قطبی",
+      "group": "🍒 آلبالوی سیاه",
+      "targetPack": "CherryBlack",
+      "description": "قالب تخصصی آلبالوی سیاه (یخی قطبی • دم آلبالو: کبالت سرد) — چشم‌ها و جزئیات ثابت دست‌نخورده می‌ماند",
+      "mode": "exact",
+      "defaultTolerance": 4,
+      "previewType": "pack_custom",
+      "previewColors": {
+        "body": "#BAE6FD",
+        "stroke": "#0284C7",
+        "highlight": "#F0F9FF",
+        "beak": "#2563EB",
+        "beakStroke": "#1E3A8A",
+        "beakHighlight": "#DBEAFE",
+        "mouth": "#2B1014"
+      },
+      "mappings": [
+        {
+          "id": "mp_cherryblack_arctic_cobalt_0",
+          "source": "#000000",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خط دور اصلی ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_1",
+          "source": "#303030",
+          "target": "#BAE6FD",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "بدنه اصلی آلبالو ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_3",
+          "source": "#222121",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه و جزئیات تیره ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_4",
+          "source": "#F5F5F5",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت براق بدنه ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_5",
+          "source": "#654321",
+          "target": "#2563EB",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "دم آلبالو ← کبالت سرد"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_6",
+          "source": "#391C00",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "طرح دور دم ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_7",
+          "source": "#956E4A",
+          "target": "#DBEAFE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت دم آلبالو ← کبالت سرد"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_8",
+          "source": "#101010",
+          "target": "#0284C7",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "خطوط محیطی بازوها ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_9",
+          "source": "#484848",
+          "target": "#DDF3FE",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "عضلات بازو ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_10",
+          "source": "#868686",
+          "target": "#F0F9FF",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "هایلایت عضلات ← یخی قطبی"
+        },
+        {
+          "id": "mp_cherryblack_arctic_cobalt_11",
+          "source": "#595959",
+          "target": "#74C1E8",
+          "tolerance": 4,
+          "enabled": true,
+          "label": "سایه بازو ← یخی قطبی"
+        }
+      ],
+      "palette": [],
+      "adjustments": {
+        "hue": 0,
+        "saturation": 0,
+        "lightness": 0,
+        "contrast": 0,
+        "grayscale": false,
+        "invert": false
+      },
+      "isGlobal": true,
+      "createdAt": 1798801339223,
+      "updatedAt": 1798801339426,
       "addedBy": "group"
     }
   ]
