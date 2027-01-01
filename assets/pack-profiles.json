@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798800877884,
+  "updatedAt": 1798801338078,
   "profiles": [
     {
       "id": "pack_utyaduck",
@@ -1151,6 +1151,124 @@
       "sampleFileId": "CAACAgIAAxUAAWs2D37MFdFpV_kobMfdlRjiE_kKAAI2PwAC_DdISX7VvMn4r6uGPQQ",
       "learnedBy": "group",
       "updatedAt": 1798705057017
+    },
+    {
+      "id": "pack_cherryblack",
+      "setName": "CherryBlack",
+      "title": "آلبالوی سیاه",
+      "icon": "🍒",
+      "sampleCount": 2,
+      "parts": [
+        {
+          "hex": "#000000",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 12,
+          "strokeCount": 25,
+          "label": "خط دور اصلی"
+        },
+        {
+          "hex": "#303030",
+          "role": "body",
+          "coverage": 1,
+          "fillCount": 12,
+          "strokeCount": 2,
+          "label": "بدنه اصلی آلبالو"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "protected",
+          "coverage": 1,
+          "fillCount": 6,
+          "strokeCount": 4,
+          "label": "سفیدی چشم و بازتاب نور"
+        },
+        {
+          "hex": "#222121",
+          "role": "shadow",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 5,
+          "label": "سایه و جزئیات تیره"
+        },
+        {
+          "hex": "#F5F5F5",
+          "role": "highlight",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "هایلایت براق بدنه"
+        },
+        {
+          "hex": "#654321",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 3,
+          "strokeCount": 0,
+          "label": "دم قهوه‌ای آلبالو"
+        },
+        {
+          "hex": "#391C00",
+          "role": "stroke",
+          "coverage": 1,
+          "fillCount": 1,
+          "strokeCount": 2,
+          "label": "طرح دور دم"
+        },
+        {
+          "hex": "#956E4A",
+          "role": "accent",
+          "coverage": 1,
+          "fillCount": 2,
+          "strokeCount": 0,
+          "label": "رنگ دوم دم"
+        },
+        {
+          "hex": "#101010",
+          "role": "stroke",
+          "coverage": 0.5,
+          "fillCount": 0,
+          "strokeCount": 6,
+          "label": "خطوط محیطی بازوها"
+        },
+        {
+          "hex": "#484848",
+          "role": "body",
+          "coverage": 0.5,
+          "fillCount": 1,
+          "strokeCount": 0,
+          "label": "عضلات بازو"
+        },
+        {
+          "hex": "#868686",
+          "role": "highlight",
+          "coverage": 0.5,
+          "fillCount": 1,
+          "strokeCount": 0,
+          "label": "هایلایت عضلات"
+        },
+        {
+          "hex": "#595959",
+          "role": "shadow",
+          "coverage": 0.5,
+          "fillCount": 1,
+          "strokeCount": 0,
+          "label": "سایه بازو"
+        }
+      ],
+      "fingerprint": [
+        "#000000",
+        "#303030",
+        "#F5F5F5",
+        "#654321"
+      ],
+      "preserveProps": true,
+      "accentLabel": "دم آلبالو",
+      "sampleFileId": "CAACAgIAAxUAAWs3h6R5gb4qhcNfNTpwdb9CpzRuAAI2BwACUSPRSJdra8wkCRtRPQQ",
+      "learnedBy": "group",
+      "updatedAt": 1798801338078,
+      "visionAnalyzed": true,
+      "visionSummary": "یک شخصیت آلبالوی سیاه بانمک با بدنی تیره، دم قهوه‌ای و اجزای صورت شامل چشم‌ها و دهان که محافظت شده‌اند."
     }
   ]
 }
