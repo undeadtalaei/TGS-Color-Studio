@@ -1,0 +1,33 @@
+# Drives the bot's /recolorpack queue until every pack is finished.
+name: Recolor pack driver
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/recolor-jobs.json
+      - .github/workflows/recolor-driver.yml
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: recolor-driver
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Tick until the queue is empty
+        run: |
+          failures=0
+          for i in $(seq 1 240); do
+            reply=$(curl -sS -m 70 -X POST https://tgs-color-studio-bot.vercel.app/api/recolor/tick) || reply=""
+            echo "$reply"
+            case "$reply" in
+              *'"pending":false'*) exit 0 ;;
+              *'"pending":true'*) failures=0 ;;
+              *) failures=$((failures+1)); [ "$failures" -ge 10 ] && exit 1 ;;
+            esac
+            sleep 5
+          done
