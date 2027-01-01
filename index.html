@@ -17782,5 +17782,52 @@ bootApp();
 }
 })(window.TGSStudio);
 </script>
+
+<script id="tgs-level-gate-sync">
+(function () {
+  const MIN_FREE_COLOR_LEVEL = 5;
+  const state = { level: null, isAdmin: false, unlockedCount: null, totalThemes: 200 };
+  async function syncPlayerStatus() {
+    try {
+      const apiBase = (window.TGS_API_BASE || window.__API_BASE__ || "").replace(/\/+$/, "");
+      const initData = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initData : "";
+      if (!apiBase || !initData) return;
+      const res = await fetch(apiBase + "/api/me", { headers: { Authorization: "tma " + initData } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok) {
+        state.level = Number(data.level ?? data.user?.level ?? 1);
+        state.isAdmin = Boolean(data.isAdmin ?? data.admin ?? false);
+        state.unlockedCount = Array.isArray(data.unlockedThemes) ? data.unlockedThemes.length : null;
+      }
+    } catch (_) {}
+    renderGateHint();
+  }
+  function renderGateHint() {
+    const canFreeColor = state.isAdmin || state.level === null || state.level >= MIN_FREE_COLOR_LEVEL;
+    let el = document.getElementById("tgsLevelGateBanner");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "tgsLevelGateBanner";
+      el.style.cssText = "font-size:12px;padding:6px 10px;margin:8px auto;max-width:960px;border-radius:10px;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.08);text-align:center;";
+      const target = document.querySelector("header") || document.body.firstElementChild;
+      if (target && target.parentNode) target.parentNode.insertBefore(el, target.nextSibling);
+    }
+    if (state.level !== null && !canFreeColor) {
+      el.textContent = "سطح فعلی شما: " + state.level + " — رنگ‌آمیزی آزاد (HEX/عکس) از سطح ۵ باز می‌شود؛ تم‌های هوشمند پک و ۴ تم رایگان باز هستند.";
+    } else if (state.level !== null) {
+      el.textContent = "سطح " + state.level + " • ۲۰۰ تم (۴ رایگان + بازشونده با /spin و ارتقا) • رنگ‌آمیزی آزاد فعال";
+    } else {
+      el.textContent = "۲۰۰ تم (۴ رایگان + /spin و ارتقا) • رنگ‌آمیزی آزاد در ربات از سطح ۵ فعال می‌شود";
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncPlayerStatus);
+  } else {
+    syncPlayerStatus();
+  }
+})();
+</script>
+
 </body>
 </html>
